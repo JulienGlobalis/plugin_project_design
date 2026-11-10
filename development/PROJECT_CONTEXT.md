@@ -1518,9 +1518,16 @@ a révélé deux écarts corrigés : la liste 5.1 ne contient que les modules du
 MVP, et l'explication des regroupements ne porte que sur ceux réellement
 utilisés.
 
-Contrôles : 85 tests Python passent. Le rejeu sur projet réel, la recette
-Google Sheet et la réinstallation des copies Codex et Claude Code restent à
-faire. `git status` n'a pas pu être exécuté (licence Xcode non acceptée).
+Contrôles : 85 tests Python passent. Livraison commitée (`6e81d68`) et
+poussée sur `origin` (GitLab) le 10 novembre 2026 ; le remote `github` n'a pas
+été poussé. Copies installées rafraîchies et identiques au bundle : Claude
+Code par mise à jour de la marketplace puis désinstallation et réinstallation
+(cache `0.1.0`), Codex depuis la marketplace locale (cache
+`0.1.0+codex.20260903155050`). Le `git` système étant bloqué tant que la
+licence Xcode n'est pas acceptée, utiliser
+`/Library/Developer/CommandLineTools/usr/bin/git` (et ce répertoire en tête du
+`PATH` pour les commandes `claude plugin`). Le rejeu sur projet réel et la
+recette Google Sheet restent à faire.
 
 ## Prompt de reprise
 
