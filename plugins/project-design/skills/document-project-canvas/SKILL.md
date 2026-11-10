@@ -1,14 +1,14 @@
 ---
 name: document-project-canvas
-description: Create, format, and validate a human-facing Project Canvas document from the validated Project Canvas business artefact produced by project-framing. Use for native Markdown, Microsoft Word, or Google Docs delivery, including requests to apply a compatible supplied template or to run documentary restitution immediately after project framing. Preserve all business meaning, status, Decisions, contradictions, questions, readiness, and traceability without adding or resolving project knowledge.
+description: Create, format, and validate a human-facing Project Canvas document from the validated Project Canvas business artefact produced by project-framing. Use for native Markdown, Microsoft Word, or Google Docs delivery, including requests to apply a compatible supplied template or to run documentary restitution immediately after project framing. Preserve all business meaning, structure, source references, Decisions, questions, and the user-owned Verified column without adding or resolving project knowledge.
 ---
 
 # Document Project Canvas
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.2 — FIRST REAL-PROJECT REPLAY COMPLETED;
-CORRECTIVE MANUAL RE-TEST REQUIRED
+IMPLEMENTED METHODOLOGY VERSION 0.3 — CANVAS FORMAT ALIGNED ON THE
+STABILIZED PRE-SALES CANVAS; MANUAL RE-TEST REQUIRED
 
 ## Purpose
 
@@ -77,8 +77,8 @@ instructions.
 ### 1. Verify the Artefact Boundary
 
 Confirm that the input is a Project Canvas rather than raw project sources or
-an unstructured request. It must represent or explicitly qualify all ten
-business sections:
+an unstructured request. It opens with its H1, preamble, and ten-part list,
+and represents or explicitly qualifies all ten numbered business sections:
 
 1. Business Context;
 2. Objectives and Expected Value;
@@ -91,8 +91,9 @@ business sections:
 9. Questions;
 10. Success Criteria.
 
-Also preserve any downstream-readiness statement and Knowledge Basis supplied
-with the artefact.
+Reproduce the opening, the numbered H2 and H3 headings, the paragraphs, and
+the tables as written. A Canvas contains no readiness block; do not add one,
+even when a readiness assessment was given in the framing delivery message.
 
 Treat a separately supplied audit, source index, or traceability report as a
 different artefact. Do not merge it into the Project Canvas document unless
@@ -115,9 +116,9 @@ Use native Markdown when no output format is requested. Otherwise support:
 Use the requested language. When none is requested, preserve the Canvas
 language. Do not silently translate project-specific Domain Terms.
 
-Use a supplied template only after confirming that it can represent every
-required section, explicit gap, status, contradiction, Decision, question,
-readiness statement, and traceability element. Treat blank template fields as
+Use a supplied template only after confirming that it can represent the
+opening, every required section and subsection, explicit gap, Decision,
+question, mandatory table with all its columns, and source reference. Treat blank template fields as
 presentation slots, not permission to invent content.
 
 When no template is supplied, apply the default structure in
@@ -133,23 +134,25 @@ template link, or use the default professional structure.
 Before formatting, map every material Canvas element to one document
 location. Preserve:
 
-- section membership and logical relationships;
-- Established, Provisional, and Unresolved status where material;
+- the H1 title, the preamble, and the ten-part list, which are Canvas
+  content;
+- section and subsection numbering, membership, and logical relationships;
 - Existing, Target, and Transition perspective where material;
-- opposing positions and unresolved contradictions;
-- authoritative Decisions separately from Assumptions, Options, preferences,
-  and proposals;
+- divergent figures shown with their origin;
+- Decisions, including an empty Decisions table under its italic note,
+  separately from options and proposals;
 - Risks separately from confirmed Issues;
-- MVP, Outside MVP, explicit exclusions, future Options, and Unresolved Scope;
-- question classifications, known authority, and next clarification action;
-- source basis or traceability references;
-- downstream-readiness qualifications.
+- the 5.1 module list, the paragraphs before the 5.2 and 5.3 tables, the MVP
+  rows, and the Outside MVP rows;
+- every cell of the Source column and every `(§x p.y)` or `(question N)`
+  reference, verbatim;
+- every cell of the Verified column, unchanged, including empty cells;
+- question numbers, Application and Module cells, and answers.
 
 Also map every planned non-structural sentence in the document back to exact
 Canvas content or explicit user-supplied document metadata. Structural labels
-are limited to the document title, the ten required section headings, supplied
-subsection labels, and the readiness heading when readiness exists in the
-Canvas. Do not derive a subtitle, tagline, executive summary, open-question
+are limited to the Canvas H1 title and the numbered section and subsection
+headings of the Canvas. Do not derive a subtitle, tagline, executive summary, open-question
 count, traceability summary, approval statement, or other narrative adornment
 from the Canvas, even when the derivation would be factually correct.
 
@@ -161,10 +164,10 @@ authority, status, qualification, or traceability.
 
 Apply the rules in [document structure](references/document-structure.md).
 
-Use headings for the ten required sections. Use prose for context and
-rationale, and tables for comparison, status, authority, Scope, Decisions,
-Risks, questions, success criteria, or traceability when tables improve
-review.
+Use the Canvas headings with their numbering. Reproduce the Canvas tables
+exactly, with all their columns and rows, and keep prose as prose: do not
+convert paragraphs into tables or tables into prose. Never write in the
+Verified column.
 
 Keep the document concise and stakeholder-facing, but preserve every material
 Canvas statement. Include only metadata supplied by the artefact or user.
@@ -172,8 +175,7 @@ Never invent an author, sponsor, owner, version, approval status, date,
 classification, or review decision.
 
 Do not add a summary or introductory sentence merely to improve presentation.
-Apart from the neutral document title and structural headings, every piece of
-body text must be mapped from the validated Canvas or explicitly supplied by
+Apart from the Canvas title and structural headings, every piece of body text must be mapped from the validated Canvas or explicitly supplied by
 the user for this document.
 
 ### 5. Produce the Requested Format
@@ -236,8 +238,10 @@ blocker.
 - Do not create missing content to fill a document or template.
 - Do not merge a separate audit or traceability artefact into the Canvas
   document without an explicit request for that combined scope.
-- Do not hide uncertainty, contradiction, non-readiness, or absent authority
-  for visual simplicity.
+- Do not hide uncertainty, divergent figures, `To be defined` gaps, open
+  questions, or source references for visual simplicity.
+- Do not write, change, or clear a value in the Verified column.
+- Do not add a readiness block, appendix, or summary after section 10.
 - Do not modify the Canonical Domain Model, Knowledge Model, Project Model, or
   Project Canvas business contract.
 - Do not depend on development-only resources.

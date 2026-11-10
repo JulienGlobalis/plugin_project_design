@@ -1,99 +1,164 @@
 # Short Fictional Project Canvas Example
 
-This example demonstrates the standard current-state business view. It is not
-a Golden Output, fixture result, or source of reusable project facts.
+This example illustrates the structure, headings, columns, and writing rules
+of a Project Canvas. Its project, organization, documents, and figures are
+fictional. It is not a Golden Output, a fixture result, or a source of
+reusable project facts. The Verified column is empty, as produced by
+`project-framing`.
 
-## Project Canvas — Démo
+---
 
-### 1. Contexte métier
+# Project Canvas — Démo, réservation des salles du centre associatif
 
-Le centre associatif gère actuellement les demandes de réservation de salles
-par courriel et dans un tableur partagé. Le rapprochement manuel des
-disponibilités provoque des doubles réservations.
+Ce document est la carte d'identité du projet Démo, l'outil de réservation des
+salles du centre associatif des Tilleuls. Il rassemble ce que l'on sait du
+projet à partir du cahier des charges, du tableur actuel et des échanges avec
+le centre.
 
-### 2. Objectifs et valeur attendue
+C'est un premier travail, mené en avant-vente. Il sera enrichi si le projet est
+remporté. Son objectif : que l'équipe soit opérationnelle dès le lancement,
+sans relire tout le dossier.
 
-- Réduire les doubles réservations confirmées.
+Le document comprend dix parties :
+
+1. **Contexte métier** : le centre, ses volumes et la gestion actuelle des réservations.
+2. **Objectifs et valeur attendue** : ce que l'outil doit apporter.
+3. **Parties prenantes** : qui intervient au centre et à l'extérieur.
+4. **Utilisateurs** : les populations et leurs usages.
+5. **Périmètre fonctionnel** : les modules et les fonctionnalités, avec le MVP et le hors MVP.
+6. **Contraintes techniques** : stack cible, contraintes, infrastructure, reprise de données.
+7. **Risques**.
+8. **Décisions**, à compléter lors du Sprint 0.
+9. **Questions** posées au centre et réponses apportées.
+10. **Critères de succès**.
+
+## 1. Contexte métier
+
+### 1.1 Organisation
+
+Le centre associatif des Tilleuls met six salles à la disposition d'environ
+40 associations selon le cahier des charges (43 inscrites dans le tableur en
+2026).
+
+### 1.2 Système existant
+
+Les demandes arrivent par courriel. L'équipe d'accueil les reporte dans un
+tableur partagé (§1.2 p.3).
+
+### 1.3 Problèmes avérés
+
+- Doubles réservations dues au rapprochement manuel des disponibilités (§1.3 p.3).
+
+## 2. Objectifs et valeur attendue
+
+- Supprimer les doubles réservations confirmées.
 - Donner aux associations une visibilité sur le traitement de leur demande.
 
-### 3. Parties prenantes
+## 3. Parties prenantes
 
-- La direction du centre porte le projet et décide du périmètre.
-- L'équipe d'accueil traite les demandes.
-- L'équipe logistique tient les disponibilités des salles à jour.
+**Centre des Tilleuls, maître d'ouvrage**
 
-### 4. Utilisateurs
+- La direction, qui porte le projet.
+- L'équipe d'accueil et l'équipe logistique.
 
-- Les responsables associatifs déposent une demande de réservation.
-- Les agents d'accueil examinent la demande et enregistrent la réponse.
+## 4. Utilisateurs
 
-### 5. Périmètre fonctionnel
+### 4.1 Populations
 
-#### MVP
+| Population | Volume cible indicatif | Usage principal |
+|---|---|---|
+| Agents d'accueil | 3 | Traitement des demandes et tenue des salles. |
+| Responsables associatifs | ~40 | Dépôt et suivi des demandes de leur association. |
 
-| Module | Fonctionnalité | Description succincte |
-| --- | --- | --- |
-| Réservations | Créer une demande de réservation | Le responsable associatif choisit une salle et un créneau libres ; la demande est créée « En attente ». |
-| Réservations | Lister et filtrer les demandes | Un responsable associatif ne voit que les demandes de son association. |
-| Réservations | Annuler une réservation acceptée | Possible jusqu'à 48 heures avant le créneau, qui redevient libre. |
-| Salles | Visualiser les disponibilités d'une salle | Les créneaux affichés sont ceux tenus à jour par l'équipe logistique. |
-| Salles | Gérer les salles : lister, créer, éditer, supprimer | Référentiel tenu par l'équipe logistique. |
-| Notifications | Notifier le demandeur de la réponse | **[Nouveau]** Un courriel est envoyé à chaque acceptation ou refus. |
+## 5. Périmètre fonctionnel
 
-Prestations incluses :
+### 5.1 Liste des modules
 
-- reprise des réservations à venir du tableur partagé ;
-- formation des agents d'accueil.
+| Application | Module |
+|---|---|
+| Démo | Accès |
+| Démo | Administration et paramétrage |
+| Réservations | Demandes |
 
-#### Hors MVP
+Le détail des pages de chaque fonctionnalité figure dans la colonne Source des tableaux suivants.
 
-| Module | Fonctionnalité | Description succincte |
-| --- | --- | --- |
-| Paiements | Payer une réservation en ligne | Exclu du MVP. |
-| Réservations | Exporter le tableur des réservations | Supprimée, remplacée par la liste des demandes. |
+### 5.2 MVP : Démo V1
 
-### 6. Contraintes techniques
+La colonne Vérifié indique les lignes contrôlées dans les sources par l'équipe : Oui, Non, ou Partiel quand une ligne vérifiée a été fusionnée avec une ligne non vérifiée.
+
+La colonne Profil reprend les profils du cahier des charges (§3.1 p.6) : le profil « lecture » n'apparaît que sur les fonctions de consultation ; les paramètres sont gérés par l'Administrateur.
+
+Les paramétrages et référentiels sont centralisés dans le module Administration et paramétrage. Les exports simples sont intégrés à la ligne de liste correspondante.
+
+| Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié |
+|---|---|---|---|---|---|---|
+| Démo | Accès | S'authentifier | • Identifiant et mot de passe<br>• Code de vérification par courriel | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • Cahier des charges (§4.1 p.8) |  |
+| Démo | Administration et paramétrage | Gérer le référentiel des salles | • Lister, créer, éditer et archiver une salle<br>• Capacité et équipements | • Administrateur | • Cahier des charges (§4.4 p.11) |  |
+| Réservations | Demandes | Créer une demande de réservation | • Choix d'une salle et d'un créneau libres<br>• Demande créée à l'état « En attente » | • Responsable associatif | • Cahier des charges (§4.2 p.9)<br>• Tableur des réservations (onglet 2026, colonnes A-F) |  |
+| Réservations | Demandes | Lister et filtrer les demandes | • Filtres : salle, période, état<br>&nbsp;&nbsp;◦ un responsable associatif ne voit que son association<br>• Export CSV de la liste filtrée | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • Cahier des charges (§4.2 p.9-10) |  |
+| Réservations | Demandes | Annuler une réservation acceptée | • Jusqu'à 48 heures avant le créneau, qui redevient libre | • Responsable associatif | • Échange avec le centre du 3 mars 2026 |  |
+| Réservations | Demandes | Notifier les événements de demandes | • Accusé de réception, acceptation, refus | • Traitement automatique | • Cahier des charges (§4.3 p.10) |  |
+
+### 5.3 Hors MVP
+
+Le centre a retiré le paiement en ligne des réservations, initialement prévu au cahier des charges (§4.5 p.12 ; question 2).
+
+Le cahier des charges exclut la gestion du matériel prêté avec les salles (§2.3 p.5).
+
+| Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié |
+|---|---|---|---|---|---|---|
+| Réservations | Option | Synchroniser les réservations avec un agenda partagé | • Option proposée par le candidat | • À définir | • Proposition du candidat, non décrite dans les documents fournis |  |
+
+## 6. Contraintes techniques
+
+### 6.1 Stack technique cible
+
+- Back : Symfony.
+- Base de données : PostgreSQL.
+
+### 6.2 Contraintes techniques à respecter
+
+**Sécurité et souveraineté**
+
+- Données hébergées en France (§5.1 p.14).
+
+### 6.3 Infrastructure cible
 
 À définir.
 
-### 7. Risques
+### 6.4 Reprise de données
+
+**Environnement source**
+
+- Tableur partagé des réservations.
+
+**Périmètre**
+
+- Seules les réservations à venir sont reprises (question 1).
+
+## 7. Risques
 
 | Risque | Impact | Solution |
-| --- | --- | --- |
+|---|---|---|
 | Disponibilités des salles non tenues à jour | Doubles réservations malgré le nouvel outil | Mise à jour hebdomadaire des disponibilités par l'équipe logistique. |
 
-### 8. Décisions
+## 8. Décisions
+
+*Cette partie sera complétée lors de la phase d'élaboration du Sprint 0.*
 
 | Thème | Décision |
-| --- | --- |
-| Nom du produit | Le nom officiel est Démo. |
-| Paiement | Les paiements en ligne sont exclus du MVP. |
+|---|---|
 
-### 9. Questions à décider
+## 9. Questions
 
-| N° | Question | Réponse |
-| --- | --- | --- |
-| 1 | Quel mode d'approbation des demandes doit être retenu pour le MVP ? | À apporter |
-| 2 | Un responsable associatif peut-il annuler une réservation acceptée ? | Oui, jusqu'à 48 heures avant le créneau. |
+| N° | Application | Module | Question | Réponses apportées |
+|---|---|---|---|---|
+| 1 | Général | Reprise des données | Faut-il reprendre les réservations passées du tableur ? | Non : seules les réservations à venir sont reprises. |
+| 2 | Réservations | Demandes | Le paiement en ligne prévu au cahier des charges (§4.5 p.12) est-il attendu dans le MVP ? | Non, le centre le retire du projet. |
+| 3 | Réservations | Demandes | Quel mode d'approbation des demandes doit être retenu pour le MVP ?<br>Le cahier des charges prévoit une validation par l'accueil (p.9) ; le tableur montre une acceptation automatique. | À apporter |
 
-### 10. Critères de succès
+## 10. Critères de succès
 
-- Le nombre de doubles réservations confirmées diminue après la mise en
-  service.
+- Aucune double réservation confirmée après la mise en service.
 
-## Capacité à poursuivre
-
-### Conception fonctionnelle — Non prête
-
-Le mode d'approbation des demandes (question n° 1) doit être décidé avant de
-détailler le processus fonctionnel.
-
-### Conception technique — Prête avec réserves
-
-L'étude de l'existant peut commencer, mais les contraintes techniques restent
-à définir avant de valider une architecture.
-
-### Préparation du backlog — Non prête
-
-Le découpage détaillé attend la décision sur le mode d'approbation
-(question n° 1) et la conception fonctionnelle correspondante.
+Indicateurs quantitatifs d'adoption et de satisfaction : à définir.

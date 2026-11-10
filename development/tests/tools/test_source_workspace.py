@@ -30,13 +30,17 @@ class SourceWorkspaceTests(unittest.TestCase):
             self.assertIn("confirmation", output["error"])
             self.assertFalse((root / "_sources").exists())
 
-    def test_initialization_creates_index_links_documents_and_gitignore(self) -> None:
+    def test_initialization_creates_index_links_and_gitignore_without_subdirectory(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             result, output = self.run_cli(root, "init", "--confirmed")
             self.assertEqual(result.returncode, 0)
             self.assertEqual(output["result"], "created")
-            self.assertTrue((root / "_sources" / "documents").is_dir())
+            self.assertFalse((root / "_sources" / "documents").exists())
+            self.assertEqual(
+                sorted(path.name for path in (root / "_sources").iterdir()),
+                ["links.md", "source-index.md"],
+            )
             self.assertTrue((root / "_sources" / "source-index.md").is_file())
             self.assertTrue((root / "_sources" / "links.md").is_file())
             self.assertEqual((root / ".gitignore").read_text(encoding="utf-8"), "/_sources/\n")
@@ -61,25 +65,69 @@ class SourceWorkspaceTests(unittest.TestCase):
                 root, "add-local", "--source", str(source), "--confirmed-copy"
             )
             self.assertEqual(accepted.returncode, 0)
+            self.assertEqual(Path(output["destination"]), root.resolve() / "_sources" / "brief.md")
             self.assertTrue(Path(output["destination"]).is_file())
             duplicate, _ = self.run_cli(
                 root, "add-local", "--source", str(source), "--confirmed-copy"
             )
             self.assertEqual(duplicate.returncode, 2)
 
-    def test_deposited_documents_are_indexed_once_without_change(self) -> None:
+    def test_local_copy_accepts_a_user_chosen_subdirectory(self) -> None:
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as source_directory:
+            root = Path(directory)
+            source = Path(source_directory) / "cctp.pdf"
+            source.write_bytes(b"cctp")
+            self.run_cli(root, "init", "--confirmed")
+            result, output = self.run_cli(
+                root, "add-local", "--source", str(source), "--confirmed-copy",
+                "--subdirectory", "consultation/pieces",
+            )
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(
+                Path(output["destination"]),
+                root.resolve() / "_sources" / "consultation" / "pieces" / "cctp.pdf",
+            )
+            index = (root / "_sources" / "source-index.md").read_text(encoding="utf-8")
+            self.assertIn("| consultation/pieces/cctp.pdf |", index)
+            escaped, _ = self.run_cli(
+                root, "add-local", "--source", str(source), "--confirmed-copy",
+                "--subdirectory", "../outside",
+            )
+            self.assertEqual(escaped.returncode, 2)
+
+    def test_deposited_documents_are_indexed_recursively_once_without_change(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.run_cli(root, "init", "--confirmed")
-            deposited = root / "_sources" / "documents" / "manual.pdf"
-            deposited.write_bytes(b"manual")
+            top = root / "_sources" / "brief.md"
+            top.write_text("brief", encoding="utf-8")
+            nested = root / "_sources" / "manuels" / "2026" / "manual.pdf"
+            nested.parent.mkdir(parents=True)
+            nested.write_bytes(b"manual")
+            hidden = root / "_sources" / ".cache" / "ignored.txt"
+            hidden.parent.mkdir()
+            hidden.write_text("ignored", encoding="utf-8")
             _, first = self.run_cli(root, "index-documents")
             _, second = self.run_cli(root, "index-documents")
-            self.assertEqual(first["indexed"], ["manual.pdf"])
+            self.assertEqual(first["indexed"], ["brief.md", "manuels/2026/manual.pdf"])
             self.assertEqual(second["indexed"], [])
             index = (root / "_sources" / "source-index.md").read_text(encoding="utf-8")
-            self.assertEqual(index.count("| manual.pdf |"), 1)
-            self.assertEqual(deposited.read_bytes(), b"manual")
+            self.assertEqual(index.count("| manuels/2026/manual.pdf |"), 1)
+            self.assertNotIn("ignored.txt", index)
+            self.assertEqual(nested.read_bytes(), b"manual")
+
+    def test_legacy_documents_rows_are_not_indexed_twice(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.run_cli(root, "init", "--confirmed")
+            legacy = root / "_sources" / "documents" / "manual.pdf"
+            legacy.parent.mkdir()
+            legacy.write_bytes(b"manual")
+            index_path = root / "_sources" / "source-index.md"
+            with index_path.open("a", encoding="utf-8") as handle:
+                handle.write("| 2026-10-21T00:00:00+00:00 | deposited-file | manual.pdf | _sources/documents | - |\n")
+            _, output = self.run_cli(root, "index-documents")
+            self.assertEqual(output["indexed"], [])
 
     def test_drive_link_is_indexed_without_export(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -91,7 +139,10 @@ class SourceWorkspaceTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0)
             self.assertIn("Discovery notes", (root / "_sources" / "links.md").read_text(encoding="utf-8"))
-            self.assertEqual(list((root / "_sources" / "documents").iterdir()), [])
+            self.assertEqual(
+                sorted(path.name for path in (root / "_sources").iterdir()),
+                ["links.md", "source-index.md"],
+            )
 
     def test_non_google_remote_link_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

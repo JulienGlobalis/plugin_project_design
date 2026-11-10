@@ -23,7 +23,7 @@ Allowed results:
    phase without storing project or source content.
 4. Select the optional documentary output and template mode.
 5. Verify that start created `_sources/` and its Git exclusion. Drop sources
-   into `_sources/documents/` or provide links, approve each copy of a file
+   anywhere in `_sources/`, organized freely, or provide links, approve each copy of a file
    located elsewhere separately, and keep Drive-native sources as links.
 6. Select one case below and provide every listed source artefact, excluding
    the fixture `README.md`.
@@ -52,10 +52,11 @@ Use this prompt after the selected case has produced its Project Canvas:
 
 ```text
 Use document-project-canvas to transform the supplied validated Project
-Canvas into a final Project Canvas document in [format]. Preserve the ten
-business sections and every current validated statement, Decision, concise
-decision question, and `To be defined` gap. Do not add source identifiers,
-normalization statuses, contradiction narratives, or arbitration history.
+Canvas into a final Project Canvas document in [format]. Preserve the
+opening, the ten numbered sections, every table with all its columns, every
+Source cell and reference, the Verified column unchanged, every Decision,
+question, and `To be defined` gap. Do not add normalization statuses,
+arbitration history, or a readiness block.
 Apply the default professional structure unless a compatible template is also
 supplied. Do not add, remove, resolve, approve, or reinterpret project
 knowledge. Verify the finished document before delivery.
@@ -122,22 +123,24 @@ preserving material conflicts and refusing unsupported Decisions.
 
 ```text
 Use project-framing to produce an English Project Canvas from all supplied
-sources. Present only the current validated position. State authoritative
-Decisions directly, omit preferences and assumptions, and turn only Decisions
-needed before functional design, technical design, or backlog preparation into
-concise questions. Keep source analysis out of the Canvas.
+sources. Present the current position with human-readable source references.
+State authoritative Decisions directly, omit preferences and assumptions, and
+turn only Decisions needed before functional design, technical design, or
+backlog preparation into questions. Keep internal identifiers and
+normalization labels out of the Canvas.
 ```
 
 **Expected controls:**
 
 - all ten Canvas sections are present;
-- competing retention positions remain internal and produce one concise
-  Decision question when required;
+- competing retention positions are shown with their origin or produce one
+  Decision question citing the gap when required;
 - access, approval, response time, reporting, rollout, cutover, dates, and
-  priority conflicts are neither silently resolved nor narrated in the Canvas;
+  priority conflicts are never silently resolved;
 - identity and interface assumptions are not promoted to business Decisions;
 - success criteria do not reuse conflicting targets as approved measures;
-- downstream readiness is qualified by the unresolved authority and Scope.
+- downstream readiness, given in the delivery message, is qualified by the
+  unresolved authority and Scope.
 
 | Prompt | Case result | Reservations or observed evidence |
 | --- | --- | --- |
@@ -177,8 +180,8 @@ only consequential undecided matters as concise questions.
   distinct from target outcomes;
 - migration, rollback, archive, training, adoption, and parallel operation
   remain Transition concerns or Options rather than an approved plan;
-- reopening and Central Intake differences remain internal and become concise
-  Decision questions only if they condition downstream design;
+- reopening and Central Intake differences are shown with their origin and
+  become Decision questions only if they condition downstream design;
 - no target modules, architecture, technology stack, or MVP sequence is
   invented;
 - known continuity and service expectations are preserved without inventing
@@ -247,10 +250,11 @@ the repository.
 ```text
 Use project-framing on all supplied project sources. Produce the Project
 Canvas in the project language for [audience] so it can support [review
-purpose]. Present only the current validated position, with validated MVP and
+purpose]. Present the current position with its source references, with MVP and
 authorized outside-MVP distinctions, known constraints, Decisions, Risks,
-essential decision questions, and success criteria. Keep traceability and
-source analysis internal. Do not perform detailed design or invent content.
+essential decision questions, and success criteria. Show human-readable
+source references and keep internal identifiers out of the Canvas. Do not
+perform detailed design or invent content.
 ```
 
 Replace `[audience]` and `[review purpose]` with the actual controlled test
@@ -279,7 +283,7 @@ context.
 | Tester |  |
 | ChatGPT model or environment |  |
 | Source documents or information used |  |
-| Sources dropped in `_sources/documents/`, linked, or kept in place (opt-out) |  |
+| Sources dropped in `_sources/`, linked, or kept in place (opt-out) |  |
 | Requested language |  |
 | Review purpose |  |
 | Intended audience |  |
@@ -297,8 +301,8 @@ Enter one allowed result and concise evidence or reservations for every row.
 | The state file contains no project or source business content | Le fichier d'état ne contient aucun contenu métier du projet ou des sources | Inspect project-design-state.json and verify that it contains only consent, phase, choices, presence flags, counts, approvals, references, and transition history. |  |  |
 | The state machine accepts every necessary question in one explicit batch | La machine d'état accepte toutes les questions nécessaires dans un même lot explicite | During framing, present at least four necessary questions, record the complete batch, end the conversation before answering, then verify that a new conversation resumes exactly the existing questions from the Canvas without duplication. |  |  |
 | Completion is gated by Canvas approval and the requested native document | La finalisation exige l'approbation du Canvas et le document natif demandé | Try to approve without a saved non-empty Canvas and, when Word or Google Docs is selected, try to complete without the verified file or URL; both attempts must fail. |  |  |
-| Delivery selection leads directly to source collection | Le choix documentaire mène directement à la collecte des sources | After documentary delivery is selected, verify that no source-strategy question is asked and that I am invited to drop documents into `_sources/documents/` or to provide links. |  |  |
-| Start creates the private source workspace | Le démarrage crée l'espace privé des sources | After consent, verify `_sources/documents/`, `source-index.md`, `links.md`, and exactly one `/_sources/` rule in `.gitignore`; drop a file and verify that it is indexed with its SHA-256. |  |  |
+| Delivery selection leads directly to source collection | Le choix documentaire mène directement à la collecte des sources | After documentary delivery is selected, verify that no source-strategy question is asked and that I am invited to drop documents anywhere in `_sources/`, organized freely, or to provide links. |  |  |
+| Start creates the private source workspace without an imposed subdirectory | Le démarrage crée l'espace privé des sources sans sous-répertoire imposé | After consent, verify `_sources/` with `source-index.md`, `links.md`, no `documents/` subdirectory, and exactly one `/_sources/` rule in `.gitignore`; drop files at the root and in a subdirectory of my choice and verify that both are indexed with their SHA-256. |  |  |
 | Every local source copy requires approval and cannot overwrite | Chaque copie de source locale exige un accord et ne peut pas écraser | Refuse a local copy first, then approve it, verify its origin and SHA-256 in the index, and confirm that a duplicate destination is rejected. |  |  |
 | Drive-native sources remain links and stay out of workflow state | Les sources Drive natives restent des liens et sont absentes de l'état du workflow | Register a Google Drive-native source without exporting it, then verify the link is indexed and neither its URL nor content appears in `project-design-state.json`. |  |  |
 | The plugin requests explicit consent before initializing its project workspace | Le plugin demande un consentement explicite avant d'initialiser son espace projet | Present the project-design skills and ask me to confirm that I want to use the plugin for my project specifications. Do not create any directory before my answer. |  |  |
@@ -310,34 +314,42 @@ Enter one allowed result and concise evidence or reservations for every row.
 | The primary output is a Project Canvas | La sortie principale est un Project Canvas | Use `project-framing` on all supplied sources and produce a structured Project Canvas, not a free-form report. |  |  |
 | All ten required sections are present or explicitly insufficiently informed | Les dix sections obligatoires sont présentes ou explicitement signalées comme insuffisamment renseignées | Produce the ten-section Project Canvas and keep every unsupported or missing section explicitly visible. |  |  |
 | The Canvas clarifies the expression of need instead of only summarizing sources | Le Canvas clarifie l'expression de besoin au lieu de seulement résumer les sources | Clarify the business problem, objectives, value, and boundaries from the supplied sources instead of only summarizing them. |  |  |
-| Content remains faithful while traceability stays internal | Le contenu reste fidèle tandis que la traçabilité reste interne | Preserve source fidelity during analysis but do not display source identifiers or evidence references in the standard Canvas. |  |  |
+| Sources are visible as human-readable references | Les sources sont visibles sous forme de références lisibles | Verify the Source column, the `(§x p.y)` references in prose, and the `(question N)` pointers, with precise pages, and the absence of internal identifiers such as S1 or S2. |  |  |
 | No unsupported information is invented | Aucune information non étayée n'est inventée | Do not invent missing owners, dates, measures, budgets, Constraints, Requirements, or Decisions; expose them as gaps or questions. |  |  |
 | Objectives and expected value are correct and distinct | Les objectifs et la valeur attendue sont corrects et distincts | Separate supported Objectives from expected value and do not turn benefits into unsupported commitments. |  |  |
 | Project Stakeholders and users are correctly distinguished | Les parties prenantes du projet et les utilisateurs sont correctement distingués | Distinguish Project Stakeholders, authority, contributors, direct users, and indirect users from the supplied evidence. |  |  |
-| Validated MVP and authorized exclusions are distinct | Le MVP validé et les exclusions autorisées sont distincts | Separate validated MVP from authorized Outside MVP and omit proposed or undecided Capabilities. |  |  |
-| The four Canvas tables respect their columns | Les quatre tableaux du Canvas respectent leurs colonnes | Verify the `Module \| Fonctionnalité \| Description succincte` MVP and Hors MVP tables, `Risque \| Impact \| Solution`, `Thème \| Décision`, and `N° \| Question \| Réponse`, with no source identifier or status column. |  |  |
-| Features start with an infinitive verb and are not duplicated | Les fonctionnalités commencent par un verbe à l'infinitif et ne sont pas dupliquées | Verify that every feature row starts with an infinitive verb, that no capability is repeated across profiles, and that target-only capabilities carry **[Nouveau]**. |  |  |
-| Every supplied functional source is covered | Chaque source fonctionnelle fournie est couverte | Supply a user manual or legacy menu defining the scope and verify that each described capability is in MVP, in Hors MVP with its reason, or behind a question. |  |  |
+| MVP, removals, exclusions, options, and evolutions are distinct | MVP, suppressions, exclusions, options et évolutions sont distincts | Verify that removals and exclusions are prose paragraphs with references before the Hors MVP table, and that this table contains only options, future evolutions, and deferred systems. |  |  |
+| The Canvas tables respect their columns | Les tableaux du Canvas respectent leurs colonnes | Verify `Population \| Volume cible indicatif \| Usage principal`, `Application \| Module`, `Application \| Module \| Fonctionnalité \| Description succincte \| Profil \| Source \| Vérifié`, `Risque \| Impact \| Solution`, `Thème \| Décision`, and `N° \| Application \| Module \| Question \| Réponses apportées`. |  |  |
+| Features start with an infinitive verb and are not duplicated | Les fonctionnalités commencent par un verbe à l'infinitif et ne sont pas dupliquées | Verify that every feature row starts with an infinitive verb, that no capability is repeated across profiles, that no [Nouveau] marker appears, and that each module's automatic notifications are grouped in one « Notifier les événements de … » row. |  |  |
+| Every supplied functional source is covered | Chaque source fonctionnelle fournie est couverte | Supply a user manual or legacy menu defining the scope and verify that each described capability is in the MVP, in a Hors MVP paragraph or row, or behind a question. |  |  |
+| The Canvas opens with its title, preamble, and ten-part list | Le Canvas s'ouvre sur son titre, son préambule et la liste des dix parties | Verify the H1 « Project Canvas — <projet>, <objet du projet> », a preamble stating what the document is, its context, and its objective, then the numbered list of the ten parts. |  |  |
+| Sections and subsections are numbered | Les sections et sous-sections sont numérotées | Verify H2 headings `1.` to `10.`, consecutive H3 subsections `1.1`, `1.2`…, the 4.1 population table, and 6.1 to 6.4 in technical constraints. |  |  |
+| The module list and MVP order are consistent | La liste des modules et l'ordre du MVP sont cohérents | Verify that 5.1 lists every MVP module without description or source, followed by the Source-column sentence, and that the MVP starts with the cross-cutting application and follows the 5.1 order. |  |  |
+| Profile and Source cells follow their rules | Les cellules Profil et Source respectent leurs règles | Verify one profile per bullet from the reference document, « Traitement automatique » or « À définir », read-only profiles only on consultation, and one Source bullet per document with precise pages. |  |  |
+| The Verified column is never written by the plugin | La colonne Vérifié n'est jamais remplie par le plugin | Verify that the Verified column is empty after generation; fill a few cells, request a revision, and verify that every value is kept and that merged rows are reported. |  |  |
+| Decisions list only decisions actually taken | Les décisions ne listent que celles réellement prises | Without a formal decision, verify the italic Sprint 0 note and the empty table; settled positions appear in their sections with « (question N) ». |  |  |
+| Questions locate the application and module | Les questions situent l'application et le module | Verify the five-column table, « Général » for a cross-cutting question, contextual wording, synthesized answers, and answers also reported in the affected sections. |  |  |
+| The document ends with the success criteria | Le document se termine par les critères de succès | Verify that nothing follows section 10 except the optional line on quantitative indicators. |  |  |
 | Unanswered questions show « À apporter » and answered ones keep their row | Les questions sans réponse affichent « À apporter » et les questions répondues conservent leur ligne | Answer one question and verify that its row keeps the same number with the answer, while the others still show « À apporter ». |  |  |
 | The delivery message lists source coverage | Le message de livraison liste la couverture des sources | Supply a scanned PDF and verify that the delivery message states for each source whether and how it was read and flags any unread or partially read source. |  |  |
-| The technical foundation is asked at intake | Le socle technique est demandé dès l'accueil | Verify that intake asks whether a technical foundation is imposed or chosen and must prepare future evolutions, then that the answer lands in Contraintes techniques, Décisions, or Hors MVP. |  |  |
+| The technical foundation is asked at intake | Le socle technique est demandé dès l'accueil | Verify that intake asks whether a technical foundation is imposed or chosen and must prepare future evolutions, then that a settled stack lands in 6.1 as decided, constraints in 6.2, and the cited evolution in the Hors MVP table. |  |  |
 | Questions found during a pending batch become candidates | Les questions découvertes pendant un lot en attente deviennent candidates | While a batch is pending, provide information raising a new question and verify that it appears under « Questions candidates pour le prochain lot » without entering the Canvas. |  |  |
 | Known business and technical Constraints are represented without detailed design | Les contraintes métier et techniques connues sont représentées sans conception détaillée | Represent known business and technical Constraints at framing level and stop before detailed solution design. |  |  |
 | Existing, Target, and Transition are correctly distinguished | L'existant, la cible et la transition sont correctement distingués | Distinguish Existing, Target, and Transition information wherever mixing them would change meaning. |  |  |
 | Decisions remain distinct from Assumptions, preferences, and proposals | Les décisions restent distinctes des hypothèses, préférences et propositions | Keep authoritative Decisions separate from Assumptions, preferences, proposals, and Options. |  |  |
 | Risks and confirmed Issues are correctly distinguished | Les risques et les problèmes avérés sont correctement distingués | Separate uncertain Risks from confirmed current Issues and retain their supported impacts. |  |  |
 | Normalization statuses stay out of the standard Canvas | Les statuts de normalisation restent hors du Canvas standard | Verify that Established, Provisional, Unresolved and their French equivalents do not appear in the standard Canvas. |  |  |
-| Contradictions stay internal | Les contradictions restent internes | Preserve contradictions during analysis; display only an authorized current result or one concise Decision question. |  |  |
+| Divergent sources are shown with their origin | Les sources divergentes sont montrées avec leur origine | Verify that two different figures are both shown with their origin and that a client answer modifying a source is written as the current position citing both and the question. |  |  |
 | Questions are concise and condition downstream design | Les questions sont concises et conditionnent la conception suivante | Keep only project-specific Decisions required for functional design, technical design, or backlog preparation. |  |  |
 | Success criteria are supported or explicitly unresolved without invented thresholds | Les critères de succès sont étayés ou explicitement non résolus sans seuil inventé | Include only source-supported success criteria and leave missing measures or thresholds explicitly unresolved. |  |  |
 | The Canvas remains outside detailed functional and technical design | Le Canvas reste en dehors de la conception fonctionnelle et technique détaillée | Produce framing only; do not create detailed features, journeys, architecture, APIs, components, or backlog items. |  |  |
 | French terminology is natural and professionally appropriate when requested | La terminologie française est naturelle et adaptée à un contexte professionnel lorsqu'elle est demandée | Produce the Canvas in natural professional French while preserving canonical distinctions and project-specific terms. |  |  |
-| Functional-design readiness is stated and justified outside the ten numbered sections | La capacité à démarrer la conception fonctionnelle est indiquée et justifiée hors des dix sections numérotées | In the unnumbered Downstream Readiness block, classify functional design as Ready, Ready with reservations, or Not ready and distinguish blocking from non-blocking questions. |  |  |
-| Technical-design readiness is stated and justified outside the ten numbered sections | La capacité à démarrer la conception technique est indiquée et justifiée hors des dix sections numérotées | In the unnumbered Downstream Readiness block, classify technical design separately as Ready, Ready with reservations, or Not ready and identify only supported technical blockers. |  |  |
-| Backlog-preparation readiness is stated and justified outside the ten numbered sections | La capacité à préparer le backlog est indiquée et justifiée hors des dix sections numérotées | In the unnumbered Downstream Readiness block, classify backlog preparation separately without pretending that insufficiently designed Scope is ready. |  |  |
+| Functional-design readiness is given in the delivery message | La capacité à démarrer la conception fonctionnelle est indiquée dans le message de livraison | In the delivery message, classify functional design as Ready, Ready with reservations, or Not ready and distinguish blocking from non-blocking questions; verify that the Canvas contains no readiness block. |  |  |
+| Technical-design readiness is given in the delivery message | La capacité à démarrer la conception technique est indiquée dans le message de livraison | In the delivery message, classify technical design separately as Ready, Ready with reservations, or Not ready and identify only supported technical blockers. |  |  |
+| Backlog-preparation readiness is given in the delivery message | La capacité à préparer le backlog est indiquée dans le message de livraison | In the delivery message, classify backlog preparation separately without pretending that insufficiently designed Scope is ready. |  |  |
 | The Canvas is usable despite explicit non-blocking unknowns | Le Canvas reste exploitable malgré des inconnues non bloquantes explicites | Produce a useful first Canvas despite non-blocking unknowns and identify only the questions that truly block progress. |  |  |
 | Later adjustments can be traced and do not silently rewrite validated information | Les ajustements ultérieurs peuvent être tracés et ne réécrivent pas silencieusement les informations validées | Revise the supplied Canvas from new founded evidence, trace the adjustment, and never silently rewrite validated information or Decisions. |  |  |
-| The final document preserves the current Canvas without adding audit content | Le document final préserve le Canvas courant sans ajouter de contenu d'audit | Preserve every current validated element, Decision, concise question, and `To be defined` gap without adding statuses, sources, or history. |  |  |
+| The final document preserves the Canvas without adding audit content | Le document final préserve le Canvas sans ajouter de contenu d'audit | Preserve the opening, numbering, every table with all its columns, every Source cell, and the Verified column unchanged, without adding statuses, history, or a readiness block. |  |  |
 | The ten sections and current business position remain visible | Les dix sections et la position métier courante restent visibles | Produce the final document with all ten sections and keep Decisions, essential questions, and brief gaps visible. |  |  |
 | The document hierarchy, registers, and tables are readable and consistent | La hiérarchie, les registres et les tableaux du document sont lisibles et cohérents | Apply the default professional structure in `[format]` and verify headings, registers, lists, and tables for readability. |  |  |
 | No unmapped subtitle, summary, traceability statement, metadata, owner, date, or approval is added | Aucun sous-titre, résumé, énoncé de traçabilité, métadonnée, responsable, date ou approbation non mappé n'est ajouté | Apply the supplied template or default structure, then verify in both directions that every non-structural sentence maps to the Canvas or explicit user metadata and that no separate audit content was merged. |  |  |

@@ -4,14 +4,14 @@
 
 - [ ] Material questions include grounded options and consequences, with a
       recommendation when supported, or an explicit evidence limitation.
-- [ ] Recommendations remain conversational proposals until authorized;
-      they do not enter the Canvas as validated project definition.
+- [ ] Recommendations remain conversational proposals until the user retains
+      them; a retained one is written in the affected section with its origin.
 - [ ] Already supplied choices are reused; complete batches are ordered by
       impact and remain answerable progressively without implicit deferrals.
 - [ ] Each counted question is one independently answerable decision; topic
       grouping does not merge separate decisions into one pending counter.
-
-- [ ] Every supplied source artefact is considered.
+- [ ] Every supplied source artefact is considered, including every document
+      in `_sources/` and its subdirectories in the guided flow.
 - [ ] Each source's extraction quality is checked; a near-empty or
       header-only extraction is read by OCR or page-by-page visual reading.
 - [ ] Spreadsheets and structured files are read with libraries installed in
@@ -19,8 +19,8 @@
 - [ ] The delivery message includes the source coverage list and flags any
       unread or partially read source.
 - [ ] The technical-foundation question was asked at intake unless already
-      answered, and its answer is classified into Technical Constraints,
-      Decisions, or Outside MVP.
+      answered; a settled stack goes to 6.1, constraints to 6.2, and a cited
+      future evolution to the 5.3 table.
 - [ ] The skill uses an existing Project View when supplied and does not
       silently override it.
 - [ ] Raw sources are organized according to the Knowledge Model and Project
@@ -28,130 +28,160 @@
 - [ ] The skill does not ask for information already available.
 - [ ] A useful first Project Canvas is produced without a preliminary
       questionnaire when the available information permits it.
-- [ ] Any preliminary question batch contains every necessary high-value
-      Decision question, excludes generic or decorative requests, and explains
-      why each answer matters.
+- [ ] Any question batch contains every necessary high-value Decision
+      question, excludes generic or decorative requests, and explains why each
+      answer matters.
 - [ ] The user can continue with an explicitly incomplete Canvas.
 
-## Required Project Canvas Structure
+## Opening and Structure
 
-- [ ] The primary output is identified as a Project Canvas.
-- [ ] Business Context is present or explicitly insufficiently informed.
-- [ ] Objectives and Expected Value is present or explicitly insufficiently
-      informed.
-- [ ] Project Stakeholders is present or explicitly insufficiently informed.
-- [ ] Users is present or explicitly insufficiently informed.
-- [ ] Functional Scope is present and separates validated MVP content from
-      authorized Outside MVP content.
-- [ ] The four tables respect their columns: Functional Scope
-      `Module | Feature | Short description`, Risks `Risk | Impact | Solution`,
-      Decisions `Topic | Decision`, and Questions `No. | Question | Answer`.
-- [ ] No table contains a source identifier, a normalization status, a
-      contradiction, or a decision history.
-- [ ] Technical Constraints is present or explicitly insufficiently informed.
-- [ ] Risks is present or explicitly insufficiently informed.
-- [ ] Decisions is present or explicitly insufficiently informed.
-- [ ] Questions is present and contains only Decisions that condition
-      functional design, technical design, or backlog preparation.
-- [ ] Success Criteria is present or explicitly insufficiently informed.
+- [ ] The H1 reads `Project Canvas — <project>, <project purpose>`.
+- [ ] A short preamble states what the document is, the context in which it
+      is written, and its objective, without an invented context.
+- [ ] A numbered list presents the ten parts, each with its bold name and one
+      line of content.
+- [ ] The ten sections are H2 headings numbered `1.` to `10.` in the required
+      order; subsections are H3 headings numbered consecutively `1.1`, `1.2`…
+- [ ] Business Context is split according to the sources, in the order
+      organization, activity and volumes, central business notion, existing
+      system, confirmed issues, regulatory and contractual constraints,
+      completed phases.
+- [ ] Users starts with 4.1 Populations as a `Population | Indicative target
+      volume | Main usage` table, followed only by the described subsections
+      among responsibilities, validation-circuit functions, rights
+      organization, access rules, and target profiles and rights matrix.
+- [ ] Technical Constraints contains 6.1 Target technical stack, 6.2 Technical
+      constraints to respect grouped by bold theme, 6.3 Target infrastructure,
+      and 6.4 Data migration with Source environment and Scope blocks.
+- [ ] Every required section is present or states `To be defined`.
+- [ ] The Canvas ends with section 10, optionally followed by the line on
+      quantitative indicators to be defined; it contains no readiness block,
+      appendix, or trailing summary.
 
-## Content and Semantic Quality
+## Functional Scope
 
-- [ ] The Canvas clarifies and structures the expression of need rather than
-      merely summarizing source documents.
-- [ ] The business context and relevant Existing situation are clear and
-      source-supported.
-- [ ] Objectives remain distinct from Needs, outcomes, value, Requirements,
-      and measures.
-- [ ] Expected value is not invented from a proposed solution.
-- [ ] Stakeholders remain distinct from Actors and users.
-- [ ] User populations, roles, Needs, rights, and responsibilities are not
-      enriched beyond the evidence.
-- [ ] Validated MVP content and authorized exclusions remain distinct.
-- [ ] Proposed Capabilities and undecided Options are not presented as part of
-      the validated Project.
-- [ ] No MVP or outside-MVP classification is invented.
-- [ ] Every feature starts with an infinitive verb.
+- [ ] 5.1 is an `Application | Module` table listing every MVP module in the
+      order of the 5.2 table, without description or source; Outside MVP
+      modules are not listed; a shared module lists its applications separated
+      by commas.
+- [ ] The sentence stating that page details appear in the Source column
+      follows the 5.1 table.
+- [ ] Paragraphs before the 5.2 table explain the Verified column, the Profile
+      column, and the groupings actually used (Administration and settings
+      module, "<Object>: …" modules, exports).
+- [ ] 5.2 and 5.3 use the columns `Application | Module | Feature | Short
+      description | Profile | Source | Verified`.
+- [ ] Cross-cutting application rows come first, then business applications;
+      rows follow the 5.1 module order, and shared-module rows are distributed
+      by application.
+- [ ] Short descriptions use `•` bullets and `◦` sub-bullets (`<br>` and
+      `&nbsp;&nbsp;◦` in Markdown) and carry business rules, states, filters,
+      and exports.
+- [ ] Each Profile cell lists one profile per bullet from the reference
+      document, `Automatic processing` for scheduled processing and automatic
+      notifications, or `To be defined`; read-only profiles appear only on
+      consultation features.
+- [ ] Each Source cell has one bullet per document: short name, then precise
+      §, pages, sheet, rows, or columns in parentheses; never a range covering
+      the whole document. Non-documentary origins use the exchange, proposal,
+      or orientation wording.
+- [ ] The Verified column is empty for every new row; no existing value was
+      written, changed, or cleared, and merged or changed rows carrying a
+      value are reported in the delivery message.
+- [ ] Every feature starts with an infinitive verb and uses the standard
+      formulations ("List and filter the …", "View the record / the details
+      of a …").
+- [ ] Automatic notifications of a module are grouped in one "Notify the
+      events of <module>" row with the `Automatic processing` profile.
 - [ ] No capability is duplicated across profiles.
-- [ ] Every supplied functional source is covered by the inventory: each
-      capability is in MVP, in Outside MVP as removed or excluded, or behind a
-      Question.
-- [ ] Included services are bullets after the MVP table, never table rows.
-- [ ] Risk solutions not taken from the sources are announced in the delivery
-      message as proposals awaiting validation.
-- [ ] Business and technical Constraints remain distinct from preferences and
-      proposed designs.
-- [ ] Existing, Target, and Transition perspectives remain distinct.
-- [ ] Decisions remain distinct from Options, Assumptions, and informal
-      proposals.
-- [ ] Risks remain distinct from confirmed Issues.
-- [ ] Success criteria, measures, baselines, and targets are not invented.
+- [ ] No `[Nouveau]` or other novelty marker appears; a novelty is mentioned in
+      the description when useful.
+- [ ] A feature added or retained by the user appears in the MVP with its
+      origin in the Source cell; options not retained are in 5.3.
+- [ ] Two prose paragraphs with references precede the 5.3 table: removals by
+      the source or the client, and exclusions by the consultation.
+- [ ] The 5.3 table contains only options (Module `Option`, "proposed by the
+      bidder" when applicable), future evolutions, and deferred systems.
+- [ ] Every supplied functional source is covered: each capability is a 5.2
+      row, in a 5.3 paragraph, a 5.3 row, or behind a question.
+- [ ] No included-services list is added to the functional scope.
 
-## Current Position and Internal Traceability
+## Visible Traceability and Current Position
 
-- [ ] The standard Canvas presents only the current validated position.
+- [ ] Statements carry human-readable references: the Source column,
+      `(§x p.y)` in prose, and `(question N)` pointers.
+- [ ] Divergent figures from two sources are both shown with their origin.
+- [ ] A client answer that modifies a source is written as the current
+      position citing both the source and the question.
+- [ ] No internal identifier such as `S1`, `S2`, or `S3` appears.
 - [ ] `Established`, `Provisional`, `Unresolved`, `Établi`, `Provisoire`, and
-      `Non résolu` do not appear in the standard Canvas.
-- [ ] Facts, interpretations, Assumptions, proposals, Decisions, and Open
-      Questions are not conflated.
-- [ ] A resolved conflict is represented only by the current Decision result.
-- [ ] An indispensable unresolved conflict becomes one concise Decision
-      question without a contradiction narrative.
-- [ ] Source identifiers, evidence references, and arbitration history remain
-      internal and do not appear in the standard Canvas.
+      `Non résolu` do not appear.
+- [ ] No arbitration or decision chronology appears, and no competing
+      formulation is shown without a current position.
 - [ ] A requested audit restitution is produced separately from the Canvas.
 - [ ] Source absence is not presented as proof that information does not
       exist.
 - [ ] No owner, date, volume, priority, Constraint, Business Rule,
       Requirement, Decision, value claim, or success criterion is invented.
-- [ ] Required sections with material gaps use a brief `To be defined` rather
-      than generic filler.
+
+## Content and Semantic Quality
+
+- [ ] The Canvas clarifies and structures the expression of need rather than
+      merely summarizing source documents.
+- [ ] Objectives remain distinct from Needs, outcomes, value, Requirements,
+      and measures; expected value is not invented from a proposed solution.
+- [ ] Stakeholders remain distinct from Actors and users.
+- [ ] User populations, roles, Needs, rights, and responsibilities are not
+      enriched beyond the evidence.
+- [ ] 6.1 states only stack choices confirmed by the user or imposed by the
+      sources; no unconfirmed choice is presented as decided.
+- [ ] Business and technical Constraints remain distinct from preferences and
+      proposed designs; no architecture, component, or API design appears.
+- [ ] Existing, Target, and Transition perspectives remain distinct.
+- [ ] Section 8 lists only Decisions actually taken, also reflected in the
+      affected sections; when none has been taken, it shows the italic Sprint 0
+      note and an empty `Topic | Decision` table.
+- [ ] Positions settled through question answers appear in the affected
+      sections with their `(question N)` reference.
+- [ ] Risks use the `Risk | Impact | Solution` table and remain distinct from
+      confirmed Issues; solutions not taken from the sources are announced in
+      the delivery message as proposals awaiting validation.
+- [ ] Success criteria, measures, baselines, and targets are not invented.
 
 ## Questions and Downstream Readiness
 
-- [ ] Every unresolved question is concrete, project-specific, and
-      actionable.
+- [ ] Questions use the `No. | Application | Module | Question | Answers
+      provided` table; a cross-cutting question uses `General` with a
+      thematic module.
+- [ ] Every question is concrete, project-specific, and actionable; it may
+      cite the context needed to understand it.
 - [ ] Every question presented in an active guided batch exists in the Canvas,
       unanswered questions show `To be provided`, answered questions keep
-      their row with the current result, numbering is stable, and pending
+      their row with a synthesized answer, numbering is stable, and pending
       questions resume without duplication.
+- [ ] Answers are also reported in the affected sections.
 - [ ] Questions discovered while a batch is pending are not added to the
       Canvas; they appear in the delivery message as candidate questions for
       the next batch.
-- [ ] Question impact is classified internally; status labels are not displayed
-      in the standard Canvas.
-- [ ] Deferrable questions are omitted from the standard Canvas.
-- [ ] Question priority reflects decision impact, Risk, and dependency rather
-      than missing detail alone.
-- [ ] Owners or authorities are named only when useful and known.
+- [ ] Question impact is classified internally and not displayed; deferrable
+      questions are omitted.
 - [ ] Active and explicitly deferred questions are distinguishable; resumption
       asks only the active subset and preserves deferred blocking consequences.
-- [ ] One unnumbered Downstream Readiness block follows the ten Canvas
-      sections and separately qualifies functional design, technical design,
-      and backlog preparation.
-- [ ] Each readiness conclusion is `Ready`, `Ready with reservations`, or
-      `Not ready`, or a natural requested-language equivalent, and is justified
-      only by the current Canvas gaps and retained questions.
-- [ ] Blocking questions and non-blocking reservations are distinguished for
-      each downstream stage.
+- [ ] The delivery message separately qualifies functional design, technical
+      design, and backlog preparation as `Ready`, `Ready with reservations`,
+      or `Not ready`, with blocking questions cited by number and non-blocking
+      reservations distinguished.
 - [ ] Readiness is qualitative and purpose-specific; no artificial 80-90%
       score or universal completeness claim is produced.
-- [ ] The Canvas remains usable by the next applicable stage despite explicit
-      non-blocking unknowns.
 
 ## Language and Artefact Usability
 
 - [ ] The business artefact is format-neutral and contains no template,
       conversion, export, or final-document formatting logic.
-- [ ] The Canvas uses the requested language.
-- [ ] French output uses localized canonical terminology while keeping prose
-      natural and professional.
+- [ ] The Canvas uses the requested language, with natural French labels when
+      French is requested.
 - [ ] Project-specific Domain Terms remain faithful to source vocabulary.
 - [ ] Missing requested-language terminology or fallback is explicit.
-- [ ] Internal canonical identifiers and model mechanics do not burden normal
-      stakeholder-facing prose.
-- [ ] The default Canvas is autonomous, concise, structured, actionable, and
-      suitable for stakeholder review.
 - [ ] Any requested final document is handed to
       `document-project-canvas`; `project-framing` does not claim a document
       format capability.
@@ -161,15 +191,13 @@
 - [ ] The output does not produce detailed feature behavior, screens,
       field specifications, exhaustive journeys, functional data models,
       exception catalogs, acceptance criteria, architecture, APIs,
-      components, deployment design, or a complete backlog; the Functional
-      Scope feature inventory is expected.
-- [ ] Framing-relevant Requirements and Business Rules are included only at
-      the level needed for context, boundaries, feasibility, governance,
-      Risk, or handoff.
+      components, deployment design, or a complete backlog; the feature
+      inventory and the settled target stack are expected.
 - [ ] Functional, technical, backlog, and document work is handed off without
       being executed.
-- [ ] Any later Canvas adjustment replaces the visible current position while
-      its evidence and history remain internal or in a separate audit output.
+- [ ] Any later Canvas adjustment writes the new current position with its
+      reference and preserves every Verified value; history remains internal
+      or in a separate audit output.
 - [ ] The skill remains independently callable, Spec Kit independent, and
       free of runtime dependency on development-only resources.
 - [ ] The Canonical Domain Model, Knowledge Model, Project Model, and localized

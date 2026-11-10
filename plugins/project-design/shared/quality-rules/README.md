@@ -154,15 +154,16 @@ The source workspace has this stable structure:
 _sources/
 ├── source-index.md
 ├── links.md
-└── documents/
+└── …              # free organization: files and subdirectories chosen by the user
 ```
 
 `source-index.md` and `links.md` are source-management metadata, not business
 or documentary deliverables, and are therefore the only plugin-generated
 Markdown exceptions to the `_project-design/` delivery rule. Add
 `/_sources/` to the target project's `.gitignore` by default. Invite the user
-to drop source documents into `_sources/documents/` or to provide links, and
-index every document present in `source-index.md`. Copy a local file located
+to drop source documents anywhere in `_sources/`, organized freely in
+subdirectories, or to provide links. Consider every document in `_sources/` and
+its subdirectories and index each one in `source-index.md`. Copy a local file located
 elsewhere only after explicit per-file approval, preserve its original, never
 overwrite an existing destination, and record its original path and checksum.
 Record Google Drive-native sources as links without exporting them unless the

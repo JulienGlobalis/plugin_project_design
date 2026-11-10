@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-10-21
+Dernière mise à jour : 2026-11-10
 
 ## Utilisation de ce fichier
 
@@ -48,7 +48,7 @@ Compétences prévues :
   imposer les transitions, reprendre entre conversations et transmettre au
   skill spécialisé ; orchestration complète multi-disciplines future ;
 - `project-framing` : étape 1, cadrage et Project Canvas, méthodologie version
-  0.6 ;
+  0.7 (format du Canvas aligné le 10 novembre 2026) ;
 - `functional-design` : méthodologie métier version 0.2 implémentée pour
   créer, revoir et faire évoluer un Functional Design vivant à partir d'un
   Canvas validé ; rejeu des quatre fixtures et test manuel en attente ;
@@ -57,7 +57,7 @@ Compétences prévues :
   complémentaire ou parallèle ;
 - `product-backlog` : placeholder installé pour la transformation future de
   la conception validée en backlog traçable ;
-- `document-project-canvas` : méthodologie documentaire version 0.2
+- `document-project-canvas` : méthodologie documentaire version 0.3
   implémentée pour restituer un Project Canvas validé en Markdown natif,
   Microsoft Word ou Google Docs ; premier rejeu manuel réalisé, corrections
   appliquées et rejeu correctif ciblé en attente ;
@@ -212,8 +212,11 @@ concurrent.
   `_project-design/documents/` et l'espace `_sources/`, sans artefact métier
   vide.
 - Depuis le 21 octobre 2026, le démarrage consenti crée systématiquement
-  `_sources/documents/`, `_sources/source-index.md` et `_sources/links.md`, et
-  ajoute `/_sources/` au `.gitignore` du projet cible. Le choix documentaire
+  `_sources/`, `_sources/source-index.md` et `_sources/links.md`, et ajoute
+  `/_sources/` au `.gitignore` du projet cible. Depuis le 10 novembre 2026,
+  aucun sous-répertoire `documents/` n'est imposé : l'utilisateur organise
+  `_sources/` librement et tous les documents de l'arborescence sont pris en
+  compte et indexés. Le choix documentaire
   mène directement à la collecte des sources ; conserver les originaux en
   place reste un retrait optionnel (`set-source-strategy --mode external`)
   qui ne supprime jamais `_sources/`.
@@ -253,14 +256,25 @@ concurrent.
 - Le schéma d'état version 4 (version 3 jusqu'au 21 octobre 2026) conserve
   uniquement les compteurs du lot actif et ses horodatages. Le texte des questions, réponses, sources et du Canvas reste
   exclu du JSON.
-- Le Canvas présente le périmètre fonctionnel (tableaux `MVP` et `Hors MVP`
-  en `Module | Fonctionnalité | Description succincte`), les risques
-  (`Risque | Impact | Solution`), les décisions (`Thème | Décision`) et les
-  questions (`N° | Question | Réponse`, « À apporter » sans réponse,
-  numérotation stable) en tableaux. Les fonctionnalités commencent par un
-  verbe à l'infinitif, sont dédupliquées entre profils et couvrent toute
-  source fonctionnelle définissant le périmètre. L'inventaire des
-  fonctionnalités est attendu ; leur comportement détaillé reste en aval.
+- Depuis le 10 novembre 2026, le Canvas suit le format stabilisé à la main
+  sur un AO réel : titre « Project Canvas — <projet>, <objet> », préambule et
+  liste des dix parties ; sections H2 et sous-sections H3 numérotées ;
+  4.1 Populations ; 5.1 `Application | Module` ; 5.2 MVP et 5.3 Hors MVP en
+  `Application | Module | Fonctionnalité | Description succincte | Profil |
+  Source | Vérifié` ; 6.1 à 6.4 ; questions en `N° | Application | Module |
+  Question | Réponses apportées`. Les fonctionnalités commencent par un verbe
+  à l'infinitif, sont dédupliquées entre profils et couvrent toute source
+  fonctionnelle définissant le périmètre ; l'utilisateur peut en ajouter hors
+  sources, leur origine figurant dans la colonne Source.
+- Choix assumés contre l'ancienne méthode : le Canvas affiche ses sources
+  (colonne Source, « (§x p.y) », « (question N) »), sans identifiants
+  internes ni statuts de normalisation ; les suppressions et exclusions sont
+  en prose avant le tableau Hors MVP, qui ne contient qu'options, évolutions
+  et systèmes reportés ; la stack arrêtée figure en 6.1 ; plus de marqueur
+  [Nouveau], de prestations incluses ni de bloc de préparation aval, donnée
+  dans le message de livraison. La colonne Vérifié est créée vide et n'est
+  jamais écrite par le plugin. Les décisions ne listent que celles réellement
+  prises, sinon une note Sprint 0 et un tableau vide.
 - Une question découverte pendant un lot en attente n'entre pas dans le
   Canvas : elle est proposée sous « Questions candidates pour le prochain
   lot ».
@@ -1473,6 +1487,40 @@ du README `project-ai-bootstrap`. Livraison commitée (`3b1a70a`) et poussée su
 depuis la marketplace locale (cache `0.1.0+codex.20260903155050`, contenu
 identique au bundle) et Claude Code par désinstallation puis réinstallation
 (cache `0.1.0`, identique au bundle).
+
+## Évolution du 10 novembre 2026 — format de Canvas stabilisé
+
+Demande utilisateur : faire produire directement par `project-framing` et
+`document-project-canvas` le Project Canvas au format stabilisé à la main sur
+l'appel d'offres réel, en reprenant sa structure et ses règles, jamais son contenu.
+Le Canvas de référence se trouve hors dépôt, dans
+`<chemin hors dépôt>`.
+Le classeur Google Sheets associé (onglets Modules, Fonctionnalités,
+Questions, colonne Effort, « Contenu AO ») est explicitement hors champ.
+
+Arbitrages utilisateur : versions méthodologiques 0.7 et 0.3 ; pas de
+prestations incluses ; le tableau des décisions peut être rempli lorsque des
+décisions sont réellement prises ; des fonctionnalités peuvent être ajoutées
+hors sources ; `_sources/` sans sous-répertoire `documents/` imposé.
+
+Livré : contrat `project-canvas.md`, `framing-structure.md`, exemple fictif
+Démo réécrit, deux checklists qualité, les deux `SKILL.md`, les références
+documentaires, une ligne du Shared Document Model (préparation aval dans le
+message de livraison), le contrat d'interaction, `source_workspace.py`
+(indexation récursive, `--subdirectory`), le message `awaiting_sources` de
+`workflow.py`, le guide utilisateur, les README, la recette manuelle et le
+CHANGELOG. `functional-design` reste inchangé : son inventaire
+`Product | Module | Feature | … | Target actors` lit les nouvelles colonnes.
+
+Une simulation guidée sur un projet fictif (médiathèque, sources rangées en
+sous-répertoires de `_sources/`) a conduit le workflow jusqu'à `complete` et
+a révélé deux écarts corrigés : la liste 5.1 ne contient que les modules du
+MVP, et l'explication des regroupements ne porte que sur ceux réellement
+utilisés.
+
+Contrôles : 85 tests Python passent. Le rejeu sur projet réel, la recette
+Google Sheet et la réinstallation des copies Codex et Claude Code restent à
+faire. `git status` n'a pas pu être exécuté (licence Xcode non acceptée).
 
 ## Prompt de reprise
 

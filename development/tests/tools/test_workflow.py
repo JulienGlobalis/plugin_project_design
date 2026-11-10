@@ -85,7 +85,7 @@ class WorkflowTests(unittest.TestCase):
         )
         for name in ("source-index.md", "links.md"):
             self.assertTrue((self.root / "_sources" / name).is_file())
-        self.assertTrue((self.root / "_sources" / "documents").is_dir())
+        self.assertFalse((self.root / "_sources" / "documents").exists())
         self.assertIn("/_sources/", (self.root / ".gitignore").read_text(encoding="utf-8"))
 
     def write_v3_state(self, phase: str, mode: str | None) -> None:
@@ -105,7 +105,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(output["state"]["schema_version"], 4)
         self.assertEqual(output["phase"], "awaiting_sources")
         self.assertEqual(output["state"]["source_workspace"]["mode"], "centralized")
-        self.assertTrue((self.root / "_sources" / "documents").is_dir())
+        self.assertTrue((self.root / "_sources" / "source-index.md").is_file())
         events = [item["event"] for item in output["state"]["history"]]
         self.assertEqual(events.count("workflow_state_migrated_to_v4"), 1)
 
@@ -247,7 +247,8 @@ class WorkflowTests(unittest.TestCase):
         self.run_cli("select-stage", "--stage", "project-framing")
         _, delivery = self.run_cli("set-delivery", "--additional-format", "none")
         self.assertEqual(delivery["phase"], "awaiting_sources")
-        self.assertIn("_sources/documents/", delivery["next_action"])
+        self.assertIn("anywhere in _sources/", delivery["next_action"])
+        self.assertIn("subdirectories", delivery["next_action"])
         result, output = self.run_cli("confirm-inputs", "--description-provided")
         self.assertEqual(result.returncode, 0)
         self.assertEqual(output["phase"], "framing_iterations")
@@ -260,7 +261,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(output["phase"], "awaiting_sources")
         self.assertEqual(output["state"]["source_workspace"]["mode"], "external")
-        self.assertTrue((self.root / "_sources" / "documents").is_dir())
+        self.assertTrue((self.root / "_sources" / "source-index.md").is_file())
         _, resumed = self.run_cli("start", "--confirmed")
         self.assertEqual(resumed["state"]["source_workspace"]["mode"], "external")
 

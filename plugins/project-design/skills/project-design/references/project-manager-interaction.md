@@ -16,7 +16,7 @@ Reuse explicit choices and inputs already supplied for this project. Run the
 required transitions in order without asking the user to repeat those choices.
 If choices are missing, recommend framing and Markdown-only delivery as the
 simplest starting configuration, and invite the user to drop sources into the
-default `_sources/documents/` workspace or to provide links. Explain
+default `_sources/` workspace, organized freely, or to provide links. Explain
 alternatives, such as keeping originals in place, only where useful. A
 recommendation is not consent: initialization, copies of files located
 elsewhere, business decisions, and Canvas approval retain their
@@ -77,7 +77,8 @@ cell reads `To be provided`, from explicitly deferred questions, whose answer
 cell carries the deferred marker. This is question handling,
 not a normalization-status or audit table. Retain a deferred question only
 when it still conditions downstream work. Preserve its wording and explain
-the blocking consequence in the existing readiness block.
+the blocking consequence in the readiness assessment of the delivery
+message; the Canvas itself contains no readiness block.
 
 On resumption, present only the active questions; deferred questions remain
 visible but are not asked again automatically. Reconcile the active questions

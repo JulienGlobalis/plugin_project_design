@@ -46,7 +46,7 @@ class InitializeWorkspaceTests(unittest.TestCase):
             self.assertTrue((Path(directory) / "_project-design" / "documents").is_dir())
             for name in ("source-index.md", "links.md"):
                 self.assertTrue((Path(directory) / "_sources" / name).is_file())
-            self.assertTrue((Path(directory) / "_sources" / "documents").is_dir())
+            self.assertFalse((Path(directory) / "_sources" / "documents").exists())
 
     def test_existing_file_is_not_overwritten(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

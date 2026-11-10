@@ -2,14 +2,19 @@
 
 ## Native Markdown
 
-- Use one H1 title and H2 headings for the ten required sections.
-- Use H3 headings for stable subsections.
-- Use standard Markdown tables only when their width remains readable.
-- Prefer lists or repeated short subsections when a table would become too
-  wide.
+- Use the Canvas H1 as the single title, H2 headings for the ten numbered
+  sections, and H3 headings for the numbered subsections.
+- Reproduce every mandatory Canvas table as a standard Markdown table, even
+  when it is wide. Never replace a mandatory table with lists or repeated
+  subsections.
+- Keep the multi-line cell convention of the Canvas: `<br>` between lines,
+  `•` for a bullet, and `&nbsp;&nbsp;◦` for a sub-bullet.
+- Keep an empty Decisions table valid: its header and delimiter rows, without
+  body rows, under the italic note.
 - Keep local or source links intact when they are valid for the delivery
   context.
-- Check heading order, table delimiters, local links, and code-fence balance.
+- Check heading order, table delimiters, column counts per row, local links,
+  and code-fence balance.
 
 Markdown is the default when the user does not request another format.
 
@@ -23,9 +28,16 @@ Markdown is the default when the user does not request another format.
 - Without a template, use a restrained professional layout with readable
   typography, consistent spacing, accessible contrast, and page numbers when
   the document spans multiple pages.
-- Repeat table header rows where supported and avoid unreadable column widths.
-- Avoid orphaned headings and prevent important register rows from becoming
-  visually ambiguous across page breaks.
+- Convert each `<br>` of a cell into a line break inside the same cell. Keep
+  the `•` and `◦` characters, and render `&nbsp;&nbsp;◦` as an indented
+  sub-bullet line.
+- Place the seven-column 5.2 and 5.3 tables in a landscape section when they
+  would otherwise be unreadable; keep the other sections in portrait.
+- Repeat table header rows, keep the Verified column narrow and its cells as
+  supplied, and avoid unreadable column widths.
+- Keep the italic note of section 8 and its empty table.
+- Avoid orphaned headings and prevent important rows from becoming visually
+  ambiguous across page breaks.
 - Render the document to pages and inspect every page for clipping, overlap,
   blank pages, broken tables, inconsistent headings, and footer collisions.
 
@@ -37,22 +49,26 @@ been inspected.
 - Produce or update a native Google Docs document, not an uploaded plain-text
   substitute.
 - Use native title, heading, paragraph, list, and table structures.
+- Apply the same cell conventions as for Word: line breaks inside cells,
+  `•` and `◦` characters kept, Verified cells as supplied.
 - Apply a supplied compatible Google Docs template when requested, preserving
   its supported layout and branding without carrying stale project facts.
 - Without a template, use the same restrained hierarchy as the native
   Markdown structure.
-- Preserve document accessibility and avoid color-only status encoding.
-- Read back the document after writing to verify section order, table content,
-  links, and material text. Inspect the visible result when available.
+- Preserve document accessibility and avoid color-only encoding.
+- Read back the document after writing to verify section order, table
+  columns and content, source references, links, and material text. Inspect
+  the visible result when available.
 
 Do not claim Google Docs delivery until the native document exists and its
 content has been verified.
 
 ## Template Compatibility
 
-A template is compatible only when it can represent all required Canvas
-sections and all material statuses, contradictions, questions, readiness, and
-traceability without deleting, merging, or inventing content.
+A template is compatible only when it can represent the Canvas opening, all
+numbered sections and subsections, every mandatory table with all its columns,
+including Source and Verified, the source references, and the open questions
+without deleting, merging, or inventing content.
 
 If a template omits a required role, extend it consistently when authorized.
 If protected controls, fixed topology, or user instructions forbid the needed

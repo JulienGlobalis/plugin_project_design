@@ -5,29 +5,38 @@ Verify every applicable item before delivery.
 ## Input and Boundary
 
 - The input is a validated Project Canvas artefact, not raw project sources.
-- All ten required Canvas sections are present or explicitly qualified.
+- The Canvas opening and all ten numbered sections are present or explicitly
+  qualified.
 - Documentary work has not repaired, enriched, or re-decided business content.
 
 ## Content Preservation
 
+- The Canvas H1, preamble, and ten-part list are reproduced verbatim.
+- Section and subsection numbering is unchanged.
 - Every material Canvas statement appears once or through an explicit
   cross-reference.
-- Meaning, status, lifecycle perspective, authority, and qualification are
-  unchanged.
-- Contradictions and opposing positions remain visible.
+- Meaning, lifecycle perspective, authority, and qualification are unchanged.
+- Divergent figures remain shown with their origin.
 - Stakeholders remain distinct from users.
-- MVP, Outside MVP, exclusions, future Options, and Unresolved Scope remain
-  distinct when present.
-- Decisions remain distinct from Assumptions, Options, preferences, and
-  proposals.
+- The 5.1 module list, the paragraphs before the 5.2 and 5.3 tables, the MVP
+  rows, and the Outside MVP rows remain distinct and complete.
+- The 5.2 and 5.3 tables keep their seven columns, and the Questions table its
+  five columns, with every row and cell.
+- Every Source cell and every `(§x p.y)` or `(question N)` reference is
+  identical to the Canvas.
+- The Verified column is unchanged, including empty cells; nothing was
+  written in it.
+- Decisions remain distinct from options and proposals; an empty Decisions
+  table keeps its italic note.
 - Risks remain distinct from confirmed Issues.
-- Questions retain their impact classification and known authority.
+- Question numbers and answers are unchanged.
 - Success criteria contain no invented baseline, measure, or target.
-- Readiness qualifications and traceability remain available.
+- No readiness block, appendix, or summary follows section 10.
 
 ## Documentary Quality
 
-- The title and metadata contain only supplied information.
+- The title is the Canvas H1, and added metadata contains only information
+  explicitly supplied by the user.
 - No subtitle, summary, question count, traceability statement, approval
   statement, or other derived narrative appears unless it was supplied in the
   Canvas or explicitly by the user.
@@ -36,15 +45,17 @@ Verify every applicable item before delivery.
 - Separate audit or traceability artefacts have not been merged without an
   explicit request for a combined document.
 - Heading hierarchy is complete, sequential, and consistent.
-- Tables and registers remain readable and preserve their logical rows.
+- Tables remain readable; multi-line cells keep their bullets and
+  sub-bullets.
 - Missing information is visible without decorative filler.
 - The language and project-specific terminology are preserved correctly.
 - A supplied template has not introduced stale content or removed a required
-  role.
+  role or column.
 
 ## Format Verification
 
-- Markdown syntax, headings, tables, links, and fences are valid when used.
+- Markdown syntax, headings, tables, column counts, links, and fences are
+  valid when used.
 - Word output is a real `.docx` and every rendered page has been inspected.
 - Google Docs output is native and has been read back after writing.
 - The delivered link or file is the verified output.

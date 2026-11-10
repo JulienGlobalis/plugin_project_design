@@ -41,7 +41,7 @@ de créer ou réutiliser le dossier _project-design/.
 | 1. Autorisation | Accord pour utiliser le plugin et créer ou réutiliser `_project-design/` et `_sources/` | Confirmation explicite | Espaces de travail et de sources, fichier d'état |
 | 2. Étape | Quelle étape lancer ; `project-framing` est proposé par défaut | Choix de `project-framing` | Étape enregistrée |
 | 3. Livrables | Canvas seul, Word ou Google Docs ; modèle par défaut, local ou Drive | Format et modèle éventuel | Choix documentaire enregistré |
-| 4. Projet | Description, documents déposés dans `_sources/documents/` ou liens, et socle technique imposé ou choisi | Brief, notes, règles, décisions, manuels ou liens utiles | Sources indexées, intrants prêts pour l'analyse |
+| 4. Projet | Description, documents déposés dans `_sources/` (organisation libre) ou liens, et socle technique imposé ou choisi | Brief, notes, règles, décisions, manuels ou liens utiles | Sources indexées, intrants prêts pour l'analyse |
 | 5. Cadrage | Questions de décision réellement nécessaires | Réponses complètes, partielles ou reports explicites | Canvas progressivement complété |
 | 6. Validation | Approbation du Canvas ou demande d'une nouvelle itération | Accord ou corrections | Canvas validé |
 | 7. Document | Rien de plus si le format et le modèle sont déjà enregistrés | Éventuelles contraintes de présentation déjà annoncées | Document natif vérifié |
@@ -49,7 +49,7 @@ de créer ou réutiliser le dossier _project-design/.
 Les choix explicites déjà fournis sont réutilisés sans vous les redemander.
 Si vous n'avez pas encore choisi, le plugin recommande un démarrage par le
 cadrage et un Canvas Markdown seul, puis vous invite à déposer vos sources dans
-`_sources/documents/`. Il
+`_sources/`, organisé comme vous le souhaitez. Il
 enregistre les transitions dans l'ordre et attend les accords nécessaires.
 
 ### Un appui pour décider
@@ -113,10 +113,12 @@ Vous pouvez fournir une simple description et/ou des sources :
 Le plugin ne vous demande pas de construire vous-même un Knowledge Model ou un
 Project Model.
 
-Le démarrage crée systématiquement `_sources/documents/`, `source-index.md` et
-`links.md`, et ajoute `/_sources/` au `.gitignore`. Déposez vos documents dans
-`_sources/documents/` ou fournissez des liens : chaque document présent est
-indexé avec son empreinte SHA-256. Copier un fichier situé ailleurs exige votre
+Le démarrage crée systématiquement `_sources/` avec `source-index.md` et
+`links.md`, et ajoute `/_sources/` au `.gitignore`. Aucun sous-répertoire n'est
+imposé : déposez vos documents où vous le souhaitez dans `_sources/`, y compris
+dans des sous-répertoires de votre choix, ou fournissez des liens. Tous les
+documents du répertoire et de ses sous-répertoires sont pris en compte et
+indexés avec leur empreinte SHA-256. Copier un fichier situé ailleurs exige votre
 accord, fichier par fichier ; l'original n'est jamais modifié et aucune copie
 n'écrase un fichier. Les documents Google natifs restent des liens. Vous
 pouvez, si vous le demandez, conserver vos sources à leur emplacement
@@ -134,42 +136,67 @@ canaux ou d'autres applications.
 
 ## Extrant du cadrage
 
-`project-framing` crée `_project-design/project-canvas.md` avec exactement dix
-sections numérotées :
+`project-framing` crée `_project-design/project-canvas.md`. Le document
+s'ouvre sur un titre « Project Canvas — <projet>, <objet du projet> », un court
+préambule (carte d'identité du projet, contexte de rédaction, objectif) et la
+liste des dix parties. Il comprend ensuite dix sections numérotées, avec des
+sous-sections numérotées 1.1, 1.2… :
 
-1. contexte métier ;
+1. contexte métier, découpé selon les sources (organisation, activité et
+   volumes, notion métier centrale, système existant, problèmes avérés,
+   contraintes réglementaires et contractuelles, phases réalisées) ;
 2. objectifs et valeur attendue ;
 3. parties prenantes ;
-4. utilisateurs ;
-5. périmètre fonctionnel ;
-6. contraintes techniques ;
+4. utilisateurs, avec le tableau des populations
+   `Population | Volume cible indicatif | Usage principal` ;
+5. périmètre fonctionnel : 5.1 liste des modules, 5.2 MVP, 5.3 Hors MVP ;
+6. contraintes techniques : 6.1 stack technique cible, 6.2 contraintes à
+   respecter par thème, 6.3 infrastructure cible, 6.4 reprise de données ;
 7. risques ;
 8. décisions ;
 9. questions ;
 10. critères de succès.
 
-Le périmètre fonctionnel, les risques, les décisions et les questions sont
-présentés en tableaux :
+Le périmètre fonctionnel se lit ainsi :
 
-- périmètre : tableaux `MVP` et `Hors MVP` en colonnes
-  `Module | Fonctionnalité | Description succincte`, une ligne par
-  fonctionnalité commençant par un verbe à l'infinitif, les capacités
-  propres à la cible marquées **[Nouveau]** et les prestations incluses
-  listées sous le tableau MVP ;
-- risques : `Risque | Impact | Solution` ; une solution absente des sources
-  est signalée comme proposition à valider dans le message de livraison ;
-- décisions : `Thème | Décision` ;
-- questions : `N° | Question | Réponse`.
+- 5.1 : tableau `Application | Module` des modules du MVP, dans l'ordre du
+  tableau 5.2 ;
+- 5.2 et 5.3 : tableaux `Application | Module | Fonctionnalité | Description
+  succincte | Profil | Source | Vérifié`. Chaque fonctionnalité commence par un
+  verbe à l'infinitif ; la description porte les règles métier en puces ; le
+  profil reprend les profils du document de référence, ou « Traitement
+  automatique » ; la source cite chaque document avec ses pages précises, ou
+  l'échange, la proposition ou l'orientation d'origine ;
+- la colonne **Vérifié** est créée vide : vous seul la remplissez (Oui, Non,
+  Partiel) ; le plugin n'y écrit jamais ;
+- vous pouvez ajouter des fonctionnalités qui ne viennent pas des sources ;
+  leur origine figure dans la colonne Source ;
+- le Hors MVP décrit en prose, avec leurs références, les fonctionnalités
+  supprimées et les éléments exclus de la consultation ; son tableau ne
+  contient que les options, les évolutions futures et les systèmes reportés.
+
+Le Canvas affiche ses sources : colonne Source, références « (§x p.y) » et
+renvois « (question N) ». Deux chiffres différents sont montrés avec leur
+origine ; une réponse qui modifie une source est écrite comme position
+actuelle en citant les deux.
+
+Les autres tableaux sont : risques `Risque | Impact | Solution` (une solution
+absente des sources est signalée comme proposition à valider dans le message
+de livraison) ; décisions `Thème | Décision`, rempli avec les décisions
+réellement prises, ou vide sous la mention « Cette partie sera complétée lors
+de la phase d'élaboration du Sprint 0. » ; questions
+`N° | Application | Module | Question | Réponses apportées`, avec « À
+apporter » tant qu'il n'y a pas de réponse. La stack arrêtée figure en 6.1.
 
 Lorsque des manuels, menus existants ou maquettes définissent le périmètre,
-chaque fonctionnalité décrite figure dans le MVP, en Hors MVP avec sa raison,
-ou derrière une question.
+chaque fonctionnalité décrite figure dans le MVP, dans le Hors MVP ou derrière
+une question.
 
-Un bloc non numéroté indique ensuite séparément si la conception
-fonctionnelle, la conception technique et la préparation du backlog sont
-prêtes, prêtes avec réserves ou non prêtes.
+Le document se termine par les critères de succès. La capacité à lancer la
+conception fonctionnelle, la conception technique et la préparation du backlog
+est indiquée dans le message de livraison, pas dans le Canvas.
 
-Le Canvas décrit uniquement la position courante validée. Un audit demandé
+Le Canvas décrit la position courante du projet. Un audit demandé
 explicitement reste séparé dans
 `_project-design/project-canvas-audit.md`.
 

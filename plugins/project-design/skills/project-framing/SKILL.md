@@ -1,14 +1,14 @@
 ---
 name: project-framing
-description: Transform project briefs, discovery notes, source documents, or an existing Project View into a concise, decision-ready Project Canvas that defines the project's current validated position across business context, objectives and value, stakeholders, users, functional scope, technical constraints, risks, decisions, essential decision questions, and success criteria. Use as the first project-design step for application or software discovery, initiation, alignment, clarification, or reframing before functional design, technical design, or backlog preparation. Produce audit traceability only when explicitly requested and keep it separate from the standard Canvas.
+description: Transform project briefs, discovery notes, source documents, or an existing Project View into a concise, decision-ready, source-referenced Project Canvas that defines the project's current position across business context, objectives and value, stakeholders, users, functional scope, technical constraints, risks, decisions, essential decision questions, and success criteria. Use as the first project-design step for application or software discovery, initiation, alignment, clarification, or reframing before functional design, technical design, or backlog preparation. Produce audit traceability only when explicitly requested and keep it separate from the standard Canvas.
 ---
 
 # Project Framing
 
 ## Status
 
-IMPLEMENTED - methodology version 0.6. FIRST REAL-PROJECT REPLAY COMPLETED;
-CORRECTIVE MANUAL RE-TEST REQUIRED.
+IMPLEMENTED - methodology version 0.7. CANVAS FORMAT ALIGNED ON THE
+STABILIZED PRE-SALES CANVAS; MANUAL RE-TEST REQUIRED.
 
 ## Purpose
 
@@ -17,9 +17,11 @@ expression of need into a simple, outcome-oriented Project Canvas before
 detailed functional design, technical design, or backlog decomposition.
 
 Use evidence, normalization status, conflicts, and source history during
-analysis, but project only the current validated project position into the
-standard Canvas. Do not expose the analysis process, source identifiers,
-competing formulations, or decision history in that business artefact.
+analysis, then project the current project position into the Canvas with
+human-readable source references: the Source column, `(§x p.y)` references in
+prose, and `(question N)` pointers. Never expose internal source or assertion
+identifiers, normalization labels, or arbitration history in that business
+artefact.
 
 ## Invocation Brief and Delivery
 
@@ -88,7 +90,7 @@ Before composing or revising a Project Canvas, read the
 [framing structure reference](references/framing-structure.md) when organizing
 the ten business sections and their concise reading order.
 
-When an example would help interpret the current-position projection or level
+When an example would help interpret the structure, the columns, or the level
 of detail, read the
 [short fictional Project Canvas example](references/project-canvas-example.md).
 Treat it as a structural illustration, never as a template for project facts.
@@ -116,14 +118,6 @@ built:
 9. Questions;
 10. Success Criteria.
 
-After the ten numbered sections, add one unnumbered `Downstream Readiness`
-block. This companion assessment is mandatory but is not an eleventh Canvas
-section. Qualify `functional-design`, `technical-design`, and backlog
-preparation separately as `Ready`, `Ready with reservations`, or `Not ready`,
-or use natural equivalents in the requested language. State the supported
-reason, distinguish blocking from non-blocking questions, and never invent a
-completion score or missing project fact.
-
 Then resolve the interaction in this order, unless `project-design` already
 captured an answer:
 
@@ -134,19 +128,20 @@ captured an answer:
    `document-project-canvas`; do not apply it during framing.
 3. Ask the user to provide either a project description directly in the
    conversation or one or more source documents. Accept both together. In the
-   guided flow, `_sources/documents/` already exists: invite the user to drop
-   documents there or to provide links, require explicit approval before
-   copying each file located elsewhere, and keep Drive-native sources as
-   links. Keeping originals in place is an optional opt-out, not a question.
+   guided flow, `_sources/` already exists: invite the user to drop documents
+   anywhere in it, organized freely in subdirectories, or to provide links,
+   require explicit approval before copying each file located elsewhere, and
+   keep Drive-native sources as links. Keeping originals in place is an optional opt-out, not a question.
 4. In the same message, ask: "Is a technical foundation imposed or already
    chosen? Must it prepare future evolutions, for example other channels or
    other applications?" (FR: « Un socle technique est-il imposé ou déjà
    choisi ? Doit-il préparer des évolutions futures, par exemple d'autres
    canaux ou d'autres applications ? »). Skip it when the inputs already
    answer it. Classify the answer: the foundation and its constraints, such as
-   an obligation to prepare a future evolution, go to Technical Constraints; a
-   settled choice goes to Decisions; the cited future evolution itself goes to
-   Outside MVP as a feature row.
+   an obligation to prepare a future evolution, go to 6.2 or 6.1; a settled
+   stack choice goes to 6.1 Target technical stack, written as decided; the
+   cited future evolution itself goes to the 5.3 Outside MVP table as a
+   feature row.
 
 This opening is a short intake, not an exhaustive questionnaire. Apart from the
 technical-foundation question, do not ask about project substance before the
@@ -174,7 +169,9 @@ use an unrelated localized language.
 
 #### Source Extraction
 
-Read every supplied source completely before composing the Canvas:
+Read every supplied source completely before composing the Canvas. In the
+guided flow, consider every document in `_sources/` and in all its
+subdirectories, whatever their organization:
 
 - Check the extraction quality of each document. Treat a document whose
   extracted text is nearly empty or reduced to headers as an image, and read
@@ -183,8 +180,10 @@ Read every supplied source completely before composing the Canvas:
 - For a large corpus, such as several manuals or several hundred pages,
   split the inventory between several parallel sub-agents when the
   environment allows it. Each returns:
-  - a `Module | Feature | Short description` table written per the
-    [feature formulation rules](references/project-canvas.md#feature-formulation-rules);
+  - an `Application | Module | Feature | Short description | Profile |
+    Source` table written per the
+    [feature formulation rules](references/project-canvas.md#feature-formulation-rules),
+    with precise page or sheet references in the Source cell;
   - the business rules;
   - the exchanges;
   - the ambiguous points.
@@ -219,9 +218,10 @@ When only raw or partially structured sources are supplied:
 - do not create a framing-specific competing truth or a new shared model.
 
 Treat this preparation as use of the shared contracts, not as a separate
-deliverable or methodology layer. Never copy its status labels, source paths,
-assertion identifiers, opposing formulations, or normalization rationale into
-the standard Canvas.
+deliverable or methodology layer. Never copy its status labels, assertion
+identifiers, or normalization rationale into the Canvas; convert source
+locations into human-readable references (short document name and precise
+pages).
 
 ### 4. Rework the Expression of Need
 
@@ -238,7 +238,8 @@ for the next design steps:
   responsibilities;
 - functional Scope split into MVP, outside MVP, deferred Options, explicit
   exclusions, and unresolved boundaries;
-- technical Constraints already known at framing time, without designing a
+- technical Constraints already known at framing time, and the target stack
+  settled by the user or imposed by the sources, without designing a
   solution;
 - Risks, Decisions, Open Questions, and project-level success criteria.
 
@@ -263,18 +264,29 @@ For every material concern, use the shared models internally to:
 - distinguish Assumption from established information;
 - distinguish Option or preference from Decision.
 
-Then project the result into the standard Canvas using these rules:
+Then project the result into the Canvas using these rules:
 
-- include established current information and authorized Decision results;
-- state an authorized Decision directly, without its discarded alternatives,
-  source history, rationale chronology, or former wording;
-- exclude Assumptions, preferences, proposals, and merely provisional Scope
-  from statements that define the Project;
+- include established current information, client answers, and Decision
+  results, each with its human-readable source reference;
+- when a client answer modifies a source, write the current position and cite
+  both, for example "The client reduced to five years the six years planned
+  in the CCTP (question 13)";
+- when two sources give different figures, show both with their origin;
+- a feature added or retained by the user enters the MVP with its origin in
+  the Source cell (proposal or orientation from the bidder, exchange with the
+  client); features do not depend only on the sources;
+- place options proposed by the bidder, future evolutions, and deferred
+  systems in the 5.3 table; describe removals and exclusions in the 5.3
+  introductory paragraphs, never as rows;
+- write a settled stack choice in 6.1 as decided; never present an
+  unconfirmed choice as decided;
+- exclude Assumptions and preferences that the user has not retained from
+  statements that define the Project;
 - when an undecided point is indispensable to functional design, technical
-  design, or backlog preparation, express one concise decision question;
+  design, or backlog preparation, express one decision question in section 9;
 - when required-section information is absent but does not justify a decision
   question, write `To be defined` or its requested-language equivalent;
-- expose neither normalization labels nor source identifiers in the Canvas.
+- expose neither normalization labels nor internal source identifiers.
 
 Do not:
 
@@ -283,22 +295,24 @@ Do not:
 - merge conflicting values into a false compromise;
 - invent value, Objectives, success criteria, owners, dates, priorities,
   volumes, Constraints, Business Rules, Requirements, or Decisions;
-- classify an item as MVP or outside MVP without a source-supported position;
+- classify an item as MVP or outside MVP without a source-supported or
+  user-retained position;
 - turn missing information into a negative fact.
 
-When an authorized Decision resolves a conflict, present only the resulting
-current position in the standard Canvas and retain opposing evidence only in
-the internal traceability basis. Without an authorized resolution, do not
-narrate the conflict; create one concise decision question if the matter
-conditions downstream design, otherwise write `To be defined`.
+When an answer or authorized Decision resolves a conflict, write the
+resulting current position and cite the sources and question concerned.
+Without a resolution, create one decision question if the matter conditions
+downstream design; it may cite the gap between the documents. Otherwise show
+the divergent values with their origin or write `To be defined`.
 
 ### 6. Co-construct the Canvas Through Iterations
 
 Apply the [Project Manager Interaction contract](../project-design/references/project-manager-interaction.md).
 Support each material decision with grounded options, consequences, and a
-recommendation when evidence permits. Keep these proposals in the conversation,
-outside the standard Canvas. Distinguish active from explicitly deferred
-questions in section 9 so only the active subset resumes automatically.
+recommendation when evidence permits. Keep these recommendations in the
+conversation until the user retains one; then write it in the affected
+section with its origin. Distinguish active from explicitly deferred questions
+in section 9 so only the active subset resumes automatically.
 
 After receiving the initial description or sources, prepare a useful working
 Canvas from the available information. Then conduct focused question-and-answer
@@ -313,8 +327,9 @@ For every round:
 - never repeat a question already answered by the inputs;
 - accept partial answers and explicit deferrals while retaining every other
   question as pending;
-- update the affected Canvas chapters from the answers without rewriting
-  unrelated validated content;
+- write each answer in the `Answers provided` cell and report it in the
+  affected Canvas sections with its `(question N)` reference, without
+  rewriting unrelated validated content;
 - summarize what changed and keep unresolved points visible;
 - prioritize questions that change Scope, authority, value, Decisions, Risks,
   success criteria, or downstream readiness.
@@ -341,44 +356,64 @@ conversation.
 Follow the required content and filling rules in the
 [Project Canvas reference](references/project-canvas.md).
 
-Represent all ten sections, in this order unless a clearly better reading
-order preserves them:
+Open the Canvas with the H1 `Project Canvas — <project>, <project purpose>`,
+a short preamble (the identity card of the Project, the context in which it is
+written, its objective), and the numbered list of the ten parts, each with a
+one-line description.
 
-1. Business Context;
+Then represent all ten sections, in this order, as H2 headings numbered `1.`
+to `10.`, with H3 subsections numbered `1.1`, `1.2`…:
+
+1. Business Context, split according to the sources;
 2. Objectives and Expected Value;
 3. Project Stakeholders;
-4. Users;
-5. Functional Scope, split into MVP and Outside MVP;
-6. Technical Constraints;
+4. Users, starting with 4.1 Populations;
+5. Functional Scope: 5.1 Module list, 5.2 MVP, 5.3 Outside MVP;
+6. Technical Constraints: 6.1 Target technical stack, 6.2 Technical
+   constraints to respect, 6.3 Target infrastructure, 6.4 Data migration;
 7. Risks;
 8. Decisions;
 9. Questions;
 10. Success Criteria.
 
-If a required section lacks usable validated information, keep the section and
-write only `To be defined` or its requested-language equivalent. Add a concise
-question in section 9 only when a Decision genuinely conditions functional
-design, technical design, or backlog preparation.
+If a required section lacks usable information, keep the section and write
+only `To be defined` or its requested-language equivalent. Add a question in
+section 9 only when a Decision genuinely conditions the Project definition,
+functional design, technical design, or backlog preparation.
 
-Keep the default Canvas concise, autonomous, reviewable, and reusable. Use
-the mandatory tables of the
-[Project Canvas reference](references/project-canvas.md#tabular-sections-mandatory-format)
-for Functional Scope (`MVP` and `Outside MVP`), Risks, Decisions, and
-Questions, and write Functional Scope rows per its feature formulation rules.
-Keep the other sections in short paragraphs and bullets; Users may use a
-population table. Never create a status, evidence, contradiction, or
-decision-history table or column in the standard Canvas. Do not repeat the
-same information across sections.
+Use the mandatory tables of the
+[Project Canvas reference](references/project-canvas.md#tabular-sections-mandatory-format):
+4.1 Populations, 5.1 Module list, 5.2 and 5.3 with their seven columns, Risks,
+Decisions, and Questions. Write the functional scope rows per its feature
+formulation rules and write the paragraphs required before the 5.2 and 5.3
+tables. Keep the other content in short paragraphs, bullets, and bold group
+labels. Do not repeat the same information across sections.
 
-The standard Canvas must not contain:
+Create the `Verified` column empty. Never write, change, or clear a value in
+it: only the user fills it. When revising a Canvas, keep every existing value
+and report in the delivery message the rows merged or materially changed
+while carrying a value.
 
-- source or assertion identifiers such as `S1`, `S2`, or `S3`;
-- source references, Knowledge Basis details, or audit trails;
+In section 8, list only the Decisions actually taken. When none has been taken
+yet, write the italic note announcing that the section will be completed
+during the Sprint 0 elaboration phase, followed by an empty `Topic |
+Decision` table.
+
+The Canvas ends with section 10 and, when needed, the line stating that
+quantitative indicators are to be defined. It contains no readiness block,
+appendix, or trailing summary.
+
+The Canvas must not contain:
+
+- internal source or assertion identifiers such as `S1`, `S2`, or `S3`;
 - `Established`, `Provisional`, `Unresolved`, `Établi`, `Provisoire`, or
   `Non résolu` labels;
-- competing source formulations, contradiction narratives, rejected
-  alternatives, or decision chronology;
-- unvalidated information phrased as current Project definition.
+- arbitration or decision chronology, or competing formulations that do not
+  state a current position;
+- a novelty marker such as `[Nouveau]`; mention a novelty in the description
+  when useful;
+- a downstream-readiness block;
+- an unconfirmed choice phrased as decided.
 
 For French output:
 
@@ -395,10 +430,10 @@ Treat the intended 80-90% reliability as a qualitative business expectation,
 never as a calculated score, confidence percentage, or permission to complete
 gaps.
 
-The Canvas is ready for downstream use when the current validated position is
-clear, unvalidated proposals have not entered the Project definition,
-boundaries are understandable, and every still-required Decision appears as a
-concise question without requiring the next skill to repeat source analysis.
+The Canvas is ready for downstream use when the current position is clear,
+proposals and options are identified as such, boundaries are understandable,
+and every still-required Decision appears as a question without requiring the
+next skill to repeat source analysis.
 
 During analysis, classify potential questions as:
 
@@ -409,18 +444,18 @@ During analysis, classify potential questions as:
 - deferrable.
 
 A question may affect more than one stage. Retain in the Canvas only questions
-whose answer changes or conditions functional design, technical design, or
-backlog preparation. Omit deferrable detail and generic information requests.
-Phrase each retained item as a short decision question; name an authority only
-when known and useful.
+whose answer changes or conditions the Project definition, functional design,
+technical design, or backlog preparation. Omit deferrable detail and generic
+information requests. A question may cite the context needed to understand
+it; name an authority only when known and useful.
 
-Before delivery, always report the three stage-specific readiness conclusions
-in the unnumbered companion block after the ten Canvas sections. Base each
-conclusion only on the current validated position, explicit gaps, and retained
-questions. A stage may be ready with reservations when its work can start
-without resolving every non-blocking unknown. A stage is not ready when one or
-more unresolved Decisions prevent useful work from starting. Do not use one
-universal readiness conclusion for all three stages.
+Before delivery, always give the three stage-specific readiness conclusions in
+the delivery message, never in the Canvas. Base each conclusion only on the
+current position, explicit gaps, and retained questions, and cite the blocking
+questions by number. A stage may be ready with reservations when its work can
+start without resolving every non-blocking unknown. A stage is not ready when
+one or more unresolved Decisions prevent useful work from starting. Do not use
+one universal readiness conclusion for all three stages.
 
 ### 9. Verify Before Delivery
 
@@ -433,42 +468,48 @@ Check the output against:
 
 Confirm that:
 
-- every material claim is supportable;
-- every required Canvas section is present or explicitly not sufficiently
-  informed;
-- authorized Decisions appear only as their current result;
-- unresolved source disagreements become concise decision questions or `To be
-  defined`, never contradiction narratives;
-- MVP, outside MVP, explicit exclusions, future Options, and unresolved Scope
-  are not conflated;
-- Stakeholders and users remain distinct;
-- Existing, Target, and Transition are not conflated;
-- Risks and Issues are separate;
-- Decisions and proposals are separate;
-- success criteria are source-supported or explicitly unresolved;
-- questions are project-specific, concise, non-duplicative, and restricted to
-  Decisions that condition functional design, technical design, or backlog
-  preparation;
-- proposals and provisional Capabilities are not presented as validated
-  Project Scope;
-- no source identifier, traceability trail, normalization status label,
-  analysis history, or decision chronology appears in the standard Canvas;
-- the four tables respect their columns, every feature starts with an
-  infinitive verb, no capability is duplicated across profiles, and every
-  supplied functional source is covered by the inventory;
-- unanswered questions show `To be provided` and numbering is stable;
+- every material claim is supportable and carries a precise human-readable
+  reference where the contract requires one;
+- the opening contains the H1, the preamble, and the ten-part list;
+- sections are numbered H2 headings `1.` to `10.` with consecutive H3
+  subsections, and every required section is present or `To be defined`;
+- the 4.1, 5.1, 5.2, 5.3, 7, 8, and 9 tables respect their columns;
+- 5.1 lists every MVP module in the order of the 5.2 table, without
+  description or source, followed by the sentence on the Source column;
+- the 5.2 rows start with the cross-cutting application, follow the 5.1 order,
+  and are preceded by the paragraphs on the Verified column, the Profile
+  column, and the groupings;
+- every feature starts with an infinitive verb, no capability is duplicated
+  across profiles, and every supplied functional source is covered;
+- each Profile cell lists one profile per bullet from the reference document,
+  `Automatic processing`, or `To be defined`, with read-only profiles only on
+  consultation features;
+- each Source cell has one bullet per document with precise pages, sheet, or
+  rows, or names the non-documentary origin;
+- the Verified column is empty for new rows and unchanged for existing ones;
+- the 5.3 removals and exclusions are prose paragraphs with references, and
+  its table contains only options, evolutions, and deferred systems;
+- divergent figures are shown with their origin, and client answers that
+  modify a source cite both;
+- the stack in 6.1 contains only confirmed choices;
+- section 8 lists only Decisions actually taken, or shows the Sprint 0 note
+  with an empty table;
+- unanswered questions show `To be provided`, answers are reported in the
+  affected sections, and numbering is stable;
+- Stakeholders and users, Existing and Target and Transition, Risks and
+  Issues, Decisions and proposals remain distinct;
+- success criteria are source-supported or explicitly to be defined, and the
+  Canvas ends with section 10;
+- no internal identifier, normalization label, arbitration chronology,
+  `[Nouveau]` marker, or readiness block appears in the Canvas;
 - the delivery message contains the source coverage list, flags unread or
-  partially read sources, and announces Risk solutions not taken from the
-  sources as proposals awaiting validation;
+  partially read sources, announces Risk solutions not taken from the sources
+  as proposals awaiting validation, and gives the three readiness conclusions
+  with blocking and non-blocking questions distinguished;
 - the user was able to review the progressively updated Canvas and explicitly
   validate delivery or defer the remaining questions;
 - no detailed functional, technical, backlog, or document methodology was
-  introduced;
-- the result can support the next applicable design step without concealing
-  its limits;
-- the unnumbered Downstream Readiness block separately qualifies functional
-  design, technical design, and backlog preparation, with blocking and
-  non-blocking questions distinguished.
+  introduced.
 
 ## Artefact Contract
 
@@ -502,8 +543,10 @@ Project Canvas statement
     -> Source location
 ```
 
-Do not display this chain, source identifiers, opposing evidence, or analysis
-history in the standard Canvas. If the user explicitly requests an audit
+The Canvas displays only the human-readable end of this chain: short
+document names with precise pages, client exchanges, and question numbers. Do
+not display internal identifiers, opposing evidence without a current
+position, or analysis history. If the user explicitly requests an audit
 restitution, produce it as a separate companion artefact, by default
 `_project-design/project-canvas-audit.md`. Never append audit content to
 `_project-design/project-canvas.md`, and never make the audit companion a
@@ -517,9 +560,10 @@ in a later Knowledge Model and Project Model update.
 
 `functional-design` or `technical-design` may expose reliable information
 that requires a later Canvas revision. Reassess the internal evidence and
-update only the affected current position. The standard Canvas shows the new
-current result, not a change log or former formulations. Preserve change
-history outside the Canvas when governance requires it.
+update only the affected current position with its source reference. The
+Canvas shows the new current result, not a change log. Preserve every value of
+the Verified column. Preserve change history outside the Canvas when
+governance requires it.
 
 ## Boundaries
 
@@ -529,14 +573,17 @@ history outside the Canvas when governance requires it.
   specifications, acceptance criteria). A feature inventory in the Functional
   Scope section, written per the feature formulation rules, is expected.
 - Do not produce data models, exhaustive journeys, architecture, APIs,
-  component designs, deployment plans, or a complete Product Backlog.
+  component designs, deployment plans, or a complete Product Backlog. Record
+  a settled target stack in 6.1 without designing the architecture.
 - Do not invent Business Rules, Requirements, Decisions, success criteria,
   or project facts.
 - Do not resolve contradictions without sufficient authority and evidence.
 - Do not treat Assumptions, Options, preferences, or proposed Scope as
-  approved direction.
-- Do not expose source analysis, traceability, normalization status, opposing
-  formulations, or decision history in the standard Canvas.
+  approved direction; a feature retained by the user is approved Scope with
+  its origin stated in the Source cell.
+- Do not expose internal identifiers, normalization status, or decision
+  history in the Canvas; show human-readable source references instead.
+- Do not write in the Verified column.
 - Do not modify the Canonical Domain Model, Knowledge Model, Project Model,
   or localized terminology.
 - Do not depend on development-only resources or a platform-specific

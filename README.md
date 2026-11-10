@@ -125,8 +125,8 @@ Claude Code; in Codex, name the skill in the sentence instead
 
 **Step 4 — Sources and technical foundation**
 
-- The plugin invites you to drop documents into `_sources/documents/`, to
-  provide links, or to describe the project in the conversation. Copying a
+- The plugin invites you to drop documents anywhere in `_sources/`, organized
+  as you wish in subdirectories, to provide links, or to describe the project in the conversation. Copying a
   file located elsewhere requires your approval, file by file.
 - Question asked in the same message: "Is a technical foundation imposed or
   already chosen? Must it prepare future evolutions, for example other
@@ -134,7 +134,7 @@ Claude Code; in Codex, name the skill in the sentence instead
 - Example answer:
 
   ```text
-  I dropped the brief and the legacy user manual into _sources/documents/.
+  I dropped the brief and the legacy user manual into _sources/.
   The manual defines the scope to take over. No technical foundation is
   imposed, but the tool must later open to a mobile application.
   ```
@@ -144,8 +144,10 @@ Claude Code; in Codex, name the skill in the sentence instead
 **Step 5 — Analysis and first Canvas**
 
 - No input is needed. The plugin reads every source completely and writes
-  `_project-design/project-canvas.md` with ten sections; Functional Scope
-  (MVP and Outside MVP), Risks, Decisions, and Questions are tables.
+  `_project-design/project-canvas.md`: title, preamble, list of parts, then
+  ten numbered sections; the module list, the MVP and Outside MVP (with
+  Profile, Source, and Verified columns), Risks, Decisions, and Questions are
+  tables, and every element cites its source.
 - The delivery message lists how each source was read, flags any unread
   source, and states which Risk solutions are proposals awaiting validation.
 
@@ -259,7 +261,7 @@ Only after consent, and only what was requested:
 | `_project-design/project-canvas-audit.md` | Traceability audit, only when explicitly requested |
 | `_project-design/functional-design.md` | Living Functional Design, when the skill is called |
 | `_project-design/documents/` | Final documents, for example `project-canvas.docx` |
-| `_sources/documents/`, `source-index.md`, `links.md` | Private source intake, Git-ignored; originals stay authoritative |
+| `_sources/` (free organization), `source-index.md`, `links.md` | Private source intake, Git-ignored; every document of the tree is considered; originals stay authoritative |
 
 ### Resuming and next steps
 
@@ -453,8 +455,8 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
 
 **Étape 4 — Sources et socle technique**
 
-- Le plugin vous invite à déposer vos documents dans `_sources/documents/`, à
-  fournir des liens ou à décrire le projet dans la conversation. Copier un
+- Le plugin vous invite à déposer vos documents où vous le souhaitez dans
+  `_sources/`, y compris dans des sous-répertoires, à fournir des liens ou à décrire le projet dans la conversation. Copier un
   fichier situé ailleurs exige votre accord, fichier par fichier.
 - Question posée dans le même message : « Un socle technique est-il imposé ou
   déjà choisi ? Doit-il préparer des évolutions futures, par exemple d'autres
@@ -463,7 +465,7 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
 
   ```text
   J'ai déposé le brief et le manuel utilisateur de l'ancien outil dans
-  _sources/documents/. Le manuel définit le périmètre à reprendre. Aucun socle
+  _sources/. Le manuel définit le périmètre à reprendre. Aucun socle
   technique n'est imposé, mais l'outil devra s'ouvrir plus tard à une
   application mobile.
   ```
@@ -473,9 +475,11 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
 **Étape 5 — Analyse et premier Canvas**
 
 - Aucune saisie n'est nécessaire. Le plugin lit intégralement chaque source
-  et rédige `_project-design/project-canvas.md` en dix sections ; le
-  périmètre fonctionnel (MVP et Hors MVP), les risques, les décisions et les
-  questions sont en tableaux.
+  et rédige `_project-design/project-canvas.md` : titre, préambule, liste des
+  parties, puis dix sections numérotées ; la liste des modules, le MVP et le
+  Hors MVP (avec colonnes Profil, Source et Vérifié), les risques, les
+  décisions et les questions sont en tableaux, et chaque élément cite sa
+  source.
 - Le message de livraison indique comment chaque source a été lue, signale
   toute source non lue et précise quelles solutions aux risques sont des
   propositions à valider.
@@ -592,7 +596,7 @@ Uniquement après consentement, et seulement ce qui a été demandé :
 | `_project-design/project-canvas-audit.md` | Audit de traçabilité, uniquement sur demande explicite |
 | `_project-design/functional-design.md` | Conception fonctionnelle vivante, quand le skill est appelé |
 | `_project-design/documents/` | Documents finaux, par exemple `project-canvas.docx` |
-| `_sources/documents/`, `source-index.md`, `links.md` | Espace privé des sources, ignoré par Git ; les originaux font foi |
+| `_sources/` (organisation libre), `source-index.md`, `links.md` | Espace privé des sources, ignoré par Git ; tous les documents de l'arborescence sont pris en compte ; les originaux font foi |
 
 ### Reprise et suite
 

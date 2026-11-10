@@ -54,7 +54,8 @@ The business artefact owns:
 - Decisions, contradictions, questions, and other knowledge states;
 - relationships and useful traceability to normalized project information,
   extracted knowledge, and sources;
-- the business validation state and readiness for downstream use.
+- the business validation state and readiness for downstream use, whether
+  stated in the artefact or in its delivery message.
 
 It does not own typography, branding, pagination, office-file behavior, or any
 other presentation concern.

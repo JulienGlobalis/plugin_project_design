@@ -9,6 +9,39 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+### Changed
+
+- Aligned the Project Canvas on the format stabilized by hand on a real
+  pre-sales project: `project-framing` methodology 0.7 and
+  `document-project-canvas` methodology 0.3.
+- The Canvas opens with the title `Project Canvas — <project>, <project
+  purpose>`, a short preamble, and the list of its ten parts; sections and
+  subsections are numbered (`1.`, `1.1`…), with fixed subsections for Users
+  (4.1 Populations) and Technical Constraints (6.1 stack, 6.2 constraints by
+  theme, 6.3 infrastructure, 6.4 data migration).
+- Functional Scope now has 5.1 `Application | Module`, then 5.2 MVP and 5.3
+  Outside MVP tables with `Application | Module | Feature | Short description
+  | Profile | Source | Verified` columns. The Verified column is created empty
+  and is never written by the plugin.
+- Outside MVP describes removals and exclusions in referenced prose; its table
+  holds only options, future evolutions, and deferred systems.
+- Questions use `No. | Application | Module | Question | Answers provided`.
+- Decisions list only decisions actually taken, or show a Sprint 0 note with
+  an empty table.
+- `_sources/` no longer creates a `documents/` subdirectory: users organize it
+  freely, every document of the tree is indexed, and `add-local` accepts an
+  optional `--subdirectory`.
+
+### Removed
+
+- The rule hiding source references: the Canvas now shows human-readable
+  references (Source column, `(§x p.y)`, `(question N)`); internal
+  identifiers, normalization labels, and arbitration history stay forbidden.
+- The `[Nouveau]` marker, the "Removed, replaced by…" Outside MVP rows, the
+  included-services list, and the prohibition on stating a settled stack.
+- The Downstream Readiness block from the Canvas and its documents; the
+  readiness assessment is now given in the delivery message.
+
 ## [0.1.0] - 2026-09-29
 
 First tagged release. It gathers every change since the initial scaffolding of

@@ -57,8 +57,9 @@ nothing. Its state machine stores the current phase and non-business choices in
 allows a new conversation to resume from the recorded next action.
 
 The same consented start also creates the private `_sources/` workspace:
-`_sources/documents/`, `source-index.md`, and `links.md`, with `/_sources/`
-added to the target project's `.gitignore`. Users drop documents there or
+`source-index.md` and `links.md`, with `/_sources/` added to the target
+project's `.gitignore` and no imposed subdirectory. Users drop documents
+anywhere in `_sources/`, organized freely in subdirectories, or
 provide links; every present document is indexed, copying a file located
 elsewhere requires per-file approval, Drive-native documents remain links, and
 keeping originals in place remains an optional opt-out.

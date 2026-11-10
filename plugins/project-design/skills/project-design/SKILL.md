@@ -135,20 +135,24 @@ python3 scripts/workflow.py set-delivery \
 ### 4. Use the Source Workspace
 
 Delivery selection leads directly to `awaiting_sources`; there is no
-separate source-strategy choice. Start always creates `_sources/documents/`,
-ignored by Git. Invite the user to drop their source documents there, in any
-format the active environment can read, or to provide them as links. Copying a
-file located elsewhere still requires explicit approval, file by file. Index
-every document present in `_sources/source-index.md`. Never modify an
-original.
+separate source-strategy choice. Start always creates `_sources/`, ignored by
+Git, with `source-index.md` and `links.md` and no imposed subdirectory. Invite
+the user to drop their source documents anywhere in `_sources/`, organized
+freely in subdirectories, in any format the active environment can read, or to
+provide them as links. Consider every document in `_sources/` and its
+subdirectories. Copying a file located elsewhere still requires explicit
+approval, file by file. Index every document present in
+`_sources/source-index.md`. Never modify an original.
 
 Use `scripts/source_workspace.py add-local` only after explicit consent to
-copy each local file. It never overwrites an existing destination and records
+copy each local file, optionally into a user-chosen `--subdirectory` of
+`_sources/`. It never overwrites an existing destination and records
 the original path and SHA-256 in the index. Use `add-link` for native Google
 Drive, Docs, Sheets, or Slides sources; record the link without exporting it.
-After the user drops files into `_sources/documents/`, run
+After the user drops files into `_sources/` or any of its subdirectories, run
 `scripts/source_workspace.py index-documents --project-root <project-root>`;
-it records each not-yet-indexed file with its SHA-256 and changes none of them.
+it records each not-yet-indexed file of the tree with its SHA-256 and changes
+none of them.
 
 Keeping originals in place remains an optional opt-out, never a mandatory
 question. Only when the user asks for it, record:
@@ -168,7 +172,7 @@ When the phase is `awaiting_sources`, ask for a project description in the
 conversation, source documents, or both. Do not store their contents in the
 state file.
 
-Sources may be supplied by files dropped into `_sources/documents/`, links,
+Sources may be supplied by files dropped anywhere in `_sources/`, links,
 approved copies, or original locations under the opt-out. After at least one
 input form is actually available, run `confirm-inputs` with
 `--description-provided`, `--documents-provided`, or both.
