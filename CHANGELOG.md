@@ -9,6 +9,8 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-10
+
 ### Changed
 
 - Aligned the Project Canvas on the format stabilized by hand on a real
@@ -166,5 +168,6 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.1.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.2.0...main
+[0.2.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.2.0
 [0.1.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.1.0

@@ -1526,8 +1526,9 @@ Code par mise à jour de la marketplace puis désinstallation et réinstallation
 `0.1.0+codex.20260903155050`). Le `git` système étant bloqué tant que la
 licence Xcode n'est pas acceptée, utiliser
 `/Library/Developer/CommandLineTools/usr/bin/git` (et ce répertoire en tête du
-`PATH` pour les commandes `claude plugin`). Le rejeu sur projet réel et la
-recette Google Sheet restent à faire.
+`PATH` pour les commandes `claude plugin`). Version publiée `0.2.0` (tag `v0.2.0`, manifestes Claude `0.2.0` et Codex
+`0.2.0+codex.20261110190047`). Le rejeu sur projet réel et la recette Google Sheet
+restent à faire.
 
 ## Prompt de reprise
 
