@@ -1,7 +1,7 @@
 {
   "name": "project-design",
   "version": "0.3.0+codex.20261115133122",
-  "description": "Guided project framing, living functional design, private source intake, and Project Canvas document restitution with enforced artefact boundaries.",
+  "description": "Guided project framing, living functional design, private source intake, Project Canvas document restitution, and a read-only project memory chatbot with enforced artefact boundaries.",
   "author": {
     "name": "Project Design Contributors"
   },
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Project Design",
     "shortDescription": "Structure application and software project design.",
-    "longDescription": "Project Design provides persisted guided Project Canvas framing, controlled living Functional Design creation and evolution, optional private source centralization, and verified Project Canvas restitution in Microsoft Word or Google Docs. Guided functional routing and five specialized methodologies remain future work.",
+    "longDescription": "Project Design provides persisted guided Project Canvas framing, controlled living Functional Design creation and evolution with a synchronized Product Backlog, optional private source centralization, verified Project Canvas restitution in Microsoft Word or Google Docs, and a read-only chatbot that answers project questions with sources. Guided functional routing and five specialized methodologies remain future work.",
     "developerName": "Project Design Contributors",
     "category": "Productivity",
     "capabilities": [],

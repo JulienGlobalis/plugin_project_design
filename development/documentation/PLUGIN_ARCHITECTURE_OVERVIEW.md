@@ -252,6 +252,8 @@ project-design (stateful guided entry implemented; complete orchestration future
         |
         +-> product-backlog -> Product Backlog
                  +-> document-product-backlog -> Product Backlog document
+
+chatbot (read-only consultation of _sources/ and _project-design/; produces nothing)
 ```
 
 The lines express routing and producer-consumer relationships, not ownership
@@ -288,7 +290,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `project-framing`
 
 - **Role:** first business-design step; clarify the expression of need.
-- **Status:** implemented methodology version 0.5; corrective manual re-test
+- **Status:** implemented methodology version 0.8; corrective manual re-test
   pending.
 - **Inputs:** Project View, Knowledge Assertions, structured project data, raw
   sources, user clarifications, and output constraints.
@@ -310,7 +312,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** create, review, and evolve the functional design of products or
   applications and their expected behavior.
-- **Status:** implemented methodology version 0.1; fixture and manual replay
+- **Status:** implemented methodology version 0.3; fixture and manual replay
   pending.
 - **Inputs:** validated Project Canvas or equivalent position, Project View,
   project evidence, and, for updates, the current Functional Design plus a
@@ -378,7 +380,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `document-project-canvas`
 
 - **Role:** documentary restitution of a validated Project Canvas.
-- **Status:** implemented methodology version 0.2; combined manual validation
+- **Status:** implemented methodology version 0.3; combined manual validation
   pending.
 - **Inputs:** validated Project Canvas plus optional audience, language,
   metadata, compatible template, and delivery constraints.
@@ -395,6 +397,26 @@ by `project-design`. Every specialized skill remains independently callable.
   compatible-template application, native format creation, and verification.
 - **Excluded:** source analysis, framing, business-content correction,
   knowledge creation, contradiction resolution, and Decision changes.
+
+### `chatbot`
+
+- **Role:** read-only question session on the project memory.
+- **Status:** implemented methodology version 0.1; manual replay pending.
+- **Inputs:** user questions, every document of `_sources/` (including meeting
+  transcripts and minutes), and every file of `_project-design/` except the
+  workflow state.
+- **Outputs:** answers in the conversation only, each with **Answer**,
+  **Source**, and a **Follow-up question** when needed.
+- **Artefact produced or consumed:** consumes the Project Canvas, Functional
+  Design, Product Backlog, and their documents; produces no artefact.
+- **Document produced or consumed:** consumes documents; produces none.
+- **Direct dependencies:** its answer-format reference and the source
+  extraction rules of `project-framing`.
+- **Consumers:** the project team.
+- **Responsibilities:** corpus search, sourced answers, divergence display,
+  session opening and closing.
+- **Excluded:** any file write, knowledge recording, contradiction
+  resolution, Decision, and workflow transition.
 
 ### `document-functional-design`
 
@@ -479,6 +501,7 @@ neither.
 | Technical documentation | Validated Technical Design | Technical specifications document | Human review and sharing |
 | Backlog preparation | Project Canvas and applicable validated functional or technical design | Product Backlog | Backlog documentation and delivery workflows |
 | Backlog documentation | Validated Product Backlog | Backlog document | Human review, sharing, and external tools |
+| Project memory consultation | Questions, `_sources/`, and `_project-design/` | Sourced answers in the conversation | The project team; recording, when needed, goes back to the owning skill |
 
 ## Dependency Rules
 

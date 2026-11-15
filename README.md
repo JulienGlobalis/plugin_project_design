@@ -11,7 +11,9 @@ Claude Code.
 
 The plugin structures the design of application and software projects:
 framing with a Project Canvas, a living Functional Design, then documentary
-restitution in Markdown, Microsoft Word, or Google Docs. It keeps project
+restitution in Markdown, Microsoft Word, or Google Docs. Its `chatbot` skill
+turns the repository into the project memory: ask any question and get a
+sourced answer. It keeps project
 knowledge separate from its formatting, creates nothing without explicit
 consent, and stores all its deliverables under `_project-design/` at the root
 of the target project.
@@ -314,6 +316,7 @@ The step-by-step journey, questions, inputs, and outputs are described in the
 │           ├── project-framing/
 │           ├── functional-design/
 │           ├── document-project-canvas/
+│           ├── chatbot/                 # Read-only project memory questions
 │           └── ...                      # Five placeholders
 ├── development/                         # Tests, fixtures, context, docs (not installed)
 ├── integrations/                        # Platform notes
@@ -349,7 +352,9 @@ Claude Code.
 
 Le plugin structure la conception de projets applicatifs et logiciels :
 cadrage et Project Canvas, conception fonctionnelle vivante, puis restitution
-documentaire en Markdown, Microsoft Word ou Google Docs. Il sépare la
+documentaire en Markdown, Microsoft Word ou Google Docs. Son skill `chatbot`
+fait du dépôt la mémoire du projet : toute question reçoit une réponse
+sourcée. Il sépare la
 connaissance projet de sa mise en forme, ne crée rien sans consentement
 explicite et regroupe tous ses livrables sous `_project-design/` à la racine
 du projet cible.

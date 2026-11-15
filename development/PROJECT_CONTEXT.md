@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-11-10
+Dernière mise à jour : 2026-11-15
 
 ## Utilisation de ce fichier
 

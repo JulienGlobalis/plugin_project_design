@@ -84,8 +84,14 @@ perform exports, or contain presentation logic.
 - `document-product-backlog`: future backlog document in Markdown, Google
   Sheets, Microsoft Excel, Microsoft Word, or Google Docs.
 
-The guided entry, `project-framing`, `functional-design`, and
-`document-project-canvas` are implemented. Framing/document corrective
+### Consultation Skill
+
+- `chatbot`: implemented read-only question session on the project memory
+  (`_sources/` and `_project-design/`); answers with sources and creates no
+  artefact.
+
+The guided entry, `project-framing`, `functional-design`,
+`document-project-canvas`, and `chatbot` are implemented. Framing/document corrective
 validation and functional-design fixture/manual replay remain pending. The
 other five installed entries are placeholders. Document skills consume
 their corresponding business artefacts and apply only document structure,
