@@ -1,6 +1,6 @@
 {
   "name": "project-design",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Implemented Project Canvas framing, living Functional Design, and Project Canvas document restitution, plus separate discipline-specific placeholders.",
   "author": {
     "name": "Project Design Contributors"

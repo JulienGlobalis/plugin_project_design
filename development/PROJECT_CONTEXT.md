@@ -1561,6 +1561,10 @@ ne change que sur demande expresse ou proposition acceptée ; le périmètre
 0.3, `project-framing` 0.8. Le skill `product-backlog` reste un placeholder qui
 reprendra plus tard le découpage et la priorisation.
 
+Livraison : commit `dabda03` poussé sur `origin` (GitLab) le 15 novembre 2026,
+puis version publiée `0.3.0` (tag `v0.3.0`, manifestes Claude `0.3.0` et Codex
+`0.3.0+codex.20261115133122`) ; le remote `github` n'est pas poussé.
+
 Non traité, à proposer : la colonne Statut des tableaux du Functional Design
 et son bloc final de capacité à poursuivre, contraires aux conventions du
 Canvas. Le rejeu sur la reference-project reste à faire.
