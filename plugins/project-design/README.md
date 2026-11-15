@@ -8,6 +8,7 @@ plugin.
 ```text
 skills/
 ├── project-design
+├── chatbot
 ├── project-framing
 ├── functional-design
 ├── technical-design
@@ -24,6 +25,11 @@ step 1 `project-framing` by default, captures document preferences and the
 source-storage strategy, persists each required transition, and hands work to
 an implemented specialized skill.
 Complete cross-step orchestration remains future work.
+
+`chatbot` runs a read-only question session on the project memory: it reads
+`_sources/` and `_project-design/` and answers each question with the answer,
+its sources, and a follow-up question when the answer is unclear. It produces
+no artefact and changes no file.
 
 The four specialized business skills produce format-neutral business
 artefacts and own project knowledge. The four `document-` skills

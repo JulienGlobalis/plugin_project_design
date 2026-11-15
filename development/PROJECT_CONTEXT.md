@@ -66,9 +66,12 @@ Compétences prévues :
 - `document-technical-design` : placeholder installé pour les futures
   spécifications techniques ;
 - `document-product-backlog` : placeholder installé pour le futur document de
-  backlog.
+  backlog ;
+- `chatbot` : méthodologie 0.1 implémentée le 15 novembre 2026, session de
+  questions-réponses en lecture seule sur la mémoire du projet (`_sources/`
+  et `_project-design/`) ; recette manuelle en attente.
 
-Les neuf répertoires de skills de l'architecture officielle sont présents.
+Les dix répertoires de skills de l'architecture officielle sont présents.
 Chaque skill spécialisé doit rester utilisable indépendamment.
 
 ### Catégories de responsabilités
@@ -1568,6 +1571,32 @@ puis version publiée `0.3.0` (tag `v0.3.0`, manifestes Claude `0.3.0` et Codex
 Non traité, à proposer : la colonne Statut des tableaux du Functional Design
 et son bloc final de capacité à poursuivre, contraires aux conventions du
 Canvas. Le rejeu sur la reference-project reste à faire.
+
+## Évolution du 15 novembre 2026 — skill `chatbot` 0.1
+
+Demande utilisateur : faire des dépôts qui utilisent le plugin la mémoire du
+projet, interrogeable par questions libres. Un « agent » nommé `chatbot`,
+utilisable sur Codex et Claude, a été retenu ; il est livré comme dixième skill
+(la forme agent de Claude Code n'existe pas dans Codex). Arbitrages :
+
+- appel explicite, ouverture par « Quelle est ta question sur le projet ? » ;
+- corpus : tout `_sources/` (dont transcriptions et comptes rendus de réunion)
+  et tous les livrables de `_project-design/` ; l'état JSON est ignoré ;
+- format : **Réponse**, **Source** (document § et page, réunion date et
+  minute `hh:mm:ss` ou ligne, livrable et section), **Question
+  complémentaire** seulement si nécessaire ;
+- fin de session sur indication de l'utilisateur ; en cas de doute, « Sortons-
+  nous de la session de questions ? » ;
+- lecture seule (choix proposé et accepté) ; pas d'index, de MCP, de script de
+  conversion des transcriptions, de journal ni d'injection dans le
+  `CLAUDE.md`/`AGENTS.md` du projet cible.
+
+Design et plan : `development/documentation/specs/2026-11-15-chatbot-design.md`
+et `development/documentation/plans/2026-11-15-chatbot-plan.md`. Test de
+contrat `test_chatbot_contract.py` et recette `development/tests/manual/chatbot.md`
+(15 cas). Les versions de plugin ne sont pas modifiées (CHANGELOG
+`Unreleased`) ; la recette manuelle reste à jouer. `_sources/` restant ignoré
+par Git, la mémoire complète n'existe que sur le poste qui détient les sources.
 
 ## Prompt de reprise
 

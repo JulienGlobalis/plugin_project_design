@@ -64,6 +64,8 @@ Briefly present:
   machine does not route it yet;
 - `document-project-canvas` — implemented optional Markdown, Word, or Google
   Docs restitution of a validated Canvas;
+- `chatbot` — implemented, independently callable read-only question session
+  on the project memory once sources or artefacts exist;
 - `technical-design`, `product-backlog`, and the three remaining document
   skills — installed placeholders whose methodologies do not run.
 

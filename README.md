@@ -222,6 +222,7 @@ questions are presented again without duplication.
 | Frame a project directly, outside the guided workflow | `/project-design:project-framing` |
 | Build or update the Functional Design | `/project-design:functional-design` |
 | Produce the Canvas document (Markdown, Word, Google Docs) | `/project-design:document-project-canvas` |
+| Ask questions about the project (sourced answers, read-only) | `/project-design:chatbot` |
 | Check a placeholder (`technical-design`, `product-backlog`, `document-functional-design`, `document-technical-design`, `document-product-backlog`) | `/project-design:<skill>` — it describes its planned coverage and creates nothing |
 
 #### Typical requests
@@ -237,6 +238,7 @@ language.
 | Frame directly from sources | `/project-design:project-framing Build a Project Canvas in English from docs/brief.md and docs/workshop-notes.md for /path/to/my-project.` |
 | Create the Functional Design | `/project-design:functional-design Build the Functional Design from the validated _project-design/project-canvas.md, with stable identifiers and the synchronized Product Backlog, without technical architecture.` |
 | Produce the Word document of the Canvas | `/project-design:document-project-canvas Turn the validated Canvas into a professional Word document with the default structure and verify it before delivery.` |
+| Question the project memory | `/project-design:chatbot` then ask questions one after another; say "done" to end the session |
 | Check a placeholder | `/project-design:technical-design Check this skill. If it is still a placeholder, describe its planned coverage and generate nothing.` |
 
 The more the request says (sources, language, format, decisions already
@@ -250,6 +252,7 @@ made), the fewer questions the plugin asks.
 | `project-framing` | Implemented | Step 1: framing and ten-section Project Canvas | `_project-design/project-canvas.md` |
 | `functional-design` | Implemented | Step 2: living Functional Design and synchronized Product Backlog from a validated Canvas | `_project-design/functional-design.md`, `_project-design/product-backlog.md` |
 | `document-project-canvas` | Implemented | Documentary restitution of the validated Canvas | `_project-design/documents/`, `.docx`, or Google Docs link |
+| `chatbot` | Implemented | Read-only question session on the project memory (`_sources/` and `_project-design/`): answer, sources, follow-up question when unclear | None (answers in the conversation) |
 | `technical-design` | Placeholder | Future technical design | None |
 | `product-backlog` | Placeholder | Future traceable backlog | None |
 | `document-functional-design` | Placeholder | Future functional specifications | None |
@@ -568,6 +571,7 @@ attente sont reposées à l'identique, sans doublon.
 | Cadrer directement un projet, hors parcours guidé | `/project-design:project-framing` |
 | Créer ou faire évoluer la conception fonctionnelle | `/project-design:functional-design` |
 | Produire le document du Canvas (Markdown, Word, Google Docs) | `/project-design:document-project-canvas` |
+| Poser des questions sur le projet (réponses sourcées, lecture seule) | `/project-design:chatbot` |
 | Vérifier un placeholder (`technical-design`, `product-backlog`, `document-functional-design`, `document-technical-design`, `document-product-backlog`) | `/project-design:<skill>` — il décrit sa couverture prévue et ne crée rien |
 
 #### Demandes types
@@ -582,6 +586,7 @@ préfixe `/project-design:<skill>` et nommer le skill dans la phrase.
 | Cadrer directement à partir de sources | `/project-design:project-framing Construis un Project Canvas en français à partir de docs/brief.md et docs/notes-atelier.md pour /chemin/vers/mon-projet.` |
 | Créer la conception fonctionnelle | `/project-design:functional-design Construis le Functional Design à partir du Canvas validé _project-design/project-canvas.md, avec des identifiants stables et le Product Backlog synchronisé, sans architecture technique.` |
 | Produire le document Word du Canvas | `/project-design:document-project-canvas Transforme le Canvas validé en document Word professionnel avec la structure par défaut et vérifie-le avant livraison.` |
+| Interroger la mémoire du projet | `/project-design:chatbot` puis poser ses questions l'une après l'autre ; dire « terminé » pour sortir de la session |
 | Vérifier un placeholder | `/project-design:technical-design Vérifie ce skill. S'il est encore un placeholder, présente sa couverture prévue et ne génère rien.` |
 
 Plus la demande contient d'informations (sources, langue, format, décisions
@@ -595,6 +600,7 @@ déjà prises), moins le plugin pose de questions.
 | `project-framing` | Implémenté | Étape 1 : cadrage et Project Canvas en dix sections | `_project-design/project-canvas.md` |
 | `functional-design` | Implémenté | Étape 2 : conception fonctionnelle vivante et Product Backlog synchronisé à partir d'un Canvas validé | `_project-design/functional-design.md`, `_project-design/product-backlog.md` |
 | `document-project-canvas` | Implémenté | Restitution documentaire du Canvas validé | `_project-design/documents/`, `.docx` ou lien Google Docs |
+| `chatbot` | Implémenté | Session de questions en lecture seule sur la mémoire du projet (`_sources/` et `_project-design/`) : réponse, sources, question complémentaire si besoin | Aucun (réponses dans la conversation) |
 | `technical-design` | Placeholder | Conception technique future | Aucun |
 | `product-backlog` | Placeholder | Backlog traçable futur | Aucun |
 | `document-functional-design` | Placeholder | Spécifications fonctionnelles futures | Aucun |

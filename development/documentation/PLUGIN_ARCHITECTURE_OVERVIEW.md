@@ -32,7 +32,7 @@ The architecture has four stable shared foundations:
 - the Project Model represents normalized project understanding;
 - the Shared Document Model governs faithful documentary restitution.
 
-Nine skills are installed. Three specialized skills have implemented
+Ten skills are installed. Three specialized skills have implemented
 methodologies:
 
 - `project-framing` produces the Project Canvas business artefact;
@@ -40,7 +40,10 @@ methodologies:
   artefact;
 - `document-project-canvas` produces its documentary representation.
 
-The guided `project-design` entry is also implemented. The other five
+The guided `project-design` entry is also implemented. `chatbot` is a
+read-only consultation skill: it answers questions from `_sources/` and
+`_project-design/` with cited sources, owns no artefact, and writes nothing.
+The other five
 specialized skills are explicit placeholders. A placeholder stabilizes the
 architecture and discovery contract but provides no operational methodology.
 

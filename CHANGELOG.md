@@ -9,6 +9,17 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+### Added
+
+- `chatbot` methodology 0.1: a read-only question session on the project
+  memory. It reads every document of `_sources/` (including meeting
+  transcripts and minutes) and every artefact of `_project-design/`, and
+  answers each question with **Answer**, **Source** (document § and page,
+  meeting date and `hh:mm:ss` minute or line, artefact section), and a
+  **Follow-up question** only when the answer is unclear. The session ends
+  when the user says it is finished; on a doubtful message the skill asks
+  whether to leave the session. Works in Codex and Claude Code.
+
 ## [0.3.0] - 2026-11-15
 
 ### Added

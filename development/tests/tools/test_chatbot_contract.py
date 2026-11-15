@@ -1,0 +1,61 @@
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+SKILL_ROOT = REPOSITORY_ROOT / "plugins/project-design/skills/chatbot"
+SKILL = SKILL_ROOT / "SKILL.md"
+ANSWER_FORMAT = SKILL_ROOT / "references/answer-format.md"
+
+
+class ChatbotContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.skill = SKILL.read_text(encoding="utf-8")
+        cls.answer_format = ANSWER_FORMAT.read_text(encoding="utf-8")
+        cls.contract = cls.skill + cls.answer_format
+
+    def test_skill_identity_and_status(self) -> None:
+        self.assertTrue(self.skill.startswith("---\nname: chatbot\n"))
+        self.assertIn("IMPLEMENTED — METHODOLOGY VERSION 0.1", self.skill)
+        self.assertIn("references/answer-format.md", self.skill)
+
+    def test_corpus_covers_sources_and_generated_artefacts(self) -> None:
+        for location in ("_sources/", "_project-design/", "_project-design/documents/"):
+            self.assertIn(location, self.skill)
+
+    def test_answer_format_has_three_blocks_in_both_languages(self) -> None:
+        for label in (
+            "**Réponse**",
+            "**Source**",
+            "**Question complémentaire**",
+            "**Answer**",
+            "**Follow-up question**",
+        ):
+            self.assertIn(label, self.answer_format)
+        self.assertIn("only when", self.answer_format)
+
+    def test_source_citations_cover_documents_meetings_and_artefacts(self) -> None:
+        for term in ("hh:mm:ss", "line number", "question 4", "page"):
+            self.assertIn(term, self.answer_format)
+
+    def test_session_opening_and_exit(self) -> None:
+        self.assertIn("Quelle est ta question sur le projet ?", self.skill)
+        self.assertIn("Sortons-nous de la session de questions ?", self.skill)
+        self.assertIn("finished", self.skill)
+
+    def test_read_only_and_no_invention(self) -> None:
+        self.assertIn("read-only", self.skill.lower())
+        self.assertIn("Never create, modify, or delete", self.skill)
+        self.assertIn("Aucune information trouvée dans la mémoire du projet", self.contract)
+        self.assertIn("general knowledge", self.contract)
+
+    def test_divergence_and_empty_memory_are_handled(self) -> None:
+        self.assertIn("divergence", self.contract.lower())
+        self.assertIn("neither `_sources/` nor `_project-design/`", self.skill)
+
+
+if __name__ == "__main__":
+    unittest.main()

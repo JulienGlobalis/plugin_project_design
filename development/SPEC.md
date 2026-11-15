@@ -187,7 +187,7 @@ architecture or backlog items, or own final-document formatting.
 
 - Both manifests continue to identify `project-design` with base release
   version `0.1.0`; the Codex manifest retains its existing cachebuster suffix.
-- All nine installed skills retain valid front matter and distinct triggering
+- All ten installed skills retain valid front matter and distinct triggering
   descriptions.
 - `document-project-canvas` contains an implemented methodology and only the
   runtime references required for structure, formats, and quality.

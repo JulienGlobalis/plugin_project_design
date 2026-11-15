@@ -3,7 +3,7 @@
 Ce guide résume les actions prises en charge par le plugin, les questions qu'il
 pose, les informations à lui fournir et les livrables obtenus.
 
-Dernière vérification : 5 septembre 2026.
+Dernière vérification : 15 novembre 2026.
 
 ## Capacités disponibles
 
@@ -11,8 +11,9 @@ Dernière vérification : 5 septembre 2026.
 | --- | --- | --- | --- |
 | `project-design` | Disponible | Guide le parcours et mémorise son avancement | État du parcours et livrables des skills appelés |
 | `project-framing` | Disponible | Clarifie le besoin et construit le Project Canvas | `_project-design/project-canvas.md` |
-| `functional-design` | Disponible directement | Crée, vérifie ou fait évoluer la conception fonctionnelle | `_project-design/functional-design.md` |
+| `functional-design` | Disponible directement | Crée, vérifie ou fait évoluer la conception fonctionnelle | `_project-design/functional-design.md`, `_project-design/product-backlog.md` |
 | `document-project-canvas` | Disponible | Met en forme un Canvas validé sans changer son contenu | Markdown, Word ou Google Docs |
+| `chatbot` | Disponible directement | Répond à vos questions sur le projet à partir de ses sources et de ses livrables | Aucun fichier : réponses dans la conversation |
 | `technical-design` | Placeholder | Future conception technique | Aucun actuellement |
 | `product-backlog` | Placeholder | Future création du Product Backlog | Aucun actuellement |
 | `document-functional-design` | Placeholder | Futur document fonctionnel | Aucun actuellement |
@@ -273,6 +274,32 @@ manquants. Cet ordre de revue ne constitue pas une priorité de backlog. Une
 revue seule ne modifie pas le fichier ; une évolution conserve les identifiants
 et les parties non concernées.
 
+## Interroger la mémoire du projet
+
+Le dépôt du projet en est la mémoire. Lancez `/project-design:chatbot` dans
+Claude Code, ou nommez le skill `chatbot` dans Codex. Il demande « Quelle est
+ta question sur le projet ? », puis répond à chaque question en lisant tous les
+documents de `_sources/` (y compris transcriptions et comptes rendus de
+réunion) et tous les livrables de `_project-design/`.
+
+Chaque réponse suit le même format :
+
+- **Réponse** : la position courante, avec la divergence éventuelle entre
+  sources ; « Aucune information trouvée dans la mémoire du projet » si rien
+  n'existe ;
+- **Source** : document avec § et page, réunion avec date et minute
+  `hh:mm:ss` si la transcription est horodatée (sinon numéro de ligne), ou
+  livrable avec sa section ;
+- **Question complémentaire** : seulement si la question est ambiguë ou la
+  réponse partielle, contradictoire ou absente.
+
+Posez vos questions l'une après l'autre. Dites « terminé » pour sortir de la
+session ; en cas de doute sur un message, le skill demande « Sortons-nous de la
+session de questions ? ». La session est en lecture seule : elle ne modifie
+aucun fichier. Pour qu'une réunion puisse être citée, déposez sa transcription
+ou son compte rendu dans `_sources/`. `_sources/` étant ignoré par Git, la
+mémoire complète n'existe que sur le poste qui détient les sources.
+
 ## Prompts utiles
 
 ### Reprendre un parcours
@@ -333,12 +360,13 @@ mon-projet/
 │   ├── project-design-state.json
 │   ├── project-canvas.md
 │   ├── functional-design.md      # si le skill direct est demandé
+│   ├── product-backlog.md        # créé avec functional-design
 │   └── documents/
 │       └── project-canvas.docx   # seulement si Word est demandé
 └── _sources/                     # créé au démarrage, ignoré par Git
     ├── source-index.md
     ├── links.md
-    └── documents/
+    └── …                         # vos documents et réunions, rangés librement
 ```
 
 ## Maintenance de ce guide
