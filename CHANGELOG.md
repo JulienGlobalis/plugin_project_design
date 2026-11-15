@@ -9,6 +9,8 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-15
+
 ### Added
 
 - `chatbot` methodology 0.1: a read-only question session on the project
@@ -198,7 +200,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.3.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.4.0...main
+[0.4.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.4.0
 [0.3.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.3.0
 [0.2.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.2.0
 [0.1.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.1.0

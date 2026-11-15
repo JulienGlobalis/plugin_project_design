@@ -1594,8 +1594,10 @@ utilisable sur Codex et Claude, a été retenu ; il est livré comme dixième sk
 Design et plan : `development/documentation/specs/2026-11-15-chatbot-design.md`
 et `development/documentation/plans/2026-11-15-chatbot-plan.md`. Test de
 contrat `test_chatbot_contract.py` et recette `development/tests/manual/chatbot.md`
-(15 cas). Les versions de plugin ne sont pas modifiées (CHANGELOG
-`Unreleased`) ; la recette manuelle reste à jouer. `_sources/` restant ignoré
+(15 cas). Deux simulations sur le dépôt reference-project (9 puis 35 tours) ont validé le format
+et la lecture seule ; CR hors Git sous `.local/test-runs/2026-11-15-chatbot-real_project/`.
+Version publiée `0.4.0` (tag `v0.4.0`, manifestes Claude `0.4.0` et Codex
+`0.4.0+codex.20261115174023`) ; la recette manuelle reste à jouer. `_sources/` restant ignoré
 par Git, la mémoire complète n'existe que sur le poste qui détient les sources.
 
 ## Prompt de reprise
