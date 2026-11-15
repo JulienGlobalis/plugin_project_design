@@ -192,9 +192,18 @@ Claude Code; in Codex, name the skill in the sentence instead
 
   ```text
   /project-design:functional-design Build the Functional Design from the
-  validated _project-design/project-canvas.md, without technical architecture
-  or backlog.
+  validated _project-design/project-canvas.md, without technical architecture.
   ```
+
+- First questions: "Do you want to freeze the Canvas?" (recommended once the
+  client has validated it; a frozen Canvas no longer changes unless you
+  expressly ask), then the backlog scales: effort in ideal days or story
+  points, value in MoSCoW or T-shirt size (XS to XL), priority as an integer
+  (1 to 5 by default, or up to the bound you give; 1 is the highest) or T-shirt size.
+- Output: `_project-design/functional-design.md` and
+  `_project-design/product-backlog.md`, created from the Canvas MVP and Outside
+  MVP rows, with empty Effort, Value, and Priority columns, labelled with your
+  scales, that you fill. Both files stay synchronized.
 
 **Resuming in a new conversation**
 
@@ -226,7 +235,7 @@ language.
 | Start the guided workflow | `/project-design:project-design Guide the specification of the application in /path/to/my-project. Ask for my consent before creating _project-design/.` |
 | Resume after a conversation change | `/project-design:project-design Resume the workflow in /path/to/my-project from the recorded next action.` |
 | Frame directly from sources | `/project-design:project-framing Build a Project Canvas in English from docs/brief.md and docs/workshop-notes.md for /path/to/my-project.` |
-| Create the Functional Design | `/project-design:functional-design Build the Functional Design from the validated _project-design/project-canvas.md, with stable identifiers and no technical architecture or backlog.` |
+| Create the Functional Design | `/project-design:functional-design Build the Functional Design from the validated _project-design/project-canvas.md, with stable identifiers and the synchronized Product Backlog, without technical architecture.` |
 | Produce the Word document of the Canvas | `/project-design:document-project-canvas Turn the validated Canvas into a professional Word document with the default structure and verify it before delivery.` |
 | Check a placeholder | `/project-design:technical-design Check this skill. If it is still a placeholder, describe its planned coverage and generate nothing.` |
 
@@ -239,7 +248,7 @@ made), the fewer questions the plugin asks.
 |---|---|---|---|
 | `project-design` | Implemented | Guided entry: consent, initialization, stage choice, resumption across conversations | `_project-design/project-design-state.json` (control state only) |
 | `project-framing` | Implemented | Step 1: framing and ten-section Project Canvas | `_project-design/project-canvas.md` |
-| `functional-design` | Implemented | Step 2: living Functional Design from a validated Canvas | `_project-design/functional-design.md` |
+| `functional-design` | Implemented | Step 2: living Functional Design and synchronized Product Backlog from a validated Canvas | `_project-design/functional-design.md`, `_project-design/product-backlog.md` |
 | `document-project-canvas` | Implemented | Documentary restitution of the validated Canvas | `_project-design/documents/`, `.docx`, or Google Docs link |
 | `technical-design` | Placeholder | Future technical design | None |
 | `product-backlog` | Placeholder | Future traceable backlog | None |
@@ -260,6 +269,7 @@ Only after consent, and only what was requested:
 | `_project-design/project-canvas.md` | Project Canvas: current validated position of the project |
 | `_project-design/project-canvas-audit.md` | Traceability audit, only when explicitly requested |
 | `_project-design/functional-design.md` | Living Functional Design, when the skill is called |
+| `_project-design/product-backlog.md` | Feature backlog seeded from the Canvas and synchronized by `functional-design`; Effort, Value, and Priority filled by the user |
 | `_project-design/documents/` | Final documents, for example `project-canvas.docx` |
 | `_sources/` (free organization), `source-index.md`, `links.md` | Private source intake, Git-ignored; every document of the tree is considered; originals stay authoritative |
 
@@ -528,9 +538,18 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
 
   ```text
   /project-design:functional-design Construis le Functional Design à partir du
-  Canvas validé _project-design/project-canvas.md, sans architecture technique
-  ni backlog.
+  Canvas validé _project-design/project-canvas.md, sans architecture technique.
   ```
+
+- Première question : « Souhaitez-vous figer le Canvas ? » (recommandé une fois
+  le Canvas validé par le client). Un Canvas figé ne change plus sauf demande
+  expresse. Puis les échelles du backlog : effort en jours idéaux ou en story
+  points, valeur en MoSCoW ou en taille de T-shirt (XS à XL), priorité en entier
+  (de 1 à 5 par défaut, ou jusqu'au nombre indiqué ; 1 est la plus haute) ou en taille de T-shirt.
+- Extrants : `_project-design/functional-design.md` et
+  `_project-design/product-backlog.md`, créé à partir des lignes MVP et Hors MVP
+  du Canvas, avec les colonnes Effort, Valeur et Priorité vides, intitulées selon
+  vos échelles, que vous remplissez. Les deux fichiers restent synchronisés.
 
 **Reprendre dans une nouvelle conversation**
 
@@ -561,7 +580,7 @@ préfixe `/project-design:<skill>` et nommer le skill dans la phrase.
 | Démarrer le parcours guidé | `/project-design:project-design Guide la spécification de l'application située dans /chemin/vers/mon-projet. Demande mon accord avant de créer _project-design/.` |
 | Reprendre après un changement de conversation | `/project-design:project-design Reprends le workflow dans /chemin/vers/mon-projet à partir de la prochaine action enregistrée.` |
 | Cadrer directement à partir de sources | `/project-design:project-framing Construis un Project Canvas en français à partir de docs/brief.md et docs/notes-atelier.md pour /chemin/vers/mon-projet.` |
-| Créer la conception fonctionnelle | `/project-design:functional-design Construis le Functional Design à partir du Canvas validé _project-design/project-canvas.md, avec des identifiants stables, sans architecture technique ni backlog.` |
+| Créer la conception fonctionnelle | `/project-design:functional-design Construis le Functional Design à partir du Canvas validé _project-design/project-canvas.md, avec des identifiants stables et le Product Backlog synchronisé, sans architecture technique.` |
 | Produire le document Word du Canvas | `/project-design:document-project-canvas Transforme le Canvas validé en document Word professionnel avec la structure par défaut et vérifie-le avant livraison.` |
 | Vérifier un placeholder | `/project-design:technical-design Vérifie ce skill. S'il est encore un placeholder, présente sa couverture prévue et ne génère rien.` |
 
@@ -574,7 +593,7 @@ déjà prises), moins le plugin pose de questions.
 |---|---|---|---|
 | `project-design` | Implémenté | Entrée guidée : consentement, initialisation, choix d'étape, reprise entre conversations | `_project-design/project-design-state.json` (état de contrôle uniquement) |
 | `project-framing` | Implémenté | Étape 1 : cadrage et Project Canvas en dix sections | `_project-design/project-canvas.md` |
-| `functional-design` | Implémenté | Étape 2 : conception fonctionnelle vivante à partir d'un Canvas validé | `_project-design/functional-design.md` |
+| `functional-design` | Implémenté | Étape 2 : conception fonctionnelle vivante et Product Backlog synchronisé à partir d'un Canvas validé | `_project-design/functional-design.md`, `_project-design/product-backlog.md` |
 | `document-project-canvas` | Implémenté | Restitution documentaire du Canvas validé | `_project-design/documents/`, `.docx` ou lien Google Docs |
 | `technical-design` | Placeholder | Conception technique future | Aucun |
 | `product-backlog` | Placeholder | Backlog traçable futur | Aucun |
@@ -595,6 +614,7 @@ Uniquement après consentement, et seulement ce qui a été demandé :
 | `_project-design/project-canvas.md` | Project Canvas : position courante validée du projet |
 | `_project-design/project-canvas-audit.md` | Audit de traçabilité, uniquement sur demande explicite |
 | `_project-design/functional-design.md` | Conception fonctionnelle vivante, quand le skill est appelé |
+| `_project-design/product-backlog.md` | Backlog des fonctionnalités créé à partir du Canvas et synchronisé par `functional-design` ; Effort, Valeur et Priorité remplis par l'utilisateur |
 | `_project-design/documents/` | Documents finaux, par exemple `project-canvas.docx` |
 | `_sources/` (organisation libre), `source-index.md`, `links.md` | Espace privé des sources, ignoré par Git ; tous les documents de l'arborescence sont pris en compte ; les originaux font foi |
 

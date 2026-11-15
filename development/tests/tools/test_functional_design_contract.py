@@ -11,6 +11,8 @@ SKILL = SKILL_ROOT / "SKILL.md"
 STRUCTURE = SKILL_ROOT / "references/functional-design.md"
 CHECKLIST = SKILL_ROOT / "references/quality-checklist.md"
 EXAMPLE = SKILL_ROOT / "references/functional-design-example.md"
+BACKLOG = SKILL_ROOT / "references/product-backlog.md"
+FRAMING_SKILL = REPOSITORY_ROOT / "plugins/project-design/skills/project-framing/SKILL.md"
 
 
 class FunctionalDesignContractTests(unittest.TestCase):
@@ -98,6 +100,47 @@ class FunctionalDesignContractTests(unittest.TestCase):
             "document template",
         ):
             self.assertIn(excluded.lower(), combined.lower())
+
+    def test_backlog_file_is_seeded_from_canvas_and_synchronized(self) -> None:
+        backlog = BACKLOG.read_text(encoding="utf-8")
+        self.assertIn("references/product-backlog.md", self.skill)
+        self.assertIn("_project-design/product-backlog.md", self.skill)
+        self.assertIn(
+            "| ID | Périmètre | Application | Module | Fonctionnalité | Description succincte "
+            "| Profil | Source | Vérifié | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |",
+            backlog,
+        )
+        for rule in ("5.2", "5.3", "always created empty", "never writes", "Retirée",
+                     "Never delete a row or reuse"):
+            self.assertIn(rule, backlog)
+        self.assertIn("synchronized with the Product Backlog", self.skill)
+        self.assertIn("product-backlog.md#synchronization", self.structure)
+        self.assertIn("| Feature ID | Application | Module | Feature |", self.structure)
+
+    def test_backlog_scales_are_chosen_by_the_user(self) -> None:
+        backlog = BACKLOG.read_text(encoding="utf-8")
+        self.assertIn("## Backlog Estimation Scales", self.skill)
+        self.assertIn("product-backlog.md#estimation-scales", self.skill)
+        for label in ("`Effort (jours idéaux)`", "`Effort (story points)`", "`Valeur (MoSCoW)`",
+                      "`Valeur (taille T-shirt)`", "`Priorité (1 à N)`",
+                      "`Priorité (taille T-shirt)`"):
+            self.assertIn(label, backlog)
+        for rule in ("`Must`, `Should`, `Could`, `Won't`", "`XS`, `S`, `M`, `L`, `XL`",
+                     "default is 5", "1 is always the highest priority", "never ask again", "never convert, clear, or rewrite"):
+            self.assertIn(rule, backlog)
+
+    def test_example_inventory_links_the_backlog(self) -> None:
+        inventory = self.example.split("### 2.2", 1)[1].split("###", 1)[0]
+        self.assertIn("`product-backlog.md`", inventory.split("| Feature ID", 1)[0])
+        self.assertIn("| Feature ID | Application | Module |", inventory)
+
+    def test_canvas_freeze_is_asked_and_respected(self) -> None:
+        self.assertIn("## Canvas Freeze Decision", self.skill)
+        self.assertIn("set-canvas-freeze", self.skill)
+        self.assertIn("never modify it from this skill", self.skill)
+        framing = FRAMING_SKILL.read_text(encoding="utf-8")
+        self.assertIn("## Frozen Canvas", framing)
+        self.assertIn("expressly requests", framing)
 
     def test_bundle_has_no_development_runtime_dependency(self) -> None:
         for path in SKILL_ROOT.rglob("*"):

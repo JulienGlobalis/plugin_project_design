@@ -17,8 +17,11 @@ When invoked, apply the shared
 [Invocation Brief and Project Workspace Delivery contract](../../shared/quality-rules/README.md).
 Briefly identify the forecast designed inputs, the future Product Backlog
 artefact, and that no document template is expected from this business skill.
-State that the methodology is not implemented, so no
-`_project-design/product-backlog.md` file or other artefact will be generated.
+State that the methodology is not implemented, so this skill generates no
+artefact. `_project-design/product-backlog.md` may already exist: it is created
+from the Canvas functional scope and kept synchronized by `functional-design`,
+and the user fills its Effort, Value, and Priority columns. Do not modify it
+from this placeholder.
 
 ## Purpose
 
@@ -34,7 +37,8 @@ Decisions without inventing new project content.
 
 ## Expected Outputs
 
-- A structured Product Backlog business artefact prepared for review.
+- A structured Product Backlog business artefact prepared for review, taking
+  over the feature list seeded and synchronized by `functional-design`.
 - Supported future structures may include Epics, Features, User Stories,
   technical tasks, dependencies, increments, and methodological organization.
 

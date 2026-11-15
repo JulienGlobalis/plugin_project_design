@@ -225,12 +225,34 @@ visuelle et la fidélité au Canvas ; il ne les remplace pas.
 ## Extrant de conception fonctionnelle
 
 `functional-design` s'utilise directement à partir d'un Project Canvas validé.
-La machine d'état guidée ne route pas encore cette étape. Le skill crée ou met
-à jour `_project-design/functional-design.md` comme un document vivant :
+La machine d'état guidée ne route pas encore cette étape.
+
+Au premier lancement, le skill demande si le Canvas doit être figé ; c'est
+recommandé une fois qu'il a été validé par le client. Un Canvas figé ne change
+plus, sauf demande expresse de votre part ou proposition que vous acceptez :
+le périmètre évolue ensuite dans le Product Backlog et la conception
+fonctionnelle.
+
+Le skill crée ou met à jour deux fichiers :
+
+- `_project-design/product-backlog.md` : à la création, toutes les lignes des
+  tableaux MVP et Hors MVP du Canvas, avec un identifiant stable et les
+  colonnes `ID | Périmètre | Application | Module | Fonctionnalité |
+  Description succincte | Profil | Source | Vérifié | Effort | Valeur |
+  Priorité`. Avant de le créer, le skill vous demande vos échelles : effort en
+  jours idéaux ou en story points, valeur en MoSCoW ou en taille de T-shirt
+  (XS à XL), priorité en entier (de 1 à 5 par défaut, ou jusqu'au nombre que
+  vous indiquez ; 1 est la priorité la plus haute) ou en taille de T-shirt. Les échelles choisies figurent dans
+  l'intitulé des colonnes. Vous seul remplissez Vérifié, Effort, Valeur et
+  Priorité ; le plugin n'y écrit jamais. Une fonctionnalité retirée garde sa
+  ligne avec le périmètre « Retirée ». Ce fichier sert de base au découpage du
+  projet ;
+- `_project-design/functional-design.md`, document vivant :
 
 - acteurs et rôles ;
 - processus globaux ;
-- tableau des produits, modules et fonctionnalités ;
+- tableau des produits, modules et fonctionnalités, synchronisé avec le
+  Product Backlog (mêmes identifiants, modules, noms et périmètre) ;
 - spécification détaillée de chaque fonctionnalité, avec scénario nominal,
   variantes valides, erreurs, exceptions, critères d'acceptation, questions,
   interfaces, champs, règles et références de messages ;
@@ -241,8 +263,9 @@ La machine d'état guidée ne route pas encore cette étape. Le skill crée ou m
 Les éléments conservent des identifiants stables. Une mise à jour modifie
 uniquement les sections concernées et ajoute un historique concis ; elle ne
 renumérote pas les fonctionnalités et n'efface pas silencieusement les
-décisions antérieures. Ce skill ne produit ni architecture, ni tâches de
-backlog, ni document Word ou Google Docs.
+décisions antérieures. Toute fonctionnalité ajoutée, déplacée ou retirée l'est
+dans les deux fichiers. Ce skill ne produit ni architecture, ni effort, valeur
+ou priorité, ni épopée ou user story, ni document Word ou Google Docs.
 
 Le plugin recommande un ordre de revue des fonctionnalités selon leurs
 dépendances et les incertitudes, puis vous aide à trancher les comportements
@@ -285,9 +308,10 @@ livrer dans _project-design/documents/project-canvas.docx.
 Utilise functional-design à partir du Canvas validé
 _project-design/project-canvas.md et des sources du projet. Produis en français
 la conception fonctionnelle vivante dans
-_project-design/functional-design.md. Utilise des identifiants stables,
+_project-design/functional-design.md et le Product Backlog synchronisé dans
+_project-design/product-backlog.md. Utilise des identifiants stables,
 référence chaque message depuis le catalogue global, conserve les questions
-non résolues et n'ajoute ni architecture ni backlog.
+non résolues et n'ajoute ni architecture, ni effort, ni valeur, ni priorité.
 ```
 
 Pour une évolution, fournissez aussi le Functional Design actuel et la source

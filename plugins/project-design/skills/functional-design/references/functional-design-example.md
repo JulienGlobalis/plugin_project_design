@@ -9,7 +9,8 @@ source of reusable project facts.
 ## Artefact Controls
 
 - Applicable Canvas: Démo Project Canvas, validated baseline supplied for the
-  exercise.
+  exercise; frozen on 2026-03-10.
+- Product Backlog: `product-backlog.md`, synchronized with inventory 2.2.
 - Review status: Working draft.
 
 ### Change History
@@ -40,9 +41,11 @@ source of reusable project facts.
 
 ### 2.2 Produits, modules et fonctionnalités
 
-| Feature ID | Product | Module | Feature | Objective | Target actors | Scope or maturity | Dependencies | Detail |
+Cet inventaire est synchronisé avec le Product Backlog (`product-backlog.md`), qui porte l'effort, la valeur et la priorité de chaque fonctionnalité et sert de base au découpage du projet.
+
+| Feature ID | Application | Module | Feature | Objective | Target actors | Scope | Dependencies | Detail |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FNC-001 | Démo | Réservations | Déposer une demande | Permettre la saisie d'une demande de réservation | ACT-001 | MVP validé | Mode d'approbation à décider | [FNC-001](#31-fnc-001--déposer-une-demande) |
+| FNC-001 | Réservations | Demandes | Déposer une demande | Permettre la saisie d'une demande de réservation | ACT-001 | MVP | Mode d'approbation à décider | [FNC-001](#31-fnc-001--déposer-une-demande) |
 
 ### 2.3 Règles de gestion globales
 
@@ -58,7 +61,7 @@ source of reusable project facts.
 | --- | --- |
 | Stable ID | FNC-001 |
 | Name | Déposer une demande |
-| Product / module | Démo / Réservations |
+| Product / module | Réservations / Demandes |
 | Functional maturity | Provisoire |
 | Objective | Permettre à ACT-001 de transmettre une demande de réservation |
 | Target actors | ACT-001 |

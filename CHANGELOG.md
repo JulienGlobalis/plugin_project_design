@@ -9,6 +9,23 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+### Added
+
+- `functional-design` methodology 0.3 creates `_project-design/product-backlog.md`
+  from every row of the Canvas 5.2 and 5.3 tables, with a stable ID, a Scope
+  column, and empty Effort, Value, and Priority columns filled by the user.
+  Before creating it, the skill asks for the scales: Effort in ideal days or
+  story points, Value in MoSCoW or T-shirt size (XS to XL), and Priority as an
+  integer (upper bound asked, 5 by default, 1 being the highest priority) or T-shirt size. The column labels
+  and preamble carry the chosen scales; an update reuses them. The backlog and the Functional Design inventory 2.2 stay
+  synchronized; inventory 2.2 opens with a link to the backlog and now uses
+  `Application` and `Scope` columns.
+- Canvas freeze: when the first downstream step starts, the user is asked
+  whether to freeze the approved Canvas. The decision is recorded with the new
+  `set-canvas-freeze` workflow command and in the Functional Design controls.
+  A frozen Canvas changes only on the user's express request or an accepted
+  proposal (`project-framing` methodology 0.8).
+
 ## [0.2.0] - 2026-11-10
 
 ### Changed

@@ -297,6 +297,24 @@ replace native rendering and semantic verification by `document-project-canvas`.
 At completion, apply the interaction contract's actionable handoff; do not
 describe the entire project as completed merely because framing is complete.
 
+### 9. Freeze the Canvas
+
+When the next step starts (for example `functional-design`) and the state
+shows `canvas_freeze.frozen` as `null`, ask whether to freeze the Canvas and
+recommend it once the client has validated it. Record the answer without
+changing the phase:
+
+```text
+python3 scripts/workflow.py set-canvas-freeze \
+  --project-root <project-root> \
+  --decision frozen \
+  --confirmed
+```
+
+A frozen Canvas changes only on the user's express request or an accepted
+proposal; scope then evolves in `_project-design/product-backlog.md`. Use
+`--decision editable` only when the user explicitly lifts the freeze.
+
 ## Recovery and Resumption
 
 On a new conversation or an ambiguous continuation, run `status`, summarize

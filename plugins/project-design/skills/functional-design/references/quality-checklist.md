@@ -13,6 +13,12 @@
 - [ ] Canvas Scope, Decisions, Constraints, Risks, and unresolved Questions are
       not silently changed.
 - [ ] A blocking framing defect is returned to `project-framing`.
+- [ ] At the first Functional Design, the Canvas freeze decision was asked
+      (recommended once the client has validated the Canvas), recorded with
+      `set-canvas-freeze` in a guided flow, and stated in the artefact
+      controls.
+- [ ] A frozen Canvas was not modified; any needed correction was proposed to
+      the user instead.
 
 ## Living Artefact
 
@@ -33,7 +39,32 @@
       and rules at appropriate depth.
 - [ ] The inventory distinguishes products, modules, and features only when
       those hierarchy levels have project meaning.
-- [ ] The inventory remains a coverage index rather than a backlog.
+- [ ] The inventory remains a coverage index and opens with a sentence linking
+      `product-backlog.md`.
+
+## Product Backlog File
+
+- [ ] `_project-design/product-backlog.md` exists and was created from every
+      row of the Canvas 5.2 and 5.3 tables, without the 5.3 introductory
+      paragraphs.
+- [ ] Before creation, the user chose the Effort scale (ideal days or story
+      points), the Value scale (MoSCoW or T-shirt size XS to XL), and the
+      Priority scale (integer with its upper bound, 5 by default, or T-shirt
+      size); an update reuses the scales without asking again.
+- [ ] Its columns are `ID | Scope | Application | Module | Feature | Short
+      description | Profile | Source | Verified | Effort (<scale>) | Value
+      (<scale>) | Priority (<scale>)`, labelled in the Canvas language, and the
+      preamble restates the chosen scales with their allowed values.
+- [ ] A later scale change updates the labels and preamble only; no existing
+      value is converted or cleared.
+- [ ] Inventory 2.2 and the backlog list the same features with the same ID,
+      Application, Module, name, and Scope.
+- [ ] Verified, Effort, Value, and Priority are empty for new rows and
+      unchanged for existing ones; affected rows carrying user values are
+      reported in the delivery message.
+- [ ] Withdrawn features keep their row with Scope `Withdrawn`; no row is
+      deleted and no ID is reused.
+- [ ] No effort, value, priority, sprint, epic, or user story is invented.
 - [ ] Global Business Rules are defined once and referenced consistently.
 
 ## Feature Specifications
@@ -79,13 +110,14 @@
 
 - [ ] The artefact contains no architecture, API design, database schema,
       framework, component, infrastructure, or deployment choice.
-- [ ] The artefact contains no epic, user story, task, priority, estimate,
-      sprint, or release plan.
+- [ ] The Functional Design contains no epic, user story, task, priority,
+      estimate, sprint, or release plan.
 - [ ] The skill owns no document template, layout, export, or external format.
 - [ ] Founded Canvas adjustments are reported for upstream review rather than
       silently applied.
 - [ ] Technical-design and backlog-preparation readiness are assessed
       separately without a completeness score.
-- [ ] The artefact is saved under `_project-design/functional-design.md` only
-      after workspace consent and without silent overwrite.
+- [ ] The artefact is saved under `_project-design/functional-design.md` and
+      the backlog under `_project-design/product-backlog.md` only after
+      workspace consent and without silent overwrite.
 - [ ] The skill remains independently callable and Spec Kit independent.

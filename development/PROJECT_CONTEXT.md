@@ -1530,6 +1530,41 @@ licence Xcode n'est pas acceptée, utiliser
 `0.2.0+codex.20261110190047`). Le rejeu sur projet réel et la recette Google Sheet
 restent à faire.
 
+## Évolution du 15 novembre 2026 — backlog synchronisé et gel du Canvas
+
+Demande utilisateur : `functional-design` produit désormais deux fichiers,
+`_project-design/functional-design.md` et `_project-design/product-backlog.md`.
+Le backlog reprend à la création toutes les lignes des tableaux 5.2 et 5.3 du
+Canvas, avec `ID | Périmètre | …colonnes du Canvas… | Effort (<échelle>) |
+Valeur (<échelle>) | Priorité (<échelle>)`. Arbitrages : Effort, Valeur et Priorité créés vides et
+remplis par l'utilisateur seul ; MVP et Hors MVP repris avec une colonne
+Périmètre ; pas de nouvelle section dans le Functional Design, mais
+l'inventaire 2.2 renvoie au backlog en ouverture et reste synchronisé avec lui
+(mêmes identifiants, application, module, nom et périmètre ; une
+fonctionnalité retirée garde sa ligne en « Retirée »).
+
+Échelles du backlog : avant de créer le backlog, le skill demande l'échelle
+d'effort (jours idéaux ou story points), de valeur (MoSCoW ou taille de T-shirt
+XS à XL) et de priorité (entier, borne demandée et 5 par défaut, 1 étant la priorité la plus haute, ou taille de
+T-shirt). Les échelles choisies sont portées uniquement par l'intitulé des
+colonnes et le préambule du backlog (rien dans l'état JSON) ; une mise à jour
+les relit sans redemander, et un changement d'échelle ne convertit jamais une
+valeur existante.
+
+Gel du Canvas : au démarrage de l'étape suivante, le skill demande si le
+Canvas doit être figé (recommandé après validation client). La décision est
+enregistrée par la commande `workflow.py set-canvas-freeze --decision
+frozen|editable --confirmed` (clé `canvas_freeze` de l'état, sans changement
+de phase ni de schéma) et dans l'en-tête du Functional Design. Un Canvas figé
+ne change que sur demande expresse ou proposition acceptée ; le périmètre
+évolue ensuite dans le backlog. Versions méthodologiques : `functional-design`
+0.3, `project-framing` 0.8. Le skill `product-backlog` reste un placeholder qui
+reprendra plus tard le découpage et la priorisation.
+
+Non traité, à proposer : la colonne Statut des tableaux du Functional Design
+et son bloc final de capacité à poursuivre, contraires aux conventions du
+Canvas. Le rejeu sur la reference-project reste à faire.
+
 ## Prompt de reprise
 
 ### Évaluation et soutien au chef de projet — 5 septembre 2026

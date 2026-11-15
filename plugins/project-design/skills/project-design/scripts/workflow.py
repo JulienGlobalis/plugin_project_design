@@ -100,9 +100,16 @@ def load_state(root: Path) -> dict[str, Any]:
         migrated = True
     elif schema_version != SCHEMA_VERSION:
         raise WorkflowError(f"unsupported workflow schema version: {schema_version}")
+    if "canvas_freeze" not in state:
+        # Optional control added on 2026-11-15; absent means not yet decided.
+        state["canvas_freeze"] = undecided_canvas_freeze()
     if migrated:
         save_state(root, state)
     return state
+
+
+def undecided_canvas_freeze() -> dict[str, Any]:
+    return {"frozen": None, "decided_at": None}
 
 
 def centralized_source_workspace() -> dict[str, Any]:
@@ -174,7 +181,7 @@ def next_action(state: dict[str, Any]) -> str:
         "framing_recovery": "This migrated framing state is ambiguous. Read the Questions section of _project-design/project-canvas.md without changing or duplicating it, then explicitly recover the existing presented batch with its observed count or confirm that a new iteration may be prepared. Do not infer answers, deferrals, or pending counts from legacy counters.",
         "awaiting_canvas_approval": "Link the saved Project Canvas, summarize material changes, remaining blockers, and separate downstream readiness, then ask for approval or continue framing iterations.",
         "awaiting_document": "Use document-project-canvas with the recorded delivery choice, verify the native result, then record delivery.",
-        "complete": "Report the completed framing delivery and preserve the state file. Use the Canvas readiness to recommend the next useful action; functional-design is directly callable with a validated ready Canvas, not a guided transition. Do not claim that the whole project is complete.",
+        "complete": "Report the completed framing delivery and preserve the state file. Use the Canvas readiness to recommend the next useful action; functional-design is directly callable with a validated ready Canvas, not a guided transition. When the next step starts and canvas_freeze.frozen is null, ask whether to freeze the Canvas (recommended once the client has validated it) and record the answer with set-canvas-freeze. A frozen Canvas changes only on the user's express request or an accepted proposal; scope then evolves in _project-design/product-backlog.md. Do not claim that the whole project is complete.",
     }[phase]
 
 
@@ -219,6 +226,7 @@ def start(root: Path, confirmed: bool) -> dict[str, Any]:
             "canvas_approved": False,
         },
         "document": {"file": None, "url": None},
+        "canvas_freeze": undecided_canvas_freeze(),
         "history": [{"event": "workflow_started", "at": timestamp}],
         "created_at": timestamp,
         "updated_at": timestamp,
@@ -462,6 +470,17 @@ def approve_canvas(root: Path, state: dict[str, Any], confirmed: bool) -> None:
     append_event(state, "canvas_approved")
 
 
+def set_canvas_freeze(state: dict[str, Any], decision: str, confirmed: bool) -> None:
+    """Record whether the approved Canvas is frozen; never changes the phase."""
+    if not state["framing"].get("canvas_approved"):
+        raise WorkflowError("the Canvas must be approved before it can be frozen")
+    if not confirmed:
+        raise WorkflowError("an explicit user decision is required to freeze or unfreeze the Canvas")
+    frozen = decision == "frozen"
+    state["canvas_freeze"] = {"frozen": frozen, "decided_at": now()}
+    append_event(state, "canvas_frozen" if frozen else "canvas_unfrozen")
+
+
 def validate_docx(path: Path) -> None:
     """Check basic Word package structure; native visual QA remains required."""
     try:
@@ -570,6 +589,9 @@ def build_parser() -> argparse.ArgumentParser:
     command("continue-framing")
     approval_parser = command("approve-canvas")
     approval_parser.add_argument("--confirmed", action="store_true")
+    freeze_parser = command("set-canvas-freeze")
+    freeze_parser.add_argument("--decision", choices=("frozen", "editable"), required=True)
+    freeze_parser.add_argument("--confirmed", action="store_true")
     document_parser = command("complete-document")
     document_parser.add_argument("--document-file")
     document_parser.add_argument("--document-url")
@@ -617,6 +639,8 @@ def main() -> int:
                 continue_framing(state)
             elif args.command == "approve-canvas":
                 approve_canvas(root, state, args.confirmed)
+            elif args.command == "set-canvas-freeze":
+                set_canvas_freeze(state, args.decision, args.confirmed)
             elif args.command == "complete-document":
                 complete_document(root, state, args.document_file, args.document_url)
             if args.command != "status":

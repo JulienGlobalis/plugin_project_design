@@ -12,16 +12,30 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
    project; do not give the functional-design checklist to the model.
 2. Invoke `functional-design` directly and verify its launch brief, inputs,
    boundaries, and workspace consent behavior.
-3. Generate `_project-design/functional-design.md` and evaluate it with the
-   repository and functional-design checklists.
-4. Verify actors and roles, global Processes, the feature inventory, every
+3. Verify that the skill first asks whether to freeze the Canvas and, in a
+   guided flow, records the answer with `set-canvas-freeze`.
+4. Generate `_project-design/functional-design.md` and
+   `_project-design/product-backlog.md` and evaluate them with the repository
+   and functional-design checklists. Verify that the backlog contains every
+   Canvas 5.2 and 5.3 row, that the skill first asked for the Effort (ideal
+   days or story points), Value (MoSCoW or T-shirt size), and Priority (integer
+   with its upper bound, 5 by default, or T-shirt size) scales, that the column
+   labels and preamble carry the chosen scales, that the columns are empty,
+   and that inventory 2.2 opens with a link to the backlog and lists
+   the same IDs, modules, names, and scope.
+5. Verify actors and roles, global Processes, the feature inventory, every
    detailed feature subsection, global rules, and the annex message catalog.
-5. Confirm stable cross-references and separate readiness conclusions for
+6. Confirm stable cross-references and separate readiness conclusions for
    technical design and backlog preparation.
-6. Supply one traceable correction or approved Decision, request an update,
+7. Supply one traceable correction or approved Decision, request an update,
    and verify that unaffected meaning and stable IDs remain unchanged while
    the change history records the affected IDs and reason.
-7. Record concrete evidence and reservations outside committed client data.
+8. Fill a few Effort, Value, and Priority cells, then add one feature and
+   withdraw another, then request an update: verify that the scales are not
+   asked again, that both files change together, the user values
+   are kept, the withdrawn row stays with Scope « Retirée », and the frozen
+   Canvas is unchanged.
+9. Record concrete evidence and reservations outside committed client data.
 
 ## FD-MAN-001 — Incomplete Project
 

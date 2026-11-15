@@ -7,8 +7,8 @@ description: Transform project briefs, discovery notes, source documents, or an 
 
 ## Status
 
-IMPLEMENTED - methodology version 0.7. CANVAS FORMAT ALIGNED ON THE
-STABILIZED PRE-SALES CANVAS; MANUAL RE-TEST REQUIRED.
+IMPLEMENTED - methodology version 0.8. CANVAS FORMAT ALIGNED ON THE
+STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; MANUAL RE-TEST REQUIRED.
 
 ## Purpose
 
@@ -556,10 +556,25 @@ A reviewed Canvas does not automatically become source evidence. If
 stakeholders approve or amend it, treat the accepted artefact as a new source
 in a later Knowledge Model and Project Model update.
 
+## Frozen Canvas
+
+Before modifying an existing approved Canvas, check whether it is frozen: run
+`status` when a guided state exists (`canvas_freeze.frozen`), and read the
+artefact controls of `_project-design/functional-design.md` when it exists.
+When the Canvas is frozen:
+
+- do not modify it unless the user expressly requests a specific change or
+  accepts a change you propose;
+- otherwise route the change to the Product Backlog and the Functional Design
+  through `functional-design`, and say so;
+- after an expressly requested change, report the modified sections in the
+  delivery message; the freeze remains in place.
+
 ## Later Adjustments
 
 `functional-design` or `technical-design` may expose reliable information
-that requires a later Canvas revision. Reassess the internal evidence and
+that requires a later Canvas revision. When the Canvas is frozen, apply the
+frozen-Canvas rule first. Otherwise reassess the internal evidence and
 update only the affected current position with its source reference. The
 Canvas shows the new current result, not a change log. Preserve every value of
 the Verified column. Preserve change history outside the Canvas when

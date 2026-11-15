@@ -387,6 +387,29 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(output["phase"], "complete")
 
+    def test_canvas_freeze_requires_approval_and_explicit_decision(self) -> None:
+        self.advance_to_iterations()
+        self.complete_answered_iteration(1, ready=True)
+        early, output = self.run_cli("set-canvas-freeze", "--decision", "frozen", "--confirmed")
+        self.assertEqual(early.returncode, 2)
+        self.assertIn("approved", output["error"])
+        (self.root / "_project-design" / "project-canvas.md").write_text(
+            "# Project Canvas\n", encoding="utf-8"
+        )
+        _, approved = self.run_cli("approve-canvas", "--confirmed")
+        self.assertEqual(approved["state"]["canvas_freeze"], {"frozen": None, "decided_at": None})
+        self.assertIn("set-canvas-freeze", approved["next_action"])
+        unconfirmed, _ = self.run_cli("set-canvas-freeze", "--decision", "frozen")
+        self.assertEqual(unconfirmed.returncode, 2)
+        result, frozen = self.run_cli("set-canvas-freeze", "--decision", "frozen", "--confirmed")
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(frozen["phase"], "complete")
+        self.assertTrue(frozen["state"]["canvas_freeze"]["frozen"])
+        _, editable = self.run_cli("set-canvas-freeze", "--decision", "editable", "--confirmed")
+        self.assertFalse(editable["state"]["canvas_freeze"]["frozen"])
+        events = [item["event"] for item in editable["state"]["history"]]
+        self.assertEqual(events[-2:], ["canvas_frozen", "canvas_unfrozen"])
+
     def test_canvas_approval_requires_a_non_empty_file(self) -> None:
         self.advance_to_iterations()
         self.complete_answered_iteration(1, ready=True)

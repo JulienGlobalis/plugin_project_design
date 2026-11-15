@@ -1,13 +1,13 @@
 ---
 name: functional-design
-description: Create, review, or evolve a traceable Functional Design artefact from a validated Project Canvas and project evidence. Use to define actors and roles, global processes, a product-module-feature inventory, detailed feature behavior, interfaces and fields, business rules, messages, exceptions, acceptance criteria, and unresolved decisions without prescribing technical architecture, implementation tasks, document formatting, or backlog priority.
+description: Create, review, or evolve a traceable Functional Design artefact and its synchronized Product Backlog file from a validated Project Canvas and project evidence. Use to define actors and roles, global processes, a product-module-feature inventory, detailed feature behavior, interfaces and fields, business rules, messages, exceptions, acceptance criteria, and unresolved decisions, to seed the backlog from the Canvas functional scope, and to ask whether the Canvas should be frozen, without prescribing technical architecture, implementation tasks, document formatting, effort, value, or priority.
 ---
 
 # Functional Design
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.2; FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.3; FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -16,8 +16,9 @@ expected functional behavior. Produce one business artefact that can evolve
 through controlled additions, clarifications, corrections, and deprecations
 without losing stable identities, current decisions, or change history.
 
-Own functional design only. Do not own project framing, technical
-architecture, implementation planning, backlog organization, document
+Own functional design and the seeding and synchronization of the Product
+Backlog feature list. Do not own project framing, technical architecture,
+implementation planning, backlog decomposition or prioritization, document
 formatting, or external-format delivery.
 
 ## Invocation Brief and Delivery
@@ -30,8 +31,9 @@ State briefly:
   reviews, or updates the artefact;
 - which validated Project Canvas, existing Functional Design, Project View,
   and sources are available or missing;
-- that `_project-design/functional-design.md` is the business artefact to be
-  produced or updated;
+- that two files are produced or updated: the business artefact
+  `_project-design/functional-design.md` and the synchronized
+  `_project-design/product-backlog.md`;
 - that no document template is required because final-document restitution
   belongs to `document-functional-design`, which is not implemented yet.
 
@@ -42,10 +44,43 @@ Design, preserve unaffected content and record the change rather than
 rebuilding the artefact from scratch.
 
 The current `project-design` state machine does not route this step yet. If a
-guided state exists, inspect it without editing it and use `functional-design`
+guided state exists, inspect it with `status` and use `functional-design`
 directly only when the user explicitly requests this implemented skill and a
-validated Canvas is available. Do not invent workflow transitions or modify
-`project-design-state.json`.
+validated Canvas is available. Never edit `project-design-state.json` by hand;
+its only use here is the Canvas freeze decision below.
+
+## Canvas Freeze Decision
+
+The Project Canvas is meant to be validated by the client and then left
+unchanged. When starting the first Functional Design and the freeze decision
+is not recorded yet, ask once whether to freeze the Canvas, recommending it
+when the client has validated it. Then:
+
+- in a guided flow, record the answer with
+  `../project-design/scripts/workflow.py set-canvas-freeze --project-root
+  <project-root> --decision frozen|editable --confirmed`;
+- in every case, state the decision in the Functional Design artefact
+  controls (for example « Canvas de référence : figé le <date> »).
+
+Once the Canvas is frozen, never modify it from this skill. Scope changes go
+to the Product Backlog and the Functional Design inventory. When a change
+seems to require a Canvas correction, propose it to the user; only an express
+request reopens the Canvas through `project-framing`.
+
+## Backlog Estimation Scales
+
+When the Product Backlog does not exist yet, ask in the same question block as
+the freeze decision which scales the user wants:
+
+- Effort: ideal days or story points;
+- Value: MoSCoW or T-shirt size from XS to XL;
+- Priority: integer or T-shirt size from XS to XL; for an integer, also ask the
+  upper bound, 5 by default; 1 is the highest priority.
+
+Write the chosen scales in the backlog column labels and preamble as defined in
+the [backlog reference](references/product-backlog.md#estimation-scales). The
+columns still stay empty. In an update, read the scales from the existing
+backlog instead of asking again.
 
 ## Required Inputs
 
@@ -68,8 +103,9 @@ Accept when available:
 - an intended review purpose or downstream consumer.
 
 Do not require the user to construct the shared models manually. Do not start
-detailed functional design when the Canvas is explicitly not ready and its
-blocking questions prevent responsible design. Report the blockers and return
+detailed functional design when the readiness given at Canvas delivery or the
+open questions of Canvas section 9 show that blocking decisions prevent
+responsible design. Report the blockers and return
 them to `project-framing`.
 
 ## Required References
@@ -83,7 +119,8 @@ Apply these contracts without redefining them:
 - [Quality rules](../../shared/quality-rules/README.md)
 
 Before creating or updating the artefact, read the
-[Functional Design structure reference](references/functional-design.md).
+[Functional Design structure reference](references/functional-design.md) and
+the [Product Backlog file reference](references/product-backlog.md).
 Before delivery, read the
 [Functional Design quality checklist](references/quality-checklist.md).
 Read the [short fictional example](references/functional-design-example.md)
@@ -98,8 +135,15 @@ When French output is requested, also read the
 ### Create
 
 Create the first Functional Design from the validated Canvas and supporting
-evidence. Establish stable identifiers only for elements actually represented.
-Do not populate required-looking sections with invented behavior.
+evidence. Ask the Canvas freeze decision first. Create
+`_project-design/product-backlog.md` from every row of the Canvas 5.2 and 5.3
+tables, assign one stable feature identifier per row, and build inventory 2.2
+from the same rows and identifiers. Establish stable identifiers only for
+elements actually represented. Do not populate required-looking sections with
+invented behavior.
+
+When `_project-design/product-backlog.md` already exists, do not recreate it:
+synchronize it instead and never overwrite user-owned values.
 
 ### Update
 
@@ -108,7 +152,8 @@ identifiers before editing. Classify each change as an addition,
 clarification, correction, deprecation, or replacement. Preserve unaffected
 sections, do not renumber stable identifiers, and append one concise change
 record containing only known date, affected identifiers, reason or source,
-and decision status.
+and decision status. Apply every feature addition, clarification, scope move,
+split, or withdrawal to the Product Backlog in the same update.
 
 Never silently replace a validated behavior or Decision. When authority is
 insufficient, retain the current applicable behavior and add a focused Open
@@ -137,7 +182,9 @@ traceable upstream review; do not silently change the Canvas from this skill.
 
 Identify actors and functional roles, then describe the target global
 processes. Build the product-module-feature inventory as a navigation and
-coverage table, not as a backlog.
+coverage table synchronized with the Product Backlog: same identifiers,
+applications, modules, feature names, and scope. Effort, value, and priority
+stay in the backlog.
 
 Assign stable project-local identifiers to represented processes, products,
 modules, features, rules, interfaces, fields, messages, and acceptance
@@ -218,10 +265,17 @@ Verify that:
 - nominal, alternative, error, and exception behavior are not conflated;
 - global and feature-specific rules are not duplicated inconsistently;
 - the change history explains updates without becoming a full evidence log;
-- no technical solution, implementation task, priority, estimate, or backlog
-  item has been invented.
+- inventory 2.2 and the Product Backlog list the same features with the same
+  identifiers, applications, modules, names, and scope;
+- the Verified, Effort, Value, and Priority backlog columns are empty for new
+  rows and unchanged for existing ones, and their labels carry the scales the
+  user chose;
+- the Canvas was not modified when frozen;
+- no technical solution, implementation task, effort, value, priority, or
+  unsupported backlog item has been invented.
 
-Save the artefact to `_project-design/functional-design.md`. Report material
+Save the artefact to `_project-design/functional-design.md` and the backlog to
+`_project-design/product-backlog.md`. Report material
 gaps and separately qualify whether the artefact can responsibly feed:
 
 - technical design;
@@ -254,11 +308,12 @@ visual identity must not influence functional content.
 - Return framing defects or scope changes to `project-framing`.
 - Hand architecture, integrations, APIs, security mechanisms, infrastructure,
   performance design, and deployment to `technical-design`.
-- Hand epics, user stories, tasks, prioritization, estimation, and increments
-  to `product-backlog`.
+- Hand epics, user stories, tasks, prioritization support, and increments to
+  `product-backlog` once implemented; until then, only seed and synchronize the
+  backlog feature list and leave Effort, Value, and Priority to the user.
 - Hand final-document formatting to `document-functional-design` only after
   that documentary methodology is implemented.
 - Remain independently callable, Spec Kit independent, and free of runtime
   dependency on repository development resources.
 - Do not modify the Canonical Domain Model, Knowledge Model, Project Model, or
-  Project Canvas silently.
+  Project Canvas silently; never modify a frozen Canvas.

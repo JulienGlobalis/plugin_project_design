@@ -12,7 +12,10 @@ Start with concise artefact controls before the numbered business sections:
 - current artefact version or baseline when supplied;
 - artefact review status when supplied;
 - last validated change date when known;
-- applicable Project Canvas or Project View baseline;
+- applicable Project Canvas or Project View baseline, stating whether the
+  Canvas is frozen and since when (for example « Canvas de référence : figé le
+  <date> »);
+- the linked Product Backlog file `_project-design/product-backlog.md`;
 - change history.
 
 Do not invent a version, owner, approval, or date. The change history uses:
@@ -60,14 +63,23 @@ the target design.
 
 ### 2.2 Product, Module, and Feature Inventory
 
+Open the subsection with one sentence linking the Product Backlog, for example:
+« Cet inventaire est synchronisé avec le Product Backlog
+(`product-backlog.md`), qui porte l'effort, la valeur et la priorité de chaque
+fonctionnalité et sert de base au découpage du projet. »
+
 Use a table as the navigation and coverage index:
 
-| Feature ID | Product | Module | Feature | Objective | Target actors | Scope or maturity | Dependencies | Detail |
+| Feature ID | Application | Module | Feature | Objective | Target actors | Scope | Dependencies | Detail |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-The `Detail` cell links to the feature section. Use only hierarchy levels that
-carry project meaning. This table is not a prioritized backlog and contains no
-effort, sprint, implementation task, or unsupported sequencing.
+The ID, Application, Module, Feature, and Scope cells (`MVP`, `Hors MVP`, or
+`Retirée`) are identical to the Product Backlog rows; apply the
+[synchronization rules](product-backlog.md#synchronization-with-the-functional-design).
+Functional maturity stays in the feature's general information. The `Detail`
+cell links to the feature section. Effort, value, and priority live only in
+the backlog; this table contains no effort, sprint, implementation task, or
+unsupported sequencing.
 
 Every listed feature must have one detailed section or an explicit justified
 deferral. Every detailed section must occur in the inventory.
