@@ -1734,8 +1734,9 @@ pour `functional-design` et `chatbot`, 27 min chacun en parallèle) : aucun
 FAIL, toutes les règles de la 0.5.1 et ces deux changements passent (quatre
 avec réserves). Dépôt reference-project inchangé, rien conservé. Constats tous corrigés
 ensuite à la demande de l'utilisateur (`project-framing` 0.11,
-`functional-design` 0.6, `chatbot` 0.3 ; 139 tests passent ; commité et poussé
-sur `origin`, non tagué) :
+`functional-design` 0.6, `chatbot` 0.3 ; 139 tests passent). Version publiée
+`0.5.2` (tag `v0.5.2`, manifestes Claude `0.5.2` et Codex
+`0.5.2+codex.20261116154210`), poussée sur `origin` seulement. Constats corrigés :
 type d'historique de la bascule de mode ; retrait qui contredit une contrainte
 d'un Canvas figé ; référence de source sans emplacement correct ; porteur d'une
 option demandée lors d'un échange ; module à demander quand plusieurs

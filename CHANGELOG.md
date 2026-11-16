@@ -9,6 +9,8 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-11-16
+
 ### Changed
 
 - Options of the Canvas 5.3 table are attached to their real module instead
@@ -357,7 +359,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.5.1...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.5.2...main
+[0.5.2]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.5.2
 [0.5.1]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.5.1
 [0.5.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.5.0
 [0.4.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.4.0
