@@ -1622,7 +1622,9 @@ Demande utilisateur, proposition validée :
   L'étape en cours est notée dans les contrôles de l'artefact, jamais dans
   l'état JSON.
 
-Non publié (CHANGELOG `Unreleased`) ; rejeu manuel en attente.
+Version publiée `0.5.0` (tag `v0.5.0`, manifestes Claude `0.5.0` et Codex
+`0.5.0+codex.20261116091208`), qui inclut aussi `project-framing` 0.9 et les
+correctifs des simulations reference-project ci-dessous ; rejeu manuel en attente.
 
 ### Simulation complète reference-project et correctifs (15 novembre 2026)
 
