@@ -47,10 +47,13 @@ aucun skill ne l'écrit. »
   « Aucune information trouvée dans la mémoire du projet. »
   (EN: "No information found in the project memory.") Never fill the gap
   with general knowledge.
-- When nothing directly answers but related facts exist, start with that
-  sentence, then give the related facts with their sources.
-- When the memory holds only part of the answer, give that part and say what
-  is missing.
+- When nothing directly answers but related facts exist, start with
+  « Aucune réponse directe dans la mémoire du projet. » (EN: "No direct
+  answer in the project memory."), then give the related facts with their
+  sources.
+- When the memory holds only part of the answer, start with that part, as
+  any answer, then say in one sentence what the memory does not give. Never
+  open a partial answer with the no-information sentence.
 
 ## Source
 

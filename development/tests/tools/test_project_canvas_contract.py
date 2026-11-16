@@ -152,7 +152,7 @@ class ProjectCanvasContractTests(unittest.TestCase):
         self.assertTrue(notify)
         self.assertEqual(notify[0][4], "• Traitement automatique")
 
-    def test_outside_mvp_has_two_paragraphs_and_only_option_rows(self) -> None:
+    def test_outside_mvp_has_two_paragraphs_and_options_in_real_modules(self) -> None:
         outside = self.subsection("5.3")
         intro = outside.split(SCOPE_HEADER, 1)[0].split("\n", 1)[1]
         paragraphs = [part for part in intro.strip().split("\n\n") if part.strip()]
@@ -160,7 +160,12 @@ class ProjectCanvasContractTests(unittest.TestCase):
         for paragraph in paragraphs:
             self.assertRegex(paragraph, r"\(§[^)]*p\.\d")
         rows = self.rows(outside, SCOPE_HEADER)
-        self.assertEqual({row[1] for row in rows}, {"Option"})
+        self.assertNotIn("Option", {row[1] for row in rows})
+        modules = {row[1] for row in self.rows(self.subsection("5.1"), "| Application | Module |")}
+        for row in rows:
+            self.assertIn(row[1], modules)
+            self.assertTrue(row[3].startswith("• Option proposée par le candidat"))
+        self.assertIn("Never use `Option` as a module.", self.reference)
         self.assertNotRegex(outside.split(SCOPE_HEADER, 1)[1], r"Supprimée|remplacée par")
 
     # Traceability, decisions, questions
@@ -355,6 +360,24 @@ class ProjectCanvasContractTests(unittest.TestCase):
             "questions 16 et 18",
             "cite the element or block name",
             "the section 9 Module cells, and the prose",
+        ):
+            self.assertIn(phrase, reference)
+
+
+    def test_targeted_replay_ambiguities_are_settled(self) -> None:
+        skill = " ".join(self.framing_skill.split())
+        reference = " ".join(self.reference.split())
+        for phrase in (
+            "For a small corpus, such as one or two short manuals, build the inventory directly",
+            "Only profiles that use the application are mapped",
+        ):
+            self.assertIn(phrase, skill)
+        for phrase in (
+            "a module belongs to the cross-cutting application only when a source places it there",
+            "Keep unchanged the wording of the questions in section 9",
+            "remove from 6.2 the constraint it now satisfies",
+            "Foundation (FR: `Socle`)",
+            "`• Option demandée par <client>`",
         ):
             self.assertIn(phrase, reference)
 

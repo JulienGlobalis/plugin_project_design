@@ -7,7 +7,7 @@ description: Transform project briefs, discovery notes, source documents, or an 
 
 ## Status
 
-IMPLEMENTED - methodology version 0.10. CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED - methodology version 0.11. CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
 MANUAL RE-TEST REQUIRED.
 
@@ -206,12 +206,17 @@ subdirectories, whatever their organization:
   and not counted in that batch; an unanswered one joins the first batch.
 - For a large corpus, such as several manuals or several hundred pages,
   split the inventory between several parallel sub-agents when the
-  environment allows it. First
+  environment allows it. For a small corpus, such as one or two short
+  manuals, build the inventory directly: splitting costs more than it saves. First
   fix the target module list before splitting: module names, applications, and order, per the
   [5.1 rules](references/project-canvas.md#51-module-list). Also fix the
   mapping of every legacy profile cited by the sources to its reference
   profile, from the sources that support it, with `To be defined` for a
-  legacy profile that no source maps. Give every sub-agent the same brief:
+  legacy profile that no source maps. Only profiles that use the application
+  are mapped: workflow actors, approval bodies, and message recipients that
+  never log in (for example a finance office, a director, or the
+  participants of an event) are not profiles; mention them in the
+  descriptions. Give every sub-agent the same brief:
   - the module list, the reference profiles, and the legacy-profile mapping;
     sub-agents map each capability to a listed module and each legacy
     profile through the mapping, and report the capabilities they cannot map

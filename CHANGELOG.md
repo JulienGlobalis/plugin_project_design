@@ -9,6 +9,33 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+### Changed
+
+- Options of the Canvas 5.3 table are attached to their real module instead
+  of an `Option` module; the first description bullet (« Option proposée par
+  le candidat » or « Option prévue par la consultation ») is kept in the
+  Product Backlog and stated in the detailed specification, so that options
+  can be priced separately.
+- Functional Design statuses use client-readable labels: « Validé »,
+  « À confirmer », « À décider » for actors, rules, and feature maturity,
+  replacing « Établi », « Provisoire », « Non résolu », as in the Canvas.
+- Methodology versions: `project-framing` 0.11, `functional-design` 0.6,
+  `chatbot` 0.3.
+- `project-framing`: an option requested by the client in an exchange starts
+  with « Option demandée par <client> »; a module joins the cross-cutting
+  application only on a source, otherwise the user is asked; only profiles
+  that use the application are mapped; a rename keeps the question wording
+  and legacy names; a stack settled by an answer leaves 6.2, and an imposed
+  foundation not yet settled goes under a « Socle » theme; a small corpus is
+  inventoried without sub-agents.
+- `functional-design`: a mode switch creates no history row and labels a
+  part not yet verified; a request matching several elements is clarified
+  first; a withdrawal contradicting the Canvas and a source reference without
+  supporting location lead to a pending Canvas correction.
+- `chatbot`: partial answers start with the known part; « Aucune réponse
+  directe dans la mémoire du projet. » opens an answer made only of related
+  facts.
+
 ## [0.5.1] - 2026-11-16
 
 ### Changed

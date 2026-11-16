@@ -290,7 +290,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `project-framing`
 
 - **Role:** first business-design step; clarify the expression of need.
-- **Status:** implemented methodology version 0.10; corrective manual re-test
+- **Status:** implemented methodology version 0.11; corrective manual re-test
   pending.
 - **Inputs:** Project View, Knowledge Assertions, structured project data, raw
   sources, user clarifications, and output constraints.
@@ -312,7 +312,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** create, review, and evolve the functional design of products or
   applications and their expected behavior.
-- **Status:** implemented methodology version 0.5; fixture and manual replay
+- **Status:** implemented methodology version 0.6; fixture and manual replay
   pending.
 - **Inputs:** validated Project Canvas or equivalent position, Project View,
   project evidence, and, for updates, the current Functional Design plus a
@@ -401,7 +401,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `chatbot`
 
 - **Role:** read-only question session on the project memory.
-- **Status:** implemented methodology version 0.2; manual replay pending.
+- **Status:** implemented methodology version 0.3; manual replay pending.
 - **Inputs:** user questions, every document of `_sources/` (including meeting
   transcripts and minutes), and every file of `_project-design/` except the
   workflow state.

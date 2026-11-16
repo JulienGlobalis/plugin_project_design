@@ -292,6 +292,8 @@ class FunctionalDesignContractTests(unittest.TestCase):
             "## Status Values",
             "« Remplacée par <ID> le <date> »",
             "« Approuvé », « À valider », « À définir »",
+            "« Validé », « À confirmer », « À décider »",
+            "Never display « Établi », « Provisoire », or « Non résolu »",
             "« Brouillon de travail »",
             "« Demandée par l'utilisateur »",
             "rédigés en mode complet, à relire avec le document entier",
@@ -305,6 +307,20 @@ class FunctionalDesignContractTests(unittest.TestCase):
         ):
             self.assertIn(phrase, backlog)
         self.assertIn("a refused proposal consumed no identifier", checklist)
+        self.assertIn("Keep the first description bullet of an option", backlog)
+        for label in ("Établi", "Provisoire", "Non résolu"):
+            self.assertNotIn(label, self.example)
+
+
+    def test_targeted_replay_ambiguities_are_settled(self) -> None:
+        skill = " ".join(self.skill.split())
+        structure = " ".join(self.structure.split())
+        backlog = " ".join(BACKLOG.read_text(encoding="utf-8").split())
+        self.assertIn("list them and ask which one before acting", skill)
+        self.assertIn("A change of drafting mode creates no change-history row", structure)
+        self.assertIn("« rédigé en étape par étape, non vérifié »", structure)
+        self.assertIn("When the withdrawal contradicts the Canvas", backlog)
+        self.assertIn("propose removing that reference from the Canvas", backlog)
 
 
 if __name__ == "__main__":

@@ -107,7 +107,7 @@ Le cahier des charges exclut la gestion du matériel prêté avec les salles (§
 
 | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié |
 |---|---|---|---|---|---|---|
-| Réservations | Option | Synchroniser les réservations avec un agenda partagé | • Option proposée par le candidat | • À définir | • Proposition du candidat, non décrite dans les documents fournis |  |
+| Réservations | Demandes | Synchroniser les réservations avec un agenda partagé | • Option proposée par le candidat | • À définir | • Proposition du candidat, non décrite dans les documents fournis |  |
 
 ## 6. Contraintes techniques
 

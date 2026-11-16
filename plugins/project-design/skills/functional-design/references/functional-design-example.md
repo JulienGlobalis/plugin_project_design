@@ -26,8 +26,8 @@ source of reusable project facts.
 
 | ID acteur | Acteur ou rôle | Responsabilités | Interactions principales | Droits ou limites connus | Statut |
 | --- | --- | --- | --- | --- | --- |
-| ACT-001 | Responsable associatif | Déposer une demande et consulter son état | FNC-001 | À définir | Établi |
-| ACT-002 | Agent d'accueil | Examiner et accepter ou refuser une demande | FNC-001 | À définir | Établi |
+| ACT-001 | Responsable associatif | Déposer une demande et consulter son état | FNC-001 | À définir | Validé |
+| ACT-002 | Agent d'accueil | Examiner et accepter ou refuser une demande | FNC-001 | À définir | Validé |
 
 ## 2. Spécifications générales
 
@@ -70,7 +70,7 @@ La liste détaillée des fonctionnalités, leur périmètre (MVP ou hors MVP), l
 | Identifiant | FNC-001 |
 | Nom | Déposer une demande |
 | Produit / module | Réservations / Demandes |
-| Maturité fonctionnelle | Provisoire |
+| Maturité fonctionnelle | À confirmer |
 | Objectif | Permettre à ACT-001 de transmettre une demande de réservation |
 | Acteurs cibles | ACT-001 |
 | Prérequis | Le responsable associatif accède au service |

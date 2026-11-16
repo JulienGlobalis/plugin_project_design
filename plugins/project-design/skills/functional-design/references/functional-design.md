@@ -42,9 +42,13 @@ Every Status column and the functional maturity of a feature use a closed
 list, written in the artefact language:
 
 - actors (section 1), global and feature-specific rules, feature maturity:
-  `Established`, `Provisional`, or `Unresolved` (« Établi », « Provisoire »,
-  « Non résolu »), plus, for a rule replaced by another,
-  `Replaced by <ID> on <date>` (« Remplacée par <ID> le <date> »);
+  `Validated`, `To be confirmed`, or `To be decided` (« Validé », « À
+  confirmer », « À décider »), plus, for a rule replaced by another,
+  `Replaced by <ID> on <date>` (« Remplacée par <ID> le <date> »). These
+  labels show the internal Established, Provisional, and Unresolved statuses
+  in the client's language: Established is « Validé », Provisional « À
+  confirmer », Unresolved « À décider ». Never display « Établi »,
+  « Provisoire », or « Non résolu », as in the Canvas;
 - messages of the annex catalog: `Approved` (exact wording approved by the
   user or the client), `To be validated` (wording quoted from a source, not
   approved), or `To be defined` (wording not written yet) (« Approuvé »,
@@ -72,9 +76,12 @@ Start with concise artefact controls before the numbered business sections:
 - in step-by-step mode, until the Product Backlog exists, the chosen backlog
   scales;
 - when the user switches from step-by-step to complete mode, the parts
-  already drafted and reviewed, then the parts drafted in complete mode,
-  labelled « rédigés en mode complet, à relire avec le document entier »
-  (EN: drafted in complete mode, to review with the whole document);
+  already drafted and reviewed, the part drafted but not yet verified when
+  the switch happened, labelled « rédigé en étape par étape, non vérifié »
+  (EN: drafted step by step, not verified), then the parts drafted in
+  complete mode, labelled « rédigés en mode complet, à relire avec le
+  document entier » (EN: drafted in complete mode, to review with the whole
+  document);
 - « Points en attente »: the remarks and proposals still awaiting the user's
   decision, with the identifiers concerned, recorded as soon as they are made
   and removed once decided;
@@ -105,13 +112,13 @@ The decision status uses a closed list, written in the artefact language:
 
 - `Working draft` (« Brouillon de travail »): content written by the skill;
 - `Requested by the user` (« Demandée par l'utilisateur »): a change the user
-  asked for explicitly, such as an addition, a withdrawal, a scope move, or a
-  mode switch;
+  asked for explicitly, such as an addition, a withdrawal, or a scope move;
 - `Accepted` or `Refused` (« Acceptée », « Refusée »): a decided point of
   « Points en attente ».
 
 A row keeps its status; the review state of each part lives in the
-resumption point of the controls.
+resumption point of the controls. A change of drafting mode creates no
+change-history row: the controls record it.
 
 The current body describes the current applicable design. The change history
 records why it evolved; it does not duplicate the complete evidence trail.
@@ -249,7 +256,10 @@ modules in 2.1 order, features in ID order within a module.
 | Applicable global rules | |
 | Traceability | |
 
-Use `To be defined` for unsupported but structurally necessary values. Do not
+Use `To be defined` for unsupported but structurally necessary values. For
+an option of the backlog, the Traceability row states it with the first
+bullet of its backlog description (for example « Option prévue par la
+consultation »). Do not
 use a missing value as a reason to invent a question.
 
 #### Nominal Scenario

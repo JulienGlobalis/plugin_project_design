@@ -81,7 +81,12 @@ allowed values.
 - Keep the Application, Module, Feature, Short description, Profile, Source,
   and Verified cells exactly as in the Canvas, with the same `<br>`, `•`, and
   `&nbsp;&nbsp;◦` conventions. Verified is copied from the Canvas at creation,
-  empty or not: it is the user's own check, carried over unchanged.
+  empty or not: it is the user's own check, carried over unchanged. Keep the
+  first description bullet of an option (« Option proposée par le
+  candidat », « Option prévue par la consultation », « Option demandée par
+  <client> ») in every later revision,
+  so that the estimate can price options separately; remove it only when the
+  user decides the feature is no longer an option.
 - **ID:** assign one stable feature identifier per row (`FNC-001`,
   `FNC-002`…), numbered across both parts. It is the same identifier as in
   Functional Design inventory 2.1 and the detailed specification.
@@ -117,7 +122,10 @@ record in the Functional Design:
   Canvas is frozen and a Source cell copied from it cites a wrong location
   (for example a row range shifted by one), leave the cell as in the Canvas,
   report the discrepancy, propose the Canvas correction, and cite the
-  correct location in the detailed specification.
+  correct location in the detailed specification. When no location of the
+  source supports the cell, propose removing that reference from the Canvas,
+  record the proposal under « Points en attente », and cite in the detailed
+  specification only the sources that do support the feature.
 - **Scope move:** a feature moved between MVP and Outside MVP on the user's
   decision moves its row to the other part, with its ID and user values, at
   the end of that part's rows for its module, or at the end of the part when
@@ -131,7 +139,11 @@ record in the Functional Design:
   the tender documents) or a success criterion, say so with its reference.
   Also name the features that depend on it and would lose their purpose (for
   example consulting a journal whose recording is withdrawn), so that the
-  user can decide on them too.
+  user can decide on them too. When the withdrawal contradicts the Canvas (a
+  constraint, a risk, or a success criterion that requires the feature), say
+  so with the Canvas section; after the user confirms, record under
+  « Points en attente » the Canvas correction to propose to `project-framing`,
+  applied only on the user's express request when the Canvas is frozen.
   Before withdrawing an MVP feature, always
   ask whether it should move to the Outside MVP part instead. Ask it as a
   choice between two named options, never as a yes-or-no question, for

@@ -188,7 +188,11 @@ Le périmètre fonctionnel se lit ainsi :
   leur origine figure dans la colonne Source ;
 - le Hors MVP décrit en prose, avec leurs références, les fonctionnalités
   supprimées et les éléments exclus de la consultation ; son tableau ne
-  contient que les options, les évolutions futures et les systèmes reportés.
+  contient que les options, les évolutions futures et les systèmes reportés ;
+  chaque option est rattachée à son vrai module et sa description commence
+  par « Option prévue par la consultation », « Option demandée par <client> »
+  ou « Option proposée par le candidat », mention conservée dans le backlog
+  pour le chiffrage.
 
 Le Canvas affiche ses sources : colonne Source, références « (§x p.y) » et
 renvois « (question N) ». Deux chiffres différents sont montrés avec leur
@@ -322,7 +326,11 @@ La capacité à alimenter la conception technique et le backlog est donnée
 séparément dans le message de livraison (après la dernière étape en mode
 étape par étape), pas dans le document.
 
-Les éléments conservent des identifiants stables. Une mise à jour modifie
+Les éléments conservent des identifiants stables. Les colonnes Statut
+utilisent un vocabulaire lisible par le client : « Validé », « À confirmer »
+ou « À décider » pour les acteurs, les règles et la maturité des
+fonctionnalités ; « Approuvé », « À valider » ou « À définir » pour les
+messages. Une mise à jour modifie
 uniquement les sections concernées et ajoute un historique concis ; elle ne
 renumérote pas les fonctionnalités et n'efface pas silencieusement les
 décisions antérieures. Si vous ajoutez une fonctionnalité sans préciser son

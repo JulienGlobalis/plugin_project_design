@@ -116,7 +116,8 @@
       application, the others follow the document that lists them most
       completely, named in the delivery message.
 - [ ] 5.3 rows follow the 5.2 application order; within an application, 5.1
-      modules first, then modules found only in 5.3, `Option` last.
+      modules first, then modules found only in 5.3; no row uses `Option` as
+      its module.
 - [ ] Short descriptions use `•` bullets and `◦` sub-bullets (`<br>` and
       `&nbsp;&nbsp;◦` in Markdown) and carry business rules, states, filters,
       and exports.
@@ -150,8 +151,20 @@
       origin in the Source cell; options not retained are in 5.3.
 - [ ] Two prose paragraphs with references precede the 5.3 table: removals by
       the source or the client, and exclusions by the consultation.
-- [ ] The 5.3 table contains only options (Module `Option`, "proposed by the
-      bidder" when applicable), future evolutions, and deferred systems.
+- [ ] The 5.3 table contains only options (attached to their real module,
+      the first description bullet stating « Option prévue par la
+      consultation », « Option demandée par <client> », or « Option proposée
+      par le candidat »), future evolutions, and deferred systems.
+- [ ] A module is placed in the cross-cutting application only on a source;
+      otherwise the user was asked before the inventory.
+- [ ] Only profiles that use the application are mapped; workflow actors and
+      message recipients are mentioned in descriptions, not as profiles.
+- [ ] A renamed module left the section 9 question wording and the names of
+      the existing system unchanged.
+- [ ] A stack settled by an answer is in 6.1 with its question, and 6.2 keeps
+      only what the choice does not cover; an imposed foundation not yet
+      settled is under the first 6.2 theme Foundation.
+- [ ] A small corpus was inventoried directly, without sub-agents.
 - [ ] Every supplied functional source is covered: each capability is a 5.2
       row, in a 5.3 paragraph, a 5.3 row, or behind a question; capabilities
       shown only in mockups without a stated precedence are 5.2 rows citing

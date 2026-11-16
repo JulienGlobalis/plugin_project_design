@@ -46,7 +46,15 @@
       defined, messages of section 3 in the 4.1 catalog only, column counts
       consistent with headers, links resolved, backlog and 2.1 synchronized.
 - [ ] After a switch to complete mode, the controls label the parts then
-      drafted « rédigés en mode complet, à relire avec le document entier ».
+      drafted « rédigés en mode complet, à relire avec le document entier »
+      and a part not yet verified at the switch « rédigé en étape par étape,
+      non vérifié »; the switch itself created no change-history row.
+- [ ] A request whose description matched several elements led to a
+      question naming them before acting.
+- [ ] A withdrawal that contradicts the Canvas was reported with its Canvas
+      section, and the Canvas correction to propose is under « Points en
+      attente »; a Source reference without any supporting location is
+      proposed for removal and not cited in the detailed specification.
 - [ ] The resumption point is recorded in the artefact controls, not in the
       workflow state: current step, section 3 chunk, and parts already
       drafted; a resumption asks none of the initial questions again.
@@ -198,7 +206,10 @@
 - [ ] Needs, Capabilities, Processes, Requirements, Business Rules, features,
       and acceptance criteria are not conflated.
 - [ ] Established, Provisional, and Unresolved information remains
-      distinguishable.
+      distinguishable, shown as « Validé », « À confirmer », « À décider »;
+      no « Établi », « Provisoire », or « Non résolu » label appears.
+- [ ] Options keep their option bullet in the backlog and are stated in the
+      Traceability row of their detailed section.
 - [ ] Existing, Target, and Transition behavior remains distinguishable.
 - [ ] Material statements trace to the Canvas, Project View, Decision, or
       supporting evidence.

@@ -7,7 +7,7 @@ description: Run a read-only question-and-answer session on the project memory o
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.2; MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.3; MANUAL REPLAY PENDING
 
 ## Purpose
 

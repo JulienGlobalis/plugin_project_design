@@ -7,7 +7,7 @@ description: Create, review, or evolve a traceable Functional Design artefact an
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.5; FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.6; FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -152,7 +152,9 @@ proposal awaiting the user's decision.
 When a message combines several instructions (for example « ok pour
 l'étape 2, passe en document complet »), handle them in their order in the
 message: finish the current point of the cycle first, then apply the next
-instruction.
+instruction. When a request designates its target by a description that
+matches several elements (for example « the module that contains an option »
+while several do), list them and ask which one before acting.
 
 Read the Canvas in full before step 1; before each step, read the sources
 that step needs, and report in the message the sources not read yet.

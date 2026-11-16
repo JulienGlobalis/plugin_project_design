@@ -151,12 +151,17 @@ Four subsections, each with `To be defined` when uninformed:
   unconfirmed choice as decided. When the user's answer contradicts a source
   (for example « no imposed foundation » while the specification imposes a
   framework), keep the source constraint in 6.2, write `To be defined` here,
-  and ask one question citing both.
+  and ask one question citing both. Once an answer settles the stack, write it
+  here with its question and remove from 6.2 the constraint it now satisfies;
+  keep in 6.2 only what the choice does not cover (for example a version or
+  hosting requirement).
 - **6.2 Technical constraints to respect** (FR: `Contraintes techniques à
   respecter`): constraints grouped under bold themes, in this order when
   informed: Security and sovereignty (FR: `Sécurité et souveraineté`), Access
   (FR: `Accès`), Interface (FR: `Interface`), Exchanges (FR: `Échanges`),
-  Operations (FR: `Exploitation`). Omit an uninformed theme.
+  Operations (FR: `Exploitation`). A framework or technical foundation
+  imposed by the sources and not yet settled goes under a first theme
+  Foundation (FR: `Socle`). Omit an uninformed theme.
 - **6.3 Target infrastructure** (FR: `Infrastructure cible`): hosting
   location, deployment package, certificates, domains, and related options.
 - **6.4 Data migration** (FR: `Reprise de données`), with two bold blocks:
@@ -355,6 +360,11 @@ below.
 - Two columns only: `Application | Module`, listing every MVP module.
   Outside MVP modules (options, evolutions, deferred systems) are not listed.
   No description and no source.
+- Application: a module belongs to the cross-cutting application only when a
+  source places it there (for example a source calling it cross-cutting or
+  showing it in the shared header). When no source settles which application
+  a module belongs to, ask it with the module-structure question before the
+  inventory.
 - Order: the modules of the cross-cutting application first, then those of
   the business applications, each application in the order of the reference
   document. When the reference document does not order every module of an
@@ -406,12 +416,14 @@ Before the MVP table, explain in short paragraphs:
   grouped in the order of its applications in its 5.1 cell, within the
   module's position.
 - **Module:** in 5.2, a module of the 5.1 list, rows following the 5.1 order;
-  in 5.3, `Option` or the module of the evolution or deferred system.
+  in 5.3, the real module of the option, evolution, or deferred system: a
+  module of the 5.1 list when it belongs to one, otherwise a module named
+  after its business domain. Never use `Option` as a module.
 - **Row order in 5.3:** the same application order as 5.2 (cross-cutting
   application first, then the business applications in the 5.1 order); within
   an application, the rows of the 5.1 modules in the 5.1 order, then the rows
-  of the modules found only in 5.3, `Option` last, each group in the order of
-  appearance in the sources.
+  of the modules found only in 5.3, each group in the order of appearance in
+  the sources.
 - **Feature:** see [Feature formulation rules](#feature-formulation-rules).
 - **Short description:** `•` bullets and `◦` sub-bullets carrying the
   business rules, states, filters, exports, and notable novelties. Exclude
@@ -474,7 +486,9 @@ list, the module of every affected 5.2 and 5.3 row (including feature names
 that contain the module name, such as « Notifier les événements de
 <module> »), the section 9 Module cells, and the prose in the same revision,
 and add the question to the Source cell of every row whose content, module,
-or application changed.
+or application changed. Keep unchanged the wording of the questions in
+section 9 and the names of the existing system presented as such (for
+example a legacy menu entry): they record what was asked or what exists.
 
 ### 5.3 Outside MVP Content
 
@@ -486,9 +500,14 @@ or question number):
 
 These elements never become table rows. The table contains only:
 
-- proposed options, with Module `Option` (FR: `Option`) and the mention
-  "proposed by the bidder" (FR: « proposée par le candidat ») in the
-  description when applicable;
+- options, attached to their real module, the first bullet of the Short
+  description stating that the row is an option and who carries it:
+  `• Option prévue par la consultation` (EN: `• Option provided for by the
+  consultation`) when the consultation documents provide it,
+  `• Option demandée par <client>` (EN: `• Option requested by <client>`)
+  when the client asked for it in an exchange, or `• Option proposée par le
+  candidat` (EN: `• Option proposed by the bidder`); this bullet keeps the
+  option visible for the estimate in every downstream copy;
 - future evolutions cited by the user or the sources;
 - systems deferred to a later phase.
 

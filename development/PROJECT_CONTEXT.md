@@ -48,8 +48,8 @@ Compétences prévues :
   imposer les transitions, reprendre entre conversations et transmettre au
   skill spécialisé ; orchestration complète multi-disciplines future ;
 - `project-framing` : étape 1, cadrage et Project Canvas, méthodologie version
-  0.10 (format du Canvas aligné le 10 novembre 2026) ;
-- `functional-design` : méthodologie métier version 0.5 implémentée pour
+  0.11 (format du Canvas aligné le 10 novembre 2026) ;
+- `functional-design` : méthodologie métier version 0.6 implémentée pour
   créer, revoir et faire évoluer un Functional Design vivant à partir d'un
   Canvas validé ; rejeu des quatre fixtures et test manuel en attente ;
 - `technical-design` : placeholder installé pour l'étape 2 bis, conception
@@ -67,7 +67,7 @@ Compétences prévues :
   spécifications techniques ;
 - `document-product-backlog` : placeholder installé pour le futur document de
   backlog ;
-- `chatbot` : méthodologie 0.2 (0.1 implémentée le 15 novembre 2026), session de
+- `chatbot` : méthodologie 0.3 (0.1 implémentée le 15 novembre 2026), session de
   questions-réponses en lecture seule sur la mémoire du projet (`_sources/`
   et `_project-design/`) ; recette manuelle en attente.
 
@@ -1720,7 +1720,32 @@ Codex `0.5.1+codex.20261116142813`), poussée sur `origin` seulement ; rejeu de 
 correctifs en attente. Le premier lancement de
 `project-design` en 0.5.1 (consentement puis création des répertoires) a été
 testé avec succès par l'utilisateur le 16 novembre 2026 ; la suite des tests
-est reportée à une prochaine session. Restent hors champ, faute d'avoir été
+est reportée à une prochaine session.
+
+Décisions de l'utilisateur du 16 novembre 2026, appliquées sans commit : les
+échelles du backlog restent demandées sans recommandation ; les options de la
+5.3 sont rattachées à leur vrai module (plus de module `Option`), la première
+puce « Option proposée par le candidat » ou « Option prévue par la
+consultation » étant conservée dans le backlog pour le chiffrage ; les statuts
+du Functional Design deviennent « Validé », « À confirmer », « À décider ».
+
+Rejeu ciblé court du même jour (mini-corpus reference-project pour le cadrage, Canvas reference-project réel
+pour `functional-design` et `chatbot`, 27 min chacun en parallèle) : aucun
+FAIL, toutes les règles de la 0.5.1 et ces deux changements passent (quatre
+avec réserves). Dépôt reference-project inchangé, rien conservé. Constats tous corrigés
+ensuite à la demande de l'utilisateur (`project-framing` 0.11,
+`functional-design` 0.6, `chatbot` 0.3 ; 139 tests passent ; commité et poussé
+sur `origin`, non tagué) :
+type d'historique de la bascule de mode ; retrait qui contredit une contrainte
+d'un Canvas figé ; référence de source sans emplacement correct ; porteur d'une
+option demandée lors d'un échange ; module à demander quand plusieurs
+correspondent ; partie non vérifiée lors d'une bascule ; ouverture d'une
+réponse partielle du `chatbot` ; acteurs de circuit et destinataires exclus de
+la correspondance des profils ; ancien nom conservé dans le libellé des
+questions et les noms de l'existant ; rattachement d'un module à l'application
+transverse ; 6.1/6.2 après une réponse sur le socle ; découpage en sous-agents
+réservé aux gros corpus. Préférence de l'utilisateur : un « rejeu ciblé » est
+court et limité aux règles modifiées, jamais une passe complète depuis zéro. Restent hors champ, faute d'avoir été
 relevés par cette passe : la recommandation d'échelles du backlog et le statut
 du module « Option » repris du Canvas. Constats corrigés :
 
