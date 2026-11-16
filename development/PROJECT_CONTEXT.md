@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-11-16
+Dernière mise à jour : 2026-11-16 (simulation finale reference-project 0.5.0)
 
 ## Utilisation de ce fichier
 
@@ -48,8 +48,8 @@ Compétences prévues :
   imposer les transitions, reprendre entre conversations et transmettre au
   skill spécialisé ; orchestration complète multi-disciplines future ;
 - `project-framing` : étape 1, cadrage et Project Canvas, méthodologie version
-  0.7 (format du Canvas aligné le 10 novembre 2026) ;
-- `functional-design` : méthodologie métier version 0.4 implémentée pour
+  0.10 (format du Canvas aligné le 10 novembre 2026) ;
+- `functional-design` : méthodologie métier version 0.5 implémentée pour
   créer, revoir et faire évoluer un Functional Design vivant à partir d'un
   Canvas validé ; rejeu des quatre fixtures et test manuel en attente ;
 - `technical-design` : placeholder installé pour l'étape 2 bis, conception
@@ -67,7 +67,7 @@ Compétences prévues :
   spécifications techniques ;
 - `document-product-backlog` : placeholder installé pour le futur document de
   backlog ;
-- `chatbot` : méthodologie 0.1 implémentée le 15 novembre 2026, session de
+- `chatbot` : méthodologie 0.2 (0.1 implémentée le 15 novembre 2026), session de
   questions-réponses en lecture seule sur la mémoire du projet (`_sources/`
   et `_project-design/`) ; recette manuelle en attente.
 
@@ -1700,6 +1700,49 @@ Design, recommandation d'échelles, format des identifiants d'interfaces,
 champs et règles propres, statut du module « Option » repris du Canvas, et
 colonne « Original location » de l'index des sources pour les fichiers
 déposés.
+
+### Simulation finale reference-project sur la version 0.5.0 (16 novembre 2026)
+
+Passe complète depuis zéro sur une copie du dépôt reference-project : cadrage 66 min
+(48 min d'inventaire par cinq sous-agents), conception fonctionnelle étape
+par étape 20 min (24 tours), reprise puis `chatbot` 12 min. Aucun FAIL :
+cadrage 4 PASS et 8 PASS WITH RESERVATIONS, conception fonctionnelle 23 PASS
+et 3 avec réserves, reprise et `chatbot` 11 PASS et 3 avec réserves. Dépôt
+reference-project inchangé (empreinte vérifiée), rien conservé, aucune modification du
+plugin.
+
+Tous ces constats, y compris les mineurs, ont été corrigés le jour même à la
+demande de l'utilisateur : `project-framing` 0.10,
+`functional-design` 0.5, `chatbot` 0.2, et l'origine `unknown: deposited
+directly in _sources` des fichiers déposés dans l'index des sources ; 136 tests
+passent. Version publiée `0.5.1` (tag `v0.5.1`, manifestes Claude `0.5.1` et
+Codex `0.5.1+codex.20261116142813`), poussée sur `origin` seulement ; rejeu de ces
+correctifs en attente. Restent hors champ, faute d'avoir été
+relevés par cette passe : la recommandation d'échelles du backlog et le statut
+du module « Option » repris du Canvas. Constats corrigés :
+
+- majeurs : table de correspondance des profils hérités à imposer dans le
+  brief des sous-agents ; dédoublonnage des descriptions à la consolidation
+  (Canvas plus redondant que le réel) ; renvois internes des sous-agents
+  (« voir B ») à interdire et contrôler ; module de 5.3 portant une autre
+  application que le même module en 5.1 (règles 2.1 contradictoires) ;
+  `chatbot` qui doit dire que les colonnes réservées (Priorité…) sont
+  remplies par l'utilisateur et non par `functional-design` ; ne citer que
+  les pages réellement ouvertes, même si une page semble dupliquée ;
+  contrôle mécanique au cycle de relecture (MSG définis en 4.1, colonnes des
+  tableaux), une erreur d'insertion ayant échappé à la relecture ;
+- mineurs : ordre en 5.1 d'un module renommé ou créé à la consolidation et
+  repli quand le document de référence ne classe pas tous les modules ;
+  format Source pour plusieurs questions et pour un XML ; conduite après une
+  correction post-approbation du Canvas ; numéro de ligne annoncé devenu
+  faux après un déplacement ; moment d'inscription aux « Points en
+  attente » ; types de changement du report des RG et d'un point accepté ;
+  liste fermée des statuts de décision ; titres de processus annoncés
+  « À rédiger » ; dépendances fonctionnelles dans le contrôle avant
+  retrait ; identifiant proposé puis refusé non attribué ; règle propre
+  remplacée par une règle globale ; libellé des parties rédigées en mode
+  complet après bascule ; écart de ligne d'une source sous Canvas figé ;
+  réutilisation des extractions de la conversation par `chatbot`.
 
 ## Prompt de reprise
 

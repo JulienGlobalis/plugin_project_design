@@ -9,6 +9,40 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-16
+
+### Changed
+
+- `project-framing` methodology 0.10: every sub-agent receives the same brief
+  (module list, reference profiles, legacy-profile mapping, pages actually
+  opened, self-contained rows); consolidation writes once a rule stated in
+  different words and keeps descriptions short; references to sub-agent
+  reports are removed; the order of modules created during consolidation or
+  renamed, and of modules the reference document does not order, is defined;
+  Source cells list several questions in one exchange bullet and cite
+  unpaginated structured files by element; a renamed module is updated in
+  section 9 and the prose too; checks are completed before approval and a
+  defect found after approval is corrected only with the user's agreement.
+- `functional-design` methodology 0.5: identifier formats and closed status
+  lists (actors, rules, maturity, messages, decision statuses); pending points
+  recorded as soon as proposed; refused proposals consume no identifier;
+  announced processes written as « À rédiger » headings; Rule ID back-fill
+  recorded as a clarification; mechanical check of both files at each review;
+  withdrawal check covers dependent features; a 5.3 row giving a 5.1 module
+  another application extends its 2.1 Application cell; replaced
+  feature-specific rules keep their row; parts drafted after a switch to
+  complete mode are labelled; announced row numbers hold at delivery time;
+  wrong locations copied from a frozen Canvas are reported, not rewritten.
+- `chatbot` methodology 0.2: a request on a user-owned column says that the
+  user fills it and no skill writes it; extractions made earlier in the
+  conversation are reused.
+
+### Fixed
+
+- The source index records a document deposited directly in `_sources/` with
+  the original location `unknown: deposited directly in _sources` instead of
+  `_sources`.
+
 ## [0.5.0] - 2026-11-16
 
 ### Changed
@@ -296,7 +330,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.5.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.5.1...main
+[0.5.1]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.5.1
 [0.5.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.5.0
 [0.4.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.4.0
 [0.3.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.3.0
