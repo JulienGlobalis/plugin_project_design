@@ -104,7 +104,11 @@ Read the next message as the answer to that question: « oui », « ok », or
 « vas-y », or « terminé » means yes; « non » means no. On a yes, close the session in one
 line, then handle the pending message as a new request outside the session,
 with the rules of the skill that owns it (for example `project-framing` for a
-Canvas change). On a no, treat the message as a question. A later « terminé »
+Canvas change). On a no, stay in the session and treat the message as a
+question. For a request to create or change something, say in one line that
+this session writes nothing and which skill would do it, placed before the
+**Réponse** block, then answer what can be read (for example the current
+value) in the usual blocks. A later « terminé »
 after the session has closed only needs a one-line acknowledgement.
 
 ## Read-Only Rule
@@ -125,5 +129,8 @@ Before sending each answer, check that:
   sources that could not be read;
 - each source is precise enough to be found again (document and §, page,
   sheet, or line; meeting and date with minute or line; artefact and section);
+- a source document reached through an artefact (for example a page cited in
+  a Source cell) is cited only after reading it, an image-only page included;
+  otherwise only the artefact is cited;
 - the follow-up question appears only when it is needed;
 - nothing was written to disk.

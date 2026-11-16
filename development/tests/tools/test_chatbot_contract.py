@@ -46,6 +46,15 @@ class ChatbotContractTests(unittest.TestCase):
         self.assertIn("Sortons-nous de la session de questions ?", self.skill)
         self.assertIn("finished", self.skill)
 
+    def test_refused_exit_on_a_write_request_stays_read_only(self) -> None:
+        self.assertIn("this session writes nothing", self.skill)
+
+    def test_write_notice_precedes_answer_and_reached_sources_are_read(self) -> None:
+        self.assertIn("placed before the\n**Réponse** block", self.skill)
+        self.assertIn("Cette session n'écrit rien", self.answer_format)
+        self.assertIn("cited only after reading it", self.skill)
+        self.assertIn("cited only after reading it", self.answer_format)
+
     def test_read_only_and_no_invention(self) -> None:
         self.assertIn("read-only", self.skill.lower())
         self.assertIn("Never create, modify, or delete", self.skill)

@@ -219,6 +219,73 @@ class ProjectCanvasContractTests(unittest.TestCase):
         for removed in ("**[Nouveau]**", "Removed, replaced by", "included services"):
             self.assertNotIn(removed, self.reference)
 
+    def test_large_corpus_fixes_modules_before_splitting_and_consolidates(self) -> None:
+        for rule in ("fix the target module list before", "report the capabilities they cannot map",
+                     "Consolidate the returned tables centrally"):
+            self.assertIn(rule, self.framing_skill)
+
+    def test_shared_module_order_and_unmapped_profiles_are_defined(self) -> None:
+        self.assertIn("in the order of its applications in its 5.1 cell", self.reference)
+        self.assertIn("Legacy profile names never appear in the Profile cell", self.reference)
+        self.assertIn("one grouped question", self.reference)
+
+    def test_undated_exchange_and_restructuring_answers_are_defined(self) -> None:
+        self.assertIn("(date à préciser)", self.reference)
+        self.assertIn("never invent a date", self.reference)
+        self.assertIn("an answer renames, splits, merges, or moves a module", self.reference)
+
+    def test_no_default_precedence_between_mockups_and_specification(self) -> None:
+        self.assertIn("No source type takes precedence by default", self.reference)
+        self.assertIn("mockups", self.reference)
+
+    def test_module_structure_source_is_identified_before_the_inventory(self) -> None:
+        self.assertIn("which source carries the module structure", self.framing_skill)
+        self.assertIn("ask the user which one sets the module list", self.framing_skill)
+
+    def test_consolidation_merges_descriptions_and_page_ranges(self) -> None:
+        self.assertIn("keep every distinct business rule of the merged rows", self.framing_skill)
+        self.assertIn("merge overlapping page ranges", self.framing_skill)
+
+    def test_question_mention_syntax_and_mixed_profiles(self) -> None:
+        self.assertIn("(date à préciser ; question 4)", self.reference)
+        self.assertIn("then `To be defined` as the last bullet", self.reference)
+
+    def test_grouping_does_not_override_independent_decisions(self) -> None:
+        self.assertIn("only when one answer settles them all", self.reference)
+        self.assertIn("within the scope the source gives it", self.reference)
+
+    def test_structure_and_profile_questions_precede_the_inventory(self) -> None:
+        skill = self.framing_skill.replace("\n", " ").replace("  ", " ").replace("  ", " ")
+        for term in ("The structure source may span several pages",
+                     "the menus of one source differ from page to page",
+                     "ask which one sets the reference profiles",
+                     "not counted in that batch",
+                     "PyMuPDF"):
+            self.assertIn(term, skill)
+        reference = self.reference.replace("\n", " ").replace("  ", " ").replace("  ", " ")
+        self.assertIn("take the first numbers", reference)
+        self.assertIn("names it cites only to describe the existing system are legacy names", reference)
+
+    def test_row_order_page_references_and_moved_rows(self) -> None:
+        reference = self.reference.replace("\n", " ").replace("  ", " ").replace("  ", " ")
+        for term in ("goes after the last module of its new application",
+                     "**Row order in 5.3:**",
+                     "Order the references of a bullet by page",
+                     "(`p.40 ; p.41` becomes `p.40-41`)",
+                     "every row whose content, module, or application changed",
+                     "table and row number"):
+            self.assertIn(term, reference)
+        self.assertIn("adjacent pages (`p.40 ; p.41` becomes `p.40-41`)", self.framing_skill)
+
+    def test_mockup_only_capabilities_and_contradicted_foundation(self) -> None:
+        reference = self.reference.replace("\n", " ").replace("  ", " ").replace("  ", " ")
+        self.assertIn("a capability shown only in the mockups is still source-supported", reference)
+        self.assertIn("When the user's answer contradicts a source", reference)
+        self.assertIn("compare the answer with them", self.framing_skill.replace("\n", " ").replace("  ", " ").replace("  ", " "))
+
+    def test_large_batches_are_presented_by_theme(self) -> None:
+        self.assertIn("grouped by theme with a suggested answer order", self.framing_skill)
+
     def test_framing_moves_readiness_to_the_delivery_message(self) -> None:
         self.assertNotIn("This companion assessment is mandatory", self.framing_skill)
         self.assertIn("in\nthe delivery message, never in the Canvas", self.framing_skill)

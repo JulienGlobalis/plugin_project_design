@@ -20,6 +20,18 @@ the labels in the language of the question.
 
 English labels: `**Answer**`, `**Source**`, `**Follow-up question**`.
 
+When the session stays open after a « non » to a request to create or change
+something, one line precedes the blocks, for example:
+
+```markdown
+Cette session n'écrit rien : `functional-design` fera ce changement après la
+session.
+
+**Réponse**
+
+FNC-251 figure actuellement dans la partie MVP du Product Backlog.
+```
+
 ## Answer
 
 - Answer the question directly, in a few sentences or short bullets.
@@ -37,7 +49,9 @@ English labels: `**Answer**`, `**Source**`, `**Follow-up question**`.
 
 ## Source
 
-One bullet per source actually used, never a source that was not read:
+One bullet per source actually used, never a source that was not read. A
+source document reached through an artefact is cited only after reading it,
+an image-only page included; otherwise cite only the artefact:
 
 | Source type | Citation |
 | --- | --- |

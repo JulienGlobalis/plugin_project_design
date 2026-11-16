@@ -148,7 +148,10 @@ Four subsections, each with `To be defined` when uninformed:
   (back end, front end, database, openness to other channels or applications,
   tooling policy, maintainability expectations). When the user asks, state a
   settled choice without referring to the consultation. Never present an
-  unconfirmed choice as decided.
+  unconfirmed choice as decided. When the user's answer contradicts a source
+  (for example « no imposed foundation » while the specification imposes a
+  framework), keep the source constraint in 6.2, write `To be defined` here,
+  and ask one question citing both.
 - **6.2 Technical constraints to respect** (FR: `Contraintes techniques à
   respecter`): constraints grouped under bold themes, in this order when
   informed: Security and sovereignty (FR: `Sécurité et souveraineté`), Access
@@ -207,6 +210,10 @@ The `No. | Application | Module | Question | Answers provided` table
   `Reportée`).
 - Numbering is stable: never renumber. Other sections refer to a question as
   `(question N)`.
+- The questions asked before the inventory (which source sets the module
+  list, which document sets the reference profiles) take the first numbers.
+  When answered at once, they appear with their answer and are not counted in
+  the first batch; otherwise they join it.
 - Report every answer in the affected sections as well.
 
 Retain only project-specific questions whose answer conditions the Project
@@ -306,6 +313,18 @@ belong downstream; the settled target stack belongs in 6.1.
   position and cite the sources and question concerned.
 - When no answer resolves an indispensable conflict, ask one question in
   section 9; it may cite the gap between the documents.
+- No source type takes precedence by default: neither the specification (for
+  example the CCTP) over the mockups or user manuals, nor the reverse, unless
+  a source states the precedence (for example a CCTP declaring its mockups
+  illustrative). When they diverge on scope or behavior, keep both visible
+  and ask one question citing both. Group divergences of the same nature in
+  one question only when one answer settles them all; otherwise, ask one
+  question per independently answerable decision. A stated precedence applies
+  only within the scope the source gives it: for example « the manuals
+  prevail » for the functional scope does not settle a behavior divergence;
+  when the scope of the precedence is unclear, ask. A capability shown only in the mockups or manuals follows
+  the exhaustiveness rule of the
+  [Feature Formulation Rules](#feature-formulation-rules).
 
 ## Tabular Sections (Mandatory Format)
 
@@ -333,11 +352,22 @@ below.
 
 ### 5.1 Module List
 
-- Two columns only: `Application | Module`, listing every MVP module in the
-  order of the 5.2 table. Outside MVP modules (options, evolutions, deferred
-  systems) are not listed. No description and no source.
-- A module shared by several applications lists them separated by commas, for
-  example `App A, App B | Statistics`.
+- Two columns only: `Application | Module`, listing every MVP module.
+  Outside MVP modules (options, evolutions, deferred systems) are not listed.
+  No description and no source.
+- Order: the modules of the cross-cutting application first, then those of
+  the business applications, each application in the order of the reference
+  document. The 5.2 table follows this order.
+- A module shared by several applications appears once, at the position of
+  its first application, and lists them separated by commas, for example
+  `App A, App B | Statistics`.
+- A module that an answer moves to another application, the cross-cutting
+  application included, keeps its relative order in the reference document
+  when that document places it among the modules of its new application;
+  otherwise it goes after the last module of its new application. A module
+  created by an answer goes after the last module of its application. Its
+  rows move with it in 5.2 and 5.3. The delivery message states where each
+  moved or created module and its rows were placed (table and row number).
 - Under the table, write: "The page details of each feature appear in the
   Source column of the following tables." (FR: « Le détail des pages de chaque
   fonctionnalité figure dans la colonne Source des tableaux suivants. »).
@@ -364,29 +394,54 @@ Before the MVP table, explain in short paragraphs:
 
 - **Application:** the target application of the module. Rows of the
   cross-cutting application come first, then those of the business
-  applications. A shared module has its rows distributed by application.
+  applications. A shared module has its rows distributed by application,
+  grouped in the order of its applications in its 5.1 cell, within the
+  module's position.
 - **Module:** in 5.2, a module of the 5.1 list, rows following the 5.1 order;
   in 5.3, `Option` or the module of the evolution or deferred system.
+- **Row order in 5.3:** the same application order as 5.2 (cross-cutting
+  application first, then the business applications in the 5.1 order); within
+  an application, the rows of the 5.1 modules in the 5.1 order, then the rows
+  of the modules found only in 5.3, `Option` last, each group in the order of
+  appearance in the sources.
 - **Feature:** see [Feature formulation rules](#feature-formulation-rules).
 - **Short description:** `•` bullets and `◦` sub-bullets carrying the
   business rules, states, filters, exports, and notable novelties. Exclude
   acceptance criteria, field specifications, and screen design.
 - **Profile:** one profile per bullet, taken from the technical profiles of
   the reference document (for example the CCTP), in that document's order.
+  The reference profiles are the target profiles that this document defines;
+  names it cites only to describe the existing system are legacy names. When
+  several documents propose a profile list and none states which is the
+  reference, ask which one is before composing the inventory (see
+  [section 9](#9-questions)).
   Use `Automatic processing` (FR: `Traitement automatique`) for scheduled
   processing and automatic notifications, and `To be defined` (FR:
   `À définir`) when the profile is unknown. Read-only profiles appear only on
-  consultation features.
+  consultation features. When a source uses a profile that the reference
+  document does not define (for example a legacy profile of a user manual),
+  write the reference profile that the sources show carrying the same rights;
+  when no source supports the mapping, write `To be defined` and ask
+  one grouped question in section 9 covering every unmapped profile. Legacy profile names never appear in the Profile cell. When a
+  row joins mapped and unmapped profiles, list the mapped profiles, then `To be defined` as the last bullet.
 - **Source:** one bullet per document: the short document name, then its
-  precise references in parentheses, for example `• CCTP (§4.2.1 p.25-26 ;
-  §4.1.2.2 p.24)` or `• Manuel RF (p.8-10)`. For an unpaginated file, cite the
+  precise references in parentheses, for example `• CCTP (§4.1.2.2 p.24 ;
+  §4.2.1 p.25-26)` or `• Manuel RF (p.8-10)`. Order the references of a
+  bullet by page; a page-only reference takes its page position among the §
+  references, and a § reference without page follows the paginated ones in
+  document order. Merge overlapping or adjacent pages of the same reference
+  into one range (`p.40 ; p.41` becomes `p.40-41`). For an unpaginated file, cite the
   sheet, rows, or columns. For origins outside documents, write `Échange avec
-  <client> du <date>` (EN: `Exchange with <client> on <date>`), `Proposition
+  <client> du <date>` (EN: `Exchange with <client> on <date>`), or, when the
+  date is unknown, `Échange avec <client> (date à préciser)` (EN: `Exchange
+  with <client> (date to be confirmed)`), never invent a date; `Proposition
   du candidat, non décrite dans les documents fournis` (EN: `Proposal from the
   bidder, not described in the supplied documents`), or `Orientation du
   candidat, non issue des documents fournis` (EN: `Orientation from the
-  bidder, not taken from the supplied documents`). Cite precise pages, never a
-  range covering the whole document.
+  bidder, not taken from the supplied documents`). When a question changed
+  the row, add its number in the parentheses of the exchange: `• Échange avec
+  <client> du <date> (question 4)` or `• Échange avec <client> (date à préciser ; question 4)`. Cite
+  precise pages, never a range covering the whole document.
 - **Verified:** always created empty. Only the user fills it (`Yes`, `No`,
   `Partial`). The skill never writes, changes, or clears a value in it. When a
   revision merges or materially changes a row that carries a value, keep the
@@ -400,6 +455,11 @@ depend only on the sources: a feature added or retained by the user enters
 the MVP, and its Source cell states its origin (proposal or orientation from
 the bidder, or exchange with the client). Do not include proposed or optional
 features that the user has not retained; place an option in 5.3.
+
+When an answer renames, splits, merges, or moves a module, update the 5.1
+list and the module of every affected 5.2 and 5.3 row in the same revision,
+and add the question to the Source cell of every row whose content, module,
+or application changed.
 
 ### 5.3 Outside MVP Content
 
@@ -453,6 +513,10 @@ that an idea is outside MVP merely because it is not listed in the MVP.
   - a 5.3 row, as an option, evolution, or deferred system;
   - behind a question in section 9.
   It is never silently dropped.
+- Mockups without a stated precedence or scope role: a capability shown only
+  in the mockups is still source-supported. Write it in 5.2 with the mockup
+  as its Source, and ask one grouped question in section 9 listing these
+  capabilities so that the client confirms their scope.
 
 ## Downstream Readiness
 

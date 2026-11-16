@@ -10,6 +10,13 @@ import json
 from pathlib import Path
 import shutil
 from urllib.parse import urlparse
+import sys
+
+# Isolated mode (python3 -I) drops the script directory from sys.path: add it
+# back so the sibling modules of this directory stay importable.
+SCRIPT_DIRECTORY = str(Path(__file__).resolve().parent)
+if SCRIPT_DIRECTORY not in sys.path:
+    sys.path.insert(0, SCRIPT_DIRECTORY)
 
 from init_workspace import WorkspaceError, resolve_project_root
 

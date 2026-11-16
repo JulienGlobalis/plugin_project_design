@@ -9,6 +9,100 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+### Changed
+
+- `functional-design` methodology 0.4: section 1 becomes « Utilisateurs et
+  droits »; inventory 2.1 (formerly 2.2) holds only one row per module with
+  all its features and a link to the backlog, and the global processes move
+  to 2.2.
+- The Product Backlog has two parts, MVP and Outside MVP, and no scope column.
+  Before withdrawing an MVP feature, the skill asks whether it should move
+  Outside MVP; otherwise it leaves both files and is recorded in the
+  Functional Design change history.
+
+### Added
+
+- Drafting mode asked at creation: complete document, or step by step
+  (users and rights, backlog and 2.1, global processes one by one, global
+  rules, detailed specifications in the chunk the user chooses), with the
+  user's review and the skill's remarks after each step.
+- `Withdrawal` and `Scope move` change types in the Functional Design history.
+- `project-framing` methodology 0.9: for a large corpus, the module list is
+  fixed before the inventory is split between sub-agents and their tables are
+  consolidated centrally; module order and shared modules in 5.1 and 5.2,
+  legacy profiles absent from the reference document, exchanges of unknown
+  date, and answers that restructure modules are defined; no source type
+  (specification, mockups, manuals) takes precedence by default.
+
+### Fixed
+
+- The Product Backlog copies the Canvas Verified value at creation; only rows
+  added later start empty.
+- A withdrawn feature keeps a detailed section marked withdrawn; the
+  modules found only in Canvas 5.3 follow the 5.1 modules in inventory 2.1.
+- Step-by-step drafting: section 3 stubs are created at step 2, a « ok »
+  without adjustment leads to the skill's review, the Rule IDs are
+  back-filled in 2.2 after 2.3, and the resumption point records the section
+  3 chunk and the parts already drafted.
+- A withdrawal is checked against the Canvas success criteria and the
+  mandatory requirements of the sources.
+- The Functional Design downstream readiness moves to the delivery message,
+  as for the Canvas.
+- The guided-workflow scripts run under `python3 -I`.
+- After a second full reference-project replay: `project-framing` identifies which source
+  carries the module structure and asks the user when sources diverge,
+  keeps every distinct rule and merges page ranges when consolidating,
+  presents large batches by theme, groups divergences only when one answer
+  settles them all, limits a stated precedence to its scope, and defines the
+  question mention in the Source cell and mixed mapped and unmapped profiles.
+- `functional-design`: the backlog scales are kept in the controls until the
+  backlog exists; « Points en attente » keeps undecided remarks; a « ok » at
+  the go-ahead accepts no proposal; a resumption request is the go-ahead; the
+  resumption point uses exact module names and also covers an interrupted
+  complete mode, with readiness at every partial delivery; sources follow the
+  `project-framing` extraction rules; a withdrawn section keeps its heading;
+  a withdrawal searches the sources themselves; an addition without scope
+  asks MVP or Outside MVP; `Creation` change type; section 3 is never
+  renumbered; several applications per module in 2.1; mockup wording is not
+  an approval.
+- `chatbot`: on a « non » to the exit question for a write request, the
+  session states that it writes nothing and names the owning skill.
+- After a targeted replay, `project-framing`:
+  - accepts a module-structure source spanning several pages;
+  - asks when the menus of one source diverge, and asks which document sets
+    the reference profiles;
+  - records these early questions first in section 9, outside the batch
+    count;
+  - confronts the technical-foundation answer with the sources;
+  - defines the position of moved and created modules and the 5.3 row order,
+    and states placements (table and row number) in the delivery message;
+  - orders page references by page and merges adjacent pages;
+  - adds the question mention when only the module or application changes;
+  - keeps mockup-only capabilities with one grouped scope question;
+  - treats existing-system names in the reference document as legacy names;
+  - suggests PyMuPDF to render image pages.
+- After the same replay, `functional-design`:
+  - resumes at the recorded cycle point, so a part awaiting verification is
+    not taken as approved;
+  - asks a withdrawal as two named options;
+  - places added backlog rows after their module and reports the row number;
+  - records decided pending points as accepted or refused and updates their
+    body mentions;
+  - corrects its own drafting errors as a `Correction`;
+  - handles combined instructions in order;
+  - reads the sources needed by each step;
+  - shortens long resumption lines;
+  - lists processes in complete mode;
+  - gives readiness on updates only when it changes;
+  - writes labels in the artefact language;
+  - records first drafting as `Creation`;
+  - adds a process template;
+  - names rules in plain words in section 3 before 2.3;
+  - orders section 3 as inventory 2.1;
+  - takes the applications of 5.3-only modules from their rows.
+- `chatbot` places the « writes nothing » line before the answer and cites a
+  source reached through an artefact only after reading it.
+
 ## [0.4.0] - 2026-11-15
 
 ### Added

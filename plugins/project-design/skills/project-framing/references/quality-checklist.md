@@ -13,14 +13,29 @@
 - [ ] Every supplied source artefact is considered, including every document
       in `_sources/` and its subdirectories in the guided flow.
 - [ ] Each source's extraction quality is checked; a near-empty or
-      header-only extraction is read by OCR or page-by-page visual reading.
+      header-only extraction is read by OCR or page-by-page visual reading
+      (pages rendered with PyMuPDF in an isolated environment when no OCR tool
+      is available).
+- [ ] Before the inventory, the source carrying the module structure was
+      identified and named, even when it spans several pages; when sources or
+      the menus of one source diverged, the user chose the module list; when
+      several profile lists competed, the user chose the reference profiles;
+      an answered question of this kind is in section 9 with its answer,
+      numbered first and not counted in the first batch.
 - [ ] Spreadsheets and structured files are read with libraries installed in
       an isolated temporary environment, and no original is modified.
+- [ ] For a large corpus split between sub-agents, the target module list was
+      fixed before splitting, unmapped capabilities were reported rather than
+      turned into modules, and the returned tables were consolidated
+      centrally without dropping any row, merged descriptions keep every
+      distinct rule, and overlapping or adjacent page ranges are merged.
 - [ ] The delivery message includes the source coverage list and flags any
       unread or partially read source.
 - [ ] The technical-foundation question was asked at intake unless already
       answered; a settled stack goes to 6.1, constraints to 6.2, and a cited
-      future evolution to the 5.3 table.
+      future evolution to the 5.3 table. An answer contradicting a source
+      kept the source constraint in 6.2, left 6.1 `To be defined`, and led to
+      a question citing both.
 - [ ] The skill uses an existing Project View when supplied and does not
       silently override it.
 - [ ] Raw sources are organized according to the Knowledge Model and Project
@@ -60,10 +75,12 @@
 
 ## Functional Scope
 
-- [ ] 5.1 is an `Application | Module` table listing every MVP module in the
-      order of the 5.2 table, without description or source; Outside MVP
-      modules are not listed; a shared module lists its applications separated
-      by commas.
+- [ ] 5.1 is an `Application | Module` table listing every MVP module, the
+      cross-cutting application first, then the business applications in the
+      order of the reference document, without description or source; Outside
+      MVP modules are not listed; a shared module appears once, at the
+      position of its first application, with its applications separated by
+      commas.
 - [ ] The sentence stating that page details appear in the Source column
       follows the 5.1 table.
 - [ ] Paragraphs before the 5.2 table explain the Verified column, the Profile
@@ -73,18 +90,31 @@
       description | Profile | Source | Verified`.
 - [ ] Cross-cutting application rows come first, then business applications;
       rows follow the 5.1 module order, and shared-module rows are distributed
-      by application.
+      by application in the order of its 5.1 cell.
+- [ ] An answer that renamed, split, merged, or moved a module updated 5.1 and
+      every affected 5.2 and 5.3 row, and the question appears in the Source
+      cell of every row whose content, module, or application changed.
+- [ ] A moved module keeps its reference-document order in its new
+      application when that document gives one, otherwise it follows the last
+      module of that application; the delivery message states where moved or
+      added modules and rows were placed (table and row number).
+- [ ] 5.3 rows follow the 5.2 application order; within an application, 5.1
+      modules first, then modules found only in 5.3, `Option` last.
 - [ ] Short descriptions use `•` bullets and `◦` sub-bullets (`<br>` and
       `&nbsp;&nbsp;◦` in Markdown) and carry business rules, states, filters,
       and exports.
 - [ ] Each Profile cell lists one profile per bullet from the reference
       document, `Automatic processing` for scheduled processing and automatic
       notifications, or `To be defined`; read-only profiles appear only on
-      consultation features.
+      consultation features; no legacy profile name appears, including the
+      existing-system names cited by the reference document itself, and
+      unmapped legacy profiles are covered by one grouped question.
 - [ ] Each Source cell has one bullet per document: short name, then precise
       §, pages, sheet, rows, or columns in parentheses; never a range covering
-      the whole document. Non-documentary origins use the exchange, proposal,
-      or orientation wording.
+      the whole document; references are ordered by page and adjacent pages
+      merged. Non-documentary origins use the exchange, proposal,
+      or orientation wording; an exchange of unknown date says « date à
+      préciser » and no date is invented.
 - [ ] The Verified column is empty for every new row; no existing value was
       written, changed, or cleared, and merged or changed rows carrying a
       value are reported in the delivery message.
@@ -103,7 +133,9 @@
 - [ ] The 5.3 table contains only options (Module `Option`, "proposed by the
       bidder" when applicable), future evolutions, and deferred systems.
 - [ ] Every supplied functional source is covered: each capability is a 5.2
-      row, in a 5.3 paragraph, a 5.3 row, or behind a question.
+      row, in a 5.3 paragraph, a 5.3 row, or behind a question; capabilities
+      shown only in mockups without a stated precedence are 5.2 rows citing
+      the mockup, covered by one grouped scope question.
 - [ ] No included-services list is added to the functional scope.
 
 ## Visible Traceability and Current Position
@@ -121,6 +153,9 @@
 - [ ] A requested audit restitution is produced separately from the Canvas.
 - [ ] Source absence is not presented as proof that information does not
       exist.
+- [ ] No source type took precedence by default: divergences between the
+      specification and the mockups or manuals are shown and questioned,
+      unless a source states the precedence.
 - [ ] No owner, date, volume, priority, Constraint, Business Rule,
       Requirement, Decision, value claim, or success criterion is invented.
 

@@ -86,7 +86,9 @@ Canvas : elle est proposée sous « Questions candidates pour le prochain lot »
 et ouverte à l'itération suivante.
 
 Le lot est ordonné selon les blocages et les dépendances : le plugin indique
-par où commencer, sans masquer les autres questions nécessaires. Après une
+par où commencer, sans masquer les autres questions nécessaires. Un lot
+nombreux (plus d'une dizaine de questions) est présenté par thème, avec un
+ordre de réponse suggéré : vous pouvez répondre groupe par groupe. Après une
 réponse, il résume le changement et les décisions encore attendues. Les
 questions explicitement reportées restent distinctes des questions actives et
 ne sont pas automatiquement reposées à la reprise. Un report ne supprime pas
@@ -160,14 +162,26 @@ sous-sections numérotées 1.1, 1.2… :
 
 Le périmètre fonctionnel se lit ainsi :
 
-- 5.1 : tableau `Application | Module` des modules du MVP, dans l'ordre du
-  tableau 5.2 ;
+- 5.1 : tableau `Application | Module` des modules du MVP : l'application
+  transverse d'abord, puis les applications métier dans l'ordre du document
+  de référence ; le tableau 5.2 suit cet ordre. Quand plusieurs sources
+  proposent un découpage en modules différent (sommaire du CCTP, menu des
+  maquettes…), ou quand les menus d'une même source varient d'une page à
+  l'autre, le plugin vous demande lequel retenir avant l'inventaire ; il fait
+  de même quand plusieurs documents proposent une liste de profils. Ces
+  premières questions prennent les premiers numéros de la section 9. Un
+  module déplacé par une réponse se place à la suite des modules de sa
+  nouvelle application, et le plugin vous indique où chaque module ou ligne
+  déplacé ou ajouté a été placé (tableau et numéro de ligne). Une capacité
+  vue seulement dans les maquettes reste dans le MVP avec la maquette pour
+  source, et une question groupée vous demande d'en confirmer le périmètre ;
 - 5.2 et 5.3 : tableaux `Application | Module | Fonctionnalité | Description
   succincte | Profil | Source | Vérifié`. Chaque fonctionnalité commence par un
   verbe à l'infinitif ; la description porte les règles métier en puces ; le
   profil reprend les profils du document de référence, ou « Traitement
   automatique » ; la source cite chaque document avec ses pages précises, ou
-  l'échange, la proposition ou l'orientation d'origine ;
+  l'échange, la proposition ou l'orientation d'origine, références rangées
+  par page et pages contiguës fusionnées (`p.40-41`) ;
 - la colonne **Vérifié** est créée vide : vous seul la remplissez (Oui, Non,
   Partiel) ; le plugin n'y écrit jamais ;
 - vous pouvez ajouter des fonctionnalités qui ne viennent pas des sources ;
@@ -234,37 +248,86 @@ plus, sauf demande expresse de votre part ou proposition que vous acceptez :
 le périmètre évolue ensuite dans le Product Backlog et la conception
 fonctionnelle.
 
+Il demande aussi comment rédiger :
+
+- **Document complet** : tout est rédigé, puis vous relisez l'ensemble ;
+- **Étape par étape** : le skill crée le squelette (sections « À rédiger »),
+  puis rédige dans l'ordre :
+  1. les utilisateurs et droits ;
+  2. le Product Backlog et la partie 2.1 ;
+  3. les processus globaux (2.2), un par un après en avoir annoncé la liste ;
+     vous pouvez demander à tout moment de tous les rédiger d'un coup ;
+  4. les règles de gestion globales (2.3) ;
+  5. les spécifications détaillées, en entier, par module ou par
+     fonctionnalité selon votre choix.
+
+  À chaque étape, vous vérifiez et ajustez, puis le skill relit la partie et
+  fait ses remarques ; il passe à l'étape suivante sur votre accord. Un
+  simple « ok » après la rédaction signifie « pas d'ajustement » : le skill
+  fait alors ses remarques avant de demander la suite. Le point d'arrêt
+  (étape en cours, découpage choisi pour les spécifications détaillées,
+  parties déjà rédigées et suivantes) est noté en tête du document, avec vos
+  échelles tant que le backlog n'existe pas et les « Points en attente »
+  (remarques et propositions non encore tranchées). Vous pouvez ainsi
+  reprendre dans une nouvelle conversation sans répondre de nouveau aux
+  questions de départ. La reprise repart du point noté : si la partie
+  attendait votre vérification, le skill vous la redemande ; si elle
+  attendait votre accord, demander de reprendre vaut accord pour la partie
+  suivante. Un « ok » donné après les remarques vaut accord pour continuer,
+  pas acceptation des propositions : le skill ne les applique que si vous
+  les acceptez explicitement. Chaque point tranché, accepté ou refusé, est
+  noté dans l'historique. Seules ses propres erreurs de recopie (valeur,
+  nom, référence différente de la source) sont corrigées d'office, en vous
+  le signalant. En mode document complet, le skill annonce la liste des
+  processus avant de les rédiger.
+
 Le skill crée ou met à jour deux fichiers :
 
-- `_project-design/product-backlog.md` : à la création, toutes les lignes des
-  tableaux MVP et Hors MVP du Canvas, avec un identifiant stable et les
-  colonnes `ID | Périmètre | Application | Module | Fonctionnalité |
-  Description succincte | Profil | Source | Vérifié | Effort | Valeur |
-  Priorité`. Avant de le créer, le skill vous demande vos échelles : effort en
+- `_project-design/product-backlog.md` : deux parties, « MVP » et « Hors
+  MVP », reprenant à la création les lignes des tableaux 5.2 et 5.3 du Canvas,
+  avec un identifiant stable et les colonnes `ID | Application | Module |
+  Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort |
+  Valeur | Priorité`. Avant de le créer, le skill vous demande vos échelles : effort en
   jours idéaux ou en story points, valeur en MoSCoW ou en taille de T-shirt
   (XS à XL), priorité en entier (de 1 à 5 par défaut, ou jusqu'au nombre que
   vous indiquez ; 1 est la priorité la plus haute) ou en taille de T-shirt. Les échelles choisies figurent dans
   l'intitulé des colonnes. Vous seul remplissez Vérifié, Effort, Valeur et
-  Priorité ; le plugin n'y écrit jamais. Une fonctionnalité retirée garde sa
-  ligne avec le périmètre « Retirée ». Ce fichier sert de base au découpage du
-  projet ;
+  Priorité ; le plugin n'y écrit jamais : à la création, il recopie seulement
+  la colonne Vérifié du Canvas, et toute ligne ajoutée ensuite démarre vide.
+  Avant de retirer une fonctionnalité, le skill vérifie qu'elle ne répond pas
+  à un critère de succès du Canvas ou à une exigence obligatoire des sources,
+  et vous le signale le cas échéant ; pour une fonctionnalité du MVP, il
+  vous propose deux options : la passer en « Hors MVP » ou confirmer son
+  retrait. Une fonctionnalité ajoutée se place après les lignes de son
+  module, et le skill vous indique la partie et le numéro de ligne. En cas de
+  retrait confirmé, elle quitte le backlog
+  et la partie 2.1, sa fiche détaillée est conservée avec la mention
+  « Retirée » (son titre ne change pas, les liens restent valides) et son retrait
+  est noté dans l'historique de la conception fonctionnelle. Ce fichier sert de base au découpage du projet ;
 - `_project-design/functional-design.md`, document vivant :
 
-- acteurs et rôles ;
-- processus globaux ;
-- tableau des produits, modules et fonctionnalités, synchronisé avec le
-  Product Backlog (mêmes identifiants, modules, noms et périmètre) ;
+- utilisateurs et droits ;
+- 2.1 : tableau des modules, avec dans chaque ligne toutes les
+  fonctionnalités du module et un renvoi au Product Backlog, qui porte le
+  reste (mêmes identifiants, modules et noms) ;
+- 2.2 : processus globaux ;
+- 2.3 : règles de gestion globales ;
 - spécification détaillée de chaque fonctionnalité, avec scénario nominal,
   variantes valides, erreurs, exceptions, critères d'acceptation, questions,
   interfaces, champs, règles et références de messages ;
 - catalogue global des e-mails transactionnels, SMS, notifications et
-  informations à l'écran ;
-- capacité à alimenter séparément la conception technique et le backlog.
+  informations à l'écran.
+
+La capacité à alimenter la conception technique et le backlog est donnée
+séparément dans le message de livraison (après la dernière étape en mode
+étape par étape), pas dans le document.
 
 Les éléments conservent des identifiants stables. Une mise à jour modifie
 uniquement les sections concernées et ajoute un historique concis ; elle ne
 renumérote pas les fonctionnalités et n'efface pas silencieusement les
-décisions antérieures. Toute fonctionnalité ajoutée, déplacée ou retirée l'est
+décisions antérieures. Si vous ajoutez une fonctionnalité sans préciser son
+périmètre, le skill demande si elle va dans le MVP ou en Hors MVP. Toute
+fonctionnalité ajoutée, déplacée ou retirée l'est
 dans les deux fichiers. Ce skill ne produit ni architecture, ni effort, valeur
 ou priorité, ni épopée ou user story, ni document Word ou Google Docs.
 
@@ -296,7 +359,9 @@ Chaque réponse suit le même format :
 Posez vos questions l'une après l'autre. Dites « terminé » pour sortir de la
 session ; en cas de doute sur un message, le skill demande « Sortons-nous de la
 session de questions ? ». La session est en lecture seule : elle ne modifie
-aucun fichier. Pour qu'une réunion puisse être citée, déposez sa transcription
+aucun fichier. Si vous répondez « non » à une demande de modification, le
+skill rappelle d'abord, en une ligne, qu'il n'écrit rien et quel skill le
+ferait, puis donne ce qu'il peut lire (par exemple la valeur actuelle). Pour qu'une réunion puisse être citée, déposez sa transcription
 ou son compte rendu dans `_sources/`. `_sources/` étant ignoré par Git, la
 mémoire complète n'existe que sur le poste qui détient les sources.
 

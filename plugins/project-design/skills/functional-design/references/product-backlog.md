@@ -11,8 +11,8 @@ support; until then, `functional-design` only seeds and synchronizes it.
 
 Once the Project Canvas is frozen, the Canvas no longer changes. Scope then
 evolves in the backlog: features added, clarified, split, moved between MVP and
-Outside MVP, or withdrawn are recorded here and in the Functional Design
-inventory, never silently in the Canvas.
+Outside MVP, or withdrawn are recorded here and in Functional Design inventory
+2.1, never silently in the Canvas.
 
 ## Estimation Scales
 
@@ -34,7 +34,9 @@ default is 5 when the user accepts it. Write the chosen N in the column label
 (for example `Priorité (1 à 5)`). 1 is always the highest priority; the
 preamble states it.
 
-The backlog file is the only record of the chosen scales: the column labels
+Once created, the backlog file is the only record of the chosen scales (in
+step-by-step mode, the Functional Design controls hold them until step 2
+creates the backlog): the column labels
 carry them and the preamble restates them with their allowed values. In an
 update, read the scales from the existing backlog and never ask again. When the
 user later changes a scale, update the column label and the preamble only;
@@ -48,63 +50,100 @@ carrying a value in the delivery message for the user to review.
 
 <preamble>
 
-| ID | Périmètre | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
+## MVP
+
+| ID | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |
+|---|---|---|---|---|---|---|---|---|---|---|
+
+## Hors MVP
+
+| ID | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |
+|---|---|---|---|---|---|---|---|---|---|---|
 ```
 
-English column labels: `ID | Scope | Application | Module | Feature | Short
-description | Profile | Source | Verified | Effort (<scale>) | Value (<scale>) |
-Priority (<scale>)`. Write the labels in the Canvas language.
+English headings and column labels: `## MVP`, `## Outside MVP`, and `ID |
+Application | Module | Feature | Short description | Profile | Source |
+Verified | Effort (<scale>) | Value (<scale>) | Priority (<scale>)`. Write the
+headings and labels in the Canvas language. The part carries the scope: there
+is no scope column. Keep both parts even when one is empty.
 
 The preamble states in a few sentences that the backlog was created from
 section 5 of the Project Canvas on `<date>`, that it is synchronized with
-inventory 2.2 of the Functional Design, that the Verified, Effort, Value, and
+inventory 2.1 of the Functional Design, that the Verified, Effort, Value, and
 Priority columns are filled by the user, and the chosen scales with their
 allowed values.
 
 ## Creation From the Canvas
 
-- Copy every row of the Canvas 5.2 MVP table, then every row of the 5.3 Outside
-  MVP table, in their order. The 5.3 introductory paragraphs (removals and
-  exclusions) never become rows.
+- Copy every row of the Canvas 5.2 MVP table into the MVP part, and every row
+  of the 5.3 Outside MVP table into the Outside MVP part, in their order. The
+  5.3 introductory paragraphs (removals and exclusions) never become rows.
 - Keep the Application, Module, Feature, Short description, Profile, Source,
   and Verified cells exactly as in the Canvas, with the same `<br>`, `•`, and
-  `&nbsp;&nbsp;◦` conventions.
+  `&nbsp;&nbsp;◦` conventions. Verified is copied from the Canvas at creation,
+  empty or not: it is the user's own check, carried over unchanged.
 - **ID:** assign one stable feature identifier per row (`FNC-001`,
-  `FNC-002`…). It is the same identifier as the Functional Design inventory
-  row and detailed specification.
-- **Scope:** `MVP` for a 5.2 row, `Hors MVP` (EN: `Outside MVP`) for a 5.3 row.
+  `FNC-002`…), numbered across both parts. It is the same identifier as in
+  Functional Design inventory 2.1 and the detailed specification.
 - **Effort, Value, Priority:** always created empty, with the chosen scales in
   their column labels.
 
 ## User-Owned Columns
 
 Verified, Effort, Value, and Priority belong to the user. The
-skill never writes, changes, or clears a value in them. When a row carrying
+skill never writes, changes, or clears a value in them: Verified is only
+copied from the Canvas at creation, and every row added later starts with the
+four columns empty. When a row carrying
 user values is split, merged, or materially changed, keep the values on the
 row that keeps the identifier and report the affected rows in the delivery
 message for the user to review.
 
 ## Synchronization With the Functional Design
 
-The backlog and inventory 2.2 of the Functional Design always list the same
-features with the same ID, Application, Module, Feature name, and Scope.
+The backlog and inventory 2.1 of the Functional Design always list the same
+features with the same ID, Application, Module, and Feature name; the backlog
+part carries the scope.
 Every change applies to both files in the same update, with one change-history
 record in the Functional Design:
 
 - **Addition:** a feature validated during functional design gets a new ID, a
-  new row in both files, and a Source cell stating its origin (for example
+  new row in both files (when the user does not say where, ask whether it belongs to the MVP or the Outside MVP part), and a Source cell stating its origin (for example
   `Échange avec <client> du <date>` or `Proposition du candidat, non décrite
-  dans les documents fournis`). User-owned columns stay empty.
+  dans les documents fournis`). User-owned columns stay empty. The row goes
+  after the last row of its module in its part, or at the end of the part
+  when the module has no row there.
 - **Clarification or correction:** update the description, profile, or source
   in the backlog when the feature definition changes; keep the ID.
 - **Scope move:** a feature moved between MVP and Outside MVP on the user's
-  decision changes its Scope cell in both files; the frozen Canvas is not
-  changed.
+  decision moves its row to the other part, with its ID and user values, at
+  the end of that part's rows for its module, or at the end of the part when
+  the module has no row there; inventory 2.1 is unchanged and the frozen
+  Canvas is not changed. Record it with the change type `Scope move`.
 - **Split:** keep the original ID on one row and give new IDs to the others.
-- **Withdrawal:** set Scope to `Retirée` (EN: `Withdrawn`) and keep the row,
-  so its history and user values remain visible. Never delete a row or reuse
-  an ID.
+- **Withdrawal:** before withdrawing a feature, check it against the Canvas
+  objectives and success criteria and against the sources; search the sources themselves, not only the
+  documents cited in its Source cell: when the feature
+  meets a mandatory requirement of the sources (for example a requirement of
+  the tender documents) or a success criterion, say so with its reference.
+  Before withdrawing an MVP feature, always
+  ask whether it should move to the Outside MVP part instead. Ask it as a
+  choice between two named options, never as a yes-or-no question, for
+  example: « Que faire de FNC-106 ? 1. La passer en Hors MVP ; 2. Confirmer
+  son retrait du projet. » For a feature already Outside MVP, ask only option
+  2 as a confirmation.
+  - On option 1, move the row to Outside MVP with its ID and user values, as
+    a scope move.
+  - On option 2, remove the row from the
+    backlog and the feature from inventory 2.1. Record it with the change type
+    `Withdrawal` in the Functional Design change history, with the ID, name,
+    and any Verified, Effort, Value, or Priority value it carried, and mark its
+    detailed section as withdrawn.
+
+Never reuse an ID, even after a withdrawal.
+
+The delivery message states where each added or moved row was placed: the
+part and the row number within it (for example « FNC-251 ajoutée en Hors MVP,
+ligne 9 »).
 
 Never reorder rows by priority, and never invent an effort, value, priority,
 sprint, release, epic, or user story.

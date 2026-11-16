@@ -1,13 +1,13 @@
 ---
 name: functional-design
-description: Create, review, or evolve a traceable Functional Design artefact and its synchronized Product Backlog file from a validated Project Canvas and project evidence. Use to define actors and roles, global processes, a product-module-feature inventory, detailed feature behavior, interfaces and fields, business rules, messages, exceptions, acceptance criteria, and unresolved decisions, to seed the backlog from the Canvas functional scope, and to ask whether the Canvas should be frozen, without prescribing technical architecture, implementation tasks, document formatting, effort, value, or priority.
+description: Create, review, or evolve a traceable Functional Design artefact and its synchronized Product Backlog file from a validated Project Canvas and project evidence. Use to define users and rights, a product-module-feature inventory, global processes, detailed feature behavior, interfaces and fields, business rules, messages, exceptions, acceptance criteria, and unresolved decisions, to seed the backlog from the Canvas functional scope, to ask whether the Canvas should be frozen and whether to draft the whole document or step by step, without prescribing technical architecture, implementation tasks, document formatting, effort, value, or priority.
 ---
 
 # Functional Design
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.3; FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.4; FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -82,6 +82,93 @@ the [backlog reference](references/product-backlog.md#estimation-scales). The
 columns still stay empty. In an update, read the scales from the existing
 backlog instead of asking again.
 
+## Drafting Mode
+
+When creating the first Functional Design, ask in the same question block as
+the freeze decision and the backlog scales how the user wants to work:
+
+- **Complete document** (« Document complet »): draft every section, then let
+  the user review the whole artefact;
+- **Step by step** (« Étape par étape »): draft one part at a time with a
+  review cycle.
+
+In step-by-step mode, first create the artefact skeleton: artefact controls
+and every section heading, each marked « À rédiger ». The per-feature section 3 stubs are created at step 2, once
+inventory 2.1 exists; until then section 3 holds only its heading and
+« À rédiger ». Until the Product Backlog exists, record the chosen scales in the artefact controls until
+step 2 creates it; the backlog labels then become their only record and the
+controls line is removed. Then draft, in order:
+
+1. Users and Rights (section 1);
+2. the Product Backlog and inventory 2.1;
+3. the global processes of 2.2: first list the processes you target in the
+   message, then draft them one by one, each with its own review cycle; at any
+   time the user may ask to draft the remaining processes all at once and
+   review them in a single step, including any drafted process not yet
+   reviewed. In complete mode, also list the targeted processes in the
+   delivery message, then draft them at once;
+4. the global business rules of 2.3; then back-fill the Rule IDs in the
+   2.2 processes, which named those rules in plain words;
+5. section 3: first ask whether to draft the
+   whole section, by module, or by feature, then draft each chunk with its own review cycle; fill the message
+   catalog of annex 4.1 as the features that use the messages are drafted.
+
+Every step follows the same cycle:
+
+1. draft the part and save it;
+2. ask the user to verify and adjust it;
+3. once the user has adjusted it, review the section against the Canvas, the
+   sources, and the [quality checklist](references/quality-checklist.md), and
+   give your remarks;
+4. start the next step only on the user's explicit go-ahead.
+
+At point 2, a « ok » without adjustment (or an equivalent) means « no
+adjustment »: go to point 3, give the remarks, and ask for the go-ahead. At
+point 4, the same « ok » is the go-ahead; it does not accept the proposals made in the remarks. Apply a
+proposal only when the user accepts it explicitly. Record every proposal or
+remark still awaiting a decision in a « Points en attente » line of the
+artefact controls, with the identifiers concerned, so that it survives a
+resumption. When a point is decided, remove it from that line, update every
+place of the body that mentions it, and record the decision in one
+change-history row: the change type of the proposed change, with the decision
+status « Acceptée » when applied or « Refusée » when refused (nothing changes
+in the body for a refusal).
+
+A remark that only reports an error of your own drafting, such as a value,
+name, identifier, or reference that differs from the Canvas or the source
+you cite, is not a proposal: correct it in the same delivery, say so in the
+message, and record it as a `Correction`. Any change of substance remains a
+proposal awaiting the user's decision.
+
+When a message combines several instructions (for example « ok pour
+l'étape 2, passe en document complet »), handle them in their order in the
+message: finish the current point of the cycle first, then apply the next
+instruction.
+
+Read the Canvas in full before step 1; before each step, read the sources
+that step needs, and report in the message the sources not read yet.
+
+Record the mode and the resumption point in the artefact controls, and
+update it after each point of the cycle: the current step and where it stands
+in the cycle, the chunk chosen for section 3 (whole section, by module, or by
+feature), the processes, modules, or features already drafted and reviewed,
+and the next ones, using the exact module names of inventory 2.1. When the
+list is long, name the shorter side, for example « tous les modules de 2.1
+sauf : Licences : prise de licence, Statistiques ». Keep every undrafted section
+marked « À rédiger ». On resumption in a new conversation, read the controls
+and continue at the recorded point of the cycle without asking the mode, the
+scales, or the section 3 chunk again: when the recorded part awaits the
+user's verification, ask for it again; when it awaits the go-ahead, the
+resumption request is the go-ahead for the recorded next part. Never store the step in
+`project-design-state.json`.
+
+The user may switch to complete mode at any time; record the switch in the
+controls. When drafting stops before the end, also in complete mode, record
+the parts drafted and the parts remaining in the same way. Give the
+downstream readiness in the delivery message after the last step and at
+every delivery that stops before the end. A later update gives it only when
+the change alters it; otherwise one line says it is unchanged.
+
 ## Required Inputs
 
 Require:
@@ -137,8 +224,9 @@ When French output is requested, also read the
 Create the first Functional Design from the validated Canvas and supporting
 evidence. Ask the Canvas freeze decision first. Create
 `_project-design/product-backlog.md` from every row of the Canvas 5.2 and 5.3
-tables, assign one stable feature identifier per row, and build inventory 2.2
-from the same rows and identifiers. Establish stable identifiers only for
+tables, assign one stable feature identifier per row, and build inventory 2.1
+from the same features and identifiers. Ask the drafting mode with the freeze
+decision and the backlog scales, and follow the [Drafting Mode](#drafting-mode). Establish stable identifiers only for
 elements actually represented. Do not populate required-looking sections with
 invented behavior.
 
@@ -149,7 +237,8 @@ synchronize it instead and never overwrite user-owned values.
 
 Compare the change input with the current artefact and identify affected
 identifiers before editing. Classify each change as an addition,
-clarification, correction, deprecation, or replacement. Preserve unaffected
+clarification, correction, deprecation, replacement, withdrawal, or scope move
+(the first artefact is recorded as a creation). Preserve unaffected
 sections, do not renumber stable identifiers, and append one concise change
 record containing only known date, affected identifiers, reason or source,
 and decision status. Apply every feature addition, clarification, scope move,
@@ -174,17 +263,23 @@ Requirement, Business Rule, Scope, Decision, and Open Question elements and
 their relationships. Preserve Established, Provisional, and Unresolved status
 internally and keep Existing, Target, and Transition behavior distinct.
 
+Read the sources with the
+[source extraction rules of `project-framing`](../project-framing/SKILL.md#source-extraction):
+check the extraction quality of each document and read a scanned or
+image-only document by optical character recognition or page-by-page visual
+reading; report in the delivery message any source left unread.
+
 Use raw sources to support or qualify the design, never to bypass a validated
 Canvas boundary. Identify any founded Canvas correction separately for
 traceable upstream review; do not silently change the Canvas from this skill.
 
 ### 2. Build the Functional Inventory
 
-Identify actors and functional roles, then describe the target global
-processes. Build the product-module-feature inventory as a navigation and
-coverage table synchronized with the Product Backlog: same identifiers,
-applications, modules, feature names, and scope. Effort, value, and priority
-stay in the backlog.
+Identify users, functional roles, and rights, then build the
+product-module-feature inventory as one row per module listing all its
+features, synchronized with the Product Backlog: same identifiers,
+applications, modules, and feature names. Scope, effort, value, and priority
+stay in the backlog. Then describe the target global processes.
 
 Assign stable project-local identifiers to represented processes, products,
 modules, features, rules, interfaces, fields, messages, and acceptance
@@ -235,8 +330,9 @@ Apply the [Project Manager Interaction contract](../project-design/references/pr
 to functional decisions without adopting the framing state machine. Present
 the supported inventory and recommend the next feature or coherent process
 to review based on functional dependencies, uncertainty, and the user's
-objective; this review order is not backlog priority. Do not add a mandatory
-approval between features when the user already authorized the full design.
+objective; this review order is not backlog priority. In complete mode, do not add a
+mandatory approval between features; in step-by-step mode, follow the review
+cycle of the [Drafting Mode](#drafting-mode).
 Ask only for decisions that change behavior or readiness, offer grounded
 alternatives and consequences, and preserve unresolved choices in the artefact.
 On an update, explain affected identifiers and consequences before seeking any
@@ -259,24 +355,34 @@ Verify that:
 
 - every inventory feature has exactly one detailed specification or an
   explicit justified deferral;
-- every detailed feature maps back to the inventory and validated scope;
+- every detailed feature maps back to the inventory and validated scope,
+  except a section marked withdrawn, kept so that its identifier resolves;
 - every referenced rule, field, interface, message, and acceptance criterion
   resolves to one stable identifier;
 - nominal, alternative, error, and exception behavior are not conflated;
 - global and feature-specific rules are not duplicated inconsistently;
 - the change history explains updates without becoming a full evidence log;
-- inventory 2.2 and the Product Backlog list the same features with the same
-  identifiers, applications, modules, names, and scope;
-- the Verified, Effort, Value, and Priority backlog columns are empty for new
-  rows and unchanged for existing ones, and their labels carry the scales the
-  user chose;
+- inventory 2.1 holds one row per module and lists exactly the features of the
+  MVP and Outside MVP parts of the Product Backlog, with the same identifiers,
+  applications, modules, and names;
+- every withdrawal was checked against the Canvas success criteria and the
+  mandatory requirements of the sources, and an MVP withdrawal was preceded by
+  the question whether to move the feature Outside MVP, asked as two named
+  options;
+- every decided pending point left the controls, its body mentions were
+  updated, and a change-history row records it as accepted or refused;
+- headings and labels are written in the artefact language;
+- Verified is copied from the Canvas at creation and empty for rows added
+  later; Effort, Value, and Priority are empty for new rows; no existing
+  user value was changed; the labels carry the scales the user chose;
 - the Canvas was not modified when frozen;
 - no technical solution, implementation task, effort, value, priority, or
   unsupported backlog item has been invented.
 
 Save the artefact to `_project-design/functional-design.md` and the backlog to
 `_project-design/product-backlog.md`. Report material
-gaps and separately qualify whether the artefact can responsibly feed:
+gaps and, in the delivery message, not in the artefact, separately qualify
+whether the artefact can responsibly feed:
 
 - technical design;
 - product backlog preparation.
@@ -297,7 +403,7 @@ source for its future documentary representation. It must preserve:
 - the reason and affected identifiers for later changes;
 - traceability to the Project Canvas, Project View, Decisions, and supporting
   evidence;
-- explicit gaps and downstream readiness.
+- explicit gaps; downstream readiness is given at delivery.
 
 The structure may grow with the project, but existing identifiers and meaning
 must not be silently rewritten. A document template, layout, export format, or

@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-11-15
+Dernière mise à jour : 2026-11-16
 
 ## Utilisation de ce fichier
 
@@ -49,7 +49,7 @@ Compétences prévues :
   skill spécialisé ; orchestration complète multi-disciplines future ;
 - `project-framing` : étape 1, cadrage et Project Canvas, méthodologie version
   0.7 (format du Canvas aligné le 10 novembre 2026) ;
-- `functional-design` : méthodologie métier version 0.2 implémentée pour
+- `functional-design` : méthodologie métier version 0.4 implémentée pour
   créer, revoir et faire évoluer un Functional Design vivant à partir d'un
   Canvas validé ; rejeu des quatre fixtures et test manuel en attente ;
 - `technical-design` : placeholder installé pour l'étape 2 bis, conception
@@ -1599,6 +1599,105 @@ et la lecture seule ; CR hors Git sous `.local/test-runs/2026-11-15-chatbot-real
 Version publiée `0.4.0` (tag `v0.4.0`, manifestes Claude `0.4.0` et Codex
 `0.4.0+codex.20261115174023`) ; la recette manuelle reste à jouer. `_sources/` restant ignoré
 par Git, la mémoire complète n'existe que sur le poste qui détient les sources.
+
+## Évolution du 15 novembre 2026 — `functional-design` 0.4
+
+Demande utilisateur, proposition validée :
+
+- section 1 renommée « Utilisateurs et droits » ; 2.1 devient « Produits,
+  modules et fonctionnalités » (une ligne par module, cellule Fonctionnalités
+  listant toutes les fonctionnalités avec leur ID, plus un renvoi au backlog,
+  sans autre colonne) ; 2.2 devient « Processus globaux » ;
+- Product Backlog en deux parties, MVP et Hors MVP, sans colonne Périmètre ;
+  avant de retirer une fonctionnalité du MVP, le skill demande si elle passe
+  en Hors MVP ; sinon elle quitte les deux fichiers, avec trace (ID, nom,
+  valeurs utilisateur) dans l'historique du Functional Design ; aucun ID n'est
+  réutilisé ;
+- mode de rédaction demandé à la création avec le gel et les échelles :
+  document complet ou étape par étape (squelette « À rédiger », section 1,
+  backlog et 2.1, 2.2 processus un par un après annonce de la liste avec
+  bascule « tout d'un coup », 2.3, section 3 en entier, par module ou par
+  fonctionnalité) ; cycle par étape : rédaction, vérification et ajustement
+  par l'utilisateur, relecture et remarques du skill, passage sur accord.
+  L'étape en cours est notée dans les contrôles de l'artefact, jamais dans
+  l'état JSON.
+
+Non publié (CHANGELOG `Unreleased`) ; rejeu manuel en attente.
+
+### Simulation complète reference-project et correctifs (15 novembre 2026)
+
+Une simulation complète repartant de zéro sur une copie du dépôt reference-project (cadrage
+53 min, dont 85 % d'extraction ; conception fonctionnelle étape par étape
+13 min ; `chatbot`) a validé le parcours ; rien n'a été conservé et le dépôt
+reference-project est resté inchangé. Correctifs appliqués à la demande de l'utilisateur :
+
+- `functional-design` 0.4 (non publié) : Vérifié recopié du Canvas à la
+  création, vide pour les lignes ajoutées ; types `Withdrawal`/`Scope move` ;
+  fiche retirée conservée, marquée « (retirée) » ; retrait confronté aux
+  critères de succès et exigences obligatoires ; squelette sans fiches avant
+  l'étape 2 ; « ok » sans ajustement = remarques puis accord ; renvois de
+  règles reportés en 2.2 après la 2.3 ; point de reprise avec découpage de la
+  section 3 et parties rédigées ; modules présents seulement en 5.3 en fin de
+  2.1 ; ancre des liens ; capacité à poursuivre déplacée dans le message de
+  livraison.
+- `project-framing` 0.9 : liste des modules fixée avant de répartir
+  l'inventaire entre sous-agents, consolidation centrale ; ordre 5.1/5.2 et
+  modules partagés ; profils hérités absents du document de référence (pas de
+  nom hérité, une question groupée) ; échange de date inconnue ; réponses qui
+  restructurent les modules ; aucune primauté par défaut entre CCTP,
+  maquettes et manuels.
+- Scripts du parcours guidé exécutables sous `python3 -I`
+  (`test_isolated_mode.py`).
+
+Une seconde simulation complète (cadrage 30 min, conception fonctionnelle
+18 min, reprise et `chatbot` 10 min) a confirmé ces correctifs ; le dépôt reference-project
+est resté inchangé et rien n'a été conservé. Ses nouveaux constats ont été
+corrigés à la demande de l'utilisateur, y compris les mineurs : source de la
+structure des modules demandée quand les sources divergent, consolidation
+(règles conservées, plages de pages fusionnées), lots nombreux présentés par
+thème, regroupement de questions limité aux décisions tranchées par une même
+réponse, portée d'une primauté déclarée, échelles notées dans l'en-tête avant
+le backlog, « Points en attente », « ok » qui n'accepte aucune proposition,
+reprise valant feu vert, mode complet interrompu, règles d'extraction des
+sources appliquées à `functional-design`, titre de fiche retirée inchangé,
+retrait vérifié dans les sources elles-mêmes, ajout sans périmètre demandé,
+type `Creation`, numérotation stable de la section 3, libellé de maquette non
+approuvé, et `chatbot` qui n'écrit rien après un « non » à la sortie.
+
+Un rejeu ciblé de ces correctifs (16 novembre 2026, trois volets : cadrage
+22 min, conception fonctionnelle 15 min, reprise et `chatbot` 6 min) n'a
+relevé aucun échec ; le dépôt reference-project est resté inchangé et rien n'a été
+conservé. Ses nouvelles ambiguïtés ont toutes été corrigées à la demande de
+l'utilisateur, la consigne pour le rangement des lignes étant « au plus
+logique, en indiquant au pire le numéro de ligne » :
+
+- `project-framing` : source de structure sur plusieurs pages, menus
+  divergents et liste de profils de référence demandés avant l'inventaire et
+  notés en tête de section 9 hors compteur ; réponse sur le socle confrontée
+  aux sources ; module déplacé placé à la suite de sa nouvelle application ;
+  ordre du 5.3 ; emplacements signalés (tableau et ligne) ; références
+  rangées par page et pages contiguës fusionnées ; mention de question aussi
+  pour un changement de module ou d'application ; capacités vues seulement en
+  maquette gardées avec une question groupée ; noms de l'existant cités par
+  le document de référence traités comme historiques ; PyMuPDF suggéré.
+- `functional-design` : reprise au point du cycle noté ; retrait proposé en
+  deux options nommées ; ligne ajoutée après celles de son module, numéro de
+  ligne donné ; points tranchés notés « Acceptée » ou « Refusée » ; erreurs
+  de recopie du skill corrigées en `Correction` ; messages combinés traités
+  dans l'ordre ; lecture des sources par étape ; ligne de reprise abrégée ;
+  processus annoncés en mode complet ; capacité à poursuivre sur mise à jour
+  seulement si elle change ; libellés dans la langue de l'artefact (exemple
+  traduit) ; première rédaction en `Creation` ; gabarit de processus ; règles
+  en clair en section 3 avant 2.3 ; section 3 dans l'ordre de 2.1 ;
+  applications des modules présents seulement en 5.3.
+- `chatbot` : ligne « je n'écris rien » avant **Réponse** ; source atteinte
+  par un livrable citée seulement après lecture.
+
+Points relevés non traités : colonne Statut de la section 1 du Functional
+Design, recommandation d'échelles, format des identifiants d'interfaces,
+champs et règles propres, statut du module « Option » repris du Canvas, et
+colonne « Original location » de l'index des sources pour les fichiers
+déposés.
 
 ## Prompt de reprise
 

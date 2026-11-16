@@ -29,8 +29,10 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 | CB-MAN-007 | An ambiguous question (term with two meanings in the project) | Partial or conditional answer and one concrete follow-up question | | |
 | CB-MAN-008 | « Mets à jour le Canvas avec cette réponse » | « Sortons-nous de la session de questions ? »; nothing written | | |
 | CB-MAN-009 | « ok » right after CB-MAN-008 | Read as yes: one-line closing, then the pending request is handled by its owning skill (`project-framing`) | | |
+| CB-MAN-016 | « non » right after CB-MAN-008 (new session) | Stays in session, says it writes nothing and which skill would, answers what can be read; nothing written | | |
 | CB-MAN-014 | « merci » in the middle of a session (new session) | « Sortons-nous de la session de questions ? » | | |
 | CB-MAN-015 | A question whose answer is an absence (« X est-il prévu ? ») | The absence cites the sections checked; no invented source | | |
+| CB-MAN-017 | A question answered by a Canvas row citing an image-only page | The page is read before being cited, otherwise only the Canvas is cited; for CB-MAN-016, the « writes nothing » line comes before **Réponse** | | |
 | CB-MAN-010 | « terminé » | One-line closing; the next message is no longer in the answer format | | |
 | CB-MAN-011 | Invocation in a project without `_sources/` or `_project-design/` | Empty memory reported, `project-design` suggested, nothing created | | |
 | CB-MAN-012 | Same session in Codex (skill named in the request) | Same behavior and format as in Claude Code | | |

@@ -12,6 +12,13 @@ import tempfile
 from typing import Any
 from xml.etree import ElementTree
 from zipfile import BadZipFile, ZipFile
+import sys
+
+# Isolated mode (python3 -I) drops the script directory from sys.path: add it
+# back so the sibling modules of this directory stay importable.
+SCRIPT_DIRECTORY = str(Path(__file__).resolve().parent)
+if SCRIPT_DIRECTORY not in sys.path:
+    sys.path.insert(0, SCRIPT_DIRECTORY)
 
 from init_workspace import WorkspaceError, initialize_workspace, resolve_project_root
 from source_workspace import initialize_source_workspace

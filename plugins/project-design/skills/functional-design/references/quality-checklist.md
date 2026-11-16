@@ -19,9 +19,62 @@
       controls.
 - [ ] A frozen Canvas was not modified; any needed correction was proposed to
       the user instead.
+- [ ] At creation, the drafting mode (complete document or step by step) was
+      asked with the freeze decision and the backlog scales, and is recorded
+      in the artefact controls.
+
+## Step-by-Step Drafting
+
+- [ ] The skeleton marks every undrafted section « À rédiger ».
+- [ ] Steps follow the order: section 1, backlog and 2.1, 2.2, 2.3, section 3.
+- [ ] The targeted processes were listed before drafting 2.2, then drafted one
+      by one unless the user asked for all at once.
+- [ ] Section 3 was drafted in the chunk the user chose: whole section, by
+      module, or by feature.
+- [ ] Each step was followed by a request to verify and adjust, then by the
+      skill's review and remarks, and the next step started only on the
+      user's go-ahead.
+- [ ] The skeleton holds no section 3 stub before step 2; the stubs follow
+      inventory 2.1.
+- [ ] A « ok » without adjustment led to the skill's review and remarks, not
+      straight to the next step.
+- [ ] After 2.3, the Rule IDs were back-filled in the 2.2 processes.
+- [ ] The resumption point is recorded in the artefact controls, not in the
+      workflow state: current step, section 3 chunk, and parts already
+      drafted; a resumption asks none of the initial questions again.
+- [ ] Downstream readiness was given in the message after the last step and
+      at every delivery that stopped before the end; a later update gives it
+      only when the change alters it, otherwise states it is unchanged.
+- [ ] Until the backlog existed, the chosen scales were recorded in the
+      controls.
+- [ ] A « ok » at the go-ahead did not apply any proposal; undecided remarks
+      and proposals are listed under « Points en attente » in the controls.
+- [ ] A resumption continued at the recorded point of the cycle: a part
+      awaiting verification was submitted again for verification, and only a
+      part awaiting the go-ahead took the resumption request as the go-ahead;
+      the next parts use the exact module names of 2.1, a long list naming
+      the shorter side (« tous sauf … »).
+- [ ] A decided pending point left the controls, every body mention of it was
+      updated, and a change-history row records it with « Acceptée » or
+      « Refusée ».
+- [ ] An error of the skill's own drafting reported in the remarks was
+      corrected in the same delivery and recorded as a `Correction`; changes
+      of substance stayed proposals.
+- [ ] A message combining several instructions was handled in order, the
+      current cycle point first.
+- [ ] The Canvas was read in full before step 1, and each step read the
+      sources it needed; unread sources are reported.
+- [ ] In complete mode, the targeted processes were listed in the delivery
+      message.
+- [ ] Sources were read with the extraction rules of `project-framing`; any
+      unread source is reported.
 
 ## Living Artefact
 
+- [ ] Headings, column labels, property labels, and change types are written
+      in the artefact language; identifiers keep their form.
+- [ ] The first drafting of a part marked « À rédiger » is recorded as
+      `Creation`; content added after the creation is an `Addition`.
 - [ ] Existing stable identifiers are preserved across updates.
 - [ ] New identifiers are unique, resolvable, and never reused for another
       meaning.
@@ -33,14 +86,21 @@
 
 ## General Specifications
 
-- [ ] Actors and roles describe functional participation and remain distinct
-      from Stakeholders.
-- [ ] Global Processes connect triggers, actors, stages, outcomes, features,
-      and rules at appropriate depth.
-- [ ] The inventory distinguishes products, modules, and features only when
-      those hierarchy levels have project meaning.
-- [ ] The inventory remains a coverage index and opens with a sentence linking
-      `product-backlog.md`.
+- [ ] Section 1 « Users and Rights » describes users, functional roles, and
+      rights, and remains distinct from Stakeholders.
+- [ ] Inventory 2.1 opens with a sentence linking `product-backlog.md`, then
+      holds one `Application | Module | Features` row per module, each feature
+      as a bullet with its linked ID and name, and nothing else.
+- [ ] Global Processes (2.2) connect triggers, actors, stages, outcomes,
+      features, and rules at appropriate depth, in the process template
+      (level-4 heading and labelled bullets).
+- [ ] Before 2.3 existed, 2.2 and section 3 named the global rules in plain
+      words; their Rule IDs replaced them once 2.3 was drafted.
+- [ ] Section 3 subsections created together follow inventory 2.1 (modules in
+      2.1 order, features in ID order within a module).
+- [ ] A module found only in the Canvas 5.3 table takes its applications from
+      its 5.3 rows; each backlog row's application is one of its module's 2.1
+      applications.
 
 ## Product Backlog File
 
@@ -51,26 +111,43 @@
       points), the Value scale (MoSCoW or T-shirt size XS to XL), and the
       Priority scale (integer with its upper bound, 5 by default, or T-shirt
       size); an update reuses the scales without asking again.
-- [ ] Its columns are `ID | Scope | Application | Module | Feature | Short
+- [ ] It has an MVP part (Canvas 5.2 rows) and an Outside MVP part (Canvas 5.3
+      rows), each with the columns `ID | Application | Module | Feature | Short
       description | Profile | Source | Verified | Effort (<scale>) | Value
       (<scale>) | Priority (<scale>)`, labelled in the Canvas language, and the
       preamble restates the chosen scales with their allowed values.
 - [ ] A later scale change updates the labels and preamble only; no existing
       value is converted or cleared.
-- [ ] Inventory 2.2 and the backlog list the same features with the same ID,
-      Application, Module, name, and Scope.
-- [ ] Verified, Effort, Value, and Priority are empty for new rows and
-      unchanged for existing ones; affected rows carrying user values are
-      reported in the delivery message.
-- [ ] Withdrawn features keep their row with Scope `Withdrawn`; no row is
-      deleted and no ID is reused.
+- [ ] Inventory 2.1 and the backlog list the same features with the same ID,
+      Application, Module, and name; a scope move only moves the backlog row.
+- [ ] Verified was copied from the Canvas at creation; rows added later start
+      with Verified, Effort, Value, and Priority empty; existing user values
+      are unchanged; affected rows carrying user values are reported in the
+      delivery message.
+- [ ] Modules found only in the Canvas 5.3 table follow the 5.1 modules in
+      inventory 2.1.
+- [ ] Before any withdrawal, the feature was checked against the Canvas
+      success criteria and the mandatory requirements of the sources, and for
+      an MVP feature the user was asked whether it should move Outside MVP.
+- [ ] An addition whose scope the user did not give was preceded by the
+      question MVP or Outside MVP; the added row follows the last row of its
+      module in its part, or ends the part.
+- [ ] The withdrawal question offered two named options (move Outside MVP,
+      confirm the withdrawal), never a yes-or-no question.
+- [ ] The delivery message states where each added or moved row was placed
+      (part and row number).
+- [ ] A withdrawn feature left the backlog and 2.1, kept its detailed section
+      with an unchanged heading and a « Retirée » body line, and is recorded as `Withdrawal` in the change history
+      with its user values; a scope move is recorded as `Scope move`; no ID is
+      reused.
 - [ ] No effort, value, priority, sprint, epic, or user story is invented.
 - [ ] Global Business Rules are defined once and referenced consistently.
 
 ## Feature Specifications
 
 - [ ] Every inventory feature has one detailed section or a justified
-      deferral, and every detail maps to the inventory.
+      deferral, and every detail maps to the inventory except a section
+      marked withdrawn.
 - [ ] General information preserves supported objectives, actors,
       prerequisites, postconditions, dependencies, maturity, and traceability.
 - [ ] Nominal behavior is observable and independent from implementation.
@@ -116,7 +193,8 @@
 - [ ] Founded Canvas adjustments are reported for upstream review rather than
       silently applied.
 - [ ] Technical-design and backlog-preparation readiness are assessed
-      separately without a completeness score.
+      separately in the delivery message, not in the artefact, without a
+      completeness score.
 - [ ] The artefact is saved under `_project-design/functional-design.md` and
       the backlog under `_project-design/product-backlog.md` only after
       workspace consent and without silent overwrite.

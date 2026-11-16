@@ -47,10 +47,10 @@ class FunctionalDesignContractTests(unittest.TestCase):
 
     def test_requested_structure_is_covered(self) -> None:
         for heading in (
-            "## 1. Actors and Roles",
+            "## 1. Users and Rights",
             "## 2. General Specifications",
-            "### 2.1 Global Processes",
-            "### 2.2 Product, Module, and Feature Inventory",
+            "### 2.1 Product, Module, and Feature Inventory",
+            "### 2.2 Global Processes",
             "## 3. Detailed Functional Specifications",
             "#### General Information",
             "#### Nominal Scenario",
@@ -67,7 +67,8 @@ class FunctionalDesignContractTests(unittest.TestCase):
             self.assertIn(heading, self.structure)
 
     def test_example_inventory_and_details_have_the_same_features(self) -> None:
-        inventory = set(re.findall(r"^\| (FNC-\d+) \|", self.example, re.MULTILINE))
+        section = self.example.split("### 2.1", 1)[1].split("### 2.2", 1)[0]
+        inventory = set(re.findall(r"\bFNC-\d+\b", section))
         details = set(
             re.findall(r"^### 3\.\d+ (FNC-\d+) —", self.example, re.MULTILINE)
         )
@@ -106,16 +107,16 @@ class FunctionalDesignContractTests(unittest.TestCase):
         self.assertIn("references/product-backlog.md", self.skill)
         self.assertIn("_project-design/product-backlog.md", self.skill)
         self.assertIn(
-            "| ID | Périmètre | Application | Module | Fonctionnalité | Description succincte "
+            "| ID | Application | Module | Fonctionnalité | Description succincte "
             "| Profil | Source | Vérifié | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |",
             backlog,
         )
-        for rule in ("5.2", "5.3", "always created empty", "never writes", "Retirée",
-                     "Never delete a row or reuse"):
+        for rule in ("5.2", "5.3", "always created empty", "never writes", "## MVP",
+                     "## Hors MVP", "Never reuse an ID"):
             self.assertIn(rule, backlog)
         self.assertIn("synchronized with the Product Backlog", self.skill)
         self.assertIn("product-backlog.md#synchronization", self.structure)
-        self.assertIn("| Feature ID | Application | Module | Feature |", self.structure)
+        self.assertIn("| Application | Module | Features |", self.structure)
 
     def test_backlog_scales_are_chosen_by_the_user(self) -> None:
         backlog = BACKLOG.read_text(encoding="utf-8")
@@ -130,9 +131,127 @@ class FunctionalDesignContractTests(unittest.TestCase):
             self.assertIn(rule, backlog)
 
     def test_example_inventory_links_the_backlog(self) -> None:
-        inventory = self.example.split("### 2.2", 1)[1].split("###", 1)[0]
-        self.assertIn("`product-backlog.md`", inventory.split("| Feature ID", 1)[0])
-        self.assertIn("| Feature ID | Application | Module |", inventory)
+        inventory = self.example.split("### 2.1", 1)[1].split("###", 1)[0]
+        self.assertIn("`product-backlog.md`", inventory.split("| Application", 1)[0])
+        self.assertIn("| Application | Module | Fonctionnalités |", inventory)
+        self.assertEqual(len(re.findall(r"^\| [^|]+ \| [^|]+ \| ", inventory, re.MULTILINE)) - 1,
+                         len(set(re.findall(r"^\| [^|]+ \| ([^|]+) \| ", inventory, re.MULTILINE))) - 1)
+
+    def test_withdrawal_asks_whether_to_move_outside_mvp(self) -> None:
+        backlog = BACKLOG.read_text(encoding="utf-8")
+        self.assertIn("ask whether it should move to the Outside MVP part", backlog)
+        self.assertIn("change history", backlog)
+
+    def test_drafting_mode_is_asked_and_step_by_step_is_defined(self) -> None:
+        self.assertIn("## Drafting Mode", self.skill)
+        for term in ("Complete document", "Step by step", "« À rédiger »",
+                     "1. Users and Rights", "2.1", "2.2", "2.3",
+                     "all at once", "whole section, by module, or by feature",
+                     "verify and adjust", "review the section", "explicit go-ahead"):
+            self.assertIn(term, self.skill)
+
+    def test_verified_is_copied_at_creation_and_empty_for_added_rows(self) -> None:
+        backlog = BACKLOG.read_text(encoding="utf-8")
+        self.assertIn("Verified is copied from the Canvas at creation", backlog)
+        self.assertIn("Verified is copied from the Canvas at creation", self.skill)
+        self.assertNotIn("Verified, Effort, Value, and Priority backlog columns are empty", self.skill)
+        self.assertNotIn("Verified, Effort, Value, and Priority are empty for new rows", self.checklist)
+
+    def test_withdrawal_and_scope_move_are_change_types(self) -> None:
+        for change_type in ("`Withdrawal`", "`Scope move`", "« Retrait »", "« Changement de périmètre »"):
+            self.assertIn(change_type, self.structure)
+        self.assertIn("withdrawal, or scope move", self.skill)
+
+    def test_withdrawn_section_is_the_only_detail_outside_the_inventory(self) -> None:
+        self.assertIn("except a section marked withdrawn", self.structure)
+        self.assertIn("except a section marked withdrawn", self.skill)
+
+    def test_withdrawal_is_checked_against_the_canvas_and_sources(self) -> None:
+        backlog = BACKLOG.read_text(encoding="utf-8")
+        self.assertIn("success criteria", backlog)
+        self.assertIn("mandatory requirement", backlog)
+
+    def test_step_by_step_details_are_explicit(self) -> None:
+        for term in ("section 3 stubs are created at step 2",
+                     "« ok » without adjustment",
+                     "chunk chosen for section 3",
+                     "already drafted",
+                     "back-fill"):
+            self.assertIn(term, self.skill)
+
+    def test_outside_mvp_only_modules_are_appended_to_the_inventory(self) -> None:
+        self.assertIn("appear only in the Canvas 5.3 table", self.structure)
+
+    def test_readiness_is_given_in_the_delivery_message(self) -> None:
+        self.assertNotIn("## Downstream Readiness", self.structure)
+        self.assertIn("in the delivery message, not in the artefact", self.structure)
+        self.assertIn("in the delivery message, not in the artefact", self.skill)
+
+    def test_resumption_keeps_scales_pending_points_and_complete_mode(self) -> None:
+        for term in ("record the chosen scales in the artefact controls until",
+                     "« Points en attente »",
+                     "resumption request is the go-ahead",
+                     "exact module names of inventory 2.1",
+                     "also in complete mode"):
+            self.assertIn(term, self.skill)
+        self.assertIn("« Points en attente »", self.structure)
+
+    def test_ok_after_proposals_is_not_an_acceptance(self) -> None:
+        self.assertIn("does not accept the proposals", self.skill)
+
+    def test_sources_are_read_with_the_framing_extraction_rules(self) -> None:
+        self.assertIn("project-framing/SKILL.md#source-extraction", self.skill)
+
+    def test_withdrawn_heading_is_kept_and_sources_are_searched(self) -> None:
+        self.assertIn("keeps its heading unchanged", self.structure)
+        self.assertNotIn("headed with\nits ID and « (retirée) »", self.structure)
+        backlog = BACKLOG.read_text(encoding="utf-8")
+        self.assertIn("search the sources themselves", backlog)
+        self.assertIn("ask whether it belongs to the MVP or the Outside MVP part", backlog)
+
+    def test_creation_type_numbering_and_message_wording(self) -> None:
+        for term in ("`Creation`", "« Création »", "never renumbered",
+                     "separated by commas", "is not an approval"):
+            self.assertIn(term, self.structure)
+
+    def test_resumption_respects_a_part_awaiting_verification(self) -> None:
+        self.assertIn("when the recorded part awaits the\nuser's verification, ask for it again", self.skill)
+
+    def test_withdrawal_question_offers_two_named_options(self) -> None:
+        backlog = BACKLOG.read_text(encoding="utf-8")
+        self.assertIn("never as a yes-or-no question", backlog)
+        self.assertIn("2. Confirmer\n  son retrait du projet", backlog)
+
+    def test_added_rows_have_a_position_reported_in_the_message(self) -> None:
+        backlog = " ".join(BACKLOG.read_text(encoding="utf-8").split())
+        self.assertIn("after the last row of its module in its part", backlog)
+        self.assertIn("the part and the row number within it", backlog)
+
+    def test_decided_points_and_own_errors_are_traced(self) -> None:
+        for term in ("« Acceptée » when applied or « Refusée » when refused",
+                     "is not a proposal: correct it in the same delivery",
+                     "handle them in their order in the\nmessage",
+                     "update every\nplace of the body that mentions it"):
+            self.assertIn(term, self.skill)
+
+    def test_step_by_step_reading_mode_line_and_complete_mode(self) -> None:
+        for term in ("Read the Canvas in full before step 1",
+                     "name the shorter side",
+                     "In complete mode, also list the targeted processes",
+                     "A later update gives it only when"):
+            self.assertIn(term, self.skill)
+
+    def test_structure_labels_processes_and_section_three_order(self) -> None:
+        for term in ("Write every heading, column label, property label, and control label",
+                     "the first drafting of each part marked « À rédiger »",
+                     "#### PRC-001 — <Process name>",
+                     "When 2.2 or section 3 is drafted before 2.3",
+                     "features in ID order within a module",
+                     "take its applications from its 5.3 rows"):
+            self.assertIn(term, self.structure.replace("\n", " ").replace("  ", " ").replace("  ", " "))
+        for english in ("| Property | Value |", "## Artefact Controls", "| Case ID |",
+                        "| Field ID |", "| Message ID |", "| Actor ID |"):
+            self.assertNotIn(english, self.example)
 
     def test_canvas_freeze_is_asked_and_respected(self) -> None:
         self.assertIn("## Canvas Freeze Decision", self.skill)

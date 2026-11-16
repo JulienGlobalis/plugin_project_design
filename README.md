@@ -201,11 +201,15 @@ Claude Code; in Codex, name the skill in the sentence instead
   client has validated it; a frozen Canvas no longer changes unless you
   expressly ask), then the backlog scales: effort in ideal days or story
   points, value in MoSCoW or T-shirt size (XS to XL), priority as an integer
-  (1 to 5 by default, or up to the bound you give; 1 is the highest) or T-shirt size.
-- Output: `_project-design/functional-design.md` and
-  `_project-design/product-backlog.md`, created from the Canvas MVP and Outside
-  MVP rows, with empty Effort, Value, and Priority columns, labelled with your
-  scales, that you fill. Both files stay synchronized.
+  (1 to 5 by default, or up to the bound you give; 1 is the highest) or T-shirt size,
+  and the drafting mode: complete document, or step by step (users and
+  rights, backlog and 2.1, processes, global rules, detailed specifications),
+  with your review and the skill's remarks after each step.
+- Output: `_project-design/functional-design.md`, whose 2.1 lists each module
+  with all its features, and `_project-design/product-backlog.md`, with an MVP
+  part and an Outside MVP part created from the Canvas rows, and empty Effort,
+  Value, and Priority columns, labelled with your scales, that you fill. Both
+  files stay synchronized.
 
 **Resuming in a new conversation**
 
@@ -553,11 +557,16 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
   le Canvas validé par le client). Un Canvas figé ne change plus sauf demande
   expresse. Puis les échelles du backlog : effort en jours idéaux ou en story
   points, valeur en MoSCoW ou en taille de T-shirt (XS à XL), priorité en entier
-  (de 1 à 5 par défaut, ou jusqu'au nombre indiqué ; 1 est la plus haute) ou en taille de T-shirt.
-- Extrants : `_project-design/functional-design.md` et
-  `_project-design/product-backlog.md`, créé à partir des lignes MVP et Hors MVP
-  du Canvas, avec les colonnes Effort, Valeur et Priorité vides, intitulées selon
-  vos échelles, que vous remplissez. Les deux fichiers restent synchronisés.
+  (de 1 à 5 par défaut, ou jusqu'au nombre indiqué ; 1 est la plus haute) ou en taille de T-shirt,
+  et le mode de rédaction : document complet, ou étape par étape (utilisateurs
+  et droits, backlog et 2.1, processus, règles globales, spécifications
+  détaillées), avec votre relecture et les remarques du skill à chaque étape.
+- Extrants : `_project-design/functional-design.md`, dont la partie 2.1 liste
+  chaque module avec toutes ses fonctionnalités, et
+  `_project-design/product-backlog.md`, en deux parties MVP et Hors MVP créées
+  à partir des lignes du Canvas, avec les colonnes Effort, Valeur et Priorité
+  vides, intitulées selon vos échelles, que vous remplissez. Les deux fichiers
+  restent synchronisés.
 
 **Reprendre dans une nouvelle conversation**
 

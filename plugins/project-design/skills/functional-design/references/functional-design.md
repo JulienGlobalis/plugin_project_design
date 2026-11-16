@@ -4,6 +4,15 @@ Use this structure for `_project-design/functional-design.md`. Preserve the
 business meaning and stable identifiers when adapting labels or omitting a
 meaningless hierarchy level.
 
+Write every heading, column label, property label, and control label in the
+artefact language. The English labels of this reference are translated, for
+example in French: `Artefact Controls` « Contrôles de l'artefact », `Change
+History` « Historique des modifications », `Property | Value` « Propriété |
+Valeur », `Stable ID` « Identifiant », `Actor ID` « ID acteur », `Rule ID`
+« ID règle », `Message ID` « ID message », `Field ID` « ID champ »,
+`Case ID` « ID cas ». Identifiers keep their form; change types use their
+names in the artefact language (see below).
+
 ## Evolution Controls
 
 Start with concise artefact controls before the numbered business sections:
@@ -16,6 +25,17 @@ Start with concise artefact controls before the numbered business sections:
   Canvas is frozen and since when (for example « Canvas de référence : figé le
   <date> »);
 - the linked Product Backlog file `_project-design/product-backlog.md`;
+- the drafting mode (« Document complet » or « Étape par étape ») and the
+  resumption point, in step-by-step mode and whenever drafting stops before
+  the end: the current step, and the parts already drafted within it (for
+  example « Étape en cours : 2.2 Processus
+  globaux — rédigés : PRC-001, PRC-002 » or « Étape en cours : 3.
+  Spécifications détaillées, par module — rédigés et relus : Stocks,
+  Honorabilité ; suivant : Licences : prise de licence »);
+- in step-by-step mode, until the Product Backlog exists, the chosen backlog
+  scales;
+- « Points en attente »: the remarks and proposals still awaiting the user's
+  decision, with the identifiers concerned, removed once decided;
 - change history.
 
 Do not invent a version, owner, approval, or date. The change history uses:
@@ -23,17 +43,28 @@ Do not invent a version, owner, approval, or date. The change history uses:
 | Date | Affected IDs | Change type | Reason or source | Decision status |
 | --- | --- | --- | --- | --- |
 
-Allowed change types are `Addition`, `Clarification`, `Correction`,
-`Deprecation`, and `Replacement`, localized naturally when needed. Use a
-project-provided vocabulary instead when one already exists.
+Allowed change types are `Creation`, `Addition`, `Clarification`,
+`Correction`, `Deprecation`, `Replacement`, `Withdrawal`, and `Scope move`
+(French « Création », « Ajout », « Clarification », « Correction »,
+« Dépréciation », « Remplacement », « Retrait »,
+« Changement de périmètre »), localized
+naturally when needed. `Creation` records the first artefact and, in
+step-by-step mode, the first drafting of each part marked « À rédiger »;
+content added once the creation is complete is an `Addition`. `Withdrawal` removes a feature from the backlog and
+inventory 2.1; `Scope move` moves it between the MVP and Outside MVP parts of
+the backlog. Use a project-provided vocabulary instead when one already
+exists. A row recording a decided point of « Points en attente » takes the
+change type of the proposed change and the decision status « Acceptée » or
+« Refusée ».
 
 The current body describes the current applicable design. The change history
 records why it evolved; it does not duplicate the complete evidence trail.
 
-## 1. Actors and Roles
+## 1. Users and Rights
 
-Describe functional participation rather than project governance. Keep Actors
-distinct from Stakeholders.
+French heading: « Utilisateurs et droits ». Describe the users and functional
+roles, their responsibilities, and their rights, rather than project
+governance. Keep Actors distinct from Stakeholders.
 
 Recommended table when several actors share comparison dimensions:
 
@@ -45,44 +76,80 @@ separate identity when they describe the same functional role.
 
 ## 2. General Specifications
 
-### 2.1 Global Processes
+### 2.1 Product, Module, and Feature Inventory
+
+French heading: « Produits, modules et fonctionnalités ». Open the subsection
+with one sentence linking the Product Backlog, for example: « La liste
+détaillée des fonctionnalités, leur périmètre (MVP ou hors MVP), leur effort,
+leur valeur et leur priorité figurent dans le Product Backlog
+(`product-backlog.md`), qui sert de base au découpage du projet. »
+
+Then give one table with one row per module, as in the Canvas module list:
+
+| Application | Module | Features |
+| --- | --- | --- |
+
+French column labels: `Application | Module | Fonctionnalités`. The
+Features cell lists every feature of the module, one per bullet, with its
+stable ID linked to its detailed section, using the Canvas cell conventions:
+`• [FNC-012](#…) — Générer les fichiers de prélèvement<br>• …`. When the
+Canvas gives a module several applications, list them separated by commas in
+the Application cell, as in the Canvas 5.1 list. For a module found only in
+the Canvas 5.3 table, take its applications from its 5.3 rows, in their
+order of appearance. The Application cell of each backlog row names one of
+the applications of its module's 2.1 row. The link
+target is the anchor of the feature's detailed heading as generated by the
+Markdown renderer (for example `#31-fnc-001--déposer-une-demande` for
+« 3.1 FNC-001 — Déposer une demande »). Order modules as in the Canvas module
+list 5.1, then append the modules that appear only in the Canvas 5.3 table, in
+their order of appearance, then the modules created later. A feature added
+later is appended at the end of its module's cell; a module created later
+takes a new row at the end of the table.
+
+The table holds nothing else: no description, objective, actor, scope,
+dependency, effort, value, or priority. These live in the detailed sections or
+in the backlog. The table lists exactly the features of the MVP and Outside
+MVP parts of the backlog, with the same IDs, applications, modules, and
+names; apply the
+[synchronization rules](product-backlog.md#synchronization-with-the-functional-design).
+
+Every listed feature must have one detailed section or an explicit justified
+deferral. Every detailed section must occur in the inventory,
+except a section marked withdrawn: a withdrawn feature keeps its detailed
+section, which keeps its heading unchanged so that its anchor and links still
+resolve; its body is reduced to one line, « **Retirée** — voir l'historique
+des modifications (<date>) ».
+
+### 2.2 Global Processes
 
 Describe target end-to-end Processes at a level that connects actors,
 features, rules, and outcomes. Give each represented process a stable ID.
+When 2.2 or section 3 is drafted before 2.3, name the global rules a process
+or feature needs in plain words, then replace them with their Rule IDs once
+2.3 exists.
 
-For every process, capture when known:
+Write each process as a level-4 heading followed by labelled bullets, and
+omit a bullet that has no supported content:
 
-- trigger and objective;
-- participating actors;
-- main stages and outcome;
-- related features and global rules;
-- unresolved decisions or variants.
+```markdown
+#### PRC-001 — <Process name>
+
+- **Déclencheur et objectif :** …
+- **Acteurs :** ACT-001, ACT-002
+- **Étapes :**
+  1. …
+  2. …
+- **Résultat :** …
+- **Fonctionnalités :** FNC-001, FNC-002
+- **Règles globales :** RG-001 (or the rule in plain words before 2.3)
+- **Variantes et points ouverts :** …
+```
+
+English bullet labels: Trigger and objective, Actors, Stages, Outcome,
+Features, Global rules, Variants and open points.
 
 Keep Existing and Transition processes separate when they materially qualify
 the target design.
-
-### 2.2 Product, Module, and Feature Inventory
-
-Open the subsection with one sentence linking the Product Backlog, for example:
-« Cet inventaire est synchronisé avec le Product Backlog
-(`product-backlog.md`), qui porte l'effort, la valeur et la priorité de chaque
-fonctionnalité et sert de base au découpage du projet. »
-
-Use a table as the navigation and coverage index:
-
-| Feature ID | Application | Module | Feature | Objective | Target actors | Scope | Dependencies | Detail |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-The ID, Application, Module, Feature, and Scope cells (`MVP`, `Hors MVP`, or
-`Retirée`) are identical to the Product Backlog rows; apply the
-[synchronization rules](product-backlog.md#synchronization-with-the-functional-design).
-Functional maturity stays in the feature's general information. The `Detail`
-cell links to the feature section. Effort, value, and priority live only in
-the backlog; this table contains no effort, sprint, implementation task, or
-unsupported sequencing.
-
-Every listed feature must have one detailed section or an explicit justified
-deferral. Every detailed section must occur in the inventory.
 
 ### 2.3 Global Business Rules
 
@@ -97,6 +164,11 @@ a global Rule ID instead of restating it.
 ## 3. Detailed Functional Specifications
 
 Create one subsection per inventory feature, headed by its stable ID and name.
+Number subsections in creation order: a feature added later takes the next
+number at the end of section 3, and subsections are never renumbered, so
+that anchors stay stable. When the subsections are created together, at
+step 2 of step-by-step mode or in complete mode, follow inventory 2.1:
+modules in 2.1 order, features in ID order within a module.
 
 ### 3.x `<Feature ID>` — `<Feature name>`
 
@@ -201,7 +273,9 @@ once:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 Do not invent marketing or legal wording. When exact wording is not approved,
-state the required information and mark the wording as unresolved.
+state the required information and mark the wording as unresolved. A wording
+taken from the mockups or another source is not an approval: quote it with its
+source and mark it « à valider ».
 
 ### 4.2 Optional Shared Annexes
 
@@ -215,10 +289,12 @@ Add only when they reduce ambiguity or duplication:
 Do not add a technical data model, API contract, architecture diagram,
 backlog, release plan, or document-format instructions.
 
-## Downstream Readiness
+## Readiness in the Delivery Message
 
-After the numbered sections, qualify technical-design and backlog-preparation
-readiness separately. Identify blockers and non-blocking reservations from the
-current artefact. Do not calculate a percentage or claim universal
-completeness.
-
+Qualify technical-design and backlog-preparation readiness separately
+in the delivery message, not in the artefact, as for the Project Canvas. In
+step-by-step mode, give it after the last step, at every delivery that stops
+before the end, and whenever the user asks. A later update gives it only when
+the change alters it; otherwise one line says it is unchanged.
+Identify blockers and non-blocking reservations from the current artefact. Do
+not calculate a percentage or claim universal completeness.

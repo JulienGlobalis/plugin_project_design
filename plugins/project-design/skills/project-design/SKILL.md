@@ -83,7 +83,8 @@ python3 scripts/workflow.py start \
 ```
 
 `start` safely creates or reuses `_project-design/` and `documents/`, and the
-`_sources/` intake workspace (`documents/`, `source-index.md`, `links.md`),
+`_sources/` intake workspace (`source-index.md`, `links.md`; no imposed
+subdirectory),
 adds `/_sources/` to the target project's `.gitignore` without duplicating the
 rule, creates the state file on first use, and resumes it unchanged on later
 calls. Presenting the plugin includes stating that `_sources/` will be created.

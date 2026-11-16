@@ -7,8 +7,9 @@ description: Transform project briefs, discovery notes, source documents, or an 
 
 ## Status
 
-IMPLEMENTED - methodology version 0.8. CANVAS FORMAT ALIGNED ON THE
-STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; MANUAL RE-TEST REQUIRED.
+IMPLEMENTED - methodology version 0.9. CANVAS FORMAT ALIGNED ON THE
+STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
+MANUAL RE-TEST REQUIRED.
 
 ## Purpose
 
@@ -141,7 +142,11 @@ captured an answer:
    an obligation to prepare a future evolution, go to 6.2 or 6.1; a settled
    stack choice goes to 6.1 Target technical stack, written as decided; the
    cited future evolution itself goes to the 5.3 Outside MVP table as a
-   feature row.
+   feature row. Once the sources are read, compare the answer with them: when
+   it contradicts a source (for example « no imposed foundation » while the
+   specification imposes a framework), keep the source constraint in 6.2,
+   write `To be defined` in 6.1, and ask one question in section 9 citing
+   both.
 
 This opening is a short intake, not an exhaustive questionnaire. Apart from the
 technical-foundation question, do not ask about project substance before the
@@ -176,10 +181,28 @@ subdirectories, whatever their organization:
 - Check the extraction quality of each document. Treat a document whose
   extracted text is nearly empty or reduced to headers as an image, and read
   it by optical character recognition or by page-by-page visual reading with
-  the tools available in the environment.
+  the tools available in the environment. When no optical character
+  recognition tool is available, render the pages as images with PyMuPDF
+  (`pymupdf`) installed in an isolated temporary environment.
+- Before the inventory, identify which source carries the module structure: an overview or menu page of
+  the mockups, the table of contents of the specification (for example the
+  CCTP), or another document. The structure source may span several pages,
+  for example an overview page and the menus of other pages: name them. When several sources propose different
+  structures, or the menus of one source differ from page to page, and none
+  states which prevails, ask the user which one sets the module list; never
+  pick one silently. Likewise, when several documents propose a list of
+  profiles and none states which is the reference, ask which one sets the
+  reference profiles. Ask these questions before the inventory. Record an
+  answered one in section 9 with its answer, numbered before the first batch
+  and not counted in that batch; an unanswered one joins the first batch.
 - For a large corpus, such as several manuals or several hundred pages,
   split the inventory between several parallel sub-agents when the
-  environment allows it. Each returns:
+  environment allows it. First
+  fix the target module list before splitting: module names, applications, and order, per the
+  [5.1 rules](references/project-canvas.md#51-module-list). Give this list
+  and the reference profiles to every sub-agent; sub-agents map each
+  capability to a listed module and report the capabilities they cannot map
+  instead of creating modules. Each returns:
   - an `Application | Module | Feature | Short description | Profile |
     Source` table written per the
     [feature formulation rules](references/project-canvas.md#feature-formulation-rules),
@@ -187,6 +210,19 @@ subdirectories, whatever their organization:
   - the business rules;
   - the exchanges;
   - the ambiguous points.
+- Consolidate the returned tables centrally before composing 5.2 and 5.3:
+  - merge the rows that describe the same capability, whatever the profile,
+    manual, or mockup they come from, into one row joining their Profile and
+    Source bullets; in the description, keep every distinct business rule of the merged rows rather than the longest
+    description alone; in the Source cell, keep one bullet per document and
+    merge overlapping page ranges (`p.93 ; p.93-94` becomes `p.93-94`) and
+    adjacent pages (`p.40 ; p.41` becomes `p.40-41`), per the
+    [Source column rules](references/project-canvas.md#52-mvp-and-53-outside-mvp-columns);
+  - settle the unmapped capabilities: an existing module, a new module added
+    to the list, or a question in section 9;
+  - check that every returned row ends in 5.2, in a 5.3 paragraph, in a 5.3
+    row, or behind a question, per the
+    [exhaustiveness rule](references/project-canvas.md#feature-formulation-rules).
 - Read spreadsheets and structured files with libraries installed in an
   isolated temporary environment. Never modify an original.
 - Finish with an internal coverage list stating, for each source, whether it
@@ -330,9 +366,14 @@ For every round:
 - write each answer in the `Answers provided` cell and report it in the
   affected Canvas sections with its `(question N)` reference, without
   rewriting unrelated validated content;
-- summarize what changed and keep unresolved points visible;
+- summarize what changed and keep unresolved points visible; for every
+  module or row added or moved, state where it was placed (table and row
+  number);
 - prioritize questions that change Scope, authority, value, Decisions, Risks,
-  success criteria, or downstream readiness.
+  success criteria, or downstream readiness;
+- when a batch holds many questions (more than about ten), present them
+  grouped by theme with a suggested answer order, so that the user can answer
+  one group at a time; partial answers are recorded as usual.
 
 In a guided workflow, save the updated working Canvas before recording the
 corresponding transition. Once a batch has been presented, do not formulate a

@@ -6,46 +6,54 @@ source of reusable project facts.
 
 # Functional Design — Démo
 
-## Artefact Controls
+## Contrôles de l'artefact
 
-- Applicable Canvas: Démo Project Canvas, validated baseline supplied for the
-  exercise; frozen on 2026-03-10.
-- Product Backlog: `product-backlog.md`, synchronized with inventory 2.2.
-- Review status: Working draft.
+- Canvas de référence : Project Canvas Démo, base validée fournie pour
+  l'exercice ; figé le 2026-03-10.
+- Product Backlog : `product-backlog.md`, synchronisé avec l'inventaire 2.1.
+- Mode de rédaction : étape par étape — étape en cours : 3. Spécifications
+  fonctionnelles détaillées, par module — rédigés : Demandes.
+- Statut de revue : brouillon de travail.
+- Points en attente : aucun.
 
-### Change History
+### Historique des modifications
 
-| Date | Affected IDs | Change type | Reason or source | Decision status |
+| Date | ID concernés | Type de changement | Motif ou source | Statut de décision |
 | --- | --- | --- | --- | --- |
-| To be defined | FNC-001, MSG-001 | Addition | Initial functional design from the supplied Canvas | Working draft |
+| À définir | FNC-001, MSG-001 | Création | Conception fonctionnelle initiale à partir du Canvas fourni | Brouillon de travail |
 
-## 1. Actors and Roles
+## 1. Utilisateurs et droits
 
-| Actor ID | Actor or role | Responsibilities | Main interactions | Known rights or limits | Status |
+| ID acteur | Acteur ou rôle | Responsabilités | Interactions principales | Droits ou limites connus | Statut |
 | --- | --- | --- | --- | --- | --- |
 | ACT-001 | Responsable associatif | Déposer une demande et consulter son état | FNC-001 | À définir | Établi |
 | ACT-002 | Agent d'accueil | Examiner et accepter ou refuser une demande | FNC-001 | À définir | Établi |
 
 ## 2. Spécifications générales
 
-### 2.1 Processus globaux
+### 2.1 Produits, modules et fonctionnalités
+
+La liste détaillée des fonctionnalités, leur périmètre (MVP ou hors MVP), leur effort, leur valeur et leur priorité figurent dans le Product Backlog (`product-backlog.md`), qui sert de base au découpage du projet.
+
+| Application | Module | Fonctionnalités |
+| --- | --- | --- |
+| Réservations | Demandes | • [FNC-001](#31-fnc-001--déposer-une-demande) — Déposer une demande |
+
+### 2.2 Processus globaux
 
 #### PRC-001 — Traiter une demande de réservation
 
-- Déclencheur : un responsable associatif souhaite réserver une salle.
-- Acteurs : ACT-001 et ACT-002.
-- Étapes : dépôt, examen, décision, consultation de l'état.
-- Résultat : la demande possède un état consultable.
-- Fonctionnalités : FNC-001.
-- Question : le mode d'approbation doit être décidé.
-
-### 2.2 Produits, modules et fonctionnalités
-
-Cet inventaire est synchronisé avec le Product Backlog (`product-backlog.md`), qui porte l'effort, la valeur et la priorité de chaque fonctionnalité et sert de base au découpage du projet.
-
-| Feature ID | Application | Module | Feature | Objective | Target actors | Scope | Dependencies | Detail |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FNC-001 | Réservations | Demandes | Déposer une demande | Permettre la saisie d'une demande de réservation | ACT-001 | MVP | Mode d'approbation à décider | [FNC-001](#31-fnc-001--déposer-une-demande) |
+- **Déclencheur et objectif :** un responsable associatif souhaite réserver
+  une salle.
+- **Acteurs :** ACT-001, ACT-002
+- **Étapes :**
+  1. Dépôt de la demande.
+  2. Examen de la demande.
+  3. Décision.
+  4. Consultation de l'état.
+- **Résultat :** la demande possède un état consultable.
+- **Fonctionnalités :** FNC-001
+- **Variantes et points ouverts :** le mode d'approbation doit être décidé.
 
 ### 2.3 Règles de gestion globales
 
@@ -57,19 +65,19 @@ Cet inventaire est synchronisé avec le Product Backlog (`product-backlog.md`), 
 
 #### Informations générales
 
-| Property | Value |
+| Propriété | Valeur |
 | --- | --- |
-| Stable ID | FNC-001 |
-| Name | Déposer une demande |
-| Product / module | Réservations / Demandes |
-| Functional maturity | Provisoire |
-| Objective | Permettre à ACT-001 de transmettre une demande de réservation |
-| Target actors | ACT-001 |
-| Prerequisites | Le responsable associatif accède au service |
+| Identifiant | FNC-001 |
+| Nom | Déposer une demande |
+| Produit / module | Réservations / Demandes |
+| Maturité fonctionnelle | Provisoire |
+| Objectif | Permettre à ACT-001 de transmettre une demande de réservation |
+| Acteurs cibles | ACT-001 |
+| Prérequis | Le responsable associatif accède au service |
 | Postconditions | La demande est enregistrée avec un état consultable |
-| Dependencies | Le mode d'approbation reste à décider |
-| Applicable global rules | À définir |
-| Traceability | Project Canvas — périmètre fonctionnel et question d'approbation |
+| Dépendances | Le mode d'approbation reste à décider |
+| Règles globales applicables | À définir |
+| Traçabilité | Project Canvas — périmètre fonctionnel et question d'approbation |
 
 #### Scénario nominal
 
@@ -84,7 +92,7 @@ Cet inventaire est synchronisé avec le Product Backlog (`product-backlog.md`), 
 
 #### Erreurs et exceptions
 
-| Case ID | Trigger or condition | Expected handling | Resulting state | Visible feedback | Related message |
+| ID cas | Déclencheur ou condition | Traitement attendu | État résultant | Retour visible | Message lié |
 | --- | --- | --- | --- | --- | --- |
 | ERR-FNC-001-01 | Une information obligatoire manque | La transmission est refusée et le champ concerné est signalé | La demande n'est pas transmise | Le champ concerné est identifié | MSG-001 |
 
@@ -104,7 +112,7 @@ Cet inventaire est synchronisé avec le Product Backlog (`product-backlog.md`), 
 
 ##### UI-001 — Formulaire de demande
 
-| Field ID | Label or information | Expected value / format | Required | Editable | Visibility | Default or source | Validation and behavior | Rule refs | Message refs |
+| ID champ | Libellé ou information | Valeur ou format attendu | Obligatoire | Modifiable | Visibilité | Valeur par défaut ou source | Validation et comportement | Règles | Messages |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | FLD-001 | Salle demandée | Salle existante | À définir | Oui | ACT-001 | Aucune | Une valeur doit être fournie avant transmission | À définir | MSG-001 |
 | FLD-002 | Date souhaitée | Date de réservation | À définir | Oui | ACT-001 | Aucune | Les règles de disponibilité restent à définir | À définir | MSG-001 |
@@ -115,7 +123,7 @@ Cet inventaire est synchronisé avec le Product Backlog (`product-backlog.md`), 
 
 #### Messages
 
-| Message ID | Trigger | Channel | Recipient or audience | Purpose |
+| ID message | Déclencheur | Canal | Destinataire ou public | Objet |
 | --- | --- | --- | --- | --- |
 | MSG-001 | Une information obligatoire manque | Information à l'écran | ACT-001 | Identifier l'information à compléter |
 
@@ -123,18 +131,6 @@ Cet inventaire est synchronisé avec le Product Backlog (`product-backlog.md`), 
 
 ### 4.1 Catalogue global des messages
 
-| Message ID | Name | Channel | Trigger | Recipient or audience | Functional content or exact approved wording | Dynamic information | Conditions | Status |
+| ID message | Nom | Canal | Déclencheur | Destinataire ou public | Contenu fonctionnel ou formulation exacte approuvée | Informations dynamiques | Conditions | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | MSG-001 | Information obligatoire manquante | Information à l'écran | Transmission incomplète | ACT-001 | Indiquer l'information à compléter ; formulation exacte à définir | Libellé de l'information | Au moins une information obligatoire manque | Provisoire |
-
-## Capacité à poursuivre
-
-### Conception technique — Prête avec réserves
-
-La structure fonctionnelle peut être étudiée, mais les champs obligatoires et
-le mode d'approbation restent à décider.
-
-### Préparation du backlog — Non prête
-
-Les règles d'approbation et le contenu minimal d'une demande conditionnent le
-découpage fiable des éléments de backlog.

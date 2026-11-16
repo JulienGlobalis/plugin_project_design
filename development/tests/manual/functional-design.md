@@ -21,9 +21,10 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
    days or story points), Value (MoSCoW or T-shirt size), and Priority (integer
    with its upper bound, 5 by default, or T-shirt size) scales, that the column
    labels and preamble carry the chosen scales, that the columns are empty,
-   and that inventory 2.2 opens with a link to the backlog and lists
-   the same IDs, modules, names, and scope.
-5. Verify actors and roles, global Processes, the feature inventory, every
+   that the backlog has an MVP part and an Outside MVP part without a scope
+   column, and that inventory 2.1 opens with a link to the backlog and holds
+   one row per module listing all its features with the same IDs and names.
+5. Verify users and rights, the feature inventory 2.1, global Processes 2.2, every
    detailed feature subsection, global rules, and the annex message catalog.
 6. Confirm stable cross-references and separate readiness conclusions for
    technical design and backlog preparation.
@@ -33,9 +34,17 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 8. Fill a few Effort, Value, and Priority cells, then add one feature and
    withdraw another, then request an update: verify that the scales are not
    asked again, that both files change together, the user values
-   are kept, the withdrawn row stays with Scope « Retirée », and the frozen
+   are kept, the skill asked whether the withdrawn MVP feature should move
+   Outside MVP, a refused move removed it from both files and recorded it in
+   the change history, and the frozen
    Canvas is unchanged.
-9. Record concrete evidence and reservations outside committed client data.
+9. Replay creation in step-by-step mode: verify the « À rédiger » skeleton,
+   the order of steps (section 1, backlog and 2.1, 2.2 one process at a time
+   after the announced list, 2.3, section 3 in the chunk you chose), the
+   verify-and-adjust request and the skill's remarks after each step, the
+   « draft all at once » switch on 2.2, the step recorded in the artefact
+   controls, and resumption at that step in a new conversation.
+10. Record concrete evidence and reservations outside committed client data.
 
 ## FD-MAN-001 — Incomplete Project
 
@@ -82,6 +91,38 @@ approval from the fact that a fixture exists.
 | Presents grounded behavior options and consequences | Présente des options de comportement et des conséquences fondées | | |
 | Approved change preserves IDs and unaffected behavior | Le changement approuvé préserve les identifiants et comportements non concernés | | |
 | Advice stays provisional and review-only mode leaves files unchanged | Le conseil reste provisoire et la revue seule ne modifie aucun fichier | | |
+
+## Corrections From the Full reference-project Simulation (2026-11-15)
+
+| Criterion | Critères FR | Result | Evidence |
+| --- | --- | --- | --- |
+| Backlog Verified cells equal the Canvas Verified cells at creation; added rows start empty | Les cellules Vérifié du backlog reprennent celles du Canvas à la création ; les lignes ajoutées démarrent vides | | |
+| A withdrawal is checked against the Canvas success criteria and mandatory source requirements | Un retrait est confronté aux critères de succès du Canvas et aux exigences obligatoires des sources | | |
+| Withdrawal and scope move use the `Retrait` and `Changement de périmètre` change types; the withdrawn section stays with its heading and a « Retirée » line | Retrait et déplacement utilisent les types `Retrait` et `Changement de périmètre` ; la fiche retirée reste, avec son titre et une ligne « Retirée » | | |
+| Modules found only in Canvas 5.3 follow the 5.1 modules in 2.1 | Les modules présents seulement en 5.3 suivent ceux de la 5.1 dans la partie 2.1 | | |
+| « ok » after a draft leads to the skill's remarks, not to the next step | Un « ok » après une rédaction mène aux remarques du skill, pas à l'étape suivante | | |
+| Rule IDs are back-filled in 2.2 after 2.3 | Les identifiants de règles sont reportés dans la 2.2 après la 2.3 | | |
+| Resumption reads the section 3 chunk and drafted parts from the controls and asks nothing again | La reprise lit le découpage de la section 3 et les parties rédigées dans l'en-tête, sans reposer de question | | |
+| Readiness is given in the message after the last step, not in the file | La capacité à poursuivre est donnée dans le message après la dernière étape, pas dans le fichier | | |
+| Before step 2, the scales are in the controls; a resumption at that point asks nothing again | Avant l'étape 2, les échelles sont dans l'en-tête ; une reprise à ce moment ne repose rien | | |
+| A « ok » at the go-ahead applies no proposal; undecided remarks are under « Points en attente » | Un « ok » de feu vert n'applique aucune proposition ; les remarques non tranchées sont dans « Points en attente » | | |
+| An addition without scope asks MVP or Hors MVP | Un ajout sans périmètre demande MVP ou Hors MVP | | |
+| A withdrawn section keeps its heading and anchor | Une fiche retirée garde son titre et son ancre | | |
+| A complete-mode drafting stopped early records its resumption point and gives readiness | Une rédaction complète interrompue note son point de reprise et donne la capacité à poursuivre | | |
+| A scanned source is read by OCR or visual reading, or reported as unread | Une source scannée est lue par OCR ou lecture visuelle, ou signalée comme non lue | | |
+
+## Corrections From the Targeted Replay (2026-11-16)
+
+| Criterion | Critères FR | Result | Evidence |
+| --- | --- | --- | --- |
+| A resumption on a part awaiting verification asks for the verification again | Une reprise sur une partie en attente de vérification redemande la vérification | | |
+| The withdrawal question offers two named options | La question de retrait propose deux options nommées | | |
+| An added row follows its module's rows; the message gives the part and row number | Une ligne ajoutée suit celles de son module ; le message donne la partie et le numéro de ligne | | |
+| A refused pending point is recorded as « Refusée » in the history | Un point en attente refusé est noté « Refusée » dans l'historique | | |
+| An own transcription error is corrected and recorded as a correction; proposals of substance are not applied | Une erreur de recopie du skill est corrigée et notée en correction ; les propositions de fond ne sont pas appliquées | | |
+| A combined message (« ok, passe en document complet ») is handled in order | Un message combiné (« ok, passe en document complet ») est traité dans l'ordre | | |
+| Labels are in French, processes follow the template, and section 3 follows 2.1 | Les libellés sont en français, les processus suivent le gabarit et la section 3 suit la 2.1 | | |
+| A long resumption line names the shorter side (« tous sauf … ») | Une ligne de reprise longue nomme le côté le plus court (« tous sauf … ») | | |
 
 | Case | Platform | Initial result | Update result | Reservations or evidence |
 | --- | --- | --- | --- | --- |
