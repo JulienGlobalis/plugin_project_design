@@ -1717,7 +1717,10 @@ demande de l'utilisateur : `project-framing` 0.10,
 directly in _sources` des fichiers déposés dans l'index des sources ; 136 tests
 passent. Version publiée `0.5.1` (tag `v0.5.1`, manifestes Claude `0.5.1` et
 Codex `0.5.1+codex.20261116142813`), poussée sur `origin` seulement ; rejeu de ces
-correctifs en attente. Restent hors champ, faute d'avoir été
+correctifs en attente. Le premier lancement de
+`project-design` en 0.5.1 (consentement puis création des répertoires) a été
+testé avec succès par l'utilisateur le 16 novembre 2026 ; la suite des tests
+est reportée à une prochaine session. Restent hors champ, faute d'avoir été
 relevés par cette passe : la recommandation d'échelles du backlog et le statut
 du module « Option » repris du Canvas. Constats corrigés :
 
