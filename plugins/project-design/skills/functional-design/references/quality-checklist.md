@@ -38,7 +38,15 @@
       inventory 2.1.
 - [ ] A « ok » without adjustment led to the skill's review and remarks, not
       straight to the next step.
-- [ ] After 2.3, the Rule IDs were back-filled in the 2.2 processes.
+- [ ] After 2.3, the Rule IDs were back-filled in the 2.2 processes and
+      recorded as a `Clarification`.
+- [ ] The announced processes appear in 2.2 as headings marked « À rédiger »
+      until drafted.
+- [ ] Each review included the mechanical check of both files: identifiers
+      defined, messages of section 3 in the 4.1 catalog only, column counts
+      consistent with headers, links resolved, backlog and 2.1 synchronized.
+- [ ] After a switch to complete mode, the controls label the parts then
+      drafted « rédigés en mode complet, à relire avec le document entier ».
 - [ ] The resumption point is recorded in the artefact controls, not in the
       workflow state: current step, section 3 chunk, and parts already
       drafted; a resumption asks none of the initial questions again.
@@ -48,7 +56,8 @@
 - [ ] Until the backlog existed, the chosen scales were recorded in the
       controls.
 - [ ] A « ok » at the go-ahead did not apply any proposal; undecided remarks
-      and proposals are listed under « Points en attente » in the controls.
+      and proposals were listed under « Points en attente » in the controls
+      as soon as they were made.
 - [ ] A resumption continued at the recorded point of the cycle: a part
       awaiting verification was submitted again for verification, and only a
       part awaiting the go-ahead took the resumption request as the go-ahead;
@@ -56,7 +65,9 @@
       the shorter side (« tous sauf … »).
 - [ ] A decided pending point left the controls, every body mention of it was
       updated, and a change-history row records it with « Acceptée » or
-      « Refusée ».
+      « Refusée »; a refused proposal consumed no identifier.
+- [ ] Decision statuses use the closed list (Working draft, Requested by the
+      user, Accepted, Refused) in the artefact language.
 - [ ] An error of the skill's own drafting reported in the remarks was
       corrected in the same delivery and recorded as a `Correction`; changes
       of substance stayed proposals.
@@ -125,17 +136,22 @@
       are unchanged; affected rows carrying user values are reported in the
       delivery message.
 - [ ] Modules found only in the Canvas 5.3 table follow the 5.1 modules in
-      inventory 2.1.
+      inventory 2.1; an application that a 5.3 row gives to a 5.1 module is
+      appended to that module's Application cell and reported.
 - [ ] Before any withdrawal, the feature was checked against the Canvas
-      success criteria and the mandatory requirements of the sources, and for
-      an MVP feature the user was asked whether it should move Outside MVP.
+      success criteria, the mandatory requirements of the sources, and the
+      features depending on it, and for an MVP feature the user was asked
+      whether it should move Outside MVP.
+- [ ] A wrong location in a Source cell copied from a frozen Canvas was left
+      as in the Canvas, reported with a proposed Canvas correction, and the
+      correct location cited in the detailed specification.
 - [ ] An addition whose scope the user did not give was preceded by the
       question MVP or Outside MVP; the added row follows the last row of its
       module in its part, or ends the part.
 - [ ] The withdrawal question offered two named options (move Outside MVP,
       confirm the withdrawal), never a yes-or-no question.
 - [ ] The delivery message states where each added or moved row was placed
-      (part and row number).
+      (part and row number at the time of that delivery).
 - [ ] A withdrawn feature left the backlog and 2.1, kept its detailed section
       with an unchanged heading and a « Retirée » body line, and is recorded as `Withdrawal` in the change history
       with its user values; a scope move is recorded as `Scope move`; no ID is
@@ -165,10 +181,17 @@
 - [ ] Field definitions distinguish expected information, requirement,
       editability, visibility, source or default, validation, and behavior.
 - [ ] Field-level rules reference stable Rule and Message IDs where relevant.
-- [ ] Feature-specific rules do not duplicate or contradict global rules.
+- [ ] Feature-specific rules do not duplicate or contradict global rules; a
+      feature-specific rule replaced by a global rule keeps its row with the
+      status « Remplacée par RG-NNN le <date> ».
+- [ ] Identifiers follow the formats of the structure reference (ACT, FNC,
+      PRC, RG, UI, FLD, MSG, R-FNC-NNN-NN, ERR-FNC-NNN-NN, AC-FNC-NNN-NN);
+      Status columns and feature maturity use the closed lists.
 - [ ] Every message is defined once in the global catalog and referenced by
       affected features.
-- [ ] Exact message wording is used only when supplied or approved.
+- [ ] Exact message wording is used only when supplied or approved; a
+      wording quoted from a source is « À valider », a wording not yet
+      written « À définir ».
 
 ## Semantics and Traceability
 

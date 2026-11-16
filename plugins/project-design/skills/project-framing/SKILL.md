@@ -7,7 +7,7 @@ description: Transform project briefs, discovery notes, source documents, or an 
 
 ## Status
 
-IMPLEMENTED - methodology version 0.9. CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED - methodology version 0.10. CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
 MANUAL RE-TEST REQUIRED.
 
@@ -60,8 +60,17 @@ recorded separately. Finish the Canvas update in
 Never edit the state file directly or record question or answer text in it.
 
 When the phase is `awaiting_canvas_approval`, wait for explicit user approval.
-After approval, run `approve-canvas --confirmed`; do not invoke documentary
-restitution unless the resulting phase is `awaiting_document`.
+Complete every check of [Verify Before Delivery](#9-verify-before-delivery)
+before asking for it. After approval, run `approve-canvas --confirmed`; do not
+invoke documentary restitution unless the resulting phase is
+`awaiting_document`.
+
+After approval, never correct the Canvas silently, even for a defect of your
+own making. Report the defect and the proposed correction, apply it only with
+the user's agreement under the [frozen-Canvas](#frozen-canvas) and
+[later-adjustment](#later-adjustments) rules, and report the corrected
+sections. The state machine keeps the approval; the user's agreement to the
+correction confirms it.
 
 ## Inputs
 
@@ -199,10 +208,20 @@ subdirectories, whatever their organization:
   split the inventory between several parallel sub-agents when the
   environment allows it. First
   fix the target module list before splitting: module names, applications, and order, per the
-  [5.1 rules](references/project-canvas.md#51-module-list). Give this list
-  and the reference profiles to every sub-agent; sub-agents map each
-  capability to a listed module and report the capabilities they cannot map
-  instead of creating modules. Each returns:
+  [5.1 rules](references/project-canvas.md#51-module-list). Also fix the
+  mapping of every legacy profile cited by the sources to its reference
+  profile, from the sources that support it, with `To be defined` for a
+  legacy profile that no source maps. Give every sub-agent the same brief:
+  - the module list, the reference profiles, and the legacy-profile mapping;
+    sub-agents map each capability to a listed module and each legacy
+    profile through the mapping, and report the capabilities they cannot map
+    and the profiles absent from the mapping instead of creating modules or
+    mappings;
+  - the instruction to cite only pages they actually opened, and to write
+    self-contained rows that never refer to another part of their own report
+    (no `see B`, `see above`, or section number of the report).
+
+  Each sub-agent returns:
   - an `Application | Module | Feature | Short description | Profile |
     Source` table written per the
     [feature formulation rules](references/project-canvas.md#feature-formulation-rules),
@@ -214,17 +233,28 @@ subdirectories, whatever their organization:
   - merge the rows that describe the same capability, whatever the profile,
     manual, or mockup they come from, into one row joining their Profile and
     Source bullets; in the description, keep every distinct business rule of the merged rows rather than the longest
-    description alone; in the Source cell, keep one bullet per document and
+    description alone, and write once a rule that several rows state in
+    different words (for example « actions available according to the
+    profile » and « actions offered according to the connected profile »
+    become one bullet); aim for a short description, as a guide no more than
+    about six bullets, and split a row whose bullets describe several
+    user-visible capabilities; in the Source cell, keep one bullet per document and
     merge overlapping page ranges (`p.93 ; p.93-94` becomes `p.93-94`) and
     adjacent pages (`p.40 ; p.41` becomes `p.40-41`), per the
     [Source column rules](references/project-canvas.md#52-mvp-and-53-outside-mvp-columns);
   - settle the unmapped capabilities: an existing module, a new module added
     to the list, or a question in section 9;
+  - remove every reference to a sub-agent report (`see B`, `see above`,
+    report section numbers) and rewrite the affected cell so that it stands
+    alone;
   - check that every returned row ends in 5.2, in a 5.3 paragraph, in a 5.3
     row, or behind a question, per the
     [exhaustiveness rule](references/project-canvas.md#feature-formulation-rules).
 - Read spreadsheets and structured files with libraries installed in an
   isolated temporary environment. Never modify an original.
+- Cite only pages actually opened and read. When a page seems to reproduce
+  a page of another source, cite the page actually read; never cite the
+  presumed duplicate without opening it.
 - Finish with an internal coverage list stating, for each source, whether it
   was read and by which method. Report every unread or partially read source
   in the delivery message. The coverage list never enters the Canvas.
@@ -526,7 +556,12 @@ Confirm that:
   `Automatic processing`, or `To be defined`, with read-only profiles only on
   consultation features;
 - each Source cell has one bullet per document with precise pages, sheet, or
-  rows, or names the non-documentary origin;
+  rows, or names the non-documentary origin, and cites only pages actually
+  read;
+- no cell refers to a sub-agent report (`see B`, `see above`, report section
+  numbers), and no description repeats the same rule in different words;
+- a renamed, merged, or moved module carries its current name in 5.1, every
+  5.2 and 5.3 row, the section 9 Module cells, and the prose;
 - the Verified column is empty for new rows and unchanged for existing ones;
 - the 5.3 removals and exclusions are prose paragraphs with references, and
   its table contains only options, evolutions, and deferred systems;

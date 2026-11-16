@@ -48,6 +48,7 @@ def emit(status: str, **values: object) -> None:
 INDEX_NAME = "source-index.md"
 LINKS_NAME = "links.md"
 LEGACY_DOCUMENTS = "documents"
+DEPOSITED_ORIGIN = "unknown: deposited directly in _sources"
 
 
 def source_paths(root: Path) -> tuple[Path, Path, Path]:
@@ -198,7 +199,7 @@ def index_documents(root: Path) -> dict[str, object]:
             known.add(escape_table(Path(*relative.parts[1:]).as_posix()))
         if any(f"| {value} |" in content for value in known):
             continue
-        append_index(index, "deposited-file", reference, "_sources", sha256(path))
+        append_index(index, "deposited-file", reference, DEPOSITED_ORIGIN, sha256(path))
         indexed.append(reference)
     return {"indexed": indexed}
 

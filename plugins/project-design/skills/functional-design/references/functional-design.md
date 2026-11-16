@@ -13,6 +13,43 @@ Valeur », `Stable ID` « Identifiant », `Actor ID` « ID acteur », `Rule ID`
 `Case ID` « ID cas ». Identifiers keep their form; change types use their
 names in the artefact language (see below).
 
+## Identifier Formats
+
+Use these stable identifier forms, numbered with at least three digits for
+project-wide identifiers and two digits for feature-local ones:
+
+| Element | Form | Example |
+| --- | --- | --- |
+| Actor | `ACT-NNN` | ACT-001 |
+| Feature | `FNC-NNN` | FNC-001 |
+| Global process | `PRC-NNN` | PRC-001 |
+| Global business rule | `RG-NNN` | RG-001 |
+| Interface | `UI-NNN` | UI-001 |
+| Field | `FLD-NNN` | FLD-001 |
+| Message | `MSG-NNN` | MSG-001 |
+| Feature-specific rule | `R-FNC-NNN-NN` | R-FNC-001-01 |
+| Error or exception case | `ERR-FNC-NNN-NN` | ERR-FNC-001-01 |
+| Acceptance criterion | `AC-FNC-NNN-NN` | AC-FNC-001-01 |
+
+Keep a project-provided identifier vocabulary when one already exists. An
+identifier is attributed only when its element is written in the artefact: a
+proposal refused by the user consumes no identifier, and the change-history
+row names it without one.
+
+## Status Values
+
+Every Status column and the functional maturity of a feature use a closed
+list, written in the artefact language:
+
+- actors (section 1), global and feature-specific rules, feature maturity:
+  `Established`, `Provisional`, or `Unresolved` (« Établi », « Provisoire »,
+  « Non résolu »), plus, for a rule replaced by another,
+  `Replaced by <ID> on <date>` (« Remplacée par <ID> le <date> »);
+- messages of the annex catalog: `Approved` (exact wording approved by the
+  user or the client), `To be validated` (wording quoted from a source, not
+  approved), or `To be defined` (wording not written yet) (« Approuvé »,
+  « À valider », « À définir »).
+
 ## Evolution Controls
 
 Start with concise artefact controls before the numbered business sections:
@@ -34,8 +71,13 @@ Start with concise artefact controls before the numbered business sections:
   Honorabilité ; suivant : Licences : prise de licence »);
 - in step-by-step mode, until the Product Backlog exists, the chosen backlog
   scales;
+- when the user switches from step-by-step to complete mode, the parts
+  already drafted and reviewed, then the parts drafted in complete mode,
+  labelled « rédigés en mode complet, à relire avec le document entier »
+  (EN: drafted in complete mode, to review with the whole document);
 - « Points en attente »: the remarks and proposals still awaiting the user's
-  decision, with the identifiers concerned, removed once decided;
+  decision, with the identifiers concerned, recorded as soon as they are made
+  and removed once decided;
 - change history.
 
 Do not invent a version, owner, approval, or date. The change history uses:
@@ -54,8 +96,22 @@ content added once the creation is complete is an `Addition`. `Withdrawal` remov
 inventory 2.1; `Scope move` moves it between the MVP and Outside MVP parts of
 the backlog. Use a project-provided vocabulary instead when one already
 exists. A row recording a decided point of « Points en attente » takes the
-change type of the proposed change and the decision status « Acceptée » or
-« Refusée ».
+change type of the proposed change (for example `Addition` for a proposal
+that adds a subsection, `Replacement` for one that replaces a rule) and the
+decision status « Acceptée » or « Refusée ». Replacing plain-words rule names
+with Rule IDs in 2.2 or section 3 once 2.3 exists is a `Clarification`.
+
+The decision status uses a closed list, written in the artefact language:
+
+- `Working draft` (« Brouillon de travail »): content written by the skill;
+- `Requested by the user` (« Demandée par l'utilisateur »): a change the user
+  asked for explicitly, such as an addition, a withdrawal, a scope move, or a
+  mode switch;
+- `Accepted` or `Refused` (« Acceptée », « Refusée »): a decided point of
+  « Points en attente ».
+
+A row keeps its status; the review state of each part lives in the
+resumption point of the controls.
 
 The current body describes the current applicable design. The change history
 records why it evolved; it does not duplicate the complete evidence trail.
@@ -96,7 +152,10 @@ stable ID linked to its detailed section, using the Canvas cell conventions:
 Canvas gives a module several applications, list them separated by commas in
 the Application cell, as in the Canvas 5.1 list. For a module found only in
 the Canvas 5.3 table, take its applications from its 5.3 rows, in their
-order of appearance. The Application cell of each backlog row names one of
+order of appearance. When a 5.3 row names a module of the 5.1 list with an
+application absent from that module's 5.1 cell, append that application
+after the 5.1 applications in the same Application cell, in order of
+appearance, and report it in the delivery message. The Application cell of each backlog row names one of
 the applications of its module's 2.1 row. The link
 target is the anchor of the feature's detailed heading as generated by the
 Markdown renderer (for example `#31-fnc-001--déposer-une-demande` for
@@ -126,7 +185,9 @@ Describe target end-to-end Processes at a level that connects actors,
 features, rules, and outcomes. Give each represented process a stable ID.
 When 2.2 or section 3 is drafted before 2.3, name the global rules a process
 or feature needs in plain words, then replace them with their Rule IDs once
-2.3 exists.
+2.3 exists. Once the targeted processes are announced, write each one in 2.2
+as its heading followed by « À rédiger » until it is drafted, so that a
+resumption finds them.
 
 Write each process as a level-4 heading followed by labelled bullets, and
 omit a bullet that has no supported content:
@@ -251,7 +312,10 @@ editability, calculation, and cross-field validation when materially known.
 | --- | --- | --- | --- | --- | --- |
 
 Do not duplicate a global rule. Reference it and state only the feature-local
-qualification.
+qualification. When a global rule later replaces a feature-specific rule,
+keep the feature-specific row with the status « Remplacée par RG-NNN le
+<date> » so that its identifier still resolves, and point every reference to
+the global rule.
 
 #### Messages
 
@@ -273,9 +337,9 @@ once:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 Do not invent marketing or legal wording. When exact wording is not approved,
-state the required information and mark the wording as unresolved. A wording
-taken from the mockups or another source is not an approval: quote it with its
-source and mark it « à valider ».
+state the required information and mark the wording as `To be defined`. A
+wording taken from the mockups or another source is not an approval: quote it
+with its source and mark it « À valider ».
 
 ### 4.2 Optional Shared Annexes
 

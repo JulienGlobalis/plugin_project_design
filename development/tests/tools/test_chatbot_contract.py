@@ -19,7 +19,7 @@ class ChatbotContractTests(unittest.TestCase):
 
     def test_skill_identity_and_status(self) -> None:
         self.assertTrue(self.skill.startswith("---\nname: chatbot\n"))
-        self.assertIn("IMPLEMENTED — METHODOLOGY VERSION 0.1", self.skill)
+        self.assertIn("IMPLEMENTED — METHODOLOGY VERSION 0.2", self.skill)
         self.assertIn("references/answer-format.md", self.skill)
 
     def test_corpus_covers_sources_and_generated_artefacts(self) -> None:
@@ -64,6 +64,14 @@ class ChatbotContractTests(unittest.TestCase):
     def test_divergence_and_empty_memory_are_handled(self) -> None:
         self.assertIn("divergence", self.contract.lower())
         self.assertIn("neither `_sources/` nor `_project-design/`", self.skill)
+
+
+    def test_user_owned_columns_and_extraction_reuse(self) -> None:
+        skill = " ".join(self.skill.split())
+        answer_format = " ".join(self.answer_format.split())
+        self.assertIn("say instead that the user fills it in the file and that no skill writes it", skill)
+        self.assertIn("including by another skill before the session started", skill)
+        self.assertIn("aucun skill ne l'écrit", answer_format)
 
 
 if __name__ == "__main__":

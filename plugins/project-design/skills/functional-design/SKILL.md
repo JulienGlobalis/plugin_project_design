@@ -7,7 +7,7 @@ description: Create, review, or evolve a traceable Functional Design artefact an
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.4; FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.5; FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -105,10 +105,13 @@ controls line is removed. Then draft, in order:
    message, then draft them one by one, each with its own review cycle; at any
    time the user may ask to draft the remaining processes all at once and
    review them in a single step, including any drafted process not yet
-   reviewed. In complete mode, also list the targeted processes in the
-   delivery message, then draft them at once;
+   reviewed. Write each announced process in 2.2 as its heading marked
+   « À rédiger » until it is drafted.
+   In complete mode, also list the targeted processes in the delivery
+   message, then draft them at once;
 4. the global business rules of 2.3; then back-fill the Rule IDs in the
-   2.2 processes, which named those rules in plain words;
+   2.2 processes, which named those rules in plain words, recorded as a
+   `Clarification`;
 5. section 3: first ask whether to draft the
    whole section, by module, or by feature, then draft each chunk with its own review cycle; fill the message
    catalog of annex 4.1 as the features that use the messages are drafted.
@@ -119,7 +122,12 @@ Every step follows the same cycle:
 2. ask the user to verify and adjust it;
 3. once the user has adjusted it, review the section against the Canvas, the
    sources, and the [quality checklist](references/quality-checklist.md), and
-   give your remarks;
+   give your remarks; include a mechanical check by script of both files:
+   every cited ACT, FNC, PRC, RG, UI, FLD, MSG, and rule identifier is
+   defined, every message cited in section 3 exists in the annex 4.1 catalog
+   and nowhere else, every table row has the column count of its header,
+   every link resolves to a heading, and the backlog and inventory 2.1 list
+   the same features;
 4. start the next step only on the user's explicit go-ahead.
 
 At point 2, a « ok » without adjustment (or an equivalent) means « no
@@ -128,7 +136,8 @@ point 4, the same « ok » is the go-ahead; it does not accept the proposals mad
 proposal only when the user accepts it explicitly. Record every proposal or
 remark still awaiting a decision in a « Points en attente » line of the
 artefact controls, with the identifiers concerned, so that it survives a
-resumption. When a point is decided, remove it from that line, update every
+resumption; record it as soon as the proposal is made, not at the go-ahead.
+When a point is decided, remove it from that line, update every
 place of the body that mentions it, and record the decision in one
 change-history row: the change type of the proposed change, with the decision
 status « Acceptée » when applied or « Refusée » when refused (nothing changes
@@ -163,7 +172,8 @@ resumption request is the go-ahead for the recorded next part. Never store the s
 `project-design-state.json`.
 
 The user may switch to complete mode at any time; record the switch in the
-controls. When drafting stops before the end, also in complete mode, record
+controls, labelling the parts then drafted as defined in the
+[structure reference](references/functional-design.md#evolution-controls). When drafting stops before the end, also in complete mode, record
 the parts drafted and the parts remaining in the same way. Give the
 downstream readiness in the delivery message after the last step and at
 every delivery that stops before the end. A later update gives it only when
@@ -267,7 +277,8 @@ Read the sources with the
 [source extraction rules of `project-framing`](../project-framing/SKILL.md#source-extraction):
 check the extraction quality of each document and read a scanned or
 image-only document by optical character recognition or page-by-page visual
-reading; report in the delivery message any source left unread.
+reading; cite only pages actually read, never a presumed duplicate of a page
+read elsewhere; report in the delivery message any source left unread.
 
 Use raw sources to support or qualify the design, never to bypass a validated
 Canvas boundary. Identify any founded Canvas correction separately for
@@ -365,10 +376,14 @@ Verify that:
 - inventory 2.1 holds one row per module and lists exactly the features of the
   MVP and Outside MVP parts of the Product Backlog, with the same identifiers,
   applications, modules, and names;
-- every withdrawal was checked against the Canvas success criteria and the
-  mandatory requirements of the sources, and an MVP withdrawal was preceded by
-  the question whether to move the feature Outside MVP, asked as two named
-  options;
+- every withdrawal was checked against the Canvas success criteria, the
+  mandatory requirements of the sources, and the features that depend on it,
+  and an MVP withdrawal was preceded by the question whether to move the
+  feature Outside MVP, asked as two named options;
+- the mechanical check of the review cycle passes: identifiers defined,
+  messages in the 4.1 catalog, consistent column counts, resolved links;
+- identifiers follow the formats and statuses use the closed lists of the
+  [structure reference](references/functional-design.md#identifier-formats);
 - every decided pending point left the controls, its body mentions were
   updated, and a change-history row records it as accepted or refused;
 - headings and labels are written in the artefact language;

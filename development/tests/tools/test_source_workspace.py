@@ -113,6 +113,10 @@ class SourceWorkspaceTests(unittest.TestCase):
             self.assertEqual(second["indexed"], [])
             index = (root / "_sources" / "source-index.md").read_text(encoding="utf-8")
             self.assertEqual(index.count("| manuels/2026/manual.pdf |"), 1)
+            self.assertIn(
+                "| deposited-file | manuels/2026/manual.pdf | unknown: deposited directly in _sources |",
+                index,
+            )
             self.assertNotIn("ignored.txt", index)
             self.assertEqual(nested.read_bytes(), b"manual")
 

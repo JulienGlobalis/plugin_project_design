@@ -29,6 +29,15 @@
       turned into modules, and the returned tables were consolidated
       centrally without dropping any row, merged descriptions keep every
       distinct rule, and overlapping or adjacent page ranges are merged.
+- [ ] Every sub-agent received the same brief: module list, reference
+      profiles, legacy-profile mapping, citing only pages opened, and
+      self-contained rows.
+- [ ] No cell refers to a sub-agent report (`see B`, `see above`, report
+      section numbers); no description states the same rule twice in
+      different words, and descriptions stay short (about six bullets at
+      most, a row with several capabilities being split).
+- [ ] Only pages actually read are cited; a presumed duplicate page is never
+      cited without being opened.
 - [ ] The delivery message includes the source coverage list and flags any
       unread or partially read source.
 - [ ] The technical-foundation question was asked at intake unless already
@@ -91,13 +100,21 @@
 - [ ] Cross-cutting application rows come first, then business applications;
       rows follow the 5.1 module order, and shared-module rows are distributed
       by application in the order of its 5.1 cell.
-- [ ] An answer that renamed, split, merged, or moved a module updated 5.1 and
-      every affected 5.2 and 5.3 row, and the question appears in the Source
-      cell of every row whose content, module, or application changed.
+- [ ] An answer that renamed, split, merged, or moved a module updated 5.1,
+      every affected 5.2 and 5.3 row (feature names containing the module
+      name included), the section 9 Module cells, and the prose, and the
+      question appears in the Source cell of every row whose content, module,
+      or application changed.
 - [ ] A moved module keeps its reference-document order in its new
       application when that document gives one, otherwise it follows the last
-      module of that application; the delivery message states where moved or
-      added modules and rows were placed (table and row number).
+      module of that application; a module created by an answer or during
+      consolidation follows the closest module of its application in theme,
+      or the last one; a module renamed within its application keeps its
+      position; the delivery message states where moved or added modules and
+      rows were placed (table and row number).
+- [ ] When the reference document does not order every module of an
+      application, the others follow the document that lists them most
+      completely, named in the delivery message.
 - [ ] 5.3 rows follow the 5.2 application order; within an application, 5.1
       modules first, then modules found only in 5.3, `Option` last.
 - [ ] Short descriptions use `•` bullets and `◦` sub-bullets (`<br>` and
@@ -114,7 +131,10 @@
       the whole document; references are ordered by page and adjacent pages
       merged. Non-documentary origins use the exchange, proposal,
       or orientation wording; an exchange of unknown date says « date à
-      préciser » and no date is invented.
+      préciser » and no date is invented. Several questions that changed a
+      row are listed in one exchange bullet (`questions 16 et 18`). An
+      unpaginated structured file other than a spreadsheet is cited by
+      element or block name.
 - [ ] The Verified column is empty for every new row; no existing value was
       written, changed, or cleared, and merged or changed rows carrying a
       value are reported in the delivery message.
@@ -233,6 +253,9 @@
 - [ ] Any later Canvas adjustment writes the new current position with its
       reference and preserves every Verified value; history remains internal
       or in a separate audit output.
+- [ ] Every verification was completed before approval was requested; a
+      defect found after approval was reported and corrected only with the
+      user's agreement, never silently.
 - [ ] The skill remains independently callable, Spec Kit independent, and
       free of runtime dependency on development-only resources.
 - [ ] The Canonical Domain Model, Knowledge Model, Project Model, and localized

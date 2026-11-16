@@ -361,7 +361,9 @@ session ; en cas de doute sur un message, le skill demande « Sortons-nous de la
 session de questions ? ». La session est en lecture seule : elle ne modifie
 aucun fichier. Si vous répondez « non » à une demande de modification, le
 skill rappelle d'abord, en une ligne, qu'il n'écrit rien et quel skill le
-ferait, puis donne ce qu'il peut lire (par exemple la valeur actuelle). Pour qu'une réunion puisse être citée, déposez sa transcription
+ferait (ou, pour les colonnes Vérifié, Effort, Valeur et Priorité, que vous
+les remplissez vous-même), puis donne ce qu'il peut lire (par exemple la
+valeur actuelle). Pour qu'une réunion puisse être citée, déposez sa transcription
 ou son compte rendu dans `_sources/`. `_sources/` étant ignoré par Git, la
 mémoire complète n'existe que sur le poste qui détient les sources.
 

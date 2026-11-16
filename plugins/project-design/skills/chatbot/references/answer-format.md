@@ -32,6 +32,11 @@ session.
 FNC-251 figure actuellement dans la partie MVP du Product Backlog.
 ```
 
+For a value of a user-owned column (Vérifié, Effort, Valeur, Priorité), the
+line names the user instead of a skill, for example: « Cette session n'écrit
+rien : la colonne Priorité se remplit directement dans `product-backlog.md`,
+aucun skill ne l'écrit. »
+
 ## Answer
 
 - Answer the question directly, in a few sentences or short bullets.

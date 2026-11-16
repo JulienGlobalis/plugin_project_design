@@ -269,5 +269,43 @@ class FunctionalDesignContractTests(unittest.TestCase):
                 self.assertNotIn(".local/", content, str(path))
 
 
+    def test_final_real_project_replay_fixes_are_explicit(self) -> None:
+        def flat(text: str) -> str:
+            return " ".join(text.split())
+
+        skill = flat(self.skill)
+        structure = flat(self.structure)
+        checklist = flat(self.checklist)
+        backlog = flat(BACKLOG.read_text(encoding="utf-8"))
+        for phrase in (
+            "record it as soon as the proposal is made, not at the go-ahead",
+            "include a mechanical check by script of both files",
+            "Write each announced process in 2.2 as its heading marked « À rédiger »",
+            "recorded as a `Clarification`",
+            "the features that depend on it",
+        ):
+            self.assertIn(phrase, skill)
+        for phrase in (
+            "## Identifier Formats",
+            "`R-FNC-NNN-NN`",
+            "a proposal refused by the user consumes no identifier",
+            "## Status Values",
+            "« Remplacée par <ID> le <date> »",
+            "« Approuvé », « À valider », « À définir »",
+            "« Brouillon de travail »",
+            "« Demandée par l'utilisateur »",
+            "rédigés en mode complet, à relire avec le document entier",
+            "append that application after the 5.1 applications",
+        ):
+            self.assertIn(phrase, structure)
+        for phrase in (
+            "name the features that depend on it",
+            "The row number is the one at the time of that delivery",
+            "leave the cell as in the Canvas, report the discrepancy",
+        ):
+            self.assertIn(phrase, backlog)
+        self.assertIn("a refused proposal consumed no identifier", checklist)
+
+
 if __name__ == "__main__":
     unittest.main()

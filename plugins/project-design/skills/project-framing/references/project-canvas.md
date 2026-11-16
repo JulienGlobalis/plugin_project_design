@@ -357,7 +357,12 @@ below.
   No description and no source.
 - Order: the modules of the cross-cutting application first, then those of
   the business applications, each application in the order of the reference
-  document. The 5.2 table follows this order.
+  document. When the reference document does not order every module of an
+  application (for example an overview page listing only some cross-cutting
+  services), order the others as the document that lists them most
+  completely does (for example the table of contents of the specification),
+  and name that document in the delivery message. The 5.2 table follows this
+  order.
 - A module shared by several applications appears once, at the position of
   its first application, and lists them separated by commas, for example
   `App A, App B | Statistics`.
@@ -365,9 +370,12 @@ below.
   application included, keeps its relative order in the reference document
   when that document places it among the modules of its new application;
   otherwise it goes after the last module of its new application. A module
-  created by an answer goes after the last module of its application. Its
-  rows move with it in 5.2 and 5.3. The delivery message states where each
-  moved or created module and its rows were placed (table and row number).
+  created by an answer or during consolidation goes after the module of the
+  same application closest to it in theme, or after the last module of its
+  application when none is close. A module renamed within its application
+  keeps its position. Its rows move with it in 5.2 and 5.3. The delivery
+  message states where each moved or created module and its rows were placed
+  (table and row number).
 - Under the table, write: "The page details of each feature appear in the
   Source column of the following tables." (FR: « Le détail des pages de chaque
   fonctionnalité figure dans la colonne Source des tableaux suivants. »).
@@ -430,8 +438,10 @@ Before the MVP table, explain in short paragraphs:
   bullet by page; a page-only reference takes its page position among the §
   references, and a § reference without page follows the paginated ones in
   document order. Merge overlapping or adjacent pages of the same reference
-  into one range (`p.40 ; p.41` becomes `p.40-41`). For an unpaginated file, cite the
-  sheet, rows, or columns. For origins outside documents, write `Échange avec
+  into one range (`p.40 ; p.41` becomes `p.40-41`). Cite only pages actually
+  read. For an unpaginated spreadsheet, cite the sheet, rows, or columns; for
+  another unpaginated structured file (XML, JSON, configuration file), cite
+  the element or block name, for example `• Fichier SEPA (bloc PmtInf)`. For origins outside documents, write `Échange avec
   <client> du <date>` (EN: `Exchange with <client> on <date>`), or, when the
   date is unknown, `Échange avec <client> (date à préciser)` (EN: `Exchange
   with <client> (date to be confirmed)`), never invent a date; `Proposition
@@ -440,7 +450,10 @@ Before the MVP table, explain in short paragraphs:
   candidat, non issue des documents fournis` (EN: `Orientation from the
   bidder, not taken from the supplied documents`). When a question changed
   the row, add its number in the parentheses of the exchange: `• Échange avec
-  <client> du <date> (question 4)` or `• Échange avec <client> (date à préciser ; question 4)`. Cite
+  <client> du <date> (question 4)` or `• Échange avec <client> (date à préciser ; question 4)`.
+  When several questions changed the row, keep one exchange bullet and list
+  them in ascending order: `• Échange avec <client> (date à préciser ;
+  questions 16 et 18)` (EN: `questions 16 and 18`). Cite
   precise pages, never a range covering the whole document.
 - **Verified:** always created empty. Only the user fills it (`Yes`, `No`,
   `Partial`). The skill never writes, changes, or clears a value in it. When a
@@ -457,7 +470,9 @@ the bidder, or exchange with the client). Do not include proposed or optional
 features that the user has not retained; place an option in 5.3.
 
 When an answer renames, splits, merges, or moves a module, update the 5.1
-list and the module of every affected 5.2 and 5.3 row in the same revision,
+list, the module of every affected 5.2 and 5.3 row (including feature names
+that contain the module name, such as « Notifier les événements de
+<module> »), the section 9 Module cells, and the prose in the same revision,
 and add the question to the Source cell of every row whose content, module,
 or application changed.
 

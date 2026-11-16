@@ -333,5 +333,31 @@ class ProjectCanvasContractTests(unittest.TestCase):
         self.assertNotIn("_sources/documents/", orchestrator)
 
 
+    def test_final_real_project_replay_fixes_are_explicit(self) -> None:
+        def flat(text: str) -> str:
+            return " ".join(text.split())
+
+        skill = flat(self.framing_skill)
+        reference = flat(self.reference)
+        for phrase in (
+            "mapping of every legacy profile cited by the sources to its reference profile",
+            "never refer to another part of their own report",
+            "write once a rule that several rows state in different words",
+            "remove every reference to a sub-agent report",
+            "Cite only pages actually opened and read.",
+            "never correct the Canvas silently, even for a defect of your own making",
+        ):
+            self.assertIn(phrase, skill)
+        for phrase in (
+            "order the others as the document that lists them most completely does",
+            "created by an answer or during consolidation goes after the module of the same application closest to it in theme",
+            "A module renamed within its application keeps its position.",
+            "questions 16 et 18",
+            "cite the element or block name",
+            "the section 9 Module cells, and the prose",
+        ):
+            self.assertIn(phrase, reference)
+
+
 if __name__ == "__main__":
     unittest.main()

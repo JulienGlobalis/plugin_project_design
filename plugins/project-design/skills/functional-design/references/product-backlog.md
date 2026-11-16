@@ -113,7 +113,11 @@ record in the Functional Design:
   after the last row of its module in its part, or at the end of the part
   when the module has no row there.
 - **Clarification or correction:** update the description, profile, or source
-  in the backlog when the feature definition changes; keep the ID.
+  in the backlog when the feature definition changes; keep the ID. When the
+  Canvas is frozen and a Source cell copied from it cites a wrong location
+  (for example a row range shifted by one), leave the cell as in the Canvas,
+  report the discrepancy, propose the Canvas correction, and cite the
+  correct location in the detailed specification.
 - **Scope move:** a feature moved between MVP and Outside MVP on the user's
   decision moves its row to the other part, with its ID and user values, at
   the end of that part's rows for its module, or at the end of the part when
@@ -125,6 +129,9 @@ record in the Functional Design:
   documents cited in its Source cell: when the feature
   meets a mandatory requirement of the sources (for example a requirement of
   the tender documents) or a success criterion, say so with its reference.
+  Also name the features that depend on it and would lose their purpose (for
+  example consulting a journal whose recording is withdrawn), so that the
+  user can decide on them too.
   Before withdrawing an MVP feature, always
   ask whether it should move to the Outside MVP part instead. Ask it as a
   choice between two named options, never as a yes-or-no question, for
@@ -143,7 +150,8 @@ Never reuse an ID, even after a withdrawal.
 
 The delivery message states where each added or moved row was placed: the
 part and the row number within it (for example « FNC-251 ajoutée en Hors MVP,
-ligne 9 »).
+ligne 9 »). The row number is the one at the time of that delivery; a later
+addition, move, or withdrawal in the same part may shift it.
 
 Never reorder rows by priority, and never invent an effort, value, priority,
 sprint, release, epic, or user story.

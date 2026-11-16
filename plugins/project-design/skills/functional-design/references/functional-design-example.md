@@ -133,4 +133,4 @@ La liste détaillée des fonctionnalités, leur périmètre (MVP ou hors MVP), l
 
 | ID message | Nom | Canal | Déclencheur | Destinataire ou public | Contenu fonctionnel ou formulation exacte approuvée | Informations dynamiques | Conditions | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MSG-001 | Information obligatoire manquante | Information à l'écran | Transmission incomplète | ACT-001 | Indiquer l'information à compléter ; formulation exacte à définir | Libellé de l'information | Au moins une information obligatoire manque | Provisoire |
+| MSG-001 | Information obligatoire manquante | Information à l'écran | Transmission incomplète | ACT-001 | Indiquer l'information à compléter ; formulation exacte à définir | Libellé de l'information | Au moins une information obligatoire manque | À définir |

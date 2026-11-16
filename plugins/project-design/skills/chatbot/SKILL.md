@@ -7,7 +7,7 @@ description: Run a read-only question-and-answer session on the project memory o
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.1; MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.2; MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -47,7 +47,8 @@ read.
 Bound the effort: search the artefacts and the text of the sources first. Run
 optical character recognition on a long document only when the text search
 did not answer and the document is likely to hold the answer; reuse an
-extraction already made during the same session.
+extraction already made earlier in the same conversation, including by
+another skill before the session started.
 
 ## Session
 
@@ -107,7 +108,9 @@ with the rules of the skill that owns it (for example `project-framing` for a
 Canvas change). On a no, stay in the session and treat the message as a
 question. For a request to create or change something, say in one line that
 this session writes nothing and which skill would do it, placed before the
-**Réponse** block, then answer what can be read (for example the current
+**Réponse** block; for a value of a user-owned column (Verified, Effort,
+Value, Priority of the backlog, or the Canvas Verified column), say instead
+that the user fills it in the file and that no skill writes it; then answer what can be read (for example the current
 value) in the usual blocks. A later « terminé »
 after the session has closed only needs a one-line acknowledgement.
 
