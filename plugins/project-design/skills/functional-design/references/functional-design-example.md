@@ -1,15 +1,34 @@
 # Short Fictional Functional Design Example
 
-This example illustrates structure, granularity, stable identifiers, and
-cross-references. It is not a template, Golden Output, fixture result, or
+This example illustrates the document header, structure, granularity, stable
+identifiers, and cross-references. It is not a template, Golden Output, fixture result, or
 source of reusable project facts.
 
-# Functional Design — Démo
+# Conception fonctionnelle — Démo
+
+| Propriété | Valeur |
+|---|---|
+| Titre | Conception fonctionnelle |
+| Sous-titre | Démo |
+| Version | Aucune version transmise |
+| Date de la version | Aucune version transmise |
+
+**Documents de référence**
+
+| Abréviation | Document | Date | Emplacement |
+|---|---|---|---|
+|  | Project Canvas — Démo (version 1.0) | 10/03/2026 | `_project-design/project-canvas.md` |
+| CDC | Cahier des charges de l'outil de réservation des salles | 15/01/2026 | `_sources/cahier-des-charges.pdf` |
+
+**Versions successives**
+
+| Version | Date de livraison | Commentaire |
+|---|---|---|
 
 ## Contrôles de l'artefact
 
-- Canvas de référence : Project Canvas Démo, base validée fournie pour
-  l'exercice ; figé le 2026-03-10.
+- Canvas de référence : Project Canvas Démo, version 1.0 ; figé le
+  10/03/2026.
 - Product Backlog : `product-backlog.md`, synchronisé avec l'inventaire 2.1.
 - Mode de rédaction : étape par étape — étape en cours : 3. Spécifications
   fonctionnelles détaillées, par module — rédigés : Demandes.
@@ -77,7 +96,7 @@ La liste détaillée des fonctionnalités, leur périmètre (MVP ou hors MVP), l
 | Postconditions | La demande est enregistrée avec un état consultable |
 | Dépendances | Le mode d'approbation reste à décider |
 | Règles globales applicables | À définir |
-| Traçabilité | Project Canvas — périmètre fonctionnel et question d'approbation |
+| Traçabilité | Project Canvas — périmètre fonctionnel et question d'approbation ; CDC (§4.2 p.9) |
 
 #### Scénario nominal
 

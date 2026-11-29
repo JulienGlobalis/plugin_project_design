@@ -7,7 +7,7 @@ description: Create, review, or evolve a traceable Functional Design artefact an
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.6; FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.7 (DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -82,6 +82,29 @@ the [backlog reference](references/product-backlog.md#estimation-scales). The
 columns still stay empty. In an update, read the scales from the existing
 backlog instead of asking again.
 
+## Document Header and Versions
+
+Open `_project-design/functional-design.md` and
+`_project-design/product-backlog.md` with the document header of the shared
+[Document Header Contract](../../shared/document-header/README.md), placed
+before « Contrôles de l'artefact » in the Functional Design and before the
+preamble in the backlog, as detailed in the
+[structure reference](references/functional-design.md#document-header) and the
+[backlog reference](references/product-backlog.md#structure). In the creation
+question block (freeze decision, backlog scales, drafting mode), propose the
+titles « Conception fonctionnelle » and « Product Backlog » and the project
+name as subtitle, and have the user confirm them.
+
+Never change a version on your own. When the user says that the Functional
+Design or the backlog is validated or delivered, and at the end of a delivery
+that modifies a file that already has a version, ask the two-step version
+question of the contract for each file concerned, with a reasoned
+recommendation, and update the header only as the user decides. An existing
+file without a header receives it at its next update, after asking the user
+for its current version and the versions already delivered. Change-history
+rows never create versions, and no version is ever written in the workflow
+state.
+
 ## Drafting Mode
 
 When creating the first Functional Design, ask in the same question block as
@@ -92,8 +115,8 @@ the freeze decision and the backlog scales how the user wants to work:
 - **Step by step** (« Étape par étape »): draft one part at a time with a
   review cycle.
 
-In step-by-step mode, first create the artefact skeleton: artefact controls
-and every section heading, each marked « À rédiger ». The per-feature section 3 stubs are created at step 2, once
+In step-by-step mode, first create the artefact skeleton: document header,
+artefact controls, and every section heading, each marked « À rédiger ». The per-feature section 3 stubs are created at step 2, once
 inventory 2.1 exists; until then section 3 holds only its heading and
 « À rédiger ». Until the Product Backlog exists, record the chosen scales in the artefact controls until
 step 2 creates it; the backlog labels then become their only record and the
@@ -216,6 +239,7 @@ Apply these contracts without redefining them:
 - [Canonical Domain Model](../../shared/terminology/canonical-domain-model.md)
 - [Shared terminology](../../shared/terminology/README.md)
 - [Quality rules](../../shared/quality-rules/README.md)
+- [Document Header Contract](../../shared/document-header/README.md)
 
 Before creating or updating the artefact, read the
 [Functional Design structure reference](references/functional-design.md) and
@@ -389,6 +413,10 @@ Verify that:
 - every decided pending point left the controls, its body mentions were
   updated, and a change-history row records it as accepted or refused;
 - headings and labels are written in the artefact language;
+- both files open with the document header (H1, header table, reference
+  documents with the Canvas first, version history), every abbreviation used
+  is in the reference documents table, and no version, date, or comment was
+  created or changed without the user's decision;
 - Verified is copied from the Canvas at creation and empty for rows added
   later; Effort, Value, and Priority are empty for new rows; no existing
   user value was changed; the labels carry the scales the user chose;

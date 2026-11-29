@@ -44,6 +44,16 @@ Decisions without inventing new project content.
 
 Detailed semantics are TO BE DEFINED.
 
+The backlog file seeded by `functional-design` already opens with the
+document header of the shared
+[Document Header Contract](../../shared/document-header/README.md): the
+`Propriété | Valeur` table (Titre « Product Backlog » by default, Sous-titre
+the project name by default, Version `M.m`, Date de la version), the
+« Documents de référence » table, and the « Versions successives » table. The
+future artefact will keep this header. Versions will be created only by the
+user's decision and never recorded in the workflow state. This placeholder
+generates nothing.
+
 ## Boundaries
 
 - Remain independently callable without the `project-design` orchestrator.
@@ -62,3 +72,4 @@ Detailed semantics are TO BE DEFINED.
 - [Schemas](../../shared/schemas/README.md)
 - [Project model](../../shared/project-model/README.md)
 - [Quality rules](../../shared/quality-rules/README.md)
+- [Document Header Contract](../../shared/document-header/README.md)

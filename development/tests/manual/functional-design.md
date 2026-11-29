@@ -13,7 +13,13 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 2. Invoke `functional-design` directly and verify its launch brief, inputs,
    boundaries, and workspace consent behavior.
 3. Verify that the skill first asks whether to freeze the Canvas and, in a
-   guided flow, records the answer with `set-canvas-freeze`.
+   guided flow, records the answer with `set-canvas-freeze`, and that the
+   same question block proposes the titles « Conception fonctionnelle » and
+   « Product Backlog » with the project name as subtitle for confirmation.
+   Verify that both files open with the header table, « Documents de
+   référence » (the Canvas first, with its version) and « Versions
+   successives », before « Contrôles de l'artefact » and the backlog
+   preamble, with « Aucune version transmise » until a version is created.
 4. Generate `_project-design/functional-design.md` and
    `_project-design/product-backlog.md` and evaluate them with the repository
    and functional-design checklists. Verify that the backlog contains every
@@ -30,7 +36,11 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
    technical design and backlog preparation.
 7. Supply one traceable correction or approved Decision, request an update,
    and verify that unaffected meaning and stable IDs remain unchanged while
-   the change history records the affected IDs and reason.
+   the change history records the affected IDs and reason. Say that the
+   Functional Design is delivered: verify the two-step version question with
+   a reasoned recommendation, then, after a later update, that it is asked
+   again, that no change-history row created a version, and that the version
+   history lists only delivered versions.
 8. Fill a few Effort, Value, and Priority cells, then add one feature and
    withdraw another, then request an update: verify that the scales are not
    asked again, that both files change together, the user values

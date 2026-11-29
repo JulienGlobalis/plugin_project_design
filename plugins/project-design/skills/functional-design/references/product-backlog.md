@@ -46,7 +46,26 @@ carrying a value in the delivery message for the user to review.
 ## Structure
 
 ```markdown
-# Product Backlog — <project>
+# Product Backlog — <projet>
+
+| Propriété | Valeur |
+|---|---|
+| Titre | Product Backlog |
+| Sous-titre | <projet> |
+| Version | Aucune version transmise |
+| Date de la version | Aucune version transmise |
+
+**Documents de référence**
+
+| Abréviation | Document | Date | Emplacement |
+|---|---|---|---|
+|  | Project Canvas — <projet> (version <M.m>) | <JJ/MM/AAAA> | `_project-design/project-canvas.md` |
+|  | Conception fonctionnelle — <projet> | <JJ/MM/AAAA ou Aucune version transmise> | `_project-design/functional-design.md` |
+
+**Versions successives**
+
+| Version | Date de livraison | Commentaire |
+|---|---|---|
 
 <preamble>
 
@@ -60,6 +79,21 @@ carrying a value in the delivery message for the user to review.
 | ID | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |
 |---|---|---|---|---|---|---|---|---|---|---|
 ```
+
+The file opens with the document header of the shared
+[Document Header Contract](../../../shared/document-header/README.md): title
+« Product Backlog », subtitle the project name by default, both proposed with
+the other creation questions of `functional-design` and confirmed by the user;
+version and version date « Aucune version transmise » until the user creates
+a first version. The « Documents de référence » table lists the Project Canvas
+(with its version when it has one) and the Functional Design (with its
+version, or `Aucune version transmise` in the Date cell when it has none
+yet), then any other source document cited in the backlog with the
+abbreviation used in the Source cells (for example `CCTP`). The Source cells
+copied from the Canvas keep their content; their abbreviations come from the
+Canvas « Documents de référence » table. The backlog version is independent
+of the Functional Design version: ask the version question for each file
+that a delivery modifies.
 
 English headings and column labels: `## MVP`, `## Outside MVP`, and `ID |
 Application | Module | Feature | Short description | Profile | Source |

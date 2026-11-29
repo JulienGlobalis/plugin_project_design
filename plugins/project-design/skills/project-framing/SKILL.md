@@ -7,7 +7,7 @@ description: Transform project briefs, discovery notes, source documents, or an 
 
 ## Status
 
-IMPLEMENTED - methodology version 0.11. CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED - methodology version 0.12. DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
 MANUAL RE-TEST REQUIRED.
 
@@ -63,7 +63,13 @@ When the phase is `awaiting_canvas_approval`, wait for explicit user approval.
 Complete every check of [Verify Before Delivery](#9-verify-before-delivery)
 before asking for it. After approval, run `approve-canvas --confirmed`; do not
 invoke documentary restitution unless the resulting phase is
-`awaiting_document`.
+`awaiting_document`. Approval is a validation of the Canvas: ask the two-step
+version question of the
+[Document Header Contract](../../shared/document-header/README.md#versioning-rules)
+(« Faut-il créer une nouvelle version ? », then major or minor, with a
+reasoned recommendation), and update the header only as the user decides.
+Ask it as well at the end of any later delivery that modifies a Canvas that
+already has a version. Never record the version in the workflow state.
 
 After approval, never correct the Canvas silently, even for a defect of your
 own making. Report the defect and the proposed correction, apply it only with
@@ -94,6 +100,7 @@ Apply these contracts without redefining them:
 - [Canonical Domain Model](../../shared/terminology/canonical-domain-model.md)
 - [Shared terminology](../../shared/terminology/README.md)
 - [Quality rules](../../shared/quality-rules/README.md)
+- [Document Header Contract](../../shared/document-header/README.md)
 
 Before composing or revising a Project Canvas, read the
 [Project Canvas reference](references/project-canvas.md). Read the
@@ -432,10 +439,17 @@ conversation.
 Follow the required content and filling rules in the
 [Project Canvas reference](references/project-canvas.md).
 
-Open the Canvas with the H1 `Project Canvas — <project>, <project purpose>`,
-a short preamble (the identity card of the Project, the context in which it is
-written, its objective), and the numbered list of the ten parts, each with a
-one-line description.
+Open the Canvas with the document header of the shared
+[Document Header Contract](../../shared/document-header/README.md): the H1
+`Project Canvas — <subtitle>`, the header table (title `Project Canvas`,
+subtitle the project name by default, both proposed with the first Canvas and
+confirmed by the user; version and version date « Aucune version transmise »
+until the user creates a first version), the reference documents table listing
+every source document read with its abbreviation, date, and location, and the
+version history table. Then write a short preamble (the identity card of the
+Project, the context in which it is written, its objective, without a source
+list), and the numbered list of the ten parts, each with a one-line
+description.
 
 Then represent all ten sections, in this order, as H2 headings numbered `1.`
 to `10.`, with H3 subsections numbered `1.1`, `1.2`…:
@@ -546,7 +560,10 @@ Confirm that:
 
 - every material claim is supportable and carries a precise human-readable
   reference where the contract requires one;
-- the opening contains the H1, the preamble, and the ten-part list;
+- the opening contains the document header (H1, header table, reference
+  documents, version history), the preamble without a source list, and the
+  ten-part list; every short document name used in a reference is an
+  Abbreviation of the reference documents table;
 - sections are numbered H2 headings `1.` to `10.` with consecutive H3
   subsections, and every required section is present or `To be defined`;
 - the 4.1, 5.1, 5.2, 5.3, 7, 8, and 9 tables respect their columns;
@@ -649,7 +666,11 @@ When the Canvas is frozen:
 - otherwise route the change to the Product Backlog and the Functional Design
   through `functional-design`, and say so;
 - after an expressly requested change, report the modified sections in the
-  delivery message; the freeze remains in place.
+  delivery message; the freeze remains in place;
+- adding the document header to a frozen Canvas that has none, or changing
+  its version, is a Canvas modification: do it only at the user's express
+  request, and then ask the user for the current version and the versions
+  already delivered.
 
 ## Later Adjustments
 
@@ -659,7 +680,9 @@ frozen-Canvas rule first. Otherwise reassess the internal evidence and
 update only the affected current position with its source reference. The
 Canvas shows the new current result, not a change log. Preserve every value of
 the Verified column. Preserve change history outside the Canvas when
-governance requires it.
+governance requires it. An existing editable Canvas without a document header
+receives it at its next update, after asking the user for its current version
+and the versions already delivered; never deduce them.
 
 ## Boundaries
 

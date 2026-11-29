@@ -60,7 +60,8 @@ class ProjectCanvasContractTests(unittest.TestCase):
 
     def test_opening_has_title_preamble_and_ten_part_list(self) -> None:
         opening = self.canvas.split("\n## 1. ", 1)[0]
-        self.assertRegex(opening, r"^\n?# Project Canvas — Démo, \S")
+        self.assertRegex(opening, r"^\n?# Project Canvas — Démo\n")
+        self.assertLess(opening.index("| Propriété | Valeur |"), opening.index("carte d'identité"))
         self.assertIn("carte d'identité du projet", opening)
         self.assertIn("Le document comprend dix parties :", opening)
         parts = re.findall(r"^(\d+)\. \*\*[^*]+\*\*", opening, flags=re.MULTILINE)

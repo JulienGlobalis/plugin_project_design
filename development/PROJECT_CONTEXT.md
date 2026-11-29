@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-11-16 (simulation finale reference-project 0.5.0)
+Dernière mise à jour : 2026-11-28 (cartouche commun des documents, 0.6.0)
 
 ## Utilisation de ce fichier
 
@@ -48,8 +48,8 @@ Compétences prévues :
   imposer les transitions, reprendre entre conversations et transmettre au
   skill spécialisé ; orchestration complète multi-disciplines future ;
 - `project-framing` : étape 1, cadrage et Project Canvas, méthodologie version
-  0.11 (format du Canvas aligné le 10 novembre 2026) ;
-- `functional-design` : méthodologie métier version 0.6 implémentée pour
+  0.12 (format du Canvas aligné le 10 novembre 2026, cartouche le 28 novembre) ;
+- `functional-design` : méthodologie métier version 0.7 implémentée pour
   créer, revoir et faire évoluer un Functional Design vivant à partir d'un
   Canvas validé ; rejeu des quatre fixtures et test manuel en attente ;
 - `technical-design` : placeholder installé pour l'étape 2 bis, conception
@@ -57,7 +57,7 @@ Compétences prévues :
   complémentaire ou parallèle ;
 - `product-backlog` : placeholder installé pour la transformation future de
   la conception validée en backlog traçable ;
-- `document-project-canvas` : méthodologie documentaire version 0.3
+- `document-project-canvas` : méthodologie documentaire version 0.4
   implémentée pour restituer un Project Canvas validé en Markdown natif,
   Microsoft Word ou Google Docs ; premier rejeu manuel réalisé, corrections
   appliquées et rejeu correctif ciblé en attente ;
@@ -1772,6 +1772,48 @@ du module « Option » repris du Canvas. Constats corrigés :
   remplacée par une règle globale ; libellé des parties rédigées en mode
   complet après bascule ; écart de ligne d'une source sous Canvas figé ;
   réutilisation des extractions de la conversation par `chatbot`.
+
+## Évolution du 28 novembre 2026 — cartouche commun des documents
+
+Demande utilisateur : tous les documents produits dans `_project-design/`
+commencent par un cartouche commun. Contrat défini une seule fois dans
+`plugins/project-design/shared/document-header/README.md` (renvois depuis
+les règles qualité, le Shared Document Model et chaque skill concerné) :
+
+- H1 `<Titre> — <Sous-titre>`, puis tableau `Propriété | Valeur` (Titre,
+  Sous-titre, Version `M.m`, Date de la version `JJ/MM/AAAA`), tableau
+  « Documents de référence » (`Abréviation | Document | Date | Emplacement`)
+  et tableau « Versions successives » (`Version | Date de livraison |
+  Commentaire`), sous libellés en gras, avant le contenu métier (avant
+  « Contrôles de l'artefact » pour la conception fonctionnelle) ;
+- titre et sous-titre proposés puis confirmés à la création ; « Aucune
+  version transmise » avant la première version ;
+- une version n'existe que pour un état validé et transmis ; le skill demande
+  « Faut-il créer une nouvelle version ? » puis majeure ou mineure, avec
+  recommandation motivée, à l'approbation ou à la transmission et à la fin
+  d'une livraison qui modifie un document versionné ; jamais de version dans
+  l'état JSON ; Canvas figé : cartouche ou version seulement sur demande
+  expresse ;
+- les restitutions `document-*` reprennent le cartouche sans le modifier :
+  couverture (titre, sous-titre, version, date) puis page « Sources et
+  versions » avec les deux tableaux.
+
+Choix d'interprétation à confirmer : un H1 `<Titre> — <Sous-titre>` précède
+le cartouche pour la navigation Markdown ; les deux tableaux portent des
+libellés en gras plutôt que des titres H2 ; la première version suit la même
+règle depuis `0.0` (1.0 ou 0.1) ; les échanges client et réponses aux
+questions ne sont pas des documents de référence (leur compte rendu écrit
+l'est). Aucun tableau « Sources abrégées » n'existait dans le plugin : le
+contrat l'interdit explicitement.
+
+Versions méthodologiques : `project-framing` 0.12, `functional-design` 0.7,
+`document-project-canvas` 0.4. Version du plugin `0.6.0` (manifestes Claude
+`0.6.0` et Codex `0.6.0+codex.20261128190055`), commitée et poussée sur
+`origin` (GitLab) le 29 novembre 2026, après validation visuelle par
+l'utilisateur de deux exemples Markdown jetables (Canvas et conception
+fonctionnelle) ; remote `github` non poussé ; tag `v0.6.0` proposé, non
+créé. 152 tests passent (nouveau `test_document_header_contract.py`). Guide
+utilisateur et recettes manuelles mis à jour ; rejeu manuel en attente.
 
 ## Prompt de reprise
 

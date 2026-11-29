@@ -44,7 +44,7 @@ de créer ou réutiliser le dossier _project-design/.
 | 3. Livrables | Canvas seul, Word ou Google Docs ; modèle par défaut, local ou Drive | Format et modèle éventuel | Choix documentaire enregistré |
 | 4. Projet | Description, documents déposés dans `_sources/` (organisation libre) ou liens, et socle technique imposé ou choisi | Brief, notes, règles, décisions, manuels ou liens utiles | Sources indexées, intrants prêts pour l'analyse |
 | 5. Cadrage | Questions de décision réellement nécessaires | Réponses complètes, partielles ou reports explicites | Canvas progressivement complété |
-| 6. Validation | Approbation du Canvas ou demande d'une nouvelle itération | Accord ou corrections | Canvas validé |
+| 6. Validation | Approbation du Canvas ou demande d'une nouvelle itération, puis « Faut-il créer une nouvelle version ? » | Accord ou corrections ; décision de version | Canvas validé, version éventuelle inscrite dans son en-tête |
 | 7. Document | Rien de plus si le format et le modèle sont déjà enregistrés | Éventuelles contraintes de présentation déjà annoncées | Document natif vérifié |
 
 Les choix explicites déjà fournis sont réutilisés sans vous les redemander.
@@ -137,12 +137,49 @@ Dès l'accueil, le plugin demande si un socle technique est imposé ou déjà
 choisi et s'il doit préparer des évolutions futures, par exemple d'autres
 canaux ou d'autres applications.
 
+## En-tête commun : titre, sources et versions
+
+Le Project Canvas, la conception fonctionnelle et le Product Backlog (et
+demain la conception technique) commencent tous par le même en-tête, avant
+leur contenu métier :
+
+- un cartouche `Propriété | Valeur` : Titre (par défaut le type de document :
+  « Project Canvas », « Conception fonctionnelle », « Product Backlog »),
+  Sous-titre (par défaut le nom du projet), Version (`M.m`) et Date de la
+  version (`JJ/MM/AAAA`, date à laquelle cette version a été validée et
+  transmise, pas celle de la dernière modification) ;
+- un tableau « Documents de référence » : une source par ligne, avec son
+  abréviation éventuelle (celle utilisée dans les renvois, par exemple
+  `CCTP`), son nom, sa date et son emplacement (chemin ou lien). Il remplace
+  les listes de sources en prose ; les renvois précis du corps (colonne
+  Source, « (§x p.y) ») restent en place ;
+- un tableau « Versions successives » : une ligne par version validée et
+  transmise, de la plus ancienne à la plus récente, avec un commentaire très
+  court.
+
+À la création, le plugin vous propose le titre et le sous-titre et vous les
+fait confirmer. Tant qu'aucune version n'a été transmise, Version et Date de
+la version indiquent « Aucune version transmise ».
+
+Le plugin ne crée jamais une version de lui-même. Quand vous indiquez qu'un
+document est validé ou transmis (par exemple à l'approbation du Canvas), ou à
+la fin d'une livraison qui modifie un document déjà versionné, il vous
+demande : « Faut-il créer une nouvelle version ? », puis, si oui, « majeure
+(M+1.0) ou mineure (M.m+1) ? ». Il recommande une version majeure pour un
+changement de périmètre ou une nouvelle édition soumise au client, mineure
+pour des corrections ou des compléments ; c'est vous qui décidez. Pour un
+document existant sans en-tête, il ajoute l'en-tête à la prochaine mise à
+jour et vous demande la version courante et les versions déjà transmises. Sur
+un Canvas figé, il ne le fait que sur votre demande expresse. La version
+n'est jamais enregistrée dans le fichier d'état du parcours.
+
 ## Extrant du cadrage
 
 `project-framing` crée `_project-design/project-canvas.md`. Le document
-s'ouvre sur un titre « Project Canvas — <projet>, <objet du projet> », un court
-préambule (carte d'identité du projet, contexte de rédaction, objectif) et la
-liste des dix parties. Il comprend ensuite dix sections numérotées, avec des
+s'ouvre sur l'[en-tête commun](#en-tête-commun--titre-sources-et-versions)
+(titre « Project Canvas — <projet> »), puis un court préambule (carte
+d'identité du projet, contexte de rédaction, objectif, sans liste de sources)
+et la liste des dix parties. Il comprend ensuite dix sections numérotées, avec des
 sous-sections numérotées 1.1, 1.2… :
 
 1. contexte métier, découpé selon les sources (organisation, activité et
@@ -233,9 +270,12 @@ Après approbation du Canvas, `document-project-canvas` peut produire :
 - `_project-design/documents/project-canvas.docx` ;
 - un lien vers un Google Docs natif vérifié.
 
-Le skill conserve strictement le contenu du Canvas. Il n'invente ni résumé, ni
-sous-titre, ni métadonnée, ni approbation et ne fusionne pas un audit séparé
-sans demande explicite.
+Le skill conserve strictement le contenu du Canvas. Il reprend son en-tête
+sans le modifier : titre, sous-titre, version et date en page de couverture,
+puis, en page 2 sous le titre « Sources et versions », les tableaux
+« Documents de référence » et « Versions successives ». Il n'invente ni
+résumé, ni autre sous-titre, ni métadonnée, ni version, ni approbation et ne
+fusionne pas un audit séparé sans demande explicite.
 
 Le parcours refuse un faux fichier Word simplement renommé en `.docx` ou un
 paquet Word illisible. Ce contrôle de structure complète la vérification
@@ -251,6 +291,11 @@ recommandé une fois qu'il a été validé par le client. Un Canvas figé ne cha
 plus, sauf demande expresse de votre part ou proposition que vous acceptez :
 le périmètre évolue ensuite dans le Product Backlog et la conception
 fonctionnelle.
+
+Dans les mêmes questions de départ, il vous propose le titre et le sous-titre
+de la conception fonctionnelle et du Product Backlog, à confirmer. Les deux
+fichiers s'ouvrent sur l'en-tête commun ; le Canvas y figure en premier
+document de référence, avec sa version.
 
 Il demande aussi comment rédiger :
 

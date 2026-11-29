@@ -51,9 +51,15 @@ explicitly requested by the user.
 
 Before section 1, write:
 
-1. **Title:** one H1 `Project Canvas — <project>, <project purpose>`
-   (FR: `Project Canvas — <projet>, <objet du projet>`), for example
-   `Project Canvas — Démo, réservation des salles du centre associatif`.
+1. **Document header:** the H1, the header table, the reference documents
+   table, and the version history table of the
+   [Document Header Contract](../../../shared/document-header/README.md).
+   Title: `Project Canvas` (FR: « Project Canvas »); subtitle: the project
+   name by default, for example `Démo`. Propose both with the first Canvas
+   and have the user confirm them. The H1 is `<Title> — <Subtitle>`, for
+   example `Project Canvas — Démo`. Every short document name used in a
+   Source cell or a `(§x p.y)` reference, such as `CCTP` or `Manuel RF`, is
+   the Abbreviation of its row in the reference documents table.
 2. **Preamble:** one or two short paragraphs stating:
    - what the document is: the identity card of the Project, gathering in one
      place what is known from the available inputs;
@@ -62,11 +68,12 @@ Before section 1, write:
    - its objective, for example making the teams operational at kick-off
      without rereading the whole source corpus.
    State only a context supported by the user or the sources; do not invent a
-   commercial situation.
+   commercial situation. Do not list the sources in the preamble: the
+   reference documents table lists them.
 3. **Ten-part list:** the sentence "The document has ten parts:" (FR: « Le
    document comprend dix parties : ») followed by a numbered list, one line per
    part: the part name in bold, a colon, then a one-line description of what
-   that part contains for this Project.
+   that part contains for this Project. The header tables are not parts.
 
 ## Required Structure
 
@@ -270,6 +277,10 @@ The Canvas displays its sources so that every reader can check them:
 - references in prose, written `(§x p.y)` or `(§x p.y ; §z p.w)` after the
   statement they support;
 - `(question N)` pointers to section 9.
+
+These references use the abbreviations of the reference documents table of
+the [document header](../../../shared/document-header/README.md), which lists
+each source document once with its date and location.
 
 Rules:
 
@@ -577,6 +588,13 @@ information. Revise the Canvas only when the change is:
 - reflected as the new current position, with its source reference.
 
 The Canvas shows the current position with its references, not a change log.
+A revision never changes the version, the version date, or the version history
+of the document header on its own: at the end of a delivery that modifies a
+Canvas that already has a version, and when the user approves or delivers the
+Canvas, ask the two-step version question of the
+[Document Header Contract](../../../shared/document-header/README.md#versioning-rules).
+On a frozen Canvas, adding the header or changing its version requires the
+user's express request.
 Preserve change history in the internal Project View or a separately
 requested audit deliverable. Preserve every value of the Verified column. An
 approved or amended Canvas re-enters the information cycle as a source

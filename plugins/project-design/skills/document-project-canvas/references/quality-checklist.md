@@ -5,12 +5,19 @@ Verify every applicable item before delivery.
 ## Input and Boundary
 
 - The input is a validated Project Canvas artefact, not raw project sources.
+- The Canvas opens with its document header; the document skill did not
+  invent a missing header.
 - The Canvas opening and all ten numbered sections are present or explicitly
   qualified.
 - Documentary work has not repaired, enriched, or re-decided business content.
 
 ## Content Preservation
 
+- The cover page shows the title, subtitle, version, and version date of the
+  Canvas header, unchanged.
+- Page 2, titled « Sources et versions », holds the « Documents de
+  référence » and « Versions successives » tables with every row and cell of
+  the Canvas; no version or date was created or changed.
 - The Canvas H1, preamble, and ten-part list are reproduced verbatim.
 - Section and subsection numbering is unchanged.
 - Every material Canvas statement appears once or through an explicit
@@ -35,9 +42,9 @@ Verify every applicable item before delivery.
 
 ## Documentary Quality
 
-- The title is the Canvas H1, and added metadata contains only information
-  explicitly supplied by the user.
-- No subtitle, summary, question count, traceability statement, approval
+- The title and subtitle are the header values, and added metadata contains
+  only information explicitly supplied by the user.
+- No other subtitle, summary, question count, traceability statement, approval
   statement, or other derived narrative appears unless it was supplied in the
   Canvas or explicitly by the user.
 - Every non-structural sentence maps back to exact Canvas content or explicit

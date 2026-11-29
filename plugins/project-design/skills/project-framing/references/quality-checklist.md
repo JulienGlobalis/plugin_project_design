@@ -59,9 +59,24 @@
 
 ## Opening and Structure
 
-- [ ] The H1 reads `Project Canvas — <project>, <project purpose>`.
+- [ ] The Canvas opens with the document header of the shared
+      [Document Header Contract](../../../shared/document-header/README.md):
+      the H1 `Project Canvas — <subtitle>`, the `Propriété | Valeur` table
+      (Titre, Sous-titre, Version, Date de la version), the **Documents de
+      référence** table, and the **Versions successives** table, before the
+      preamble.
+- [ ] The title and subtitle were proposed and confirmed by the user, or the
+      delivery message says that they await confirmation.
+- [ ] Version and Date de la version read « Aucune version transmise » and the
+      version history is empty until the user creates a first version; no
+      version, date, or comment was created or changed without the user's
+      decision.
+- [ ] Every source document read appears once in the reference documents
+      table, and every short document name used in a Source cell or a
+      reference is its Abbreviation.
 - [ ] A short preamble states what the document is, the context in which it
-      is written, and its objective, without an invented context.
+      is written, and its objective, without an invented context and without
+      a source list.
 - [ ] A numbered list presents the ten parts, each with its bold name and one
       line of content.
 - [ ] The ten sections are H2 headings numbered `1.` to `10.` in the required
@@ -266,6 +281,11 @@
 - [ ] Any later Canvas adjustment writes the new current position with its
       reference and preserves every Verified value; history remains internal
       or in a separate audit output.
+- [ ] At approval or delivery, and at the end of a delivery that modifies a
+      versioned Canvas, the user was asked whether to create a new version,
+      then whether it is major or minor, with a reasoned recommendation; a
+      frozen Canvas received the header or a new version only at the user's
+      express request; no version was written in the workflow state.
 - [ ] Every verification was completed before approval was requested; a
       defect found after approval was reported and corrected only with the
       user's agreement, never silently.

@@ -6,7 +6,8 @@ The content contract remains defined by
 
 ## Structure Principles
 
-- Open with the H1 title, the preamble, and the ten-part list.
+- Open with the document header (H1, header table, reference documents,
+  version history), then the preamble and the ten-part list.
 - Represent all ten required sections as numbered H2 headings `1.` to `10.`,
   in the required order, with numbered H3 subsections `1.1`, `1.2`…
 - Write `To be defined` when a section or required subsection has no usable
@@ -28,9 +29,14 @@ The content contract remains defined by
 
 Start with:
 
-1. the H1 `Project Canvas — <project>, <project purpose>`;
+1. the document header of the
+   [Document Header Contract](../../../shared/document-header/README.md): the
+   H1 `Project Canvas — <subtitle>` (the subtitle is the project name by
+   default), the `Propriété | Valeur` table (Titre, Sous-titre, Version, Date
+   de la version), the **Documents de référence** table, and the **Versions
+   successives** table;
 2. a short preamble: the document is the identity card of the Project, the
-   context in which it is written, and its objective;
+   context in which it is written, and its objective, without a source list;
 3. "The document has ten parts:" followed by a numbered list of the ten
    parts, each with its bold name and a one-line description.
 

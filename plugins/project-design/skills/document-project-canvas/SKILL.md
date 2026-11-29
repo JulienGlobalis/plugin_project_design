@@ -7,7 +7,7 @@ description: Create, format, and validate a human-facing Project Canvas document
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.3 — CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED METHODOLOGY VERSION 0.4 — DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; MANUAL RE-TEST REQUIRED
 
 ## Purpose
@@ -64,7 +64,8 @@ Accept when supplied:
 
 - intended audience and review purpose;
 - output language;
-- document title and approved metadata;
+- approved additional metadata, such as a confidentiality marking (the
+  title, subtitle, version, and version date come from the Canvas header);
 - a compatible template, visual identity, or presentation constraints;
 - confidentiality, accessibility, or delivery constraints.
 
@@ -77,7 +78,8 @@ instructions.
 ### 1. Verify the Artefact Boundary
 
 Confirm that the input is a Project Canvas rather than raw project sources or
-an unstructured request. It opens with its H1, preamble, and ten-part list,
+an unstructured request. It opens with its document header (H1, header
+table, reference documents, version history), preamble, and ten-part list,
 and represents or explicitly qualifies all ten numbered business sections:
 
 1. Business Context;
@@ -90,6 +92,11 @@ and represents or explicitly qualifies all ten numbered business sections:
 8. Decisions;
 9. Questions;
 10. Success Criteria.
+
+When the Canvas has no document header, do not invent a title, subtitle,
+version, date, or source list: return to `project-framing`, which adds the
+header with the values supplied by the user. Never ask for or create a
+version yourself.
 
 Reproduce the opening, the numbered H2 and H3 headings, the paragraphs, and
 the tables as written. A Canvas contains no readiness block; do not add one,
@@ -134,8 +141,12 @@ template link, or use the default professional structure.
 Before formatting, map every material Canvas element to one document
 location. Preserve:
 
-- the H1 title, the preamble, and the ten-part list, which are Canvas
-  content;
+- the document header of the shared
+  [Document Header Contract](../../shared/document-header/README.md): title,
+  subtitle, version, and version date on the cover page; the reference
+  documents and version history tables on page 2, under the heading
+  « Sources et versions », with every row and cell unchanged;
+- the preamble and the ten-part list, which are Canvas content;
 - section and subsection numbering, membership, and logical relationships;
 - Existing, Target, and Transition perspective where material;
 - divergent figures shown with their origin;
@@ -151,8 +162,9 @@ location. Preserve:
 
 Also map every planned non-structural sentence in the document back to exact
 Canvas content or explicit user-supplied document metadata. Structural labels
-are limited to the Canvas H1 title and the numbered section and subsection
-headings of the Canvas. Do not derive a subtitle, tagline, executive summary, open-question
+are limited to the header values, the « Sources et versions » heading, and
+the numbered section and subsection headings of the Canvas. The subtitle is
+the Sous-titre value of the header; do not derive any other subtitle, tagline, executive summary, open-question
 count, traceability summary, approval statement, or other narrative adornment
 from the Canvas, even when the derivation would be factually correct.
 
@@ -171,11 +183,12 @@ Verified column.
 
 Keep the document concise and stakeholder-facing, but preserve every material
 Canvas statement. Include only metadata supplied by the artefact or user.
-Never invent an author, sponsor, owner, version, approval status, date,
-classification, or review decision.
+The version and its date are those of the Canvas header, reproduced
+unchanged. Never invent an author, sponsor, owner, version, approval status,
+date, classification, or review decision.
 
 Do not add a summary or introductory sentence merely to improve presentation.
-Apart from the Canvas title and structural headings, every piece of body text must be mapped from the validated Canvas or explicitly supplied by
+Apart from the header values and structural headings, every piece of body text must be mapped from the validated Canvas or explicitly supplied by
 the user for this document.
 
 ### 5. Produce the Requested Format
@@ -250,6 +263,7 @@ blocker.
 ## References
 
 - [Shared Document Model](../../shared/document-model/README.md)
+- [Document Header Contract](../../shared/document-header/README.md)
 - [Document structure](references/document-structure.md)
 - [Format guidance](references/format-guidance.md)
 - [Runtime quality checklist](references/quality-checklist.md)

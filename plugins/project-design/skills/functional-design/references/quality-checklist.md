@@ -23,6 +23,36 @@
       asked with the freeze decision and the backlog scales, and is recorded
       in the artefact controls.
 
+## Document Header
+
+- [ ] Both files open with the document header of the shared
+      [Document Header Contract](../../../shared/document-header/README.md):
+      the H1, the `Propriété | Valeur` table (Titre, Sous-titre, Version, Date
+      de la version), the **Documents de référence** table, and the
+      **Versions successives** table, placed before « Contrôles de
+      l'artefact » in the Functional Design and before the preamble in the
+      backlog.
+- [ ] The titles (« Conception fonctionnelle », « Product Backlog ») and
+      subtitles (the project name by default) were proposed in the creation
+      question block and confirmed by the user.
+- [ ] The Project Canvas is the first reference document, with its version
+      when it has one; every source document read is listed once, and every
+      abbreviation used in a reference is in the table; no « Sources
+      abrégées » table or prose source list remains.
+- [ ] Version and Date de la version read « Aucune version transmise » until
+      the user creates a first version; the controls repeat neither the title
+      nor the version.
+- [ ] When the user said that a file was validated or delivered, and at the
+      end of a delivery that modified a versioned file, the user was asked
+      whether to create a new version, then major or minor, with a reasoned
+      recommendation, separately for each file; no version, date, or comment
+      was created or changed without the user's decision, and none was written
+      in the workflow state.
+- [ ] The version history and the change history remain separate: a change
+      row never creates a version.
+- [ ] An existing file without a header received it at this update, with the
+      current version and the delivered versions given by the user.
+
 ## Step-by-Step Drafting
 
 - [ ] The skeleton marks every undrafted section « À rédiger ».

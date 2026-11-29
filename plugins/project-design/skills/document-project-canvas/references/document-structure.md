@@ -5,20 +5,35 @@ This is a documentary mapping of the validated Canvas, not a second business
 contract: the Canvas already carries its structure, and the document
 reproduces it.
 
+## Cover Page and Sources and Versions
+
+Reproduce the Canvas document header as defined by the shared
+[Document Header Contract](../../../shared/document-header/README.md#documentary-restitution),
+without changing any value:
+
+- **cover page:** the Titre, Sous-titre, Version, and Date de la version
+  values of the header table (`Aucune version transmise` stays as written);
+- **page 2**, under the heading « Sources et versions » (EN: `Sources and
+  versions`): the « Documents de référence » table, then the « Versions
+  successives » table, with the same columns, rows, order, and cells; an
+  empty version history keeps its header row.
+
+The header is taken from the Canvas only. Never ask for, create, or change a
+version or a date in the document. When the Canvas has no header, return to
+`project-framing` instead of inventing one.
+
 ## Opening
 
-Reproduce, verbatim and in this order:
+After the « Sources et versions » page, reproduce, verbatim and in this order:
 
-- the Canvas H1 `Project Canvas — <project>, <project purpose>` as the
-  document title;
 - the Canvas preamble;
 - the Canvas list of the ten parts.
 
-Add supplied document metadata only when the user explicitly provides it,
-such as a version, a review context, or a confidentiality marking. Omit
-unsupported metadata rather than displaying invented placeholders.
+Add other supplied document metadata only when the user explicitly provides
+it, such as a review context or a confidentiality marking. Omit unsupported
+metadata rather than displaying invented placeholders.
 
-Do not add a subtitle, tagline, executive summary, open-question count,
+Do not add another subtitle, tagline, executive summary, open-question count,
 traceability summary, approval statement, or other introductory narrative
 beyond the Canvas opening unless the user explicitly supplies it as document
 metadata. Do not synthesize such text from otherwise accurate Canvas content.

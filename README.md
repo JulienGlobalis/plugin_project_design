@@ -146,7 +146,8 @@ Claude Code; in Codex, name the skill in the sentence instead
 **Step 5 — Analysis and first Canvas**
 
 - No input is needed. The plugin reads every source completely and writes
-  `_project-design/project-canvas.md`: title, preamble, list of parts, then
+  `_project-design/project-canvas.md`: document header (title, subtitle,
+  version, reference documents, version history), preamble, list of parts, then
   ten numbered sections; the module list, the MVP and Outside MVP (with
   Profile, Source, and Verified columns), Risks, Decisions, and Questions are
   tables, and every element cites its source.
@@ -497,7 +498,8 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
 **Étape 5 — Analyse et premier Canvas**
 
 - Aucune saisie n'est nécessaire. Le plugin lit intégralement chaque source
-  et rédige `_project-design/project-canvas.md` : titre, préambule, liste des
+  et rédige `_project-design/project-canvas.md` : en-tête (titre, sous-titre,
+  version, documents de référence, versions successives), préambule, liste des
   parties, puis dix sections numérotées ; la liste des modules, le MVP et le
   Hors MVP (avec colonnes Profil, Source et Vérifié), les risques, les
   décisions et les questions sont en tableaux, et chaque élément cite sa

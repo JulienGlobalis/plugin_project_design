@@ -205,6 +205,9 @@ Every `document-<discipline>` skill:
   format generation, and document-level quality control;
 - preserves all material meaning, status, Decisions, contradictions,
   questions, readiness, and traceability;
+- reproduces the artefact header, unchanged, on the cover page and on a
+  « Sources et versions » page, as defined by the
+  [Document Header Contract](../document-header/README.md);
 - reports business-content defects to the corresponding business skill;
 - never produces a new business artefact;
 - never replaces the business skill;
@@ -236,5 +239,6 @@ and circular documentary architecture.
 
 - [Minimal Normalized Project Model](../project-model/README.md)
 - [Shared quality rules](../quality-rules/README.md)
+- [Document Header Contract](../document-header/README.md)
 - [Shared assets](../assets/README.md)
 - [Shared terminology](../terminology/README.md)

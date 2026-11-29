@@ -4,16 +4,35 @@ This example illustrates the structure, headings, columns, and writing rules
 of a Project Canvas. Its project, organization, documents, and figures are
 fictional. It is not a Golden Output, a fixture result, or a source of
 reusable project facts. The Verified column is empty, as produced by
-`project-framing`.
+`project-framing`, and no version has been delivered yet: the version history
+stays empty until the user decides to create the first version.
 
 ---
 
-# Project Canvas — Démo, réservation des salles du centre associatif
+# Project Canvas — Démo
+
+| Propriété | Valeur |
+|---|---|
+| Titre | Project Canvas |
+| Sous-titre | Démo |
+| Version | Aucune version transmise |
+| Date de la version | Aucune version transmise |
+
+**Documents de référence**
+
+| Abréviation | Document | Date | Emplacement |
+|---|---|---|---|
+| CDC | Cahier des charges de l'outil de réservation des salles | 15/01/2026 | `_sources/cahier-des-charges.pdf` |
+| Tableur | Tableur partagé des réservations | À préciser | `_sources/reservations.xlsx` |
+
+**Versions successives**
+
+| Version | Date de livraison | Commentaire |
+|---|---|---|
 
 Ce document est la carte d'identité du projet Démo, l'outil de réservation des
 salles du centre associatif des Tilleuls. Il rassemble ce que l'on sait du
-projet à partir du cahier des charges, du tableur actuel et des échanges avec
-le centre.
+projet à partir des documents de référence et des échanges avec le centre.
 
 C'est un premier travail, mené en avant-vente. Il sera enrichi si le projet est
 remporté. Son objectif : que l'équipe soit opérationnelle dès le lancement,
@@ -92,12 +111,12 @@ Les paramétrages et référentiels sont centralisés dans le module Administrat
 
 | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié |
 |---|---|---|---|---|---|---|
-| Démo | Accès | S'authentifier | • Identifiant et mot de passe<br>• Code de vérification par courriel | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • Cahier des charges (§4.1 p.8) |  |
-| Démo | Administration et paramétrage | Gérer le référentiel des salles | • Lister, créer, éditer et archiver une salle<br>• Capacité et équipements | • Administrateur | • Cahier des charges (§4.4 p.11) |  |
-| Réservations | Demandes | Créer une demande de réservation | • Choix d'une salle et d'un créneau libres<br>• Demande créée à l'état « En attente » | • Responsable associatif | • Cahier des charges (§4.2 p.9)<br>• Tableur des réservations (onglet 2026, colonnes A-F) |  |
-| Réservations | Demandes | Lister et filtrer les demandes | • Filtres : salle, période, état<br>&nbsp;&nbsp;◦ un responsable associatif ne voit que son association<br>• Export CSV de la liste filtrée | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • Cahier des charges (§4.2 p.9-10) |  |
+| Démo | Accès | S'authentifier | • Identifiant et mot de passe<br>• Code de vérification par courriel | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • CDC (§4.1 p.8) |  |
+| Démo | Administration et paramétrage | Gérer le référentiel des salles | • Lister, créer, éditer et archiver une salle<br>• Capacité et équipements | • Administrateur | • CDC (§4.4 p.11) |  |
+| Réservations | Demandes | Créer une demande de réservation | • Choix d'une salle et d'un créneau libres<br>• Demande créée à l'état « En attente » | • Responsable associatif | • CDC (§4.2 p.9)<br>• Tableur (onglet 2026, colonnes A-F) |  |
+| Réservations | Demandes | Lister et filtrer les demandes | • Filtres : salle, période, état<br>&nbsp;&nbsp;◦ un responsable associatif ne voit que son association<br>• Export CSV de la liste filtrée | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • CDC (§4.2 p.9-10) |  |
 | Réservations | Demandes | Annuler une réservation acceptée | • Jusqu'à 48 heures avant le créneau, qui redevient libre | • Responsable associatif | • Échange avec le centre du 3 mars 2026 |  |
-| Réservations | Demandes | Notifier les événements de demandes | • Accusé de réception, acceptation, refus | • Traitement automatique | • Cahier des charges (§4.3 p.10) |  |
+| Réservations | Demandes | Notifier les événements de demandes | • Accusé de réception, acceptation, refus | • Traitement automatique | • CDC (§4.3 p.10) |  |
 
 ### 5.3 Hors MVP
 

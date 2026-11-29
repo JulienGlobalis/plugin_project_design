@@ -284,6 +284,13 @@ Approval is rejected unless `_project-design/project-canvas.md` exists and is
 non-empty. Markdown-only delivery then becomes `complete`; an external format
 moves to `awaiting_document`.
 
+Approval validates the Canvas: right after it, and before any documentary
+restitution, ask the two-step version question of the shared
+[Document Header Contract](../../shared/document-header/README.md#versioning-rules)
+(« Faut-il créer une nouvelle version ? », then major or minor, with a
+reasoned recommendation) and let `project-framing` update the Canvas header as
+the user decides. The version is never recorded in the state file.
+
 ### 8. Produce and Record the Optional Document
 
 When the phase is `awaiting_document`, invoke `document-project-canvas` using

@@ -9,6 +9,48 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-28
+
+### Added
+
+- Common document header contract, defined once in
+  `shared/document-header/README.md` and referenced by every skill that
+  produces or will produce a document: a `Propriété | Valeur` header table
+  (Titre, Sous-titre, Version `M.m`, Date de la version), a « Documents de
+  référence » table (`Abréviation | Document | Date | Emplacement`), and a
+  « Versions successives » table (`Version | Date de livraison |
+  Commentaire`), placed before the business content.
+- Versioning rules: a version is created only for a state validated and
+  delivered by the user; the skill asks « Faut-il créer une nouvelle
+  version ? » then « majeure ou mineure ? » with a reasoned recommendation,
+  never changes a version or a date on its own, writes « Aucune version
+  transmise » before the first version, asks for the existing versions when
+  adding the header to an existing document, and never stores a version in
+  `project-design-state.json`.
+- Contract tests `test_document_header_contract.py`.
+
+### Changed
+
+- `project-framing` 0.12: the Canvas opens with the header (H1 `Project
+  Canvas — <sous-titre>`); the preamble no longer lists the sources; the
+  version question is asked at approval and after modifying a versioned
+  Canvas; a frozen Canvas receives the header or a new version only on the
+  user's express request.
+- `functional-design` 0.7: the Functional Design and the Product Backlog open
+  with the header, before « Contrôles de l'artefact » and the backlog
+  preamble; the titles and subtitles are confirmed in the creation question
+  block; the Canvas is the first reference document, with its version; the
+  title and version leave the artefact controls; the change history stays
+  separate from the version history.
+- `document-project-canvas` 0.4: the header is reproduced unchanged on a cover
+  page (title, subtitle, version, date) and on a « Sources et versions » page
+  (the two tables); a Canvas without header is returned to `project-framing`.
+- The `project-design` guided approval asks the version question after
+  `approve-canvas`.
+- The five placeholders (`technical-design`, `product-backlog`, and the three
+  remaining `document-*` skills) describe the header in their forecast
+  outputs.
+
 ## [0.5.2] - 2026-11-16
 
 ### Changed

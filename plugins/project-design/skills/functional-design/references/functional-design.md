@@ -13,6 +13,34 @@ Valeur », `Stable ID` « Identifiant », `Actor ID` « ID acteur », `Rule ID`
 `Case ID` « ID cas ». Identifiers keep their form; change types use their
 names in the artefact language (see below).
 
+## Document Header
+
+Open the artefact with the document header of the shared
+[Document Header Contract](../../../shared/document-header/README.md), before
+« Contrôles de l'artefact »:
+
+- the H1 `<Title> — <Subtitle>`, by default `Conception fonctionnelle —
+  <project>` (EN: `Functional Design — <project>`);
+- the `Propriété | Valeur` table: Titre (« Conception fonctionnelle » by
+  default), Sous-titre (the project name by default), Version, and Date de la
+  version, both « Aucune version transmise » until the user creates a first
+  version;
+- the **Documents de référence** table: the Project Canvas first, with its
+  version when it has one (for example `Project Canvas — Démo (version
+  1.0)`, location `_project-design/project-canvas.md`), then every source
+  document read for the artefact, with the abbreviation used in its
+  references;
+- the **Versions successives** table, empty until the first delivered
+  version.
+
+Propose the title and the subtitle in the creation question block (with the
+freeze decision, the backlog scales, and the drafting mode) and have the user
+confirm them. The « Documents de référence » table is the only list of
+sources: never add a separate table of abbreviated sources (such as
+« Sources abrégées »). The « Versions successives » table lists delivered
+versions only; the change history below keeps tracing the changes made
+between versions. The two never merge.
+
 ## Identifier Formats
 
 Use these stable identifier forms, numbered with at least three digits for
@@ -56,15 +84,14 @@ list, written in the artefact language:
 
 ## Evolution Controls
 
-Start with concise artefact controls before the numbered business sections:
+After the document header, start with concise artefact controls before the
+numbered business sections. The title, the version, and the version date live
+in the document header only; never repeat them in the controls.
 
-- project and artefact title;
-- current artefact version or baseline when supplied;
 - artefact review status when supplied;
-- last validated change date when known;
 - applicable Project Canvas or Project View baseline, stating whether the
   Canvas is frozen and since when (for example « Canvas de référence : figé le
-  <date> »);
+  <date> »); its version appears in the « Documents de référence » table;
 - the linked Product Backlog file `_project-design/product-backlog.md`;
 - the drafting mode (« Document complet » or « Étape par étape ») and the
   resumption point, in step-by-step mode and whenever drafting stops before
@@ -87,7 +114,10 @@ Start with concise artefact controls before the numbered business sections:
   and removed once decided;
 - change history.
 
-Do not invent a version, owner, approval, or date. The change history uses:
+Do not invent a version, owner, approval, or date. A change-history row never
+creates a version: versions follow the
+[versioning rules](../../../shared/document-header/README.md#versioning-rules)
+of the document header. The change history uses:
 
 | Date | Affected IDs | Change type | Reason or source | Decision status |
 | --- | --- | --- | --- | --- |

@@ -2,8 +2,11 @@
 
 ## Native Markdown
 
-- Use the Canvas H1 as the single title, H2 headings for the ten numbered
-  sections, and H3 headings for the numbered subsections.
+- Use the Canvas H1 as the single title, followed by the header table, which
+  stands for the cover page; then an unnumbered H2 « Sources et versions »
+  with the « Documents de référence » and « Versions successives » tables;
+  then H2 headings for the ten numbered sections and H3 headings for the
+  numbered subsections.
 - Reproduce every mandatory Canvas table as a standard Markdown table, even
   when it is wide. Never replace a mandatory table with lists or repeated
   subsections.
@@ -22,6 +25,11 @@ Markdown is the default when the user does not request another format.
 
 - Produce a real `.docx` file with semantic title, heading, paragraph, list,
   and table styles.
+- Page 1 is a cover page holding the title, the subtitle, the version, and
+  the version date of the Canvas header; page 2, titled « Sources et
+  versions », holds the « Documents de référence » and « Versions
+  successives » tables; the preamble starts on page 3. Use page breaks, not
+  blank paragraphs, between them.
 - Use a supplied compatible Word template when requested; preserve its page
   size, margins, headers, footers, approved styles, and branding unless the
   user requests a change.
@@ -49,6 +57,8 @@ been inspected.
 - Produce or update a native Google Docs document, not an uploaded plain-text
   substitute.
 - Use native title, heading, paragraph, list, and table structures.
+- Apply the same cover page and « Sources et versions » page as for Word,
+  separated by native page breaks.
 - Apply the same cell conventions as for Word: line breaks inside cells,
   `•` and `◦` characters kept, Verified cells as supplied.
 - Apply a supplied compatible Google Docs template when requested, preserving
@@ -65,7 +75,8 @@ content has been verified.
 
 ## Template Compatibility
 
-A template is compatible only when it can represent the Canvas opening, all
+A template is compatible only when it can represent the cover page, the
+« Sources et versions » page with its two tables, the Canvas opening, all
 numbered sections and subsections, every mandatory table with all its columns,
 including Source and Verified, the source references, and the open questions
 without deleting, merging, or inventing content.
