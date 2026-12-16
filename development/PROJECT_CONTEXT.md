@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-16 (orientation commune et rôles des skills, 0.9.0)
+Dernière mise à jour : 2026-12-16 (documents de référence sans abréviation et tableaux de différences, 0.10.0)
 
 ## Utilisation de ce fichier
 
@@ -207,6 +207,12 @@ concurrent.
   `shared/core-orientation/README.md` prime sur toute consigne de skill :
   chaque fait avec sa preuve vérifiée, aucune invention, toute proposition
   sans source marquée « Proposition (sans source projet) : » et argumentée.
+- Depuis le 16 décembre 2026 (0.10.0), le plugin ne gère aucune abréviation
+  de nom de document : le tableau « Documents de référence » est `Document |
+  Description du document | Date` (sans chemin ni lien) et chaque renvoi cite
+  le nom complet. Un tableau de différences compare seulement la version
+  courante et la version N-1 dont elle est partie (`Élément | V<N-1> |
+  V<N>`), mots modifiés en gras en Markdown, en rouge en Word et Google Docs.
 - Après chaque modification, fournir un compte rendu de type CI indiquant
   clairement les contrôles passés, échoués ou non applicables.
 - Avant d'exécuter un skill, présenter très brièvement le skill ou l'ordre des
@@ -1967,6 +1973,41 @@ Versions : `project-design` 0.8, `project-framing` 0.15, `functional-design`
 plugin `0.9.0` (manifestes Claude `0.9.0` et Codex
 `0.9.0+codex.20261216140422`). Commité, taggé `v0.9.0` et poussé sur `origin` à la demande de l'utilisateur. Tests :
 227 passent. Recette manuelle sur projet réel à jouer.
+
+## Évolution du 16 décembre 2026 — documents de référence et différences, 0.10.0
+
+Demande utilisateur : aligner le contrat de cartouche
+(`shared/document-header/README.md`, version 0.2) sur les règles de rédaction
+des livrables. Décisions, prises après un plan validé avec amendements :
+
+- tableau « Documents de référence » `Document | Description du document |
+  Date` : colonnes Abréviation et Emplacement retirées, description courte
+  rédigée à partir du document lu ; la traçabilité vers le fichier reste dans
+  `_project-design/sources/index.json` ;
+- le plugin ne gère aucune abréviation : cellules Source et renvois en prose
+  citent le nom complet (`(<document>, §x p.y)`, `(§x p.y)` seul si la phrase
+  nomme déjà le document sans ambiguïté) ; le chatbot cite aussi le nom
+  complet ;
+- tableaux de différences : uniquement version courante et version N-1 dont
+  elle est partie, colonnes nommées par version, jamais « Avant / Après » ;
+  seuls les mots ajoutés ou modifiés de la version courante sont marqués, en
+  gras en Markdown (sans HTML, le rouge se perdant sur GitHub et GitLab), en
+  rouge `#C00000` en Word et Google Docs (seulement si ce format a été choisi
+  au départ) ; la version N-1 est lue dans la version livrée désignée
+  (document, commit ou tag), sinon demandée ;
+- l'« Historique des modifications » de la conception fonctionnelle garde
+  ses colonnes : ce n'est pas un tableau de différences ;
+- un artefact à l'ancien format est converti à sa prochaine mise à jour sans
+  autre changement ni nouvelle version ; un Canvas figé seulement sur demande
+  expresse ; une cellule recopiée d'un Canvas figé prend le nom complet.
+
+Versions : `project-framing` 0.16, `functional-design` 0.11,
+`document-project-canvas` 0.7, `chatbot` 0.7, plugin `0.10.0` (manifestes
+Claude `0.10.0` et Codex `0.10.0+codex.20261216164042`). Tests : 232
+passent. Non commité (l'utilisateur gère Git). Rejeu ciblé (trois sous-agents, Word
+inclus, Google Docs exclu) réussi, ses ambiguïtés corrigées ; rapport
+`development/tests/executions/2026-12-16-reference-documents-differences-review.md`.
+Recette manuelle à jouer.
 
 ## Prompt de reprise
 

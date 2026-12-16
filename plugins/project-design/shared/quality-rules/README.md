@@ -153,7 +153,9 @@ Every business artefact and every document generated under
 [Document Header Contract](../document-header/README.md): the header table
 (title, subtitle, version, version date), the reference documents table, and
 the version history table. A version is created only by the user's decision,
-never by the skill, and never stored in the workflow state.
+never by the skill, and never stored in the workflow state. Deliverables
+name documents by their full name, never by an abbreviation, and a table of
+differences between versions follows the same contract.
 
 ## Frozen Project Canvas
 

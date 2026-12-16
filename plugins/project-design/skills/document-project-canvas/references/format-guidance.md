@@ -16,6 +16,8 @@
   body rows, under the italic note.
 - Keep local or source links intact when they are valid for the delivery
   context.
+- In a version difference table, keep the marked words in bold (`**…**`),
+  without HTML and without color.
 - Check heading order, table delimiters, column counts per row, local links,
   and code-fence balance.
 
@@ -44,6 +46,9 @@ Markdown is the default when the user does not request another format.
 - Repeat table header rows, keep the Verified column narrow and its cells as
   supplied, and avoid unreadable column widths.
 - Keep the italic note of section 8 and its empty table.
+- In a version difference table, render each word marked in bold in its
+  Markdown version as red text (`C00000`) not in bold, and nothing else in
+  red.
 - Avoid orphaned headings and prevent important rows from becoming visually
   ambiguous across page breaks.
 - Render the document to pages and inspect every page for clipping, overlap,
@@ -61,6 +66,9 @@ been inspected.
   separated by native page breaks.
 - Apply the same cell conventions as for Word: line breaks inside cells,
   `•` and `◦` characters kept, Verified cells as supplied.
+- In a version difference table, render each word marked in bold in its
+  Markdown version as red text (`#C00000`) not in bold, and nothing else in
+  red; this red marking is required by the document header contract.
 - Apply a supplied compatible Google Docs template when requested, preserving
   its supported layout and branding without carrying stale project facts.
 - Without a template, use the same restrained hierarchy as the native

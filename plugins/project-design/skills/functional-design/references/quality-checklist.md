@@ -36,9 +36,10 @@
       subtitles (the project name by default) were proposed in the creation
       question block and confirmed by the user.
 - [ ] The Project Canvas is the first reference document, with its version
-      when it has one; every source document read is listed once, and every
-      abbreviation used in a reference is in the table; no « Sources
-      abrégées » table or prose source list remains.
+      when it has one; every source document read is listed once with a
+      short description and its date, without path, link, or abbreviation;
+      every document named in a reference is named by the full name of its
+      row; no « Sources abrégées » table or prose source list remains.
 - [ ] Version and Date de la version read « Aucune version transmise » until
       the user creates a first version; the controls repeat neither the title
       nor the version.

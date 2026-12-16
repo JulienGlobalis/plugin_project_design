@@ -27,9 +27,9 @@ Open the artefact with the document header of the shared
   version;
 - the **Documents de référence** table: the Project Canvas first, with its
   version when it has one (for example `Project Canvas — Démo (version
-  1.0)`, location `_project-design/project-canvas.md`), then every source
-  document read for the artefact, with the abbreviation used in its
-  references;
+  1.0)`), then every source document read for the artefact, each with a
+  short description and its date, without path, link, or abbreviation; every
+  reference in the body names the document by the full name of its row;
 - the **Versions successives** table, empty until the first delivered
   version.
 
@@ -39,7 +39,11 @@ confirm them. The « Documents de référence » table is the only list of
 sources: never add a separate table of abbreviated sources (such as
 « Sources abrégées »). The « Versions successives » table lists delivered
 versions only; the change history below keeps tracing the changes made
-between versions. The two never merge.
+between versions. The two never merge. The change history is not a
+[version difference table](../../../shared/document-header/README.md#version-difference-tables)
+and keeps its own columns; a difference table between the current version
+and the delivered version it started from is written only at the user's
+request.
 
 ## Identifier Formats
 

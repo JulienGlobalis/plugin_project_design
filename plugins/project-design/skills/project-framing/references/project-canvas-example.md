@@ -20,10 +20,10 @@ stays empty until the user decides to create the first version.
 
 **Documents de référence**
 
-| Abréviation | Document | Date | Emplacement |
-|---|---|---|---|
-| CDC | Cahier des charges de l'outil de réservation des salles | 15/01/2026 | `_sources/cahier-des-charges.pdf` |
-| Tableur | Tableur partagé des réservations | À préciser | `_sources/reservations.xlsx` |
+| Document | Description du document | Date |
+|---|---|---|
+| Cahier des charges de l'outil de réservation des salles | Besoins, périmètre et contraintes de l'outil exprimés par le centre. | 15/01/2026 |
+| Tableur partagé des réservations | Réservations saisies par l'équipe d'accueil, un onglet par année. | À préciser |
 
 **Versions successives**
 
@@ -62,11 +62,11 @@ Le centre associatif des Tilleuls met six salles à la disposition d'environ
 ### 1.2 Système existant
 
 Les demandes arrivent par courriel. L'équipe d'accueil les reporte dans un
-tableur partagé (§1.2 p.3).
+tableur partagé (Cahier des charges de l'outil de réservation des salles, §1.2 p.3).
 
 ### 1.3 Problèmes avérés
 
-- Doubles réservations dues au rapprochement manuel des disponibilités (§1.3 p.3).
+- Doubles réservations dues au rapprochement manuel des disponibilités (Cahier des charges de l'outil de réservation des salles, §1.3 p.3).
 
 ## 2. Objectifs et valeur attendue
 
@@ -111,12 +111,12 @@ Les paramétrages et référentiels sont centralisés dans le module Administrat
 
 | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié |
 |---|---|---|---|---|---|---|
-| Démo | Accès | S'authentifier | • Identifiant et mot de passe<br>• Code de vérification par courriel | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • CDC (§4.1 p.8) |  |
-| Démo | Administration et paramétrage | Gérer le référentiel des salles | • Lister, créer, éditer et archiver une salle<br>• Capacité et équipements | • Administrateur | • CDC (§4.4 p.11) |  |
-| Réservations | Demandes | Créer une demande de réservation | • Choix d'une salle et d'un créneau libres<br>• Demande créée à l'état « En attente » | • Responsable associatif | • CDC (§4.2 p.9)<br>• Tableur (onglet 2026, colonnes A-F) |  |
-| Réservations | Demandes | Lister et filtrer les demandes | • Filtres : salle, période, état<br>&nbsp;&nbsp;◦ un responsable associatif ne voit que son association<br>• Export CSV de la liste filtrée | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • CDC (§4.2 p.9-10) |  |
+| Démo | Accès | S'authentifier | • Identifiant et mot de passe<br>• Code de vérification par courriel | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • Cahier des charges de l'outil de réservation des salles (§4.1 p.8) |  |
+| Démo | Administration et paramétrage | Gérer le référentiel des salles | • Lister, créer, éditer et archiver une salle<br>• Capacité et équipements | • Administrateur | • Cahier des charges de l'outil de réservation des salles (§4.4 p.11) |  |
+| Réservations | Demandes | Créer une demande de réservation | • Choix d'une salle et d'un créneau libres<br>• Demande créée à l'état « En attente » | • Responsable associatif | • Cahier des charges de l'outil de réservation des salles (§4.2 p.9)<br>• Tableur partagé des réservations (onglet 2026, colonnes A-F) |  |
+| Réservations | Demandes | Lister et filtrer les demandes | • Filtres : salle, période, état<br>&nbsp;&nbsp;◦ un responsable associatif ne voit que son association<br>• Export CSV de la liste filtrée | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • Cahier des charges de l'outil de réservation des salles (§4.2 p.9-10) |  |
 | Réservations | Demandes | Annuler une réservation acceptée | • Jusqu'à 48 heures avant le créneau, qui redevient libre | • Responsable associatif | • Échange avec le centre du 3 mars 2026 |  |
-| Réservations | Demandes | Notifier les événements de demandes | • Accusé de réception, acceptation, refus | • Traitement automatique | • CDC (§4.3 p.10) |  |
+| Réservations | Demandes | Notifier les événements de demandes | • Accusé de réception, acceptation, refus | • Traitement automatique | • Cahier des charges de l'outil de réservation des salles (§4.3 p.10) |  |
 
 ### 5.3 Hors MVP
 
@@ -139,7 +139,7 @@ Le cahier des charges exclut la gestion du matériel prêté avec les salles (§
 
 **Sécurité et souveraineté**
 
-- Données hébergées en France (§5.1 p.14).
+- Données hébergées en France (Cahier des charges de l'outil de réservation des salles, §5.1 p.14).
 
 ### 6.3 Infrastructure cible
 

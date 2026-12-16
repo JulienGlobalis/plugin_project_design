@@ -15,10 +15,10 @@ source of reusable project facts.
 
 **Documents de référence**
 
-| Abréviation | Document | Date | Emplacement |
-|---|---|---|---|
-|  | Project Canvas — Démo (version 1.0) | 10/03/2026 | `_project-design/project-canvas.md` |
-| CDC | Cahier des charges de l'outil de réservation des salles | 15/01/2026 | `_sources/cahier-des-charges.pdf` |
+| Document | Description du document | Date |
+|---|---|---|
+| Project Canvas — Démo (version 1.0) | Cadrage validé du projet : contexte, objectifs, périmètre fonctionnel et questions. | 10/03/2026 |
+| Cahier des charges de l'outil de réservation des salles | Besoins, périmètre et contraintes de l'outil exprimés par le centre. | 15/01/2026 |
 
 **Versions successives**
 
@@ -96,7 +96,7 @@ La liste détaillée des fonctionnalités, leur périmètre (MVP ou hors MVP), l
 | Postconditions | La demande est enregistrée avec un état consultable |
 | Dépendances | Le mode d'approbation reste à décider |
 | Règles globales applicables | À définir |
-| Traçabilité | Project Canvas — périmètre fonctionnel et question d'approbation ; CDC (§4.2 p.9) |
+| Traçabilité | Project Canvas — Démo (version 1.0), périmètre fonctionnel et question d'approbation ; Cahier des charges de l'outil de réservation des salles (§4.2 p.9) |
 
 #### Scénario nominal
 

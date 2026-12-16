@@ -57,10 +57,10 @@ carrying a value in the delivery message for the user to review.
 
 **Documents de référence**
 
-| Abréviation | Document | Date | Emplacement |
-|---|---|---|---|
-|  | Project Canvas — <projet> (version <M.m>) | <JJ/MM/AAAA> | `_project-design/project-canvas.md` |
-|  | Conception fonctionnelle — <projet> | <JJ/MM/AAAA ou Aucune version transmise> | `_project-design/functional-design.md` |
+| Document | Description du document | Date |
+|---|---|---|
+| Project Canvas — <projet> (version <M.m>) | <description courte> | <JJ/MM/AAAA> |
+| Conception fonctionnelle — <projet> | <description courte> | <JJ/MM/AAAA ou Aucune version transmise> |
 
 **Versions successives**
 
@@ -88,10 +88,12 @@ version and version date « Aucune version transmise » until the user creates
 a first version. The « Documents de référence » table lists the Project Canvas
 (with its version when it has one) and the Functional Design (with its
 version, or `Aucune version transmise` in the Date cell when it has none
-yet), then any other source document cited in the backlog with the
-abbreviation used in the Source cells (for example `CCTP`). The Source cells
-copied from the Canvas keep their content; their abbreviations come from the
-Canvas « Documents de référence » table. The backlog version is independent
+yet), then any other source document cited in the backlog, each with a short
+description and its date. The Source cells name each document by the full
+name of its row, never by an abbreviation. The Source cells copied from the
+Canvas keep their content; when the Canvas still uses an abbreviation, the
+copied cell takes the full name given by the Canvas « Documents de
+référence » table, without modifying the Canvas. The backlog version is independent
 of the Functional Design version: ask the version question for each file
 that a delivery modifies.
 

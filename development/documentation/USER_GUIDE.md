@@ -188,11 +188,13 @@ leur contenu métier :
   Sous-titre (par défaut le nom du projet), Version (`M.m`) et Date de la
   version (`JJ/MM/AAAA`, date à laquelle cette version a été validée et
   transmise, pas celle de la dernière modification) ;
-- un tableau « Documents de référence » : une source par ligne, avec son
-  abréviation éventuelle (celle utilisée dans les renvois, par exemple
-  `CCTP`), son nom, sa date et son emplacement (chemin ou lien). Il remplace
-  les listes de sources en prose ; les renvois précis du corps (colonne
-  Source, « (§x p.y) ») restent en place ;
+- un tableau « Documents de référence » (`Document | Description du
+  document | Date`) : une source par ligne, avec son nom complet, une
+  description courte rédigée à partir du document lu et sa date. Il ne
+  contient ni chemin ni lien : le lien vers le fichier est conservé dans
+  l'index des sources (`_project-design/sources/index.json`), pas dans le
+  livrable. Il remplace les listes de sources en prose ; les renvois précis
+  du corps (colonne Source, « (document, §x p.y) ») restent en place ;
 - un tableau « Versions successives » : une ligne par version validée et
   transmise, de la plus ancienne à la plus récente, avec un commentaire très
   court.
@@ -212,6 +214,25 @@ document existant sans en-tête, il ajoute l'en-tête à la prochaine mise à
 jour et vous demande la version courante et les versions déjà transmises. Sur
 un Canvas figé, il ne le fait que sur votre demande expresse. La version
 n'est jamais enregistrée dans le fichier d'état du parcours.
+
+Le plugin n'utilise aucune abréviation de nom de document : chaque renvoi
+cite le document par son nom complet, tel qu'il figure dans le tableau
+« Documents de référence ». Un livrable encore à l'ancien format (colonnes
+Abréviation et Emplacement) est converti à sa prochaine mise à jour : les
+colonnes sont retirées, la description est ajoutée et chaque abréviation du
+corps est remplacée par le nom complet du document, sans autre changement et
+sans nouvelle version sauf décision de votre part. Un Canvas figé n'est
+converti que sur votre demande expresse.
+
+Si vous demandez un tableau des différences entre versions (note de
+livraison, réponse aux retours du client), il compare uniquement la version
+courante et la version transmise dont elle est partie, avec des colonnes
+nommées par version (`Élément | V1.0 | V2.0`), jamais « Avant / Après ». Seuls
+les mots ajoutés ou modifiés sont marqués, dans la colonne de la version
+courante : en gras en Markdown, en rouge en Word et en Google Docs. Le
+contenu de la version précédente est lu dans la version transmise que vous
+désignez (document livré, commit ou tag Git) ; à défaut, le plugin vous la
+demande.
 
 ## Extrant du cadrage
 

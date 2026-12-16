@@ -29,8 +29,14 @@ Verify every applicable item before delivery.
   rows, and the Outside MVP rows remain distinct and complete.
 - The 5.2 and 5.3 tables keep their seven columns, and the Questions table its
   five columns, with every row and cell.
-- Every Source cell and every `(§x p.y)` or `(question N)` reference is
+- Every Source cell and every prose or `(question N)` reference is
   identical to the Canvas.
+- The « Documents de référence » table keeps its `Document | Description du
+  document | Date` columns and cells; no path, link, or abbreviation was
+  added.
+- A version difference table keeps its `Élément | V<N-1> | V<N>` columns and
+  cells; only the words marked in its Markdown version are marked, in bold
+  in Markdown and in red in Word or Google Docs.
 - The Verified column is unchanged, including empty cells; nothing was
   written in it.
 - Decisions remain distinct from options and proposals; an empty Decisions

@@ -28,7 +28,7 @@ Act as a business analyst.
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.10 (CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.11 (REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS, CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -437,8 +437,9 @@ Verify that:
   updated, and a change-history row records it as accepted or refused;
 - headings and labels are written in the artefact language;
 - both files open with the document header (H1, header table, reference
-  documents with the Canvas first, version history), every abbreviation used
-  is in the reference documents table, and no version, date, or comment was
+  documents with the Canvas first, version history), every document named
+  in a reference is named by the full name of its row in the reference
+  documents table, without abbreviation, and no version, date, or comment was
   created or changed without the user's decision;
 - Verified is copied from the Canvas at creation and empty for rows added
   later; Effort, Value, and Priority are empty for new rows; no existing

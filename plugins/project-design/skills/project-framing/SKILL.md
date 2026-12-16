@@ -27,7 +27,7 @@ Act as a framing consultant on the client side (AMOA).
 
 ## Status
 
-IMPLEMENTED - methodology version 0.15. CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED - methodology version 0.16. REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
 MANUAL RE-TEST REQUIRED.
 
@@ -39,8 +39,8 @@ detailed functional design, technical design, or backlog decomposition.
 
 Use evidence, normalization status, conflicts, and source history during
 analysis, then project the current project position into the Canvas with
-human-readable source references: the Source column, `(§x p.y)` references in
-prose, and `(question N)` pointers. Never expose internal source or assertion
+human-readable source references: the Source column, `(<document>, §x p.y)`
+references in prose, and `(question N)` pointers. Never expose internal source or assertion
 identifiers, normalization labels, or arbitration history in that business
 artefact.
 
@@ -329,7 +329,7 @@ When only raw or partially structured sources are supplied:
 Treat this preparation as use of the shared contracts, not as a separate
 deliverable or methodology layer. Never copy its status labels, assertion
 identifiers, or normalization rationale into the Canvas; convert source
-locations into human-readable references (short document name and precise
+locations into human-readable references (full document name and precise
 pages).
 
 ### 4. Rework the Expression of Need
@@ -476,7 +476,8 @@ Open the Canvas with the document header of the shared
 subtitle the project name by default, both proposed with the first Canvas and
 confirmed by the user; version and version date « Aucune version transmise »
 until the user creates a first version), the reference documents table listing
-every source document read with its abbreviation, date, and location, and the
+every source document read with its full name, a short description, and its
+date, and the
 version history table. Then write a short preamble (the identity card of the
 Project, the context in which it is written, its objective, without a source
 list), and the numbered list of the ten parts, each with a one-line
@@ -593,8 +594,8 @@ Confirm that:
   reference where the contract requires one;
 - the opening contains the document header (H1, header table, reference
   documents, version history), the preamble without a source list, and the
-  ten-part list; every short document name used in a reference is an
-  Abbreviation of the reference documents table;
+  ten-part list; every document named in a reference is named by the full
+  name of its row in the reference documents table, without abbreviation;
 - sections are numbered H2 headings `1.` to `10.` with consecutive H3
   subsections, and every required section is present or `To be defined`;
 - the 4.1, 5.1, 5.2, 5.3, 7, 8, and 9 tables respect their columns;

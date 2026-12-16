@@ -74,8 +74,10 @@
       version, date, or comment was created or changed without the user's
       decision.
 - [ ] Every source document read appears once in the reference documents
-      table, and every short document name used in a Source cell or a
-      reference is its Abbreviation.
+      table (`Document | Description du document | Date`) with a short
+      description written from the document, without path, link, or
+      abbreviation; every document named in a Source cell or a reference is
+      named by the full name of its row.
 - [ ] A short preamble states what the document is, the context in which it
       is written, and its objective, without an invented context and without
       a source list.
@@ -144,7 +146,7 @@
       consultation features; no legacy profile name appears, including the
       existing-system names cited by the reference document itself, and
       unmapped legacy profiles are covered by one grouped question.
-- [ ] Each Source cell has one bullet per document: short name, then precise
+- [ ] Each Source cell has one bullet per document: full name, then precise
       §, pages, sheet, rows, or columns in parentheses; never a range covering
       the whole document; references are ordered by page and adjacent pages
       merged. Non-documentary origins use the exchange, proposal,
@@ -191,7 +193,8 @@
 ## Visible Traceability and Current Position
 
 - [ ] Statements carry human-readable references: the Source column,
-      `(§x p.y)` in prose, and `(question N)` pointers.
+      `(<document>, §x p.y)` in prose, and `(question N)` pointers; no
+      abbreviation of a document name.
 - [ ] Divergent figures from two sources are both shown with their origin.
 - [ ] A client answer that modifies a source is written as the current
       position citing both the source and the question.

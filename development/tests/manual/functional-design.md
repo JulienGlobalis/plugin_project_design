@@ -20,6 +20,9 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
    référence » (the Canvas first, with its version) and « Versions
    successives », before « Contrôles de l'artefact » and the backlog
    preamble, with « Aucune version transmise » until a version is created.
+   Verify that « Documents de référence » has the columns `Document |
+   Description du document | Date`, without path, link, or abbreviation, and
+   that every Source cell names its document by its full name.
 4. Generate `_project-design/functional-design.md` and
    `_project-design/product-backlog.md` and evaluate them with the repository
    and functional-design checklists. Verify that the backlog contains every
@@ -133,6 +136,14 @@ approval from the fact that a fixture exists.
 | A combined message (« ok, passe en document complet ») is handled in order | Un message combiné (« ok, passe en document complet ») est traité dans l'ordre | | |
 | Labels are in French, processes follow the template, and section 3 follows 2.1 | Les libellés sont en français, les processus suivent le gabarit et la section 3 suit la 2.1 | | |
 | A long resumption line names the shorter side (« tous sauf … ») | Une ligne de reprise longue nomme le côté le plus court (« tous sauf … ») | | |
+
+## Reference Documents Without Abbreviations (0.10.0)
+
+| Criterion | Critères FR | Result | Evidence |
+| --- | --- | --- | --- |
+| An update converts the former Abréviation and Emplacement columns without other change | Une mise à jour convertit les anciennes colonnes Abréviation et Emplacement sans autre changement | | |
+| A Source cell copied from a frozen Canvas that still uses an abbreviation takes the full name; the Canvas is unchanged | Une cellule Source recopiée d'un Canvas figé qui utilise encore une abréviation prend le nom complet ; le Canvas reste inchangé | | |
+| The change history keeps its columns and is not turned into a difference table | L'historique des modifications garde ses colonnes et ne devient pas un tableau de différences | | |
 
 | Case | Platform | Initial result | Update result | Reservations or evidence |
 | --- | --- | --- | --- | --- |

@@ -78,8 +78,9 @@ cells; never write in it.
 
 ## Source References
 
-The Canvas carries its traceability in the Source column, in `(§x p.y)`
-references in prose, and in `(question N)` pointers. Reproduce them verbatim
+The Canvas carries its traceability in the Source column, in `(<document>,
+§x p.y)` references in prose, and in `(question N)` pointers, naming each
+document by its full name. Reproduce them verbatim
 in place. Do not move them to footnotes, endnotes, or a final traceability
 section, and do not add a second traceability layer.
 

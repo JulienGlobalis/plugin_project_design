@@ -57,9 +57,9 @@ Before section 1, write:
    Title: `Project Canvas` (FR: « Project Canvas »); subtitle: the project
    name by default, for example `Démo`. Propose both with the first Canvas
    and have the user confirm them. The H1 is `<Title> — <Subtitle>`, for
-   example `Project Canvas — Démo`. Every short document name used in a
-   Source cell or a `(§x p.y)` reference, such as `CCTP` or `Manuel RF`, is
-   the Abbreviation of its row in the reference documents table.
+   example `Project Canvas — Démo`. Every document named in a Source cell or
+   a prose reference is named by the full name of its row in the reference
+   documents table, never by an abbreviation.
 2. **Preamble:** one or two short paragraphs stating:
    - what the document is: the identity card of the Project, gathering in one
      place what is known from the available inputs;
@@ -277,22 +277,28 @@ downstream-readiness block, an appendix, or a trailing summary.
 The Canvas displays its sources so that every reader can check them:
 
 - the **Source** column of the 5.2 and 5.3 tables;
-- references in prose, written `(§x p.y)` or `(§x p.y ; §z p.w)` after the
-  statement they support;
+- references in prose, written `(<document>, §x p.y)` or `(<document>, §x
+  p.y ; §z p.w)` after the statement they support, where `<document>` is the
+  full name of the document; `(<document>, §x)` for a document without
+  pages, such as meeting minutes; when the sentence itself already designates
+  the document without ambiguity (« le cahier des charges prévoit… »), the
+  parentheses give only the location, `(§x p.y)`, and never repeat the name;
 - `(question N)` pointers to section 9.
 
-These references use the abbreviations of the reference documents table of
-the [document header](../../../shared/document-header/README.md), which lists
-each source document once with its date and location.
+These references name each document by the full name of its row in the
+reference documents table of the
+[document header](../../../shared/document-header/README.md), which lists
+each source document once with a short description and its date. The Canvas
+uses no abbreviation of a document name.
 
 Rules:
 
 - When two sources give different figures, show both with their origin, for
-  example "about 426 clubs according to the CCTP (428 active clubs in
-  2025-2026)".
+  example "about 426 clubs according to the technical specifications (428
+  active clubs in 2025-2026)", each figure with its reference.
 - When a client answer modifies a source, write the current position and cite
   both, for example "The client reduced to five years the six years planned
-  in the CCTP (question 13)".
+  in the technical specifications (question 13)".
 - Cite precise pages, never a range covering the whole document.
 
 Still forbidden in the Canvas: internal assertion or source identifiers,
@@ -458,9 +464,11 @@ Before the MVP table, explain in short paragraphs:
   when no source supports the mapping, write `To be defined` and ask
   one grouped question in section 9 covering every unmapped profile. Legacy profile names never appear in the Profile cell. When a
   row joins mapped and unmapped profiles, list the mapped profiles, then `To be defined` as the last bullet.
-- **Source:** one bullet per document: the short document name, then its
-  precise references in parentheses, for example `• CCTP (§4.1.2.2 p.24 ;
-  §4.2.1 p.25-26)` or `• Manuel RF (p.8-10)`. Order the references of a
+- **Source:** one bullet per document: the full document name of its row
+  in the reference documents table, then its precise references in
+  parentheses, for example `• Cahier des clauses techniques particulières
+  (§4.1.2.2 p.24 ; §4.2.1 p.25-26)` or `• Manuel utilisateur du référentiel
+  (p.8-10)`; never an abbreviation. Order the references of a
   bullet by page; a page-only reference takes its page position among the §
   references, and a § reference without page follows the paginated ones in
   document order. Merge overlapping or adjacent pages of the same reference

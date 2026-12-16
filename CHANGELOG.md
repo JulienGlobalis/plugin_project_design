@@ -9,6 +9,34 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-16
+
+### Added
+
+- Version difference tables in the document header contract: they compare
+  only the current version and the delivered version it started from, with
+  columns named after these versions (`Élément | V1.0 | V2.0`, optional
+  `Commentaire`), never « Avant / Après » or « Ancien / Nouveau ». Only the
+  added or changed words of the current version are marked: in bold in
+  Markdown, in red (`#C00000`) in Word and Google Docs. The previous version
+  is read from the delivered version the user names, never reconstructed.
+- Contract tests for the new reference documents table, the absence of
+  abbreviations and locations, and the difference tables.
+
+### Changed
+
+- The « Documents de référence » table becomes `Document | Description du
+  document | Date`: the Abréviation and Emplacement columns are removed and a
+  short description written from the document is added. Traceability to the
+  file stays in `_project-design/sources/index.json`.
+- The plugin manages no abbreviation of a document name: every Source cell
+  and every prose reference names the document by its full name
+  (`project-framing` 0.16, `functional-design` 0.11,
+  `document-project-canvas` 0.7, `chatbot` 0.7). The examples follow.
+- An artefact still using the former columns is converted at its next
+  update, without any other change and without a new version unless the user
+  decides so; a frozen Canvas only at the user's express request.
+
 ## [0.9.0] - 2026-12-16
 
 ### Added
@@ -561,7 +589,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.9.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.10.0...main
+[0.10.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.10.0
 [0.9.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.9.0
 [0.8.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.8.0
 [0.5.2]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.5.2

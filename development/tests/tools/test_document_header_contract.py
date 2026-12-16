@@ -16,7 +16,9 @@ CANVAS_EXAMPLE = SKILLS / "project-framing/references/project-canvas-example.md"
 FD_EXAMPLE = SKILLS / "functional-design/references/functional-design-example.md"
 
 HEADER_ROWS = ["Titre", "Sous-titre", "Version", "Date de la version"]
-REFERENCES_HEADER = "| Abréviation | Document | Date | Emplacement |"
+REFERENCES_HEADER = "| Document | Description du document | Date |"
+BACKLOG = SKILLS / "functional-design/references/product-backlog.md"
+EXAMPLES = (CONTRACT, CANVAS_EXAMPLE, FD_EXAMPLE, BACKLOG)
 VERSIONS_HEADER = "| Version | Date de livraison | Commentaire |"
 
 SKILLS_WITH_CONTRACT = (
@@ -44,7 +46,7 @@ class DocumentHeaderContractTests(unittest.TestCase):
         for label in (
             "`Property | Value` table (FR: `Propriété | Valeur`)",
             "Titre", "Sous-titre", "Date de la version",
-            "`Abbreviation | Document | Date | Location` (FR: `Abréviation |",
+            "`Document | Document description | Date` (FR: `Document |\nDescription du document | Date`)",
             "`Version | Delivery date | Comment` (FR: `Version | Date de",
             "« Aucune version transmise »",
             "`M.m`",
@@ -119,14 +121,74 @@ class DocumentHeaderContractTests(unittest.TestCase):
         preamble = body.split("carte d'identité", 1)[1].split("Le document comprend", 1)[0]
         self.assertNotIn("cahier des charges", preamble.lower())
 
-    def test_canvas_example_abbreviations_are_reference_documents(self) -> None:
+    def test_canvas_example_cites_documents_by_their_full_name(self) -> None:
         body = read(CANVAS_EXAMPLE).split("\n---\n", 1)[1]
         table = body.split("**Documents de référence**", 1)[1].split("**Versions", 1)[0]
-        abbreviations = set(re.findall(r"^\| ([^|]+?) \| ", table, re.MULTILINE)) - {"Abréviation"}
-        cited = set(re.findall(r"• ([A-Z][\w ]*?) \(", body)) - {"Échange avec le centre du 3 mars 2026"}
-        cited = {name for name in cited if not name.startswith("Proposition")}
+        documents = set(re.findall(r"^\| ([^|]+?) \| ", table, re.MULTILINE)) - {"Document"}
+        cited = set(re.findall(r"• ([A-Z][^•<|]*?) \((?:§|onglet)", body))
         self.assertTrue(cited)
-        self.assertTrue(cited <= abbreviations, cited - abbreviations)
+        self.assertTrue(cited <= documents, cited - documents)
+        for abbreviation in ("CDC", "Tableur ("):
+            self.assertNotIn(abbreviation, body)
+
+    def test_reference_tables_carry_no_abbreviation_or_location(self) -> None:
+        for path in EXAMPLES:
+            with self.subTest(file=path.name):
+                text = read(path)
+                self.assertNotIn("| Abréviation |", text)
+                self.assertNotIn("| Emplacement |", text)
+                for table in re.findall(r"\*\*Documents de référence\*\*\n\n((?:\|.*\n)+)", text):
+                    self.assertTrue(table.startswith(REFERENCES_HEADER), table)
+                    self.assertNotIn("_sources/", table)
+                    self.assertNotIn("_project-design/", table)
+                    for row in table.splitlines()[2:]:
+                        self.assertEqual(row.count("|"), 4, row)
+                        self.assertTrue(row.split("|")[2].strip(), row)
+
+    def test_contract_manages_no_abbreviation_and_converts_old_tables(self) -> None:
+        self.assertIn("The plugin manages no abbreviation.", self.contract)
+        self.assertIn("`_project-design/sources/index.json`", self.contract)
+        self.assertIn("former\n  `Abréviation` and `Emplacement` columns is converted at its next update", self.contract)
+        self.assertIn("A frozen Project\n  Canvas is converted only at the user's express request", self.contract)
+        self.assertIn("never creates a version\n  unless the user decides so", self.contract)
+
+    def test_version_difference_tables_compare_two_named_versions(self) -> None:
+        section = self.contract.split("## Version Difference Tables", 1)[1].split("\n## ", 1)[0]
+        for rule in (
+            "`Item | V<N-1> | V<N>` (FR: `Élément | V<N-1> | V<N>`)",
+            "Never `Before /\n  After` or `Old / New` (FR: « Avant / Après », « Ancien / Nouveau »)",
+            "never a comparison of more than two versions",
+            "never from memory or from a change history",
+            "`(supprimé)`",
+            "In Markdown, the\n  marked words are in bold, `**…**`, without any HTML markup",
+            "`(absent)`",
+            "The header itself\n  (version, version date, version history) is not an item.",
+            "Google Docs, they are in red (`#C00000`)",
+            "keeps its own columns",
+        ):
+            self.assertIn(rule, section)
+        example = self.contract.split("| Élément | V1.0 | V1.1 | Commentaire |", 1)[1].split("```", 1)[0]
+        partial = 0
+        for row in example.strip().splitlines()[1:]:
+            cells = [cell.strip() for cell in row.split("|")[1:-1]]
+            self.assertEqual(len(cells), 4, row)
+            self.assertNotIn("**", cells[1], row)
+            self.assertIn("**", cells[2], row)
+            partial += not (cells[2].startswith("**") and cells[2].endswith("**"))
+        self.assertGreaterEqual(partial, 1)
+        self.assertNotIn("<span", self.contract)
+
+    def test_no_before_after_column_anywhere_in_the_plugin(self) -> None:
+        pattern = re.compile(r"\|\s*(Avant|Before|Ancien|Old)\s*\|\s*(Après|After|Nouveau|New)\s*\|", re.IGNORECASE)
+        for path in PLUGIN_ROOT.rglob("*.md"):
+            with self.subTest(file=str(path.relative_to(PLUGIN_ROOT))):
+                self.assertIsNone(pattern.search(read(path)))
+
+    def test_document_skill_renders_difference_marking_per_format(self) -> None:
+        guidance = read(SKILLS / "document-project-canvas/references/format-guidance.md")
+        self.assertIn("keep the marked words in bold (`**…**`),\n  without HTML", guidance)
+        self.assertIn("red text (`C00000`)", guidance)
+        self.assertIn("red text (`#C00000`)", guidance)
 
     def test_functional_design_example_header_precedes_the_controls(self) -> None:
         body = self.assert_header_block(read(FD_EXAMPLE), "Conception fonctionnelle")

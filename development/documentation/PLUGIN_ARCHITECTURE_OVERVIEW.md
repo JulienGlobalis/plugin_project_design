@@ -246,7 +246,9 @@ No shared model depends on a skill. No skill may redefine a shared model.
   date), reference documents table, and version history table, with the
   user-decided versioning rules and their documentary restitution (cover page
   and « Sources et versions » page).
-- **Status:** defined, version 0.1 (plugin release 0.6.0).
+- **Status:** defined, version 0.2 (plugin release 0.10.0: reference
+  documents `Document | Document description | Date` without abbreviation or
+  location, and version difference tables).
 - **Location:** `plugins/project-design/shared/document-header/README.md`.
 - **Consumers:** `project-framing`, `functional-design`, the guided approval
   of `project-design`, `document-project-canvas`, and the five placeholders in
@@ -323,7 +325,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `project-framing`
 
 - **Role:** first business-design step; clarify the expression of need.
-- **Status:** implemented methodology version 0.15; corrective manual re-test
+- **Status:** implemented methodology version 0.16; corrective manual re-test
   pending.
 - **Inputs:** Project View, Knowledge Assertions, structured project data, raw
   sources, user clarifications, and output constraints.
@@ -345,7 +347,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** create, review, and evolve the functional design of products or
   applications and their expected behavior.
-- **Status:** implemented methodology version 0.10; fixture and manual replay
+- **Status:** implemented methodology version 0.11; fixture and manual replay
   pending.
 - **Inputs:** validated Project Canvas or equivalent position, Project View,
   project evidence, and, for updates, the current Functional Design plus a
@@ -413,7 +415,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `document-project-canvas`
 
 - **Role:** documentary restitution of a validated Project Canvas.
-- **Status:** implemented methodology version 0.6; combined manual validation
+- **Status:** implemented methodology version 0.7; combined manual validation
   pending.
 - **Inputs:** validated Project Canvas plus optional audience, language,
   metadata, compatible template, and delivery constraints.
@@ -434,7 +436,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `chatbot`
 
 - **Role:** read-only question session on the project memory.
-- **Status:** implemented methodology version 0.6; manual replay pending.
+- **Status:** implemented methodology version 0.7; manual replay pending.
 - **Inputs:** user questions, every document of `_sources/` (including meeting
   transcripts and minutes, read through their Markdown copies first), and every file of `_project-design/` except the
   workflow state, the shared project memory included (cited as memory,
