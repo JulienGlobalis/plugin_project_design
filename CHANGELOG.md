@@ -9,6 +9,70 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-16
+
+### Added
+
+- Shared project memory in `_project-design/memory/`, versioned with the
+  project and shared through Git between project managers: `memoire.md`
+  (project, actors, vocabulary, sources, state and structuring decisions,
+  common working instructions, deliverable writing rules; one sentence per
+  line), `decisions.md` (register `ID | Date | Décision | Portée | Décideur |
+  Source | Statut | Remplacée par`, aligned on the canonical Decision; a
+  decision is never erased but marked superseded and linked, or abandoned),
+  and `journal/AAAA-MM-JJ-<author>.md` (one file per day and per author, slug
+  of `git config user.name`, never an e-mail address; append only). French
+  and English templates.
+- `project-memory` skill (methodology 0.1) with the modes init-memory,
+  log-session, consolidate-memory, onboard, and recovery after a plugin
+  update, backed by `project_memory.py`: `init-memory`, `apply` (JSON plan
+  of journal entries, decisions, status changes, and a new `memoire.md`),
+  `renumber-decision`, `pin-plugin-version`, `check-memory`, `onboard`, and
+  `scan-legacy`. Every write command shows its diff with `--check` and writes
+  only with `--confirmed`.
+- Loading blocks delimited by `<!-- project-design:memory:start -->` and
+  `<!-- project-design:memory:end -->`: an `@_project-design/memory/memoire.md`
+  import in `CLAUDE.md`, and a reading instruction in `AGENTS.md`, since Codex
+  has no import mechanism. Nothing outside the block is rewritten; missing
+  files are created only after the user agrees; a block edited by hand is
+  reported, not overwritten.
+- Recovery for projects started before 0.8.0: the workflow `status` reports a
+  missing project memory once; `scan-legacy` lists hand-made memory and
+  journal files (imports of `CLAUDE.md` and `AGENTS.md`, file names), external
+  imports left unread, existing artefacts, workflow milestones, and the Git
+  history of `_project-design/`; the user chooses what to import; nothing is
+  deleted.
+- `_project-design/plugin.lock` with the memory format and the minimum plugin
+  version; an older workstation gets an alert, and a newer memory format
+  blocks memory writes.
+- Native memory guard (`memory_guard.py`): no plugin script reads, writes,
+  lists, or moves `~/.claude/` or `~/.codex/`, except the plugin's own
+  installed bundle from which Python loads the scripts; tested with an audit
+  hook.
+- Duplicate `DEC-nnn` detection after a Git merge and renumbering.
+- Tests `test_project_memory.py`, `test_memory_guard.py`,
+  `test_memory_rules_contract.py`, and `test_plugin_version.py`; manual test
+  file `project-memory.md`.
+
+### Changed
+
+- Workflow state schema 5: no absolute `project_root`; Word document and
+  local template paths stored relative to the project root. States of schema
+  4 or older migrate automatically, paths of another workstation included, so
+  a clone resumes on any workstation. `--project-root` is optional: the
+  scripts use the nearest folder holding `_project-design/`, else the Git
+  root. `status` returns `warnings` (missing local template, outdated plugin,
+  project memory not initialized).
+- Shared « Project Memory » rules: two coexisting memories, project memory
+  prevailing on project facts with the gap reported, skills that read the
+  memory and propose journal or decision entries without writing them.
+  Guided entry 0.7, `project-framing` 0.14, `functional-design` 0.9,
+  `document-project-canvas` 0.5, and `chatbot` 0.5 (memory, decisions, and
+  journal in its corpus, cited as such).
+- The document header does not apply to `_project-design/memory/` or
+  `_project-design/plugin.lock`.
+- Plugin version 0.8.0.
+
 ## [0.7.0] - 2026-12-16
 
 ### Added

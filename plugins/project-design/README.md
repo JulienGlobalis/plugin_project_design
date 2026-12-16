@@ -8,6 +8,7 @@ plugin.
 ```text
 skills/
 ├── project-design
+├── project-memory
 ├── chatbot
 ├── project-framing
 ├── functional-design
@@ -26,8 +27,11 @@ source-storage strategy, persists each required transition, and hands work to
 an implemented specialized skill.
 Complete cross-step orchestration remains future work.
 
+`project-memory` keeps the shared project memory described below.
+
 `chatbot` runs a read-only question session on the project memory: it reads
-`_sources/` and `_project-design/` and answers each question with the answer,
+`_sources/` and `_project-design/` (the shared project memory included) and
+answers each question with the answer,
 its sources, and a follow-up question when the answer is unclear. It produces
 no artefact and changes no file.
 
@@ -73,11 +77,66 @@ skills read these copies first and cite the originals. PDF conversion uses the
 optional `pypdf` package. Drive-native documents remain links, and keeping
 originals in place remains an optional opt-out.
 
+The workflow state records no absolute path: a clone of the project on another
+workstation resumes it, and `--project-root` defaults to the nearest folder
+holding `_project-design/`, else the Git root.
+
+## Two Memories That Coexist
+
+The plugin adds a **project memory**, stored in the project repository and
+shared through Git between project managers, to the **native memory** of
+Claude Code and Codex. It does not replace the native memory and never
+touches it.
+
+| | Native memory (Claude Code, Codex) | Project memory (plugin) |
+| --- | --- | --- |
+| Location | On the workstation, managed by the agent | `_project-design/memory/`, versioned by Git |
+| Content | Personal preferences, way of working with the user, workstation facts | Project context, business vocabulary, common instructions, decisions, requests and results |
+| Sharing | None | Every workstation that clones the repository |
+| Management | The agent, by its own rules | `project-memory`, after the user's validation |
+
+```text
+_project-design/
+├── plugin.lock          # minimum plugin version and memory format
+└── memory/
+    ├── memoire.md       # context, vocabulary, common instructions, state
+    ├── decisions.md     # decision register DEC-nnn, never erased
+    └── journal/
+        └── AAAA-MM-JJ-<author>.md   # one file per day and per author
+```
+
+- No plugin script reads, writes, lists, or moves `~/.claude/` or
+  `~/.codex/`; the scripts refuse such paths.
+- Shared project information goes into the project memory; the native memory
+  may point to it without copying it. A personal preference stays native
+  unless the user makes it a common rule.
+- On a project fact, the project memory prevails: the agent reports a gap
+  instead of settling it.
+- `project-memory init-memory` adds one delimited block to `CLAUDE.md`
+  (Claude Code import `@_project-design/memory/memoire.md`) and to `AGENTS.md`
+  (Codex, which has no import, is asked to read the file at the start of each
+  session); nothing else in those files is rewritten, and they are created
+  only after the user agrees.
+- The journal has one file per day and per author (slug of
+  `git config user.name`), so two project managers never write the same file.
+  On a conflict in `memoire.md` or `decisions.md`, the agent shows both
+  versions to the user. The plugin never commits or pushes.
+- `log-session` proposes journal entries, decisions, and memory additions
+  from the conversation and writes only what the user validated;
+  `consolidate-memory` proposes a tighter `memoire.md` beyond 200 lines or
+  16 KiB; `onboard` summarizes the project for a newcomer with the plugin
+  version check and the Git state.
+- The other skills read the project memory and propose journal or decision
+  entries at the end of a task, without writing them.
+- A project started before 0.8.0 gets a one-time recovery proposal: hand-made
+  memory or journal files, decisions already in the artefacts, and links to
+  the deliverables are offered for import, item by item; nothing is deleted.
+
 ## Current Status
 
 The guided `project-design` entry, the `project-framing` and
-`functional-design` business methodologies, and the `document-project-canvas`
-documentary methodology are implemented. The first framing/document manual
+`functional-design` business methodologies, the `document-project-canvas`
+documentary methodology, `chatbot`, and `project-memory` are implemented. The first framing/document manual
 replay identified corrections and its focused re-test remains pending.
 Functional-design fixture and manual replay are pending. The other five skill
 entries are explicit placeholders; complete orchestration is also pending.

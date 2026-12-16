@@ -120,7 +120,9 @@ _project-design/
 ├── functional-design.md
 ├── technical-design.md
 ├── product-backlog.md
+├── plugin.lock        # minimum plugin version, see Project Memory
 ├── sources/           # source index and Markdown copies, see Source Workspace
+├── memory/            # shared project memory, see Project Memory
 └── documents/
     ├── project-canvas.md
     ├── functional-design.md
@@ -162,6 +164,47 @@ the user's express request or after the user accepts a change proposed by a
 skill. Scope then evolves in `_project-design/product-backlog.md` and in the
 downstream artefacts. Unfreezing requires an explicit user decision
 (`set-canvas-freeze --decision editable`).
+
+## Project Memory
+
+The project memory is kept in `_project-design/memory/` and shared through
+Git between project managers; the
+[`project-memory`](../../skills/project-memory/SKILL.md) skill owns it. It
+complements the native memory of Claude Code and Codex and never replaces it.
+
+- **Two memories.** The native memory of each agent, on the workstation,
+  keeps personal preferences, the way of working with the user, and
+  workstation facts. The project memory keeps project context, business
+  vocabulary, common instructions, decisions (`decisions.md`), and requests
+  with their results (`journal/`). Shared project information goes into the
+  project memory; the native memory may point to it without copying it. A
+  personal preference stays native unless the user asks to make it a common
+  rule.
+- **Native memory untouched.** No skill and no plugin script reads, writes,
+  lists, or moves `~/.claude/` or `~/.codex/`, or disables their mechanisms;
+  the scripts refuse such paths.
+- **Read it.** Before a task on a project, read
+  `_project-design/memory/memoire.md` when it exists and is not already loaded
+  (Claude Code imports it through `CLAUDE.md`; Codex is asked to read it by
+  `AGENTS.md`). Consult `decisions.md` before relying on a decision. When a
+  project fact differs between the project memory and the native memory or
+  the conversation, the project memory prevails: report the gap instead of
+  settling it silently.
+- **Propose, never write.** At the end of a task that changed the project,
+  propose a journal entry and, when an authoritative choice was made, a
+  decision entry (`DEC-nnn`) with its decider and source; suggest the
+  `project-memory` log-session mode to record them. A skill other than
+  `project-memory` never writes the memory itself, and the memory is written
+  only after the user validates the shown diff.
+- **Not deliverables.** The memory files and `plugin.lock` are shared working
+  files, not deliverables: the
+  [document header](../document-header/README.md) does not apply to them.
+- **Older projects.** When `_project-design/` exists without
+  `_project-design/memory/`, the project predates plugin 0.8.0: propose the
+  `project-memory` recovery once, without insisting.
+- **Version alert.** When the workflow `status` or `check-memory` reports that
+  `_project-design/plugin.lock` requires a newer plugin, tell the user to
+  update the plugin before changing the memory.
 
 ## Source Workspace
 

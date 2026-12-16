@@ -21,12 +21,13 @@ if SCRIPT_DIRECTORY not in sys.path:
     sys.path.insert(0, SCRIPT_DIRECTORY)
 
 from init_workspace import WorkspaceError, initialize_workspace, resolve_project_root
+from plugin_version import PLUGIN_VERSION
 from source_workspace import initialize_source_workspace
 
 
 STATE_NAME = "project-design-state.json"
 CANVAS_NAME = "project-canvas.md"
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 SOURCE_PATH = "_sources"
 
 
@@ -54,8 +55,8 @@ def load_state(root: Path) -> dict[str, Any]:
         state = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         raise WorkflowError(f"workflow state is unreadable: {error}") from error
-    if state.get("project_root") != str(root):
-        raise WorkflowError("workflow state belongs to a different project root")
+    # Since schema 5 the state records no absolute path: the project root is
+    # the folder that holds _project-design/, wherever the clone lives.
     schema_version = state.get("schema_version", 1)
     migrated = False
     if schema_version == 1:
@@ -100,9 +101,17 @@ def load_state(root: Path) -> dict[str, Any]:
         migrated = True
     if schema_version == 3:
         migrate_source_workspace_to_v4(root, state)
-        state["schema_version"] = SCHEMA_VERSION
+        schema_version = 4
+        state["schema_version"] = schema_version
         state.setdefault("history", []).append(
             {"event": "workflow_state_migrated_to_v4", "at": now()}
+        )
+        migrated = True
+    if schema_version == 4:
+        make_state_portable(root, state)
+        state["schema_version"] = SCHEMA_VERSION
+        state.setdefault("history", []).append(
+            {"event": "workflow_state_migrated_to_v5", "at": now()}
         )
         migrated = True
     elif schema_version != SCHEMA_VERSION:
@@ -137,6 +146,70 @@ def migrate_source_workspace_to_v4(root: Path, state: dict[str, Any]) -> None:
         state["source_workspace"] = centralized_source_workspace()
     if phase == "awaiting_source_strategy":
         state["phase"] = "awaiting_sources"
+
+
+def portable_path(root: Path, value: str) -> str:
+    """Return a POSIX path relative to the project root when it lies inside."""
+    path = Path(value).expanduser()
+    if not path.is_absolute():
+        return path.as_posix()
+    resolved = path.resolve()
+    for base in {root, root.resolve()}:
+        try:
+            return resolved.relative_to(base).as_posix()
+        except ValueError:
+            continue
+    return value
+
+
+def make_state_portable(root: Path, state: dict[str, Any]) -> None:
+    """Schema 5: drop the absolute project root and relativize local paths.
+
+    The absolute root recorded before schema 5 is removed even when it named
+    another workstation: paths that lay under it are rebased on it first.
+    """
+    recorded = state.pop("project_root", None)
+    bases = [root] + ([Path(recorded)] if recorded else [])
+    document = state.get("document") or {}
+    delivery = state.get("delivery") or {}
+    for holder, key in ((document, "file"), (delivery, "template_reference")):
+        value = holder.get(key)
+        if not value or (holder is delivery and delivery.get("template_mode") != "local"):
+            continue
+        for base in bases:
+            relative = portable_path(base, value)
+            if relative != value:
+                holder[key] = relative
+                break
+
+
+def local_path(root: Path, value: str) -> Path:
+    path = Path(value).expanduser()
+    return path if path.is_absolute() else root / path
+
+
+def state_warnings(root: Path, state: dict[str, Any]) -> list[str]:
+    """Workstation checks reported with every result, never stored."""
+    warnings: list[str] = []
+    delivery = state.get("delivery") or {}
+    reference = delivery.get("template_reference")
+    if delivery.get("template_mode") == "local" and reference:
+        if Path(reference).expanduser().is_absolute():
+            warnings.append(
+                "the local Word template lies outside the project and may be missing "
+                f"on another workstation: {reference}"
+            )
+        elif not local_path(root, reference).is_file():
+            warnings.append(f"the local Word template is missing: {reference}")
+    from project_memory import lock_warnings, memory_initialized
+
+    warnings.extend(lock_warnings(root))
+    if not memory_initialized(root):
+        warnings.append(
+            "the shared project memory is not initialized: propose the "
+            "project-memory recovery (init-memory, then scan-legacy) once"
+        )
+    return warnings
 
 
 def save_state(root: Path, state: dict[str, Any]) -> None:
@@ -216,7 +289,6 @@ def start(root: Path, confirmed: bool) -> dict[str, Any]:
     timestamp = now()
     state: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
-        "project_root": str(root),
         "phase": "awaiting_stage",
         "consent": {"confirmed": True, "confirmed_at": timestamp},
         "stage": None,
@@ -253,7 +325,7 @@ def select_stage(state: dict[str, Any], stage: str) -> None:
 
 
 def set_delivery(
-    state: dict[str, Any], output_format: str, template_mode: str | None,
+    root: Path, state: dict[str, Any], output_format: str, template_mode: str | None,
     template_reference: str | None
 ) -> None:
     require_phase(state, "awaiting_delivery")
@@ -268,8 +340,10 @@ def set_delivery(
             raise WorkflowError("local and Drive template modes require a template reference")
         if template_mode == "default" and template_reference:
             raise WorkflowError("default template mode does not accept a template reference")
-        if template_mode == "local" and not Path(template_reference).expanduser().is_file():
-            raise WorkflowError("local template reference must be an existing file")
+        if template_mode == "local":
+            if not local_path(root, template_reference).is_file():
+                raise WorkflowError("local template reference must be an existing file")
+            template_reference = portable_path(root, template_reference)
         if template_mode == "drive" and not template_reference.startswith(
             ("https://drive.google.com/", "https://docs.google.com/")
         ):
@@ -530,17 +604,19 @@ def complete_document(
     if output_format == "docx":
         if not document_file:
             raise WorkflowError("Word delivery requires --document-file")
-        path = Path(document_file).expanduser().resolve()
+        path = local_path(root, document_file).resolve()
         if not path.is_file() or path.suffix.lower() != ".docx":
             raise WorkflowError("Word delivery must reference an existing .docx file")
         try:
-            path.relative_to(root / "_project-design" / "documents")
+            relative = path.relative_to((root / "_project-design" / "documents").resolve())
         except ValueError as error:
             raise WorkflowError(
                 "Word delivery must be stored under _project-design/documents"
             ) from error
         validate_docx(path)
-        state["document"]["file"] = str(path)
+        state["document"]["file"] = (
+            Path("_project-design/documents") / relative
+        ).as_posix()
     elif output_format == "google-docs":
         if not document_url or not document_url.startswith("https://docs.google.com/document/"):
             raise WorkflowError("Google Docs delivery requires a native document URL")
@@ -557,7 +633,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     def command(name: str) -> argparse.ArgumentParser:
         child = subparsers.add_parser(name)
-        child.add_argument("--project-root", required=True)
+        child.add_argument(
+            "--project-root",
+            help="defaults to the nearest folder holding _project-design/, else the Git root",
+        )
         return child
 
     command("status")
@@ -618,7 +697,7 @@ def main() -> int:
                 select_stage(state, args.stage)
             elif args.command == "set-delivery":
                 set_delivery(
-                    state, args.additional_format, args.template_mode,
+                    root, state, args.additional_format, args.template_mode,
                     args.template_reference
                 )
             elif args.command == "confirm-inputs":
@@ -653,7 +732,10 @@ def main() -> int:
                 complete_document(root, state, args.document_file, args.document_url)
             if args.command != "status":
                 save_state(root, state)
-        emit("ok", phase=state["phase"], next_action=next_action(state), state=state)
+        emit(
+            "ok", phase=state["phase"], next_action=next_action(state), state=state,
+            warnings=state_warnings(root, state), plugin_version=PLUGIN_VERSION,
+        )
         return 0
     except (WorkflowError, WorkspaceError, OSError) as error:
         emit("error", error=str(error))

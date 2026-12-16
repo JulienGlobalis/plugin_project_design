@@ -7,7 +7,7 @@ description: Transform project briefs, discovery notes, source documents, or an 
 
 ## Status
 
-IMPLEMENTED - methodology version 0.13. READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED - methodology version 0.14. PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
 MANUAL RE-TEST REQUIRED.
 
@@ -694,6 +694,19 @@ the Verified column. Preserve change history outside the Canvas when
 governance requires it. An existing editable Canvas without a document header
 receives it at its next update, after asking the user for its current version
 and the versions already delivered; never deduce them.
+
+## Project Memory
+
+Apply the [project memory rules](../../shared/quality-rules/README.md#project-memory). Before starting, read
+`_project-design/memory/memoire.md` when it exists and is not already loaded,
+and check `_project-design/memory/decisions.md` before relying on a decision.
+When a fact of the memory differs from the sources, the artefacts, or the
+native memory, the project memory prevails: report the gap to the user instead
+of settling it silently. A decision recorded in the Canvas section 8 is proposed as a `DEC-nnn` entry with that section as its source. Never write the memory yourself: at the end of
+the task, propose in the delivery message a journal entry and, for each
+authoritative choice made, a decision entry with its decider and source, then
+suggest the `project-memory` log-session mode to record them after the user's
+validation.
 
 ## Boundaries
 

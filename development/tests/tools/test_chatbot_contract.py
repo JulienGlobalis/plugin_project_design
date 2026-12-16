@@ -19,7 +19,7 @@ class ChatbotContractTests(unittest.TestCase):
 
     def test_skill_identity_and_status(self) -> None:
         self.assertTrue(self.skill.startswith("---\nname: chatbot\n"))
-        self.assertIn("IMPLEMENTED — METHODOLOGY VERSION 0.4", self.skill)
+        self.assertIn("IMPLEMENTED — METHODOLOGY VERSION 0.5", self.skill)
         self.assertIn("references/answer-format.md", self.skill)
 
     def test_corpus_covers_sources_and_generated_artefacts(self) -> None:

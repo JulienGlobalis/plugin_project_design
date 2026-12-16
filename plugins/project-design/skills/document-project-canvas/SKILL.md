@@ -7,7 +7,7 @@ description: Create, format, and validate a human-facing Project Canvas document
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.4 — DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED METHODOLOGY VERSION 0.5 — PROJECT MEMORY READ; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; MANUAL RE-TEST REQUIRED
 
 ## Purpose
@@ -240,6 +240,19 @@ For a guided workflow, record the verified delivery with the state-machine
 command before reporting completion. If the command rejects the file or URL,
 keep the phase `awaiting_document` and correct the delivery or report the
 blocker.
+
+## Project Memory
+
+Apply the [project memory rules](../../shared/quality-rules/README.md#project-memory). Before starting, read
+`_project-design/memory/memoire.md` when it exists and is not already loaded,
+and check `_project-design/memory/decisions.md` before relying on a decision.
+When a fact of the memory differs from the sources, the artefacts, or the
+native memory, the project memory prevails: report the gap to the user instead
+of settling it silently. Apply the deliverable writing rules of its section `Règles de rédaction des livrables` (`Deliverable writing rules`) only to presentation choices; they never add, remove, or change business content. Never write the memory yourself: at the end of
+the task, propose in the delivery message a journal entry and, for each
+authoritative choice made, a decision entry with its decider and source, then
+suggest the `project-memory` log-session mode to record them after the user's
+validation.
 
 ## Boundaries
 

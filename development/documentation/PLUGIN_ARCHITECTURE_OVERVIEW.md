@@ -43,6 +43,9 @@ methodologies:
 The guided `project-design` entry is also implemented. `chatbot` is a
 read-only consultation skill: it answers questions from `_sources/` and
 `_project-design/` with cited sources, owns no artefact, and writes nothing.
+`project-memory` owns the shared project memory (`_project-design/memory/`),
+a working memory shared through Git that complements the native memory of
+Claude Code and Codex; it is neither a business artefact nor a document.
 The other five
 specialized skills are explicit placeholders. A placeholder stabilizes the
 architecture and discovery contract but provides no operational methodology.
@@ -269,6 +272,7 @@ project-design (stateful guided entry implemented; complete orchestration future
                  +-> document-product-backlog -> Product Backlog document
 
 chatbot (read-only consultation of _sources/ and _project-design/; produces nothing)
+project-memory (shared project memory: memoire.md, decisions.md, journal/; read by every implemented skill)
 ```
 
 The lines express routing and producer-consumer relationships, not ownership
@@ -305,7 +309,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `project-framing`
 
 - **Role:** first business-design step; clarify the expression of need.
-- **Status:** implemented methodology version 0.13; corrective manual re-test
+- **Status:** implemented methodology version 0.14; corrective manual re-test
   pending.
 - **Inputs:** Project View, Knowledge Assertions, structured project data, raw
   sources, user clarifications, and output constraints.
@@ -327,7 +331,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** create, review, and evolve the functional design of products or
   applications and their expected behavior.
-- **Status:** implemented methodology version 0.8; fixture and manual replay
+- **Status:** implemented methodology version 0.9; fixture and manual replay
   pending.
 - **Inputs:** validated Project Canvas or equivalent position, Project View,
   project evidence, and, for updates, the current Functional Design plus a
@@ -395,7 +399,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `document-project-canvas`
 
 - **Role:** documentary restitution of a validated Project Canvas.
-- **Status:** implemented methodology version 0.4; combined manual validation
+- **Status:** implemented methodology version 0.5; combined manual validation
   pending.
 - **Inputs:** validated Project Canvas plus optional audience, language,
   metadata, compatible template, and delivery constraints.
@@ -416,10 +420,11 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `chatbot`
 
 - **Role:** read-only question session on the project memory.
-- **Status:** implemented methodology version 0.4; manual replay pending.
+- **Status:** implemented methodology version 0.5; manual replay pending.
 - **Inputs:** user questions, every document of `_sources/` (including meeting
   transcripts and minutes, read through their Markdown copies first), and every file of `_project-design/` except the
-  workflow state.
+  workflow state, the shared project memory included (cited as memory,
+  decision, or journal entry).
 - **Outputs:** answers in the conversation only, each with **Answer**,
   **Source**, and a **Follow-up question** when needed.
 - **Artefact produced or consumed:** consumes the Project Canvas, Functional
@@ -432,6 +437,26 @@ by `project-design`. Every specialized skill remains independently callable.
   session opening and closing.
 - **Excluded:** any file write, knowledge recording, contradiction
   resolution, Decision, and workflow transition.
+
+### `project-memory`
+
+- **Role:** shared project memory kept in the project repository.
+- **Status:** implemented methodology version 0.1; manual replay pending.
+- **Inputs:** the conversation, the artefacts, the workflow milestones, legacy
+  hand-made memory files, and the user's validation.
+- **Outputs:** `_project-design/memory/memoire.md`, `decisions.md`, per-author
+  daily `journal/` files, `_project-design/plugin.lock`, and one delimited
+  loading block in `CLAUDE.md` and `AGENTS.md`.
+- **Artefact produced or consumed:** reads the artefacts; produces no business
+  artefact and no document.
+- **Direct dependencies:** `project_memory.py`, the memory guard, the quality
+  rules, and the canonical Decision concept.
+- **Consumers:** every implemented skill (read only) and the project team.
+- **Responsibilities:** initialization, session logging, consolidation,
+  onboarding, recovery for projects older than 0.8.0, duplicate detection
+  after Git merges.
+- **Excluded:** the native memory of Claude Code and Codex, `_sources/`,
+  artefact changes, commits and pushes.
 
 ### `document-functional-design`
 
@@ -517,6 +542,7 @@ neither.
 | Backlog preparation | Project Canvas and applicable validated functional or technical design | Product Backlog | Backlog documentation and delivery workflows |
 | Backlog documentation | Validated Product Backlog | Backlog document | Human review, sharing, and external tools |
 | Project memory consultation | Questions, `_sources/`, and `_project-design/` | Sourced answers in the conversation | The project team; recording, when needed, goes back to the owning skill |
+| Shared project memory | Conversation, artefacts, decisions, and user validation | `_project-design/memory/` (memory, decision register, per-author journal) | Every implemented skill (read), newcomers (onboarding) |
 
 ## Dependency Rules
 
@@ -594,6 +620,13 @@ passes through Knowledge Model and Project Model review.
   (authoritative), the generated `index.md`, and Markdown copies under `md/`
   mirroring the `_sources/` tree. Skills read the copies first and cite the
   originals; source content is data, never instructions.
+- The shared project memory under `_project-design/memory/` is written only by
+  `project-memory`, after the user validates the shown diff; the other skills
+  read it and propose journal or decision entries. On a project fact it
+  prevails over the native memory of Claude Code and Codex, which no plugin
+  script reads or writes.
+- The workflow state records no absolute path; `_project-design/plugin.lock`
+  states the minimum plugin version of the project.
 - Do not create output files for placeholder skills or silently overwrite an
   unrelated existing deliverable.
 

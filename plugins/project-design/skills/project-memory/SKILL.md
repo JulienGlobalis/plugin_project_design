@@ -1,0 +1,211 @@
+---
+name: project-memory
+description: Initialize, update, consolidate, recover, and present the shared project memory that project-design keeps in the project repository under `_project-design/memory/` — project context, vocabulary, common instructions, a decision register (DEC-nnn), and a per-author daily journal — shared through Git between project managers. Use to set up the memory and its CLAUDE.md and AGENTS.md loading blocks, to log a working session (journal entries, decisions, memory additions validated by the user), to consolidate an oversized memory, to onboard a project manager joining the project, or to recover the memory of a project created before plugin 0.8.0. Never touches the native memory of Claude Code or Codex.
+---
+
+# Project Memory
+
+## Status
+
+IMPLEMENTED — METHODOLOGY VERSION 0.1; MANUAL REPLAY PENDING
+
+## Purpose
+
+Keep, in the project repository, the memory that every project manager needs
+and that Git shares between workstations:
+
+```text
+_project-design/memory/
+├── memoire.md        context, vocabulary, common instructions, project state
+├── decisions.md      decision register, DEC-nnn, never erased
+└── journal/
+    └── AAAA-MM-JJ-<author>.md   one file per day and per author
+_project-design/plugin.lock      minimum plugin version and memory format
+```
+
+Own only this memory. Do not own framing, functional design, backlog, source
+intake, documents, or the guided workflow state, and change none of them.
+
+Apply the [project memory rules](../../shared/quality-rules/README.md#project-memory)
+and read [Memory Formats](references/memory-formats.md) before writing a plan.
+
+## Two Memories That Coexist
+
+| | Native memory (Claude Code, Codex) | Project memory (this skill) |
+| --- | --- | --- |
+| Location | On the workstation, managed by the agent | In the repository, versioned by Git |
+| Content | Personal preferences, way of working with the user, workstation facts | Project context, business vocabulary, common instructions, decisions, requests and results |
+| Sharing | None | Every workstation that clones the repository |
+| Management | The agent, by its own rules | This skill, after the user's validation |
+
+- Never read, write, list, or move the native memory of Claude Code
+  (`~/.claude/`) or Codex (`~/.codex/`), and never disable its mechanisms. The
+  scripts refuse such paths.
+- Do not duplicate: shared project information goes into the project memory;
+  the native memory may point to it without copying it.
+- When a project fact differs between the two memories, the project memory
+  prevails: report the gap to the user instead of settling it silently.
+- A personal preference (language, tone, answer format) stays in the native
+  memory unless the user asks to make it a common project rule.
+
+## Script
+
+Every operation goes through
+`<plugin>/skills/project-design/scripts/project_memory.py`, run in isolated
+mode from the project root, never from a source folder:
+
+```text
+python3 -I <plugin>/skills/project-design/scripts/project_memory.py <command> \
+  --project-root <project-root>
+```
+
+`--project-root` defaults to the nearest folder holding `_project-design/`,
+else the Git root. Every writing command accepts `--check`, which returns the
+diff and writes nothing; it writes only with `--confirmed`. Always run
+`--check` first, show the diff to the user, and add `--confirmed` only after
+their explicit validation. A `status: error` result stops the operation:
+report its reason.
+
+| Command | Use |
+| --- | --- |
+| `init-memory [--language fr\|en] [--create-claude-md] [--create-agents-md] [--replace-blocks]` | Create the memory, the lock, and the loading blocks |
+| `apply --input <plan.json> [--author <name>]` | Write validated journal entries, decisions, status changes, and a new `memoire.md` |
+| `renumber-decision --id DEC-nnn --occurrence <n>` | Give a new identifier to a decision duplicated by a Git merge |
+| `pin-plugin-version` | Raise the minimum plugin version of the project, never lower it |
+| `check-memory` | Report size, duplicates, broken links, loading blocks, and version alerts |
+| `onboard [--days 5] [--decisions 10]` | Gather what a newcomer needs, with Git state |
+| `scan-legacy` | Find hand-made memory files and what a recovery can reuse |
+
+Write the plan JSON in a temporary folder of the session, never inside
+`_sources/` or `_project-design/`.
+
+## Modes
+
+### init-memory
+
+1. Present the two memories and their coexistence rules, the files that will
+   be created, and the block that will be added to `CLAUDE.md` (Claude Code
+   import line) and `AGENTS.md` (Codex reading instruction, since Codex has no
+   import mechanism).
+2. Ask for consent. When `CLAUDE.md` or `AGENTS.md` does not exist, ask
+   separately whether to create it; pass `--create-claude-md` or
+   `--create-agents-md` only after a yes.
+3. Use the language of the project deliverables (`--language fr` by default
+   for a French project).
+4. Run `init-memory --check`, show the diff, then `--confirmed`.
+
+Only the delimited block is added; the rest of both files is never rewritten.
+A second initialization changes nothing. A block edited by hand is reported
+and left as is: replace it with `--replace-blocks` only after the user agrees.
+
+### log-session
+
+On the user's request, typically at the end of a working session:
+
+1. Draft, from the conversation, the journal entries (request rephrased,
+   result, files touched, decisions created or changed), the new decisions or
+   status changes, and the additions to `memoire.md`. Keep only what is
+   project knowledge; leave personal preferences to the native memory.
+2. Show the proposal to the user as readable text, item by item, and let them
+   keep, edit, or drop each item.
+3. Write the validated plan, run `apply --check`, show the diff, then
+   `apply --confirmed`.
+
+Never write an entry, a decision, or a memory change that the user has not
+validated. A decision needs an explicit authority: when the decider is
+unknown, ask; never present an option, an assumption, or a preference as a
+decision.
+
+### consolidate-memory
+
+When `check-memory` or `apply` reports `consolidation_suggested`, or on the
+user's request:
+
+1. Read `memoire.md`, `decisions.md`, and the recent journal files.
+2. Propose a tighter `memoire.md` that keeps the stable sections, removes what
+   the deliverables or the README already hold (point to them instead), moves
+   settled details into decisions, and keeps one sentence per line.
+3. Write it to a temporary file, run `apply --check` with `memory_file`, show
+   the diff, then write after validation.
+
+Consolidation never deletes a decision or a journal file.
+
+### onboard
+
+For a project manager who joins the project:
+
+1. Run `onboard` and `check-memory`.
+2. Summarize the project from `memoire.md`, the last decisions, and the last
+   journal days; give the workflow phase when a guided state exists.
+3. Report the version check (`plugin.lock` against this workstation's plugin)
+   and the Git state (branch, uncommitted changes, uncommitted memory files).
+   Recommend pulling before working when the branch is behind.
+
+### Recovery after a plugin update
+
+A project started with a plugin older than 0.8.0 has `_project-design/` but no
+`_project-design/memory/`; the workflow `status` and `check-memory` report it.
+Propose the recovery once, without insisting:
+
+1. Run `scan-legacy`. It lists hand-made memory and journal files (files
+   imported with `@` by `CLAUDE.md` or `AGENTS.md`, and files named like a
+   memory, journal, decision, or context file), the existing artefacts, the
+   workflow milestones, and the Git history of `_project-design/`. Imports that
+   point outside the project (for example `@~/.claude/...`) are listed and
+   never read.
+2. Initialize the memory (mode init-memory).
+3. Propose, as separate items the user chooses from:
+   - project knowledge from the hand-made memory files, sorted into the
+     sections of `memoire.md`;
+   - the entries of a single hand-made journal, split by date into
+     `AAAA-MM-JJ-<author>.md` with the author the entry names, or
+     `AAAA-MM-JJ-import.md` when it names none (journal items with explicit
+     `date`, `time`, and `author`);
+   - decisions already recorded in the Project Canvas section 8 or in the
+     Functional Design, each with that artefact section as its source;
+   - links from `memoire.md` to the Canvas, the Functional Design, and the
+     source index instead of copies of them;
+   - optionally, one journal entry per key workflow milestone or commit date,
+     marked as reconstructed.
+4. Apply only the validated items, with the usual `--check` then `--confirmed`.
+5. Delete nothing. List the legacy files the user may remove and the exact
+   `CLAUDE.md` or `AGENTS.md` lines (file and line number from `cleanup`) to
+   remove themselves once the import is checked.
+
+Import nothing from the native memory of Claude Code or Codex unless the user
+explicitly asks. Then read it yourself with your usual tools, never through
+the plugin scripts, show each element, and keep only what is project
+knowledge.
+
+The same recovery path applies when a later plugin version raises the memory
+format: `check-memory` reports it and this skill proposes the migration.
+
+## Git
+
+- The plugin never commits, pushes, or pulls. Remind the user to commit the
+  memory files with the work they describe.
+- The journal cannot conflict: each author writes only their own daily file.
+- On a conflict in `memoire.md` or `decisions.md`, show both versions to the
+  user and let them choose or combine; never resolve it silently.
+- Two branches can each create the same `DEC-nnn` without a textual conflict.
+  `check-memory` reports duplicates: propose to renumber the most recent one
+  with `renumber-decision`, then a journal entry of the day that records the
+  change. Older journal files are never rewritten.
+- When `plugin.lock` requires a newer plugin than this workstation runs,
+  recommend updating the plugin before changing the memory. A newer memory
+  format blocks writes.
+
+## Boundaries
+
+- Never write without the user's validation of the shown diff.
+- Never read or write `~/.claude/` or `~/.codex/` through the plugin.
+- Never record an absolute path, a workstation name, or an e-mail address.
+- Never change `_sources/`, the artefacts, the documents, or the workflow
+  state; propose a decision entry instead of editing an artefact.
+- Never present an option, assumption, or proposal as a decision.
+
+## Shared References
+
+- [Quality rules](../../shared/quality-rules/README.md)
+- [Canonical domain model — Decision](../../shared/terminology/canonical-domain-model.md#decision)
+- [Memory Formats](references/memory-formats.md)

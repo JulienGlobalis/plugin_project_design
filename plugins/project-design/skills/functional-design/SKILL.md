@@ -7,7 +7,7 @@ description: Create, review, or evolve a traceable Functional Design artefact an
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.8 (READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.9 (PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -455,6 +455,19 @@ source for its future documentary representation. It must preserve:
 The structure may grow with the project, but existing identifiers and meaning
 must not be silently rewritten. A document template, layout, export format, or
 visual identity must not influence functional content.
+
+## Project Memory
+
+Apply the [project memory rules](../../shared/quality-rules/README.md#project-memory). Before starting, read
+`_project-design/memory/memoire.md` when it exists and is not already loaded,
+and check `_project-design/memory/decisions.md` before relying on a decision.
+When a fact of the memory differs from the sources, the artefacts, or the
+native memory, the project memory prevails: report the gap to the user instead
+of settling it silently. A decision recorded in a feature sheet or a scope move (MVP to Out of MVP, withdrawal) is proposed as a `DEC-nnn` entry with that artefact section as its source. Never write the memory yourself: at the end of
+the task, propose in the delivery message a journal entry and, for each
+authoritative choice made, a decision entry with its decider and source, then
+suggest the `project-memory` log-session mode to record them after the user's
+validation.
 
 ## Boundaries and Handoffs
 

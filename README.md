@@ -13,7 +13,9 @@ The plugin structures the design of application and software projects:
 framing with a Project Canvas, a living Functional Design, then documentary
 restitution in Markdown, Microsoft Word, or Google Docs. Its `chatbot` skill
 turns the repository into the project memory: ask any question and get a
-sourced answer. It keeps project
+sourced answer. Its `project-memory` skill keeps a memory shared through Git
+between project managers (context, decisions, journal), alongside the native
+memory of Claude Code and Codex. It keeps project
 knowledge separate from its formatting, creates nothing without explicit
 consent, and stores all its deliverables under `_project-design/` at the root
 of the target project.
@@ -232,6 +234,7 @@ questions are presented again without duplication.
 | Build or update the Functional Design | `/project-design:functional-design` |
 | Produce the Canvas document (Markdown, Word, Google Docs) | `/project-design:document-project-canvas` |
 | Ask questions about the project (sourced answers, read-only) | `/project-design:chatbot` |
+| Set up, log, consolidate, or recover the shared project memory; onboard a newcomer | `/project-design:project-memory` |
 | Check a placeholder (`technical-design`, `product-backlog`, `document-functional-design`, `document-technical-design`, `document-product-backlog`) | `/project-design:<skill>` — it describes its planned coverage and creates nothing |
 
 #### Typical requests
@@ -248,6 +251,9 @@ language.
 | Create the Functional Design | `/project-design:functional-design Build the Functional Design from the validated _project-design/project-canvas.md, with stable identifiers and the synchronized Product Backlog, without technical architecture.` |
 | Produce the Word document of the Canvas | `/project-design:document-project-canvas Turn the validated Canvas into a professional Word document with the default structure and verify it before delivery.` |
 | Question the project memory | `/project-design:chatbot` then ask questions one after another; say "done" to end the session |
+| Set up the shared project memory | `/project-design:project-memory Initialize the project memory in /path/to/my-project and show me the CLAUDE.md and AGENTS.md blocks before writing.` |
+| Log the session | `/project-design:project-memory Log this session: propose the journal entries and decisions, I will validate them.` |
+| Join a project | `/project-design:project-memory Onboard me: state of the project, last decisions, last journals, plugin version, and Git state.` |
 | Check a placeholder | `/project-design:technical-design Check this skill. If it is still a placeholder, describe its planned coverage and generate nothing.` |
 
 The more the request says (sources, language, format, decisions already
@@ -262,6 +268,7 @@ made), the fewer questions the plugin asks.
 | `functional-design` | Implemented | Step 2: living Functional Design and synchronized Product Backlog from a validated Canvas | `_project-design/functional-design.md`, `_project-design/product-backlog.md` |
 | `document-project-canvas` | Implemented | Documentary restitution of the validated Canvas | `_project-design/documents/`, `.docx`, or Google Docs link |
 | `chatbot` | Implemented | Read-only question session on the project memory (`_sources/` and `_project-design/`): answer, sources, follow-up question when unclear | None (answers in the conversation) |
+| `project-memory` | Implemented | Shared project memory versioned with the project, complementary to the native memory of Claude Code and Codex: context, decision register, per-author journal; initialization, session logging, consolidation, onboarding, recovery | `_project-design/memory/`, `_project-design/plugin.lock`, delimited blocks in `CLAUDE.md` and `AGENTS.md` |
 | `technical-design` | Placeholder | Future technical design | None |
 | `product-backlog` | Placeholder | Future traceable backlog | None |
 | `document-functional-design` | Placeholder | Future functional specifications | None |
@@ -285,6 +292,14 @@ Only after consent, and only what was requested:
 | `_project-design/documents/` | Final documents, for example `project-canvas.docx` |
 | `_sources/` (free organization) | Your source documents; the plugin only reads them; originals stay authoritative |
 | `_project-design/sources/` (`index.json`, `index.md`, `md/`) | Source index and Markdown copies written by `sync-sources`; read first by the skills, never edited by hand; PDF conversion needs `pypdf` |
+| `_project-design/memory/` (`memoire.md`, `decisions.md`, `journal/`) | Shared project memory, written by `project-memory` only after your validation; one journal file per day and per author |
+| `_project-design/plugin.lock` | Minimum plugin version required by the project; an older workstation gets an alert |
+| Delimited block in `CLAUDE.md` and `AGENTS.md` | Loads the project memory at startup (Claude Code import, Codex reading instruction); the rest of the files is never rewritten |
+
+The project memory complements the native memory of Claude Code and Codex,
+which stays on your workstation and is never read or changed by the plugin.
+Shared project facts go into the project memory; personal preferences stay in
+the native memory. The plugin never commits or pushes.
 
 ### Resuming and next steps
 
@@ -325,6 +340,7 @@ The step-by-step journey, questions, inputs, and outputs are described in the
 │           ├── functional-design/
 │           ├── document-project-canvas/
 │           ├── chatbot/                 # Read-only project memory questions
+│           ├── project-memory/          # Shared project memory, decisions, journal
 │           └── ...                      # Five placeholders
 ├── development/                         # Tests, fixtures, context, docs (not installed)
 ├── integrations/                        # Platform notes
@@ -362,7 +378,9 @@ Le plugin structure la conception de projets applicatifs et logiciels :
 cadrage et Project Canvas, conception fonctionnelle vivante, puis restitution
 documentaire en Markdown, Microsoft Word ou Google Docs. Son skill `chatbot`
 fait du dépôt la mémoire du projet : toute question reçoit une réponse
-sourcée. Il sépare la
+sourcée. Son skill `project-memory` tient une mémoire partagée par Git entre
+chefs de projet (contexte, décisions, journal), à côté de la mémoire native de
+Claude Code et de Codex. Il sépare la
 connaissance projet de sa mise en forme, ne crée rien sans consentement
 explicite et regroupe tous ses livrables sous `_project-design/` à la racine
 du projet cible.
@@ -593,6 +611,7 @@ attente sont reposées à l'identique, sans doublon.
 | Créer ou faire évoluer la conception fonctionnelle | `/project-design:functional-design` |
 | Produire le document du Canvas (Markdown, Word, Google Docs) | `/project-design:document-project-canvas` |
 | Poser des questions sur le projet (réponses sourcées, lecture seule) | `/project-design:chatbot` |
+| Initialiser, journaliser, consolider ou récupérer la mémoire de projet partagée ; prendre en main un projet | `/project-design:project-memory` |
 | Vérifier un placeholder (`technical-design`, `product-backlog`, `document-functional-design`, `document-technical-design`, `document-product-backlog`) | `/project-design:<skill>` — il décrit sa couverture prévue et ne crée rien |
 
 #### Demandes types
@@ -608,6 +627,9 @@ préfixe `/project-design:<skill>` et nommer le skill dans la phrase.
 | Créer la conception fonctionnelle | `/project-design:functional-design Construis le Functional Design à partir du Canvas validé _project-design/project-canvas.md, avec des identifiants stables et le Product Backlog synchronisé, sans architecture technique.` |
 | Produire le document Word du Canvas | `/project-design:document-project-canvas Transforme le Canvas validé en document Word professionnel avec la structure par défaut et vérifie-le avant livraison.` |
 | Interroger la mémoire du projet | `/project-design:chatbot` puis poser ses questions l'une après l'autre ; dire « terminé » pour sortir de la session |
+| Initialiser la mémoire de projet | `/project-design:project-memory Initialise la mémoire de projet dans /chemin/vers/mon-projet et montre-moi les blocs de CLAUDE.md et AGENTS.md avant d'écrire.` |
+| Clore la session | `/project-design:project-memory Clôture la session : propose les entrées de journal et les décisions, je les valide.` |
+| Arriver sur un projet | `/project-design:project-memory Fais-moi la prise en main : état du projet, dernières décisions, derniers journaux, version du plugin et état Git.` |
 | Vérifier un placeholder | `/project-design:technical-design Vérifie ce skill. S'il est encore un placeholder, présente sa couverture prévue et ne génère rien.` |
 
 Plus la demande contient d'informations (sources, langue, format, décisions
@@ -622,6 +644,7 @@ déjà prises), moins le plugin pose de questions.
 | `functional-design` | Implémenté | Étape 2 : conception fonctionnelle vivante et Product Backlog synchronisé à partir d'un Canvas validé | `_project-design/functional-design.md`, `_project-design/product-backlog.md` |
 | `document-project-canvas` | Implémenté | Restitution documentaire du Canvas validé | `_project-design/documents/`, `.docx` ou lien Google Docs |
 | `chatbot` | Implémenté | Session de questions en lecture seule sur la mémoire du projet (`_sources/` et `_project-design/`) : réponse, sources, question complémentaire si besoin | Aucun (réponses dans la conversation) |
+| `project-memory` | Implémenté | Mémoire de projet partagée, versionnée avec le projet, complémentaire de la mémoire native de Claude Code et Codex : contexte, registre des décisions, journal par auteur ; initialisation, clôture de session, consolidation, prise en main, récupération | `_project-design/memory/`, `_project-design/plugin.lock`, blocs délimités dans `CLAUDE.md` et `AGENTS.md` |
 | `technical-design` | Placeholder | Conception technique future | Aucun |
 | `product-backlog` | Placeholder | Backlog traçable futur | Aucun |
 | `document-functional-design` | Placeholder | Spécifications fonctionnelles futures | Aucun |
@@ -645,6 +668,15 @@ Uniquement après consentement, et seulement ce qui a été demandé :
 | `_project-design/documents/` | Documents finaux, par exemple `project-canvas.docx` |
 | `_sources/` (organisation libre) | Vos documents sources ; le plugin les lit seulement ; les originaux font foi |
 | `_project-design/sources/` (`index.json`, `index.md`, `md/`) | Index des sources et copies Markdown écrits par `sync-sources` ; lus en premier par les skills, jamais modifiés à la main ; la conversion des PDF requiert `pypdf` |
+| `_project-design/memory/` (`memoire.md`, `decisions.md`, `journal/`) | Mémoire de projet partagée, écrite par `project-memory` seulement après votre validation ; un fichier de journal par jour et par auteur |
+| `_project-design/plugin.lock` | Version minimale du plugin exigée par le projet ; un poste plus ancien reçoit une alerte |
+| Bloc délimité dans `CLAUDE.md` et `AGENTS.md` | Charge la mémoire de projet au démarrage (import pour Claude Code, consigne de lecture pour Codex) ; le reste des fichiers n'est jamais réécrit |
+
+La mémoire de projet s'ajoute à la mémoire native de Claude Code et de Codex,
+qui reste sur votre poste et que le plugin ne lit ni ne modifie jamais. Les
+faits partagés du projet vont dans la mémoire de projet ; les préférences
+personnelles restent dans la mémoire native. Le plugin ne commite ni ne pousse
+jamais.
 
 ### Reprise et suite
 

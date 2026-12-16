@@ -7,7 +7,7 @@ description: Run a read-only question-and-answer session on the project memory o
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.4 (READ-ONLY SOURCES); MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.5 (PROJECT MEMORY IN CORPUS, READ-ONLY SOURCES); MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -31,7 +31,18 @@ Read, as needed for each question:
   `functional-design.md`, `product-backlog.md`, any audit file, every document
   under `_project-design/documents/`, and any other rendering stored there;
   cite the Markdown artefact rather than its rendering when both say the same
-  thing.
+  thing;
+- the shared project memory under `_project-design/memory/`: `memoire.md`
+  (context, vocabulary, common instructions), `decisions.md` (decision
+  register), and the daily journal files of `journal/`, per the
+  [project memory rules](../../shared/quality-rules/README.md#project-memory).
+  Cite them as such, never as a source document. A decision marked superseded
+  or abandoned is never given as the current position: give the active
+  decision that replaces it. When the memory and an artefact or a source
+  diverge, the project memory prevails for the project fact; show the
+  divergence with both locations.
+
+Never read the native memory of Claude Code or Codex as part of the corpus.
 
 Ignore `_project-design/project-design-state.json`: it holds workflow control
 state, not project knowledge.
@@ -82,8 +93,9 @@ For each question:
 
 1. Search the whole corpus for the terms of the question and their
    synonyms, then read the relevant passages in full context.
-2. Prefer the current position of the artefacts (Canvas, Functional Design,
-   backlog), then the source documents and meetings.
+2. Prefer the active decisions of the project memory and the current
+   position of the artefacts (Canvas, Functional Design, backlog), then the
+   rest of the project memory, then the source documents and meetings.
 3. Answer with the [answer format](references/answer-format.md).
 4. Then wait for the next question, without a closing summary or offer.
 
@@ -129,11 +141,14 @@ after the session has closed only needs a one-line acknowledgement.
 ## Read-Only Rule
 
 The session is read-only. Never create, modify, or delete any file, including
-`_sources/`, `_project-design/`, the source index and its Markdown copies, and
-the workflow state.
+`_sources/`, `_project-design/`, the source index and its Markdown copies, the
+project memory, and the workflow state. Never propose a journal or decision
+entry during the session.
 When an answer reveals information worth recording or a gap in an artefact,
 mention it in the follow-up question block and name the skill that can record
-it after the session (`project-framing`, `functional-design`).
+it after the session (`project-framing`, `functional-design`). When a decision
+was stated during the session, suggest in one line, at the close, the
+`project-memory` log-session mode to record it.
 
 ## Quality Checks
 

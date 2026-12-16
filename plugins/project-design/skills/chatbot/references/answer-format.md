@@ -70,6 +70,9 @@ an image-only page included; otherwise cite only the artefact:
 | Meeting minutes | Minutes name and date, then § or line number: `Compte rendu COPIL du 05/11/2026 (§3)` |
 | Meeting known only through an artefact | The artefact location, then the meeting it names: `project-canvas.md (§9, question 2 — échange du 02/11/2026)`; never cite a meeting record that is not in `_sources/` |
 | Generated artefact | File and section, and the question number when relevant: `project-canvas.md (§5.2, question 4)`, `functional-design.md (FNC-012)`, `product-backlog.md (FNC-012)` |
+| Project memory | `Mémoire de projet (§ Vocabulaire)` (EN: `Project memory (§ Vocabulary)`) |
+| Decision | Identifier with its status when it is not active: `Décision DEC-004`, `Décision DEC-001 (remplacée par DEC-004)` |
+| Journal | Day, author, and time of the entry: `Journal du 16/12/2026 (julie-martin, 14:32)` |
 | Remote link not read | Link name, followed by « non lu » (EN: "not read") |
 
 Use the file name when the document has no clearer short name. Never use a

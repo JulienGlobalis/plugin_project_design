@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-16 (`_sources/` en lecture seule, 0.7.0)
+Dernière mise à jour : 2026-12-16 (mémoire de projet partagée et état portable, 0.8.0)
 
 ## Utilisation de ce fichier
 
@@ -69,9 +69,13 @@ Compétences prévues :
   backlog ;
 - `chatbot` : méthodologie 0.3 (0.1 implémentée le 15 novembre 2026), session de
   questions-réponses en lecture seule sur la mémoire du projet (`_sources/`
-  et `_project-design/`) ; recette manuelle en attente.
+  et `_project-design/`) ; recette manuelle en attente ;
+- `project-memory` : méthodologie 0.1 implémentée le 16 décembre 2026,
+  mémoire de projet partagée par Git dans `_project-design/memory/`
+  (mémoire, registre des décisions, journal par auteur), complémentaire de la
+  mémoire native de Claude Code et Codex ; recette manuelle en attente.
 
-Les dix répertoires de skills de l'architecture officielle sont présents.
+Les onze répertoires de skills de l'architecture officielle sont présents.
 Chaque skill spécialisé doit rester utilisable indépendamment.
 
 ### Catégories de responsabilités
@@ -1853,12 +1857,67 @@ Décisions prises :
 
 Versions : entrée guidée 0.6, `project-framing` 0.13, `functional-design`
 0.8, `chatbot` 0.4, plugin `0.7.0` (manifestes Claude `0.7.0` et Codex
-`0.7.0+codex.20261216101226`). Modifications laissées non commitées.
+`0.7.0+codex.20261216101226`). Commité et poussé sur `origin` (commit
+`c6fd8d9`) à titre d'exception demandée par l'utilisateur.
 
-Non traité, en attente de validation : le lot séparé sur la racine portable
-de `project-design-state.json` (le champ `project_root` est un chemin absolu
-comparé à la racine courante). Les anciens états gardent `gitignored: true`
-(pas de migration). Rejeu manuel des recettes en attente.
+Les anciens états gardent `gitignored: true` (pas de migration). Rejeu manuel
+des recettes en attente.
+
+## Évolution du 16 décembre 2026 — mémoire de projet partagée, 0.8.0
+
+Demande utilisateur : une mémoire de projet stockée dans le dépôt et partagée
+par Git entre chefs de projet, avec un journal des demandes et un registre
+des décisions, qui s'ajoute à la mémoire native de Claude Code et Codex sans
+jamais y toucher. Plan validé (points 1 à 9) avec l'ajout d'une logique de
+récupération pour les projets créés avant 0.8.0. Décisions :
+
+- nouveau skill `project-memory` (onzième skill) appuyé sur
+  `scripts/project_memory.py` ; modes init-memory, log-session,
+  consolidate-memory, onboard et récupération ; chaque écriture montre son
+  diff (`--check`) et n'écrit qu'avec `--confirmed` après validation ;
+- arborescence `_project-design/memory/` : `memoire.md` (sections stables,
+  une phrase par ligne, renvois aux livrables, seuil de consolidation de
+  200 lignes ou 16 Kio), `decisions.md` (`ID | Date | Décision | Portée |
+  Décideur | Source | Statut | Remplacée par`, colonne Décideur ajoutée pour
+  s'aligner sur la Decision canonique ; jamais d'effacement), `journal/`
+  (`AAAA-MM-JJ-<auteur>.md`, slug de `git config user.name`, ajout en fin de
+  fichier) ; gabarits français et anglais selon la langue des livrables ;
+- chargement : bloc délimité par des marqueurs dans `CLAUDE.md` (import `@`)
+  et `AGENTS.md` (consigne de lecture : la documentation Codex ne prévoit
+  aucun import, et `project_doc_fallback_filenames` se règle dans
+  `~/.codex/config.toml`, hors de portée) ; création des fichiers seulement
+  après accord ; bloc modifié à la main signalé, jamais écrasé ;
+- aucune synchronisation automatique avec les décisions du Canvas ou du
+  Functional Design : les skills proposent l'entrée `DEC` correspondante ;
+- identifiants en double après une fusion Git détectés par `check-memory`,
+  renumérotation de la plus récente par `renumber-decision` ;
+- `chatbot` ne propose aucune entrée pendant la session et suggère
+  log-session à la fin si une décision est apparue ;
+- garde-fou `memory_guard.py` : aucun accès à `~/.claude/` ni `~/.codex/`,
+  sauf le bundle installé du plugin d'où Python charge les scripts (la
+  version du plugin est donc une constante de `plugin_version.py`, vérifiée
+  contre les manifestes) ; testé par un audit hook avec test témoin ;
+- état du workflow schéma 5 : plus de `project_root`, chemins du document
+  Word et du modèle local relatifs (modèle hors projet conservé et signalé) ;
+  migration automatique, y compris des chemins d'un autre poste ;
+  `--project-root` facultatif (dossier contenant `_project-design/`, sinon
+  racine Git) ; `status` renvoie des `warnings` ;
+- `_project-design/plugin.lock` (`memory_format`, `minimum_plugin_version`) :
+  alerte si le poste est plus ancien, écriture bloquée si le format de
+  mémoire est plus récent ; minimum relevé seulement par
+  `pin-plugin-version` ;
+- récupération : `status` signale une seule fois l'absence de mémoire ;
+  `scan-legacy` liste les fichiers faits à la main (imports `@`, noms), les
+  imports externes non lus, les artefacts, les jalons du workflow et
+  l'historique Git ; l'utilisateur choisit ; rien n'est supprimé ; rien n'est
+  repris de la mémoire native sans demande explicite, et c'est alors l'agent,
+  jamais un script, qui la lit.
+
+Versions : entrée guidée 0.7, `project-framing` 0.14, `functional-design` 0.9,
+`document-project-canvas` 0.5, `chatbot` 0.5, `project-memory` 0.1, plugin
+`0.8.0` (manifestes Claude `0.8.0` et Codex `0.8.0+codex.20261216122946`).
+Commité et poussé sur `origin` à titre d'exception demandée par l'utilisateur. Tests : 219 passent. Recettes manuelles
+`project-memory.md` (22 cas) et `chatbot.md` (deux cas ajoutés) à jouer.
 
 ## Prompt de reprise
 

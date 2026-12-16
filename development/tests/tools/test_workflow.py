@@ -70,10 +70,10 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(output["status"], "error")
         self.assertFalse((self.root / "_project-design").exists())
 
-    def test_start_creates_v4_state_and_is_resumable(self) -> None:
+    def test_start_creates_v5_state_and_is_resumable(self) -> None:
         first = self.start()
         second = self.start()
-        self.assertEqual(first["state"]["schema_version"], 4)
+        self.assertEqual(first["state"]["schema_version"], 5)
         self.assertEqual(second["state"]["created_at"], first["state"]["created_at"])
         self.assertTrue(self.state_file().is_file())
 
@@ -100,7 +100,7 @@ class WorkflowTests(unittest.TestCase):
         self.write_v3_state("awaiting_source_strategy", None)
         shutil.rmtree(self.root / "_sources")
         _, output = self.run_cli("status")
-        self.assertEqual(output["state"]["schema_version"], 4)
+        self.assertEqual(output["state"]["schema_version"], 5)
         self.assertEqual(output["phase"], "awaiting_sources")
         self.assertEqual(output["state"]["source_workspace"]["mode"], "centralized")
         self.assertTrue((self.root / "_sources").is_dir())
@@ -123,7 +123,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(output["state"]["source_workspace"]["mode"], "external")
         self.assertFalse((self.root / "_sources").exists())
 
-    def test_v1_state_migrates_through_v2_and_v3_to_v4_without_losing_history(self) -> None:
+    def test_v1_state_migrates_through_every_schema_without_losing_history(self) -> None:
         initial = self.start()["state"]
         initial["schema_version"] = 1
         initial["phase"] = "awaiting_sources"
@@ -131,14 +131,80 @@ class WorkflowTests(unittest.TestCase):
         self.state_file().write_text(json.dumps(initial), encoding="utf-8")
         result, output = self.run_cli("status")
         self.assertEqual(result.returncode, 0)
-        self.assertEqual(output["state"]["schema_version"], 4)
+        self.assertEqual(output["state"]["schema_version"], 5)
         self.assertEqual(output["phase"], "awaiting_sources")
         self.assertEqual(output["state"]["source_workspace"]["mode"], "centralized")
         events = [item["event"] for item in output["state"]["history"]]
         self.assertEqual(events.count("workflow_state_migrated_to_v2"), 1)
         self.assertEqual(events.count("workflow_state_migrated_to_v3"), 1)
         self.assertEqual(events.count("workflow_state_migrated_to_v4"), 1)
+        self.assertEqual(events.count("workflow_state_migrated_to_v5"), 1)
         self.assertEqual(output["state"]["history"][0]["event"], "workflow_started")
+
+    def test_state_records_no_absolute_project_root(self) -> None:
+        state = self.start()["state"]
+        self.assertNotIn("project_root", state)
+        self.assertNotIn(str(self.root), self.state_file().read_text(encoding="utf-8"))
+
+    def test_state_created_on_one_workstation_runs_from_another_path(self) -> None:
+        self.advance_to_iterations()
+        with tempfile.TemporaryDirectory() as other:
+            moved = Path(other) / "clone"
+            shutil.copytree(self.root, moved)
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "open-iteration", "--project-root", str(moved)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertEqual(json.loads(result.stdout)["phase"], "framing_iteration_preparation")
+
+    def test_project_root_defaults_to_the_folder_holding_project_design(self) -> None:
+        self.start()
+        nested = self.root / "docs" / "notes"
+        nested.mkdir(parents=True)
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "status"],
+            cwd=nested, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(json.loads(result.stdout)["phase"], "awaiting_stage")
+
+    def test_v4_state_from_another_workstation_migrates_to_portable_v5(self) -> None:
+        self.advance_to_iterations("docx")
+        self.complete_answered_iteration(1, ready=True)
+        (self.root / "_project-design" / "project-canvas.md").write_text("# C\n", encoding="utf-8")
+        self.run_cli("approve-canvas", "--confirmed")
+        document = self.root / "_project-design" / "documents" / "project-canvas.docx"
+        self.write_docx(document)
+        state = self.run_cli("complete-document", "--document-file", str(document))[1]["state"]
+        self.assertEqual(state["document"]["file"], "_project-design/documents/project-canvas.docx")
+        state["schema_version"] = 4
+        state["project_root"] = "/Users/someone-else/projet"
+        state["document"]["file"] = "/Users/someone-else/projet/_project-design/documents/project-canvas.docx"
+        self.state_file().write_text(json.dumps(state), encoding="utf-8")
+        result, output = self.run_cli("status")
+        self.assertEqual(result.returncode, 0, output)
+        migrated = output["state"]
+        self.assertEqual(migrated["schema_version"], 5)
+        self.assertNotIn("project_root", migrated)
+        self.assertEqual(migrated["document"]["file"], "_project-design/documents/project-canvas.docx")
+        self.assertNotIn("someone-else", self.state_file().read_text(encoding="utf-8"))
+
+    def test_local_template_inside_the_project_is_stored_relative(self) -> None:
+        self.start()
+        self.run_cli("select-stage", "--stage", "project-framing")
+        template = self.root / "modeles" / "canvas.dotx"
+        template.parent.mkdir()
+        template.write_bytes(b"template")
+        result, output = self.run_cli(
+            "set-delivery", "--additional-format", "docx", "--template-mode", "local",
+            "--template-reference", str(template),
+        )
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual(output["state"]["delivery"]["template_reference"], "modeles/canvas.dotx")
+        template.unlink()
+        _, output = self.run_cli("status")
+        self.assertTrue(any("template is missing" in item for item in output["warnings"]))
 
     def test_v2_ambiguous_framing_state_migrates_cautiously_and_idempotently(self) -> None:
         initial = self.start()["state"]

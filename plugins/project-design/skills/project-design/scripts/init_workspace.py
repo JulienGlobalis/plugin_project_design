@@ -23,12 +23,44 @@ def emit(status: str, **values: object) -> None:
     print(json.dumps({"status": status, **values}, sort_keys=True))
 
 
-def resolve_project_root(value: str) -> Path:
-    root = Path(value).expanduser().resolve()
+def find_project_root(start: Path) -> Path | None:
+    """Walk up to the nearest `_project-design/` folder, else to the Git root.
+
+    Only directory names are checked: no subprocess and no file is read, so
+    the same project resolves identically on every workstation.
+    """
+    start = start.resolve()
+    candidates = [start, *start.parents]
+    for directory in candidates:
+        if (directory / "_project-design").is_dir():
+            return directory
+    for directory in candidates:
+        if (directory / ".git").exists():
+            return directory
+    return None
+
+
+def resolve_project_root(value: str | None) -> Path:
+    if value is None:
+        found = find_project_root(Path.cwd())
+        if found is None:
+            raise WorkspaceError(
+                "no _project-design/ folder or Git repository found above the "
+                "current directory; pass --project-root"
+            )
+        root = found
+    else:
+        root = Path(value).expanduser().resolve()
     if not root.exists() or not root.is_dir():
         raise WorkspaceError("project root must be an existing directory")
     if root == Path(root.anchor) or root == Path.home().resolve():
         raise WorkspaceError("filesystem root and home directory are not valid targets")
+    from memory_guard import NativeMemoryError, check_not_native
+
+    try:
+        check_not_native(root)
+    except NativeMemoryError as error:
+        raise WorkspaceError(str(error)) from error
     return root
 
 
@@ -70,7 +102,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Create _project-design, its documents directory, and _sources."
     )
-    parser.add_argument("--project-root", required=True)
+    parser.add_argument(
+        "--project-root",
+        help="defaults to the nearest folder holding _project-design/, else the Git root",
+    )
     parser.add_argument("--confirmed", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()

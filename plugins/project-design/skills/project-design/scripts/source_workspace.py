@@ -58,7 +58,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     def command(name: str) -> argparse.ArgumentParser:
         child = subparsers.add_parser(name)
-        child.add_argument("--project-root", required=True)
+        child.add_argument(
+            "--project-root",
+            help="defaults to the nearest folder holding _project-design/, else the Git root",
+        )
         return child
 
     init_parser = command("init")

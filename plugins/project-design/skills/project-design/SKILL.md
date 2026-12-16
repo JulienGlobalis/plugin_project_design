@@ -7,7 +7,7 @@ description: Guide a project manager through application or software framing wit
 
 ## Status
 
-IMPLEMENTED — STATEFUL GUIDED ENTRY VERSION 0.6 (READ-ONLY SOURCES); COMPLETE ORCHESTRATION NOT IMPLEMENTED
+IMPLEMENTED — STATEFUL GUIDED ENTRY VERSION 0.7 (PORTABLE STATE, PROJECT MEMORY READ, READ-ONLY SOURCES); COMPLETE ORCHESTRATION NOT IMPLEMENTED
 
 Use the bundled state machine to enforce the implemented guided chain. Do not
 replace its transitions with conversational memory or an informal checklist.
@@ -36,7 +36,15 @@ The state file records consent, current phase, selected stage, documentary
 choice, presence of inputs, iteration and question-batch counters, approval,
 delivery references, source-workspace mode, and transition history. It must not
 contain the project description, source contents, question text, answer text, or
-Canvas business knowledge.
+Canvas business knowledge. Its `history` holds technical workflow events only;
+requests, results, and decisions go to the shared project memory
+(`_project-design/memory/`, owned by `project-memory`).
+
+The state records no absolute path and no workstation data: delivery paths are
+relative to the project root, so a clone on another workstation resumes it.
+`--project-root` is optional; without it, the scripts use the nearest folder
+that holds `_project-design/`, else the Git root. A state of an older schema is
+migrated automatically on its next use.
 
 Before every substantive workflow action, run:
 
@@ -44,7 +52,11 @@ Before every substantive workflow action, run:
 python3 scripts/workflow.py status --project-root <project-root>
 ```
 
-Follow only the returned `next_action`. After each user answer or completed
+Follow only the returned `next_action`. Report every item of the returned
+`warnings` to the user: a missing local Word template, a project that requires
+a newer plugin (`_project-design/plugin.lock`, update the plugin first), or a
+project memory that is not initialized yet (propose the `project-memory`
+recovery once, without insisting). After each user answer or completed
 skill action, run the matching transition command. If a command returns
 `status: error`, stop that transition, report the reason, and remain at the
 current phase. Never edit the state JSON manually and never infer that a phase
@@ -66,6 +78,10 @@ Briefly present:
   Docs restitution of a validated Canvas;
 - `chatbot` — implemented, independently callable read-only question session
   on the project memory once sources or artefacts exist;
+- `project-memory` — implemented, independently callable shared project
+  memory in `_project-design/memory/` (context, decision register, per-author
+  journal), versioned with the project and complementary to the native memory
+  of Claude Code and Codex;
 - `technical-design`, `product-backlog`, and the three remaining document
   skills — installed placeholders whose methodologies do not run.
 
@@ -319,6 +335,18 @@ replace native rendering and semantic verification by `document-project-canvas`.
 At completion, apply the interaction contract's actionable handoff; do not
 describe the entire project as completed merely because framing is complete.
 
+### 10. Use the Project Memory
+
+Apply the
+[project memory rules](../../shared/quality-rules/README.md#project-memory):
+read `_project-design/memory/memoire.md` when it exists and is not already
+loaded, and let the project memory prevail over the native memory on project
+facts, reporting any gap. After consent at start, when the project memory does
+not exist yet, offer to initialize it with `project-memory`; a refusal changes
+nothing. At the end of a framing iteration, the Canvas approval, and the
+document delivery, propose a journal entry and the decisions made, and suggest
+the `project-memory` log-session mode; never write the memory yourself.
+
 ### 9. Freeze the Canvas
 
 When the next step starts (for example `functional-design`) and the state
@@ -374,6 +402,9 @@ counters.
   change a `.gitignore` rule about it.
 - Never advance a phase without a successful script transition.
 - Never initialize before explicit consent or reset an existing state.
+- Never read, write, or move the native memory of Claude Code or Codex
+  (`~/.claude/`, `~/.codex/`), and never write the shared project memory
+  outside `project-memory` and the user's validation.
 - Never execute a placeholder methodology or invent an unsupported guided
   transition. `functional-design` remains directly callable outside this
   state machine when its input contract is satisfied.

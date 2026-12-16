@@ -13,7 +13,8 @@ Dernière vérification : 15 novembre 2026.
 | `project-framing` | Disponible | Clarifie le besoin et construit le Project Canvas | `_project-design/project-canvas.md` |
 | `functional-design` | Disponible directement | Crée, vérifie ou fait évoluer la conception fonctionnelle | `_project-design/functional-design.md`, `_project-design/product-backlog.md` |
 | `document-project-canvas` | Disponible | Met en forme un Canvas validé sans changer son contenu | Markdown, Word ou Google Docs |
-| `chatbot` | Disponible directement | Répond à vos questions sur le projet à partir de ses sources et de ses livrables | Aucun fichier : réponses dans la conversation |
+| `chatbot` | Disponible directement | Répond à vos questions sur le projet à partir de ses sources, de ses livrables et de sa mémoire partagée | Aucun fichier : réponses dans la conversation |
+| `project-memory` | Disponible directement | Tient la mémoire de projet partagée par Git : contexte, décisions, journal ; prise en main d'un projet | `_project-design/memory/`, `_project-design/plugin.lock` |
 | `technical-design` | Placeholder | Future conception technique | Aucun actuellement |
 | `product-backlog` | Placeholder | Future création du Product Backlog | Aucun actuellement |
 | `document-functional-design` | Placeholder | Futur document fonctionnel | Aucun actuellement |
@@ -418,8 +419,11 @@ Le dépôt du projet en est la mémoire. Lancez `/project-design:chatbot` dans
 Claude Code, ou nommez le skill `chatbot` dans Codex. Il demande « Quelle est
 ta question sur le projet ? », puis répond à chaque question en lisant tous les
 documents de `_sources/` (y compris transcriptions et comptes rendus de
-réunion), d'abord par leurs copies Markdown, et tous les livrables de
-`_project-design/`. Il vérifie seulement que l'index est à jour, sans le
+réunion), d'abord par leurs copies Markdown, tous les livrables de
+`_project-design/` et la mémoire de projet partagée (mémoire, décisions,
+journal), qu'il cite comme telle : « Mémoire de projet (§ Vocabulaire) »,
+« Décision DEC-004 », « Journal du 16/12/2026 (julie-martin, 14:32) ». Une
+décision remplacée n'est jamais donnée comme position courante. Il vérifie seulement que l'index est à jour, sans le
 modifier, et vous propose de relancer la synchronisation s'il ne l'est pas.
 
 Chaque réponse suit le même format :
@@ -442,7 +446,97 @@ ferait (ou, pour les colonnes Vérifié, Effort, Valeur et Priorité, que vous
 les remplissez vous-même), puis donne ce qu'il peut lire (par exemple la
 valeur actuelle). Pour qu'une réunion puisse être citée, déposez sa transcription
 ou son compte rendu dans `_sources/`. Si `_sources/` est exclu de Git, la
-mémoire complète n'existe que sur le poste qui détient les sources.
+mémoire complète n'existe que sur le poste qui détient les sources. Si une
+décision est prise pendant la session, le skill vous suggère, à la fin, de
+l'enregistrer avec `project-memory`.
+
+## Mémoire de projet partagée
+
+Le plugin tient, dans le dépôt du projet, une mémoire partagée par Git entre
+les chefs de projet. Elle **s'ajoute** à la mémoire native de Claude Code et de
+Codex, qui reste sur votre poste : le plugin ne la lit, ne l'écrit ni ne la
+déplace jamais.
+
+| | Mémoire native (Claude Code, Codex) | Mémoire de projet (plugin) |
+| --- | --- | --- |
+| Emplacement | Sur votre poste, gérée par l'agent | `_project-design/memory/`, versionnée par Git |
+| Contenu | Vos préférences, votre façon de travailler, ce qui est propre à votre poste | Contexte du projet, vocabulaire métier, consignes communes, décisions, demandes et résultats |
+| Partage | Aucun | Tous les postes qui clonent le dépôt |
+| Gestion | L'agent, selon ses propres règles | `project-memory`, après votre validation |
+
+Une information de projet partagée va dans la mémoire de projet ; la mémoire
+native peut y renvoyer sans la recopier. En cas de contradiction sur un fait du
+projet, la mémoire de projet fait foi et l'agent vous signale l'écart. Une
+préférence personnelle (langue, ton, format de réponse) reste dans la mémoire
+native, sauf si vous demandez d'en faire une règle commune au projet.
+
+### Contenu
+
+- `memoire.md` : projet, acteurs, vocabulaire, sources, état et décisions
+  structurantes, consignes de travail communes, règles de rédaction des
+  livrables ; une phrase par ligne, des renvois aux livrables plutôt que des
+  copies. Au-delà de 200 lignes ou 16 Kio, le plugin propose une
+  consolidation.
+- `decisions.md` : un tableau `ID | Date | Décision | Portée | Décideur |
+  Source | Statut | Remplacée par`. Une décision n'est jamais effacée : elle
+  devient « remplacée » (avec le lien vers la nouvelle) ou « abandonnée ».
+- `journal/AAAA-MM-JJ-<auteur>.md` : un fichier par jour et par auteur,
+  l'auteur étant tiré de `git config user.name` (jamais d'une adresse
+  e-mail). Chaque entrée donne l'heure, la demande, le résultat, les fichiers
+  touchés et les décisions concernées ; on n'ajoute qu'en fin de fichier.
+- `_project-design/plugin.lock` : la version minimale du plugin exigée par le
+  projet. Un poste plus ancien reçoit une alerte et doit mettre à jour le
+  plugin avant de modifier la mémoire.
+
+### Utilisation
+
+Lancez `/project-design:project-memory` dans Claude Code, ou nommez le skill
+`project-memory` dans Codex :
+
+- **Initialisation** : le skill présente les deux mémoires, crée
+  `_project-design/memory/` et ajoute un bloc délimité à `CLAUDE.md` (import
+  de `memoire.md` pour Claude Code) et à `AGENTS.md` (consigne de lecture pour
+  Codex, qui n'a pas d'import). Le reste de ces fichiers n'est jamais réécrit ;
+  s'ils n'existent pas, le skill vous demande d'abord s'il peut les créer. Une
+  deuxième initialisation ne change rien.
+- **Clôture de session** : sur votre demande, le skill propose les entrées de
+  journal, les décisions et les ajouts à `memoire.md` tirés de la
+  conversation. Vous gardez, modifiez ou écartez chaque élément ; il montre le
+  diff et n'écrit qu'après votre validation.
+- **Consolidation** : il propose une version resserrée de `memoire.md` et
+  montre le diff avant d'écrire.
+- **Prise en main** : pour un chef de projet qui arrive, il résume l'état du
+  projet, les dernières décisions et les derniers journaux, contrôle la
+  version du plugin et l'état Git.
+
+Les autres skills lisent la mémoire de projet et vous proposent, en fin de
+tâche, une entrée de journal ou de décision, sans l'écrire eux-mêmes.
+
+### Projet créé avec une version antérieure
+
+Sur un projet commencé avant la version 0.8.0, le plugin signale une seule fois
+que la mémoire de projet n'existe pas encore et propose de la récupérer. Le
+skill repère les fichiers de mémoire ou de journal faits à la main (fichiers
+importés par `CLAUDE.md`, journal unique…), les décisions déjà présentes dans
+le Canvas ou la conception fonctionnelle, et l'historique du parcours. Vous
+choisissez ce qu'il reprend ; un journal unique est découpé par date. Rien
+n'est supprimé : le skill vous indique les anciens fichiers et les lignes de
+`CLAUDE.md` à retirer vous-même. Rien n'est repris de la mémoire native de
+Claude ou de Codex sans demande explicite de votre part.
+
+### Git
+
+Le plugin ne commite ni ne pousse jamais : committez les fichiers de mémoire
+avec le travail qu'ils décrivent. Le journal ne peut pas entrer en conflit,
+puisque chacun écrit dans son propre fichier. En cas de conflit sur
+`memoire.md` ou `decisions.md`, l'agent vous présente les deux versions et
+vous choisissez. Si deux branches ont créé le même identifiant `DEC-nnn`, le
+contrôle de la mémoire le signale et le skill propose de renuméroter la plus
+récente.
+
+L'état du parcours ne contient plus de chemin absolu : un clone du projet sur
+un autre poste reprend le parcours là où il en était, et les anciens états sont
+migrés automatiquement.
 
 ## Prompts utiles
 
@@ -489,6 +583,21 @@ Pour une évolution, fournissez aussi le Functional Design actuel et la source
 de changement : décision approuvée, compte rendu, règle corrigée ou instruction
 explicite.
 
+### Clore une session de travail
+
+```text
+Utilise project-memory pour clore la session : propose les entrées de journal,
+les décisions et les ajouts à la mémoire tirés de notre conversation. Je
+valide avant toute écriture.
+```
+
+### Arriver sur un projet
+
+```text
+Utilise project-memory pour ma prise en main du projet : état, dernières
+décisions, derniers journaux, version du plugin et état Git.
+```
+
 ### Vérifier un placeholder restant
 
 ```text
@@ -505,12 +614,19 @@ mon-projet/
 │   ├── project-canvas.md
 │   ├── functional-design.md      # si le skill direct est demandé
 │   ├── product-backlog.md        # créé avec functional-design
+│   ├── plugin.lock               # version minimale du plugin
 │   ├── sources/                  # géré par sync-sources, ne pas modifier
 │   │   ├── index.json
 │   │   ├── index.md
 │   │   └── md/                   # copies Markdown, même arborescence
+│   ├── memory/                   # mémoire de projet partagée
+│   │   ├── memoire.md
+│   │   ├── decisions.md
+│   │   └── journal/              # un fichier par jour et par auteur
 │   └── documents/
 │       └── project-canvas.docx   # seulement si Word est demandé
+├── CLAUDE.md                     # bloc délimité qui charge la mémoire
+├── AGENTS.md                     # bloc délimité pour Codex
 └── _sources/                     # à vous ; le plugin le lit seulement
     └── …                         # vos documents et réunions, rangés librement
 ```
