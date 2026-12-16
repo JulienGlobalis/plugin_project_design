@@ -81,6 +81,28 @@ The workflow state records no absolute path: a clone of the project on another
 workstation resumes it, and `--project-root` defaults to the nearest folder
 holding `_project-design/`, else the Git root.
 
+## Core Orientation and Roles
+
+The [core orientation](shared/core-orientation/README.md) takes precedence
+over every other instruction of every skill: back every project fact with its
+evidence, invent nothing, and mark and argue every proposal without a project
+source.
+
+- Facts carry their reference (document, section, page, minute, or line),
+  checked in the passage itself; contradictions show both sides; dated
+  information keeps its date.
+- A missing piece of information is reported as such, with what would
+  provide it (a client question, a missing document).
+- A proposal starts with « Proposition (sans source projet) : », names its
+  basis (named practice, research with its reference, documented feedback, or
+  reasoning from sourced facts), its confidence, and what would confirm it.
+  It stays a proposal until the user or the client validates it.
+- Every skill opens with a short « Role » section: the profession it embodies
+  (project director, framing consultant, business analyst, product owner,
+  solution architect, technical writer, documentalist, records keeper), its
+  mission, observable competences, posture, and limits. The placeholders'
+  roles are forecast and specify their future methodology.
+
 ## Two Memories That Coexist
 
 The plugin adds a **project memory**, stored in the project repository and

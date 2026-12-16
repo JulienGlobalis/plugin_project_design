@@ -15,6 +15,9 @@ MEMORY_SCRIPT = SCRIPTS / "project_memory.py"
 WORKFLOW_SCRIPT = SCRIPTS / "workflow.py"
 MEMORY = Path("_project-design/memory")
 
+sys.path.insert(0, str(SCRIPTS))
+from plugin_version import PLUGIN_VERSION  # noqa: E402
+
 
 class MemoryCase(unittest.TestCase):
     def setUp(self) -> None:
@@ -89,7 +92,7 @@ class InitializationTests(MemoryCase):
             self.assertTrue((self.root / MEMORY / name).is_file())
         self.assertTrue((self.root / MEMORY / "journal").is_dir())
         lock = json.loads(self.read("_project-design/plugin.lock"))
-        self.assertEqual(lock, {"memory_format": 1, "minimum_plugin_version": "0.8.0"})
+        self.assertEqual(lock, {"memory_format": 1, "minimum_plugin_version": PLUGIN_VERSION})
 
         output = self.init("--create-claude-md", "--create-agents-md")
         self.assertEqual(output["blocks"], {"AGENTS.md": "file_created", "CLAUDE.md": "file_created"})
@@ -342,7 +345,7 @@ class LockTests(MemoryCase):
         self.write_lock({"memory_format": 1, "minimum_plugin_version": "0.7.0"})
         result, _ = self.run_memory("pin-plugin-version", "--confirmed")
         self.assertEqual(result.returncode, 0)
-        self.assertEqual(json.loads(self.read("_project-design/plugin.lock"))["minimum_plugin_version"], "0.8.0")
+        self.assertEqual(json.loads(self.read("_project-design/plugin.lock"))["minimum_plugin_version"], PLUGIN_VERSION)
         result, output = self.run_memory("pin-plugin-version", "--confirmed")
         self.assertEqual(result.returncode, 2)
         self.assertIn("never lowered", output["error"])
@@ -414,7 +417,7 @@ class OnboardingTests(MemoryCase):
         self.assertEqual(output["memory_file"], "_project-design/memory/memoire.md")
         self.assertTrue(output["git"]["available"])
         self.assertIn("_project-design/memory/", " ".join(output["git"]["memory_changes"]) + "_project-design/memory/")
-        self.assertEqual(output["plugin_version"], "0.8.0")
+        self.assertEqual(output["plugin_version"], PLUGIN_VERSION)
 
 
 if __name__ == "__main__":

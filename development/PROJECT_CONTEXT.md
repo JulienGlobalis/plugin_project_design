@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-16 (mémoire de projet partagée et état portable, 0.8.0)
+Dernière mise à jour : 2026-12-16 (orientation commune et rôles des skills, 0.9.0)
 
 ## Utilisation de ce fichier
 
@@ -203,6 +203,10 @@ concurrent.
 - Depuis le 16 décembre 2026, l'utilisateur gère Git : aucun commit, push ou
   tag n'est effectué ni proposé ; seul le `.gitignore` relève de l'agent, qui
   propose un message de commit en fin d'intervention.
+- Depuis le 16 décembre 2026 (0.9.0), l'orientation commune
+  `shared/core-orientation/README.md` prime sur toute consigne de skill :
+  chaque fait avec sa preuve vérifiée, aucune invention, toute proposition
+  sans source marquée « Proposition (sans source projet) : » et argumentée.
 - Après chaque modification, fournir un compte rendu de type CI indiquant
   clairement les contrôles passés, échoués ou non applicables.
 - Avant d'exécuter un skill, présenter très brièvement le skill ou l'ordre des
@@ -1918,6 +1922,51 @@ Versions : entrée guidée 0.7, `project-framing` 0.14, `functional-design` 0.9,
 `0.8.0` (manifestes Claude `0.8.0` et Codex `0.8.0+codex.20261216122946`).
 Commité et poussé sur `origin` à titre d'exception demandée par l'utilisateur. Tests : 219 passent. Recettes manuelles
 `project-memory.md` (22 cas) et `chatbot.md` (deux cas ajoutés) à jouer.
+
+## Évolution du 16 décembre 2026 — orientation commune et rôles, 0.9.0
+
+Le commit 0.8.0 (`23a389e`) a été poussé sur `origin` et taggé `v0.8.0` à la
+demande de l'utilisateur, à titre d'exception.
+
+Demande utilisateur : une orientation commune qui prime sur toute consigne
+(étayer chaque fait, ne rien inventer, marquer et argumenter les
+propositions sans source) et une section « Role » par skill. Plan validé
+(points 1 à 5) avec l'option B (aligner aussi les règles locales). Décisions :
+
+- fichier `shared/core-orientation/README.md`, renvoyé en une ligne avant la
+  section « Role » de chaque `SKILL.md` et depuis le contrat de vérification
+  des règles partagées ; il s'appuie sur les natures du Knowledge Model sans
+  les redéfinir ;
+- libellé constant « Proposition (sans source projet) : » (EN « Proposal (no
+  project source): »), avec fondement, confiance et ce qui confirmerait ;
+  distinct de l'origine « Proposition du candidat… », qui désigne une
+  proposition déjà retenue par l'utilisateur ; recherche web sans nom du
+  client ni du projet ;
+- emplacement des propositions : conversation par défaut ; Canvas seulement
+  dans la cellule Solution des risques (jamais en section 10) ; conception
+  fonctionnelle en « À confirmer » avec le libellé dans la cellule de
+  référence ; `chatbot` seulement sur demande de recommandation, en nommant
+  qui tranche ; jamais dans le registre des décisions ;
+- rôles (anglais, gabarit commun, 10 à 20 lignes) : directeur de projet,
+  consultant en cadrage (AMOA), analyste fonctionnel (sans EPIC, laissés au
+  backlog), product owner et architecte solution (prévisionnels), rédacteur
+  technique (quatre `document-*`, la terminologie du projet reste celle des
+  sources), documentaliste, greffier du projet ; `description` inchangées ;
+- maturité d'une fiche fonctionnelle jamais « Validé » avec un élément non
+  tranché (ajouté après évaluation).
+
+Évaluation avant/après en aveugle sur quinze scénarios : nouvelle version
+meilleure sur PF-1, PF-2, PF-3, FD-1, équivalente sur huit, deux écarts
+corrigés puis confirmés par rejeu ciblé (FD-2, CB-3). Aucune compétence
+retirée. Rapport :
+`development/tests/executions/2026-12-16-core-orientation-roles-review.md` ;
+sorties brutes hors Git sous `.local/test-runs/2026-12-16-core-orientation-roles/`.
+
+Versions : `project-design` 0.8, `project-framing` 0.15, `functional-design`
+0.10, `document-project-canvas` 0.6, `chatbot` 0.6, `project-memory` 0.2,
+plugin `0.9.0` (manifestes Claude `0.9.0` et Codex
+`0.9.0+codex.20261216140422`). Commité, taggé `v0.9.0` et poussé sur `origin` à la demande de l'utilisateur. Tests :
+227 passent. Recette manuelle sur projet réel à jouer.
 
 ## Prompt de reprise
 

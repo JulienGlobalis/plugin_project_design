@@ -182,10 +182,13 @@ solution.
 
 The `Risk | Impact | Solution` table. Preserve known impacts and responses
 from the sources. When the sources define no response, the Solution cell
-holds a proposed response, and the delivery message states that these
-solutions are proposals awaiting validation. Keep confirmed Issues in Business
-Context; never recast them as uncertain Risks. Do not invent probability,
-severity, or owner.
+holds a proposed response that starts with
+« Proposition (sans source projet) : » (EN: "Proposal (no project source):"),
+as the [core orientation](../../../shared/core-orientation/README.md)
+requires; the delivery message gives the basis of each proposal and states
+that these solutions are proposals awaiting validation. A response the user
+retains loses the label. Keep confirmed Issues in Business Context; never
+recast them as uncertain Risks. Do not invent probability, severity, or owner.
 
 ### 8. Decisions
 

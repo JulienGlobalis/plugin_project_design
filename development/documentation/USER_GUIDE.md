@@ -63,6 +63,23 @@ permettent. Sinon, il précise l'information manquante pour se prononcer.
 Vous pouvez choisir une autre réponse ou reporter explicitement la décision.
 Une recommandation ne devient jamais automatiquement une décision du projet.
 
+### Faits, interprétations et propositions
+
+Tous les skills suivent une même règle, qui prime sur toutes les autres :
+chaque fait sur le projet est donné avec sa preuve (document, section, page,
+minute ou ligne), rien n'est inventé, et une information absente des sources
+est signalée comme telle, avec ce qui permettrait de l'obtenir (question au
+client, document manquant). Deux sources qui se contredisent sont montrées
+toutes les deux ; une information datée garde sa date.
+
+Le plugin reste force de proposition. Toute proposition qui ne vient pas de vos
+sources commence par « Proposition (sans source projet) : », indique sur quoi
+elle s'appuie (bonne pratique nommée, recherche avec sa référence, retour
+d'expérience documenté ou raisonnement à partir des faits du projet), son
+niveau de confiance et ce qui permettrait de la confirmer. Elle reste une
+proposition tant que vous ou le client ne l'avez pas validée. Une recherche sur
+le web ne contient jamais le nom du client ni celui du projet.
+
 Les choix peuvent être présentés dans une interface interactive lorsque
 l'environnement le permet, ou directement dans la conversation.
 
@@ -260,8 +277,8 @@ origine ; une réponse qui modifie une source est écrite comme position
 actuelle en citant les deux.
 
 Les autres tableaux sont : risques `Risque | Impact | Solution` (une solution
-absente des sources est signalée comme proposition à valider dans le message
-de livraison) ; décisions `Thème | Décision`, rempli avec les décisions
+absente des sources commence par « Proposition (sans source projet) : » et sa
+justification figure dans le message de livraison) ; décisions `Thème | Décision`, rempli avec les décisions
 réellement prises, ou vide sous la mention « Cette partie sera complétée lors
 de la phase d'élaboration du Sprint 0. » ; questions
 `N° | Application | Module | Question | Réponses apportées`, avec « À
@@ -351,7 +368,10 @@ Il demande aussi comment rédiger :
   noté dans l'historique. Seules ses propres erreurs de recopie (valeur,
   nom, référence différente de la source) sont corrigées d'office, en vous
   le signalant. En mode document complet, le skill annonce la liste des
-  processus avant de les rédiger.
+  processus avant de les rédiger. Une règle, un champ ou un critère
+  d'acceptation qu'aucune source n'appuie n'est écrit que comme proposition :
+  statut « À confirmer » et référence « Proposition (sans source projet) : »,
+  avec sa justification dans les « Points en attente ».
 
 Le skill crée ou met à jour deux fichiers :
 
@@ -436,6 +456,11 @@ Chaque réponse suit le même format :
   livrable avec sa section ;
 - **Question complémentaire** : seulement si la question est ambiguë ou la
   réponse partielle, contradictoire ou absente.
+
+Si vous demandez une recommandation (« que nous recommandes-tu ? »), le skill
+donne d'abord ce que contient la mémoire du projet, puis une proposition
+marquée « Proposition (sans source projet) : » et argumentée. Il ne propose
+jamais rien pour combler une question factuelle sans réponse.
 
 Posez vos questions l'une après l'autre. Dites « terminé » pour sortir de la
 session ; en cas de doute sur un message, le skill demande « Sortons-nous de la

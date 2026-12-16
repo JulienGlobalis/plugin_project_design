@@ -1,6 +1,6 @@
 {
   "name": "project-design",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Implemented Project Canvas framing, living Functional Design with a synchronized backlog, Project Canvas document restitution, a shared project memory versioned with the project (context, decisions, journal), and a read-only project memory chatbot, plus separate discipline-specific placeholders.",
   "author": {
     "name": "Project Design Contributors"

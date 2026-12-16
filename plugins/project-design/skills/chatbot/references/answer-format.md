@@ -54,6 +54,14 @@ aucun skill ne l'écrit. »
 - When the memory holds only part of the answer, start with that part, as
   any answer, then say in one sentence what the memory does not give. Never
   open a partial answer with the no-information sentence.
+- When the user asks for a recommendation (« que recommandes-tu ? »), first
+  give what the memory holds on the subject, or the no-information sentence,
+  then the recommendation as a proposal of the
+  [core orientation](../../../shared/core-orientation/README.md): it starts
+  with « Proposition (sans source projet) : », names its basis, its
+  confidence, what would confirm it, and who decides (the client authority
+  or the skill that would record the choice). Never give a proposal to
+  answer a factual question the memory does not answer.
 
 ## Source
 

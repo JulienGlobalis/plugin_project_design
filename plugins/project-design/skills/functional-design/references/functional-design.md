@@ -82,6 +82,18 @@ list, written in the artefact language:
   approved), or `To be defined` (wording not written yet) (« Approuvé »,
   « À valider », « À définir »).
 
+A rule, field, or acceptance criterion that no source, answer, or Decision
+supports is written only as a proposal of the
+[core orientation](../../../shared/core-orientation/README.md): status « À
+confirmer » where the table has one, and its reference cell (Decision or
+evidence reference, Default or source, or the criterion text itself) starts
+with « Proposition (sans source projet) : » followed by its basis in a few
+words. Record it in « Points en attente » with its full argument until the
+user decides; a proposal the user accepts takes the user's answer as its
+reference. The functional maturity of a feature is never « Validé » while its
+sheet holds a proposal or an element « À confirmer » or « À décider »: it
+takes the least settled of these statuses.
+
 ## Evolution Controls
 
 After the document header, start with concise artefact controls before the

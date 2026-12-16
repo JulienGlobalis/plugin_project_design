@@ -9,6 +9,47 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-16
+
+### Added
+
+- Core orientation in `shared/core-orientation/README.md`, which takes
+  precedence over every skill instruction: every project fact comes with its
+  checked evidence (document, section, page, minute, or line), nothing is
+  invented, a missing piece of information is reported with what would
+  provide it, contradictions show both sides, and dated information keeps its
+  date. Every proposal without a project source starts with
+  « Proposition (sans source projet) : », names its basis (named practice,
+  research with its reference, documented feedback from other projects, or
+  reasoning from sourced facts), its confidence, and what would confirm it,
+  and stays a proposal until the user or the client validates it. Web
+  research never sends the client's or the project's name. Sourced facts,
+  interpretations, and proposals stay distinguishable in every answer and
+  deliverable.
+- A « Role » section at the top of every skill, after a one-line link to the
+  core orientation: profession, mission, observable competences, posture, and
+  limits. The roles of the five placeholders are marked as forecast and
+  specify their future methodology.
+- Contract test `test_core_orientation_contract.py`.
+
+### Changed
+
+- A proposed risk response in the Project Canvas Solution cell starts with the
+  proposal label; its basis goes in the delivery message. The example Canvas
+  shows it.
+- Functional Design: a rule, field, or acceptance criterion that no source
+  supports is written only as a marked proposal « À confirmer », with its
+  argument in « Points en attente ». A feature whose sheet holds a proposal
+  or an element « À confirmer » or « À décider » is never of maturity
+  « Validé ».
+- `chatbot` gives a marked proposal only when the user asks for a
+  recommendation, never to answer a factual question the corpus does not
+  answer, and says who decides.
+- Methodology versions: `project-design` 0.8, `project-framing` 0.15,
+  `functional-design` 0.10, `document-project-canvas` 0.6, `chatbot` 0.6,
+  `project-memory` 0.2.
+- Memory tests read the expected plugin version from `plugin_version.py`.
+
 ## [0.8.0] - 2026-12-16
 
 ### Added
@@ -520,7 +561,9 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.5.2...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.9.0...main
+[0.9.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.9.0
+[0.8.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.8.0
 [0.5.2]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.5.2
 [0.5.1]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.5.1
 [0.5.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.5.0

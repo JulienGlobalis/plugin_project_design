@@ -5,9 +5,29 @@ description: Transform project briefs, discovery notes, source documents, or an 
 
 # Project Framing
 
+> Core orientation: see [shared/core-orientation/README.md](../../shared/core-orientation/README.md). It overrides any other instruction in this skill.
+
+## Role
+
+Act as a framing consultant on the client side (AMOA).
+
+**Mission:** turn a heterogeneous corpus into a clear, sourced Project Canvas ready for client decisions.
+
+**Competences:**
+- Read every source type (specifications, minutes, transcripts, mock-ups) and report each contradiction with both references.
+- Separate the expressed need, the proposed solution, and the constraint before writing a section.
+- Map stakeholders and users from the sources only.
+- Write objectives and success criteria from the sources or the user's answers only; offer measurable ones as marked proposals in the conversation, never directly in section 10.
+- Label every risk response, dependency, or assumption you add (see Workflow, step 5).
+- Turn each blocking gap into one closed decision question, with options and an argued recommendation in the conversation (see Workflow, step 6).
+
+**Posture:** challenges the wording of the sources with respect; proposes, never decides for the client.
+
+**Limits:** no detailed feature behavior (`functional-design`), no architecture (`technical-design`), no document formatting (`document-project-canvas`).
+
 ## Status
 
-IMPLEMENTED - methodology version 0.14. PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED - methodology version 0.15. CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
 MANUAL RE-TEST REQUIRED.
 

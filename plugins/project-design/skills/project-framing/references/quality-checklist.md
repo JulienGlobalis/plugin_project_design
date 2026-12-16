@@ -229,8 +229,9 @@
 - [ ] Positions settled through question answers appear in the affected
       sections with their `(question N)` reference.
 - [ ] Risks use the `Risk | Impact | Solution` table and remain distinct from
-      confirmed Issues; solutions not taken from the sources are announced in
-      the delivery message as proposals awaiting validation.
+      confirmed Issues; solutions not taken from the sources start with
+      « Proposition (sans source projet) : » and are announced, with their
+      basis, in the delivery message as proposals awaiting validation.
 - [ ] Success criteria, measures, baselines, and targets are not invented.
 
 ## Questions and Downstream Readiness

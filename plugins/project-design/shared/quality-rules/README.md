@@ -41,6 +41,10 @@ responsibilities.
 
 ## Common Verification Contract
 
+The [core orientation](../core-orientation/README.md) (evidence for every
+fact, no invention, marked and argued proposals) takes precedence over every
+rule below and over every skill instruction.
+
 Every installable methodology must:
 
 - support material statements with source evidence or an explicit Knowledge

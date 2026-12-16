@@ -254,6 +254,20 @@ No shared model depends on a skill. No skill may redefine a shared model.
 - **Limits:** defines no business content; never stores a version in the
   workflow state.
 
+### Core Orientation
+
+- **Role:** the rule that takes precedence over every skill instruction:
+  evidence for every project fact, no invention, and every proposal without a
+  project source marked « Proposition (sans source projet) : », argued, and
+  kept distinct from sourced facts and interpretations.
+- **Status:** defined, version 0.1 (plugin release 0.9.0).
+- **Location:** `plugins/project-design/shared/core-orientation/README.md`.
+- **Consumers:** every skill, through one line placed before its « Role »
+  section (business role, mission, competences, posture, and limits; forecast
+  for the five placeholders), and the shared quality rules.
+- **Limits:** relies on the Knowledge Model categories and the shared quality
+  rules without redefining them.
+
 ## Skill View
 
 ```text
@@ -309,7 +323,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `project-framing`
 
 - **Role:** first business-design step; clarify the expression of need.
-- **Status:** implemented methodology version 0.14; corrective manual re-test
+- **Status:** implemented methodology version 0.15; corrective manual re-test
   pending.
 - **Inputs:** Project View, Knowledge Assertions, structured project data, raw
   sources, user clarifications, and output constraints.
@@ -331,7 +345,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** create, review, and evolve the functional design of products or
   applications and their expected behavior.
-- **Status:** implemented methodology version 0.9; fixture and manual replay
+- **Status:** implemented methodology version 0.10; fixture and manual replay
   pending.
 - **Inputs:** validated Project Canvas or equivalent position, Project View,
   project evidence, and, for updates, the current Functional Design plus a
@@ -399,7 +413,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `document-project-canvas`
 
 - **Role:** documentary restitution of a validated Project Canvas.
-- **Status:** implemented methodology version 0.5; combined manual validation
+- **Status:** implemented methodology version 0.6; combined manual validation
   pending.
 - **Inputs:** validated Project Canvas plus optional audience, language,
   metadata, compatible template, and delivery constraints.
@@ -420,7 +434,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `chatbot`
 
 - **Role:** read-only question session on the project memory.
-- **Status:** implemented methodology version 0.5; manual replay pending.
+- **Status:** implemented methodology version 0.6; manual replay pending.
 - **Inputs:** user questions, every document of `_sources/` (including meeting
   transcripts and minutes, read through their Markdown copies first), and every file of `_project-design/` except the
   workflow state, the shared project memory included (cited as memory,
@@ -441,7 +455,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `project-memory`
 
 - **Role:** shared project memory kept in the project repository.
-- **Status:** implemented methodology version 0.1; manual replay pending.
+- **Status:** implemented methodology version 0.2; manual replay pending.
 - **Inputs:** the conversation, the artefacts, the workflow milestones, legacy
   hand-made memory files, and the user's validation.
 - **Outputs:** `_project-design/memory/memoire.md`, `decisions.md`, per-author
@@ -555,6 +569,8 @@ neither.
 - Document skills depend on the Shared Document Model and their corresponding
   business-artefact contract.
 - Optional integrations depend on stable core boundaries.
+- Every skill depends on the core orientation, which depends only on the
+  Knowledge Model and the shared quality rules.
 
 ### Indirect Dependencies
 

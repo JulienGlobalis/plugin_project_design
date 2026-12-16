@@ -159,7 +159,7 @@ Le cahier des charges exclut la gestion du matériel prêté avec les salles (§
 
 | Risque | Impact | Solution |
 |---|---|---|
-| Disponibilités des salles non tenues à jour | Doubles réservations malgré le nouvel outil | Mise à jour hebdomadaire des disponibilités par l'équipe logistique. |
+| Disponibilités des salles non tenues à jour | Doubles réservations malgré le nouvel outil | Proposition (sans source projet) : mise à jour hebdomadaire des disponibilités par l'équipe logistique. |
 
 ## 8. Décisions
 
