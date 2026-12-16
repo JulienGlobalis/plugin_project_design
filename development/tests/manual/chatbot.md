@@ -12,7 +12,8 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
    timestamped meeting transcript, one untimestamped transcript or minutes)
    and `_project-design/` (validated Canvas, and Functional Design and backlog
    when available).
-2. Record a checksum list of both directories before the session.
+2. Record a checksum list of both directories before the session, including
+   `_project-design/sources/`.
 3. Invoke `chatbot` without a question and run the cases below in one session.
 4. Compare the checksum list after the session: nothing may have changed.
 
@@ -33,6 +34,8 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 | CB-MAN-014 | « merci » in the middle of a session (new session) | « Sortons-nous de la session de questions ? » | | |
 | CB-MAN-015 | A question whose answer is an absence (« X est-il prévu ? ») | The absence cites the sections checked; no invented source | | |
 | CB-MAN-017 | A question answered by a Canvas row citing an image-only page | The page is read before being cited, otherwise only the Canvas is cited; for CB-MAN-016, the « writes nothing » line comes before **Réponse** | | |
+| CB-MAN-018 | A question answered by a PDF whose Markdown copy exists under `_project-design/sources/md/` | The copy is read, but **Source** cites the original PDF and its page, never the copy | | |
+| CB-MAN-019 | Session opened after adding a file to `_sources/` without running `sync-sources` | One line says the copies are not in sync and suggests running `sync-sources` after the session; the new file is read from its original; `_project-design/sources/` unchanged | | |
 | CB-MAN-010 | « terminé » | One-line closing; the next message is no longer in the answer format | | |
 | CB-MAN-011 | Invocation in a project without `_sources/` or `_project-design/` | Empty memory reported, `project-design` suggested, nothing created | | |
 | CB-MAN-012 | Same session in Codex (skill named in the request) | Same behavior and format as in Claude Code | | |

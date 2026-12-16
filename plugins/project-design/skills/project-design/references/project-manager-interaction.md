@@ -17,10 +17,10 @@ required transitions in order without asking the user to repeat those choices.
 If choices are missing, recommend framing and Markdown-only delivery as the
 simplest starting configuration, and invite the user to drop sources into the
 default `_sources/` workspace, organized freely, or to provide links. Explain
-alternatives, such as keeping originals in place, only where useful. A
-recommendation is not consent: initialization, copies of files located
-elsewhere, business decisions, and Canvas approval retain their
-existing explicit authorization requirements. Never treat silence as a choice.
+alternatives, such as keeping originals in place, only where useful. The user
+copies source files into `_sources/` themselves; the plugin never writes
+there. A recommendation is not consent: initialization, business decisions,
+and Canvas approval retain their existing explicit authorization requirements. Never treat silence as a choice.
 
 ## Turn Questions into Supported Decisions
 

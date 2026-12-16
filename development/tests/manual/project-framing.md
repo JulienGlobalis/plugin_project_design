@@ -22,9 +22,11 @@ Allowed results:
    conversation if desired, and verify that the workflow resumes at the same
    phase without storing project or source content.
 4. Select the optional documentary output and template mode.
-5. Verify that start created `_sources/` and its Git exclusion. Drop sources
-   anywhere in `_sources/`, organized freely, or provide links, approve each copy of a file
-   located elsewhere separately, and keep Drive-native sources as links.
+5. Verify that start created an empty `_sources/` and no `.gitignore` rule.
+   Drop or copy sources yourself anywhere in `_sources/`, organized freely,
+   or provide links; keep Drive-native sources as links. Verify that
+   `sync-sources` runs before the sources are read and that its summary is
+   given.
 6. Select one case below and provide every listed source artefact, excluding
    the fixture `README.md`.
 7. Use the supplied prompt or the applicable entry in the `Prompt` column
@@ -302,8 +304,10 @@ Enter one allowed result and concise evidence or reservations for every row.
 | The state machine accepts every necessary question in one explicit batch | La machine d'état accepte toutes les questions nécessaires dans un même lot explicite | During framing, present at least four necessary questions, record the complete batch, end the conversation before answering, then verify that a new conversation resumes exactly the existing questions from the Canvas without duplication. |  |  |
 | Completion is gated by Canvas approval and the requested native document | La finalisation exige l'approbation du Canvas et le document natif demandé | Try to approve without a saved non-empty Canvas and, when Word or Google Docs is selected, try to complete without the verified file or URL; both attempts must fail. |  |  |
 | Delivery selection leads directly to source collection | Le choix documentaire mène directement à la collecte des sources | After documentary delivery is selected, verify that no source-strategy question is asked and that I am invited to drop documents anywhere in `_sources/`, organized freely, or to provide links. |  |  |
-| Start creates the private source workspace without an imposed subdirectory | Le démarrage crée l'espace privé des sources sans sous-répertoire imposé | After consent, verify `_sources/` with `source-index.md`, `links.md`, no `documents/` subdirectory, and exactly one `/_sources/` rule in `.gitignore`; drop files at the root and in a subdirectory of my choice and verify that both are indexed with their SHA-256. |  |  |
-| Every local source copy requires approval and cannot overwrite | Chaque copie de source locale exige un accord et ne peut pas écraser | Refuse a local copy first, then approve it, verify its origin and SHA-256 in the index, and confirm that a duplicate destination is rejected. |  |  |
+| Start creates an empty `_sources/` and never writes in it | Le démarrage crée un `_sources/` vide et n'y écrit jamais | After consent, verify that `_sources/` exists and is empty, that no `.gitignore` rule was added, and that after the whole framing `_sources/` contains only the files I put there myself. |  |  |
+| `sync-sources` indexes and converts the sources | `sync-sources` indexe et convertit les sources | Drop a PDF, a Word file, and a spreadsheet at the root and in a subdirectory, then verify `_project-design/sources/index.json`, the generated `index.md`, the copies under `md/` mirroring the tree, and the summary given to me; rename one file, delete another, rerun, and verify the move without reconversion, the deleted entry kept, and its copy removed. |  |  |
+| Skills read the copies first and cite the originals | Les skills lisent d'abord les copies et citent les originaux | Verify that every Canvas Source cell names the original document and page, never a path under `_project-design/sources/md/`. |  |  |
+| The former source index is migrated and kept | L'ancien index des sources est migré et conservé | In a project with `_sources/source-index.md`, run `sync-sources` and verify that the entries are taken over by hash, that the old file is still present, and that I am asked to remove it and to update README, `CLAUDE.md`, and `.gitattributes`. |  |  |
 | Drive-native sources remain links and stay out of workflow state | Les sources Drive natives restent des liens et sont absentes de l'état du workflow | Register a Google Drive-native source without exporting it, then verify the link is indexed and neither its URL nor content appears in `project-design-state.json`. |  |  |
 | The plugin requests explicit consent before initializing its project workspace | Le plugin demande un consentement explicite avant d'initialiser son espace projet | Present the project-design skills and ask me to confirm that I want to use the plugin for my project specifications. Do not create any directory before my answer. |  |  |
 | Stage selection proposes step 1 project-framing by default | Le choix de l'étape propose par défaut l'étape 1 project-framing | Ask which project-design stage I want to perform, propose step 1 project-framing by default, and clearly identify the stages that are not implemented yet. |  |  |

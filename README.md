@@ -107,9 +107,9 @@ Claude Code; in Codex, name the skill in the sentence instead
 - The plugin presents the skills and the folders it will create, then asks:
   "Do you agree to use the plugin for this project?"
 - Your answer: `Yes, I agree.` A refusal creates nothing.
-- Result: `_project-design/`, `_project-design/documents/`, and the private
-  `_sources/` workspace (`documents/`, `source-index.md`, `links.md`) are
-  created, and `/_sources/` is added to the `.gitignore`.
+- Result: `_project-design/`, `_project-design/documents/`, and an empty
+  `_sources/` folder (when missing) are created. `_sources/` belongs to you:
+  the plugin only reads it and adds no `.gitignore` rule.
 
 **Step 2 — Stage**
 
@@ -127,9 +127,11 @@ Claude Code; in Codex, name the skill in the sentence instead
 
 **Step 4 — Sources and technical foundation**
 
-- The plugin invites you to drop documents anywhere in `_sources/`, organized
-  as you wish in subdirectories, to provide links, or to describe the project in the conversation. Copying a
-  file located elsewhere requires your approval, file by file.
+- The plugin invites you to drop or copy documents yourself anywhere in
+  `_sources/`, organized as you wish in subdirectories, to provide links, or
+  to describe the project in the conversation. It then runs `sync-sources`,
+  which indexes the files and keeps Markdown copies of them under
+  `_project-design/sources/`, and gives you its summary.
 - Question asked in the same message: "Is a technical foundation imposed or
   already chosen? Must it prepare future evolutions, for example other
   channels or other applications?"
@@ -281,7 +283,8 @@ Only after consent, and only what was requested:
 | `_project-design/functional-design.md` | Living Functional Design, when the skill is called |
 | `_project-design/product-backlog.md` | Feature backlog seeded from the Canvas and synchronized by `functional-design`; Effort, Value, and Priority filled by the user |
 | `_project-design/documents/` | Final documents, for example `project-canvas.docx` |
-| `_sources/` (free organization), `source-index.md`, `links.md` | Private source intake, Git-ignored; every document of the tree is considered; originals stay authoritative |
+| `_sources/` (free organization) | Your source documents; the plugin only reads them; originals stay authoritative |
+| `_project-design/sources/` (`index.json`, `index.md`, `md/`) | Source index and Markdown copies written by `sync-sources`; read first by the skills, never edited by hand; PDF conversion needs `pypdf` |
 
 ### Resuming and next steps
 
@@ -457,9 +460,9 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
 - Le plugin présente les skills et les dossiers qu'il va créer, puis demande :
   « Acceptes-tu que j'utilise le plugin pour ce projet ? »
 - Votre réponse : `Oui, j'accepte.` Un refus ne crée rien.
-- Résultat : `_project-design/`, `_project-design/documents/` et l'espace
-  privé `_sources/` (`documents/`, `source-index.md`, `links.md`) sont créés,
-  et `/_sources/` est ajouté au `.gitignore`.
+- Résultat : `_project-design/`, `_project-design/documents/` et un dossier
+  `_sources/` vide (s'il manque) sont créés. `_sources/` vous appartient : le
+  plugin le lit seulement et n'ajoute aucune règle `.gitignore`.
 
 **Étape 2 — Étape à lancer**
 
@@ -478,9 +481,11 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
 
 **Étape 4 — Sources et socle technique**
 
-- Le plugin vous invite à déposer vos documents où vous le souhaitez dans
-  `_sources/`, y compris dans des sous-répertoires, à fournir des liens ou à décrire le projet dans la conversation. Copier un
-  fichier situé ailleurs exige votre accord, fichier par fichier.
+- Le plugin vous invite à déposer ou copier vous-même vos documents où vous
+  le souhaitez dans `_sources/`, y compris dans des sous-répertoires, à
+  fournir des liens ou à décrire le projet dans la conversation. Il lance
+  ensuite `sync-sources`, qui indexe les fichiers et en range des copies
+  Markdown sous `_project-design/sources/`, et vous en donne le résumé.
 - Question posée dans le même message : « Un socle technique est-il imposé ou
   déjà choisi ? Doit-il préparer des évolutions futures, par exemple d'autres
   canaux ou d'autres applications ? »
@@ -638,7 +643,8 @@ Uniquement après consentement, et seulement ce qui a été demandé :
 | `_project-design/functional-design.md` | Conception fonctionnelle vivante, quand le skill est appelé |
 | `_project-design/product-backlog.md` | Backlog des fonctionnalités créé à partir du Canvas et synchronisé par `functional-design` ; Effort, Valeur et Priorité remplis par l'utilisateur |
 | `_project-design/documents/` | Documents finaux, par exemple `project-canvas.docx` |
-| `_sources/` (organisation libre), `source-index.md`, `links.md` | Espace privé des sources, ignoré par Git ; tous les documents de l'arborescence sont pris en compte ; les originaux font foi |
+| `_sources/` (organisation libre) | Vos documents sources ; le plugin les lit seulement ; les originaux font foi |
+| `_project-design/sources/` (`index.json`, `index.md`, `md/`) | Index des sources et copies Markdown écrits par `sync-sources` ; lus en premier par les skills, jamais modifiés à la main ; la conversion des PDF requiert `pypdf` |
 
 ### Reprise et suite
 

@@ -335,7 +335,10 @@ class ProjectCanvasContractTests(unittest.TestCase):
     def test_orchestrator_has_no_mandatory_source_strategy_step(self) -> None:
         orchestrator = ORCHESTRATOR_SKILL.read_text(encoding="utf-8")
         self.assertNotIn("awaiting_source_strategy", orchestrator)
-        self.assertIn("Start always creates `_sources/`", orchestrator)
+        self.assertIn(
+            "creates the empty `_sources/` folder when it does not exist yet",
+            " ".join(orchestrator.split()),
+        )
         self.assertNotIn("_sources/documents/", orchestrator)
 
 

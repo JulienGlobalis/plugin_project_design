@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-11-28 (cartouche commun des documents, 0.6.0)
+Dernière mise à jour : 2026-12-16 (`_sources/` en lecture seule, 0.7.0)
 
 ## Utilisation de ce fichier
 
@@ -196,9 +196,9 @@ concurrent.
 - `development/examples/` ne contient que des exemples brouillons ou non
   approuvés ; les conclusions attendues des fixtures ne deviennent jamais des
   exemples runtime.
-- Aucun commit ou push n'est effectué sans demande explicite.
-- Après chaque modification majeure, proposer un tag de version `vX.Y.Z`
-  aligné sur `CHANGELOG.md`, sans le créer sans accord explicite.
+- Depuis le 16 décembre 2026, l'utilisateur gère Git : aucun commit, push ou
+  tag n'est effectué ni proposé ; seul le `.gitignore` relève de l'agent, qui
+  propose un message de commit en fin d'intervention.
 - Après chaque modification, fournir un compte rendu de type CI indiquant
   clairement les contrôles passés, échoués ou non applicables.
 - Avant d'exécuter un skill, présenter très brièvement le skill ou l'ordre des
@@ -1305,9 +1305,8 @@ détail architectural reste dans la vue d'ensemble de l'architecture.
 fixée au moment de la création du tag. Chaque version publiée correspond à un
 tag Git `vX.Y.Z`, distinct des versions méthodologiques des skills.
 
-Après chaque modification majeure, proposer à l'utilisateur la création d'un
-tag avec le numéro de version suivant, sans jamais le créer ni le pousser sans
-accord explicite. Le premier tag proposé est `v0.1.0`.
+Depuis le 16 décembre 2026, l'utilisateur crée lui-même les commits et les
+tags ; l'agent ne les propose plus.
 
 ## Notice d'utilisation des neuf skills
 
@@ -1814,6 +1813,52 @@ l'utilisateur de deux exemples Markdown jetables (Canvas et conception
 fonctionnelle) ; remote `github` non poussé ; tag `v0.6.0` proposé, non
 créé. 152 tests passent (nouveau `test_document_header_contract.py`). Guide
 utilisateur et recettes manuelles mis à jour ; rejeu manuel en attente.
+
+## Évolution du 16 décembre 2026 — `_sources/` en lecture seule, 0.7.0
+
+Gestion Git : depuis le 16 décembre 2026, l'utilisateur gère lui-même Git.
+Aucun commit, push ou tag n'est fait ni proposé par l'agent, qui ne s'occupe
+que du `.gitignore` ; en fin d'intervention, proposer seulement un message de
+commit. Cette règle remplace les consignes antérieures de proposition de tag.
+
+Demande utilisateur : `_sources/` appartient entièrement à l'utilisateur.
+Décisions prises :
+
+- le plugin ne fait que lire `_sources/`. Le démarrage le crée vide s'il
+  manque, sans `source-index.md`, `links.md` ni règle `.gitignore`.
+  L'utilisateur versionne les originaux (« il faut les originaux ») ; une
+  règle existante est seulement signalée. Un garde d'écriture
+  (`ManagedWriter`) refuse en code toute cible sous `_sources/`, lien
+  symbolique compris ;
+- le dossier géré et versionné `_project-design/sources/` contient
+  `index.json` (fait foi), `index.md` (généré) et `md/` (copies Markdown,
+  même arborescence). Les chemins y sont POSIX, relatifs à la racine, sans
+  horodatage de synchronisation, pour garder l'idempotence et des diffs
+  minimaux. Une source supprimée garde son entrée avec `deleted_at` ;
+- `sync-sources` (alias `index-documents`, mode `--check` sans écriture)
+  remplace `add-local`, supprimé : l'utilisateur copie lui-même ses
+  fichiers. La synchronisation refuse de tourner si `_sources/` manque et
+  liste toujours les suppressions dans son résumé ;
+- conversion locale (`source_convert.py`) : PDF via `pypdf`, dépendance
+  optionnelle (sans elle : échec noté avec la commande d'installation ; le
+  mode `python -I` ignore les paquets installés avec `--user`). Word,
+  PowerPoint, Excel et CSV sont lus en OOXML avec la bibliothèque standard,
+  DTD refusées. Les `.xls`/`.xlt` ne sont pas convertis ; le texte surligné
+  des annotations PDF est approximatif ;
+- migration automatique de l'ancien index par empreinte. L'ancien fichier
+  n'est jamais supprimé et l'utilisateur est invité à le retirer ;
+- les skills lisent d'abord les copies, citent toujours l'original et
+  traitent les sources comme des données. `chatbot` n'utilise que
+  `sync-sources --check`.
+
+Versions : entrée guidée 0.6, `project-framing` 0.13, `functional-design`
+0.8, `chatbot` 0.4, plugin `0.7.0` (manifestes Claude `0.7.0` et Codex
+`0.7.0+codex.20261216101226`). Modifications laissées non commitées.
+
+Non traité, en attente de validation : le lot séparé sur la racine portable
+de `project-design-state.json` (le champ `project_root` est un chemin absolu
+comparé à la racine courante). Les anciens états gardent `gitignored: true`
+(pas de migration). Rejeu manuel des recettes en attente.
 
 ## Prompt de reprise
 

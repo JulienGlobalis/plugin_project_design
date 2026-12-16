@@ -37,6 +37,13 @@ class IsolatedModeTests(unittest.TestCase):
         self.assertNotIn("ModuleNotFoundError", result.stderr)
         self.assertIn('"status"', result.stdout)
 
+    def test_source_sync_runs_in_isolated_mode(self) -> None:
+        with tempfile.TemporaryDirectory() as project:
+            (Path(project) / "_sources").mkdir()
+            result = self.run_isolated("source_workspace.py", "sync-sources", "--project-root", project)
+        self.assertNotIn("ModuleNotFoundError", result.stderr)
+        self.assertIn('"status": "ok"', result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

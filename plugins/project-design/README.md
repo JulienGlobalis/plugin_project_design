@@ -62,13 +62,16 @@ nothing. Its state machine stores the current phase and non-business choices in
 `_project-design/project-design-state.json`, rejects skipped transitions, and
 allows a new conversation to resume from the recorded next action.
 
-The same consented start also creates the private `_sources/` workspace:
-`source-index.md` and `links.md`, with `/_sources/` added to the target
-project's `.gitignore` and no imposed subdirectory. Users drop documents
-anywhere in `_sources/`, organized freely in subdirectories, or
-provide links; every present document is indexed, copying a file located
-elsewhere requires per-file approval, Drive-native documents remain links, and
-keeping originals in place remains an optional opt-out.
+The same consented start also creates the empty `_sources/` folder when it
+is missing. `_sources/` belongs to the user, who drops or copies documents
+anywhere in it, organized freely in subdirectories; the plugin only reads it
+and never adds a `.gitignore` rule, so the originals can be versioned.
+`sync-sources` indexes every file in `_project-design/sources/index.json`
+(with a generated `index.md`) and keeps Markdown copies of PDF, Word,
+PowerPoint, Excel, and CSV sources under `_project-design/sources/md/`; the
+skills read these copies first and cite the originals. PDF conversion uses the
+optional `pypdf` package. Drive-native documents remain links, and keeping
+originals in place remains an optional opt-out.
 
 ## Current Status
 

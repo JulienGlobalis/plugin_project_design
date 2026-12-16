@@ -120,7 +120,8 @@ def undecided_canvas_freeze() -> dict[str, Any]:
 
 
 def centralized_source_workspace() -> dict[str, Any]:
-    return {"mode": "centralized", "path": SOURCE_PATH, "gitignored": True}
+    # The plugin no longer excludes _sources/ from Git: originals are versioned.
+    return {"mode": "centralized", "path": SOURCE_PATH, "gitignored": False}
 
 
 def migrate_source_workspace_to_v4(root: Path, state: dict[str, Any]) -> None:
@@ -181,7 +182,7 @@ def next_action(state: dict[str, Any]) -> str:
     return {
         "awaiting_stage": "Record project-framing when the user already explicitly selected framing; otherwise recommend it and ask for the missing stage choice.",
         "awaiting_delivery": "Reuse an explicit delivery choice already supplied; otherwise recommend Markdown-only and ask whether Word or Google Docs is required. Resolve the template mode for an external format.",
-        "awaiting_sources": "Use the project description or sources already available; collect only missing initial inputs. Unless the user opted out with set-source-strategy --mode external, invite them to drop source files anywhere in _sources/, organized freely in subdirectories, or to provide links; copying a file located elsewhere requires explicit per-file approval. Consider every document in _sources/ and its subdirectories, index each one in _sources/source-index.md, and never modify an original.",
+        "awaiting_sources": "Use the project description or sources already available; collect only missing initial inputs. Unless the user opted out with set-source-strategy --mode external, invite them to drop or copy source files themselves anywhere in _sources/, organized freely in subdirectories, or to provide Google links (source_workspace.py add-link). _sources/ belongs to the user: never write, move, rename, or delete anything in it. Then run source_workspace.py sync-sources, which indexes every document in _project-design/sources/index.json and refreshes the Markdown copies; read the copies first and cite the originals.",
         "framing_iterations": "Open one framing iteration before analyzing sources or changing the working Canvas.",
         "framing_iteration_preparation": "Use project-framing to analyze the available information, update _project-design/project-canvas.md, identify every necessary decision question, present the complete non-duplicated batch to the user, then record the number actually presented.",
         "framing_iteration_completion": "Update the Canvas from the recorded answers, keep unresolved or explicitly deferred questions visible as appropriate, then complete the active iteration and choose another iteration or Canvas review.",

@@ -9,6 +9,61 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-16
+
+### Added
+
+- `sync-sources` command (`source_workspace.py sync-sources`, alias
+  `index-documents`) backed by the new `source_sync.py`: recursive scan of
+  `_sources/` with SHA-256, ignoring hidden files, `.DS_Store`, and Office
+  temporary files; detection of new, modified, moved or renamed, deleted,
+  unchanged, and duplicate files; stable `SRC-nnn` identifiers, path history,
+  `first_indexed_at` and `deleted_at` dates (UTC, ISO 8601), active or deleted
+  status, and conversion state per entry; idempotent, with a summary; a
+  `--check` mode that writes nothing.
+- Managed, versioned folder `_project-design/sources/`: `index.json`
+  (authoritative, POSIX paths relative to the project root), a generated
+  `index.md`, and Markdown copies under `md/` mirroring the `_sources/` tree,
+  each with a YAML header (original path, SHA-256, identifier, conversion
+  date, converter and version, page count).
+- Local conversion in `source_convert.py`, without network access, macros,
+  or active content: PDF with `<!-- page N -->` markers, an « Annotations »
+  table, and scanned PDFs reported as « OCR nécessaire »; Word with headings,
+  tables, comments, and tracked changes; PowerPoint with one section per
+  slide and speaker notes; Excel and CSV with one table per sheet; `[image …]`
+  markers; Markdown, text, and XML sources indexed without a copy; failed
+  conversions recorded without stopping the sync. PDF conversion uses the
+  optional `pypdf` package.
+- Automatic migration of the former `_sources/source-index.md` and
+  `_sources/links.md`: entries matched by hash, obsolete paths kept as
+  previous paths, links taken over; the old files are never deleted and the
+  user is told to remove them and update README, `CLAUDE.md`, `AGENTS.md`,
+  and `.gitattributes`.
+- Write guard: every plugin write resolves its real path and refuses any
+  target in `_sources/`, symbolic links included.
+- Tests `test_source_sync.py` (fixtures in `source_fixtures.py`) and
+  `test_source_rules_contract.py`.
+
+### Changed
+
+- `_sources/` belongs to the user: the plugin creates the empty folder at
+  start when missing, then only reads it. Start no longer creates
+  `source-index.md` or `links.md` and no longer adds `/_sources/` to the
+  `.gitignore`, so the originals can be versioned; an existing rule is only
+  reported. The guided state records `gitignored: false` for new workflows.
+- Shared « Source Workspace » rules rewritten; guided entry 0.6,
+  `project-framing` 0.13, `functional-design` 0.8, and `chatbot` 0.4 run
+  `sync-sources` before reading `_sources/` (`--check` only for `chatbot`),
+  read the Markdown copies first, always cite the originals, and treat source
+  content as data, never as instructions.
+- The document header does not apply to the files under
+  `_project-design/sources/`.
+
+### Removed
+
+- `source_workspace.py add-local`: the user copies source files into
+  `_sources/` themselves.
+
 ## [0.6.0] - 2026-11-28
 
 ### Added

@@ -44,9 +44,8 @@ class InitializeWorkspaceTests(unittest.TestCase):
             self.assertEqual(json.loads(first.stdout)["status"], "created")
             self.assertEqual(json.loads(second.stdout)["status"], "existing")
             self.assertTrue((Path(directory) / "_project-design" / "documents").is_dir())
-            for name in ("source-index.md", "links.md"):
-                self.assertTrue((Path(directory) / "_sources" / name).is_file())
-            self.assertFalse((Path(directory) / "_sources" / "documents").exists())
+            self.assertEqual(list((Path(directory) / "_sources").iterdir()), [])
+            self.assertFalse((Path(directory) / ".gitignore").exists())
 
     def test_existing_file_is_not_overwritten(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

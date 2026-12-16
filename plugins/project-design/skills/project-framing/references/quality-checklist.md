@@ -11,7 +11,9 @@
 - [ ] Each counted question is one independently answerable decision; topic
       grouping does not merge separate decisions into one pending counter.
 - [ ] Every supplied source artefact is considered, including every document
-      in `_sources/` and its subdirectories in the guided flow.
+      in `_sources/` and its subdirectories in the guided flow; `sync-sources`
+      ran first, Markdown copies were read before originals, every citation
+      names the original, and nothing was written in `_sources/`.
 - [ ] Each source's extraction quality is checked; a near-empty or
       header-only extraction is read by OCR or page-by-page visual reading
       (pages rendered with PyMuPDF in an isolated environment when no OCR tool

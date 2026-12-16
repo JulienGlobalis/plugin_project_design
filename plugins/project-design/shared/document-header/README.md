@@ -19,8 +19,9 @@ The header applies to:
 - the Technical Design (`technical-design`, forecast);
 - every documentary restitution of these artefacts (`document-*` skills).
 
-It does not apply to the guided workflow state, to `_sources/source-index.md`,
-or to `_sources/links.md`, which are control or source-management files.
+It does not apply to the guided workflow state or to the files under
+`_project-design/sources/` (source index and Markdown copies of the sources),
+which are control or source-management files.
 
 ## Placement
 

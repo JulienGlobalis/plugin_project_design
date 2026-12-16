@@ -7,7 +7,7 @@ description: Guide a project manager through application or software framing wit
 
 ## Status
 
-IMPLEMENTED — STATEFUL GUIDED ENTRY VERSION 0.5; COMPLETE ORCHESTRATION NOT IMPLEMENTED
+IMPLEMENTED — STATEFUL GUIDED ENTRY VERSION 0.6 (READ-ONLY SOURCES); COMPLETE ORCHESTRATION NOT IMPLEMENTED
 
 Use the bundled state machine to enforce the implemented guided chain. Do not
 replace its transitions with conversational memory or an informal checklist.
@@ -82,12 +82,12 @@ python3 scripts/workflow.py start \
   --confirmed
 ```
 
-`start` safely creates or reuses `_project-design/` and `documents/`, and the
-`_sources/` intake workspace (`source-index.md`, `links.md`; no imposed
-subdirectory),
-adds `/_sources/` to the target project's `.gitignore` without duplicating the
-rule, creates the state file on first use, and resumes it unchanged on later
-calls. Presenting the plugin includes stating that `_sources/` will be created.
+`start` safely creates or reuses `_project-design/` and `documents/`, creates
+the empty `_sources/` folder when it does not exist yet, creates the state file
+on first use, and resumes it unchanged on later calls. It writes nothing else
+in `_sources/` and changes no `.gitignore`. Presenting the plugin includes
+stating that `_sources/` will be created, that it belongs to the user, and that
+the plugin only reads it.
 
 ### 2. Select the Stage
 
@@ -138,24 +138,35 @@ python3 scripts/workflow.py set-delivery \
 ### 4. Use the Source Workspace
 
 Delivery selection leads directly to `awaiting_sources`; there is no
-separate source-strategy choice. Start always creates `_sources/`, ignored by
-Git, with `source-index.md` and `links.md` and no imposed subdirectory. Invite
-the user to drop their source documents anywhere in `_sources/`, organized
-freely in subdirectories, in any format the active environment can read, or to
-provide them as links. Consider every document in `_sources/` and its
-subdirectories. Copying a file located elsewhere still requires explicit
-approval, file by file. Index every document present in
-`_sources/source-index.md`. Never modify an original.
+separate source-strategy choice. Apply the
+[source workspace rules](../../shared/quality-rules/README.md#source-workspace):
+`_sources/` belongs to the user and the plugin only reads it.
 
-Use `scripts/source_workspace.py add-local` only after explicit consent to
-copy each local file, optionally into a user-chosen `--subdirectory` of
-`_sources/`. It never overwrites an existing destination and records
-the original path and SHA-256 in the index. Use `add-link` for native Google
-Drive, Docs, Sheets, or Slides sources; record the link without exporting it.
-After the user drops files into `_sources/` or any of its subdirectories, run
-`scripts/source_workspace.py index-documents --project-root <project-root>`;
-it records each not-yet-indexed file of the tree with its SHA-256 and changes
-none of them.
+Invite the user to drop or copy their source documents themselves anywhere in
+`_sources/`, organized freely in subdirectories, or to provide Google links.
+Never copy, move, rename, or delete a file there yourself. Record a native
+Google Drive, Docs, Sheets, or Slides source with:
+
+```text
+python3 -I scripts/source_workspace.py add-link \
+  --project-root <project-root> --label <label> --url <url>
+```
+
+Once the files are in place, and before reading them, run from the project
+root:
+
+```text
+python3 -I scripts/source_workspace.py sync-sources \
+  --project-root <project-root>
+```
+
+It indexes every file of `_sources/` in `_project-design/sources/index.json`,
+refreshes the Markdown copies of new or modified sources, and changes nothing
+in `_sources/`. Give the user its summary and its warnings: legacy
+`_sources/source-index.md` or `_sources/links.md` files to remove, project
+files that still mention them, a `.gitignore` rule that keeps the originals
+out of Git, failed conversions, and sources that need OCR. On the first run in
+a project that used the former index, it migrates that index automatically.
 
 Keeping originals in place remains an optional opt-out, never a mandatory
 question. Only when the user asks for it, record:
@@ -175,8 +186,9 @@ When the phase is `awaiting_sources`, ask for a project description in the
 conversation, source documents, or both. Do not store their contents in the
 state file.
 
-Sources may be supplied by files dropped anywhere in `_sources/`, links,
-approved copies, or original locations under the opt-out. After at least one
+Sources may be supplied by files the user drops anywhere in `_sources/`,
+Google links, or original locations under the opt-out. Run `sync-sources`
+before reading files from `_sources/`. After at least one
 input form is actually available, run `confirm-inputs` with
 `--description-provided`, `--documents-provided`, or both.
 
@@ -357,8 +369,9 @@ counters.
   in the workflow state.
 - Never treat a conversation boundary or technical workflow request as a
   business answer or explicit deferral.
-- Keep `_sources/` separate from the `_project-design/` delivery workspace,
-  create it at start, and ignore it from Git by default.
+- Keep `_sources/` separate from the `_project-design/` delivery workspace;
+  create the empty folder at start, never write in it afterwards, and never
+  change a `.gitignore` rule about it.
 - Never advance a phase without a successful script transition.
 - Never initialize before explicit consent or reset an existing state.
 - Never execute a placeholder methodology or invent an unsupported guided

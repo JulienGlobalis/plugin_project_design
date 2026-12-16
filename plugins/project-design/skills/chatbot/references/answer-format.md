@@ -57,7 +57,9 @@ aucun skill ne l'écrit. »
 
 ## Source
 
-One bullet per source actually used, never a source that was not read. A
+One bullet per source actually used, never a source that was not read.
+Cite the original source path even when its Markdown copy under
+`_project-design/sources/md/` was read. A
 source document reached through an artefact is cited only after reading it,
 an image-only page included; otherwise cite only the artefact:
 

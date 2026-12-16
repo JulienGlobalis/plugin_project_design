@@ -81,12 +81,10 @@ class WorkflowTests(unittest.TestCase):
         output = self.start()
         self.assertEqual(
             output["state"]["source_workspace"],
-            {"mode": "centralized", "path": "_sources", "gitignored": True},
+            {"mode": "centralized", "path": "_sources", "gitignored": False},
         )
-        for name in ("source-index.md", "links.md"):
-            self.assertTrue((self.root / "_sources" / name).is_file())
-        self.assertFalse((self.root / "_sources" / "documents").exists())
-        self.assertIn("/_sources/", (self.root / ".gitignore").read_text(encoding="utf-8"))
+        self.assertEqual(list((self.root / "_sources").iterdir()), [])
+        self.assertFalse((self.root / ".gitignore").exists())
 
     def write_v3_state(self, phase: str, mode: str | None) -> None:
         state = self.start()["state"]
@@ -105,7 +103,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(output["state"]["schema_version"], 4)
         self.assertEqual(output["phase"], "awaiting_sources")
         self.assertEqual(output["state"]["source_workspace"]["mode"], "centralized")
-        self.assertTrue((self.root / "_sources" / "source-index.md").is_file())
+        self.assertTrue((self.root / "_sources").is_dir())
         events = [item["event"] for item in output["state"]["history"]]
         self.assertEqual(events.count("workflow_state_migrated_to_v4"), 1)
 
@@ -115,7 +113,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(output["phase"], "framing_iterations")
         self.assertEqual(
             output["state"]["source_workspace"],
-            {"mode": "centralized", "path": "_sources", "gitignored": True},
+            {"mode": "centralized", "path": "_sources", "gitignored": False},
         )
 
     def test_v3_external_state_without_sources_stays_external(self) -> None:
@@ -261,7 +259,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(output["phase"], "awaiting_sources")
         self.assertEqual(output["state"]["source_workspace"]["mode"], "external")
-        self.assertTrue((self.root / "_sources" / "source-index.md").is_file())
+        self.assertTrue((self.root / "_sources").is_dir())
         _, resumed = self.run_cli("start", "--confirmed")
         self.assertEqual(resumed["state"]["source_workspace"]["mode"], "external")
 

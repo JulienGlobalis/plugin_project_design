@@ -42,7 +42,7 @@ de créer ou réutiliser le dossier _project-design/.
 | 1. Autorisation | Accord pour utiliser le plugin et créer ou réutiliser `_project-design/` et `_sources/` | Confirmation explicite | Espaces de travail et de sources, fichier d'état |
 | 2. Étape | Quelle étape lancer ; `project-framing` est proposé par défaut | Choix de `project-framing` | Étape enregistrée |
 | 3. Livrables | Canvas seul, Word ou Google Docs ; modèle par défaut, local ou Drive | Format et modèle éventuel | Choix documentaire enregistré |
-| 4. Projet | Description, documents déposés dans `_sources/` (organisation libre) ou liens, et socle technique imposé ou choisi | Brief, notes, règles, décisions, manuels ou liens utiles | Sources indexées, intrants prêts pour l'analyse |
+| 4. Projet | Description, documents déposés dans `_sources/` (organisation libre) ou liens, et socle technique imposé ou choisi | Brief, notes, règles, décisions, manuels ou liens utiles | Sources indexées et converties en Markdown, intrants prêts pour l'analyse |
 | 5. Cadrage | Questions de décision réellement nécessaires | Réponses complètes, partielles ou reports explicites | Canvas progressivement complété |
 | 6. Validation | Approbation du Canvas ou demande d'une nouvelle itération, puis « Faut-il créer une nouvelle version ? » | Accord ou corrections ; décision de version | Canvas validé, version éventuelle inscrite dans son en-tête |
 | 7. Document | Rien de plus si le format et le modèle sont déjà enregistrés | Éventuelles contraintes de présentation déjà annoncées | Document natif vérifié |
@@ -116,16 +116,38 @@ Vous pouvez fournir une simple description et/ou des sources :
 Le plugin ne vous demande pas de construire vous-même un Knowledge Model ou un
 Project Model.
 
-Le démarrage crée systématiquement `_sources/` avec `source-index.md` et
-`links.md`, et ajoute `/_sources/` au `.gitignore`. Aucun sous-répertoire n'est
-imposé : déposez vos documents où vous le souhaitez dans `_sources/`, y compris
-dans des sous-répertoires de votre choix, ou fournissez des liens. Tous les
-documents du répertoire et de ses sous-répertoires sont pris en compte et
-indexés avec leur empreinte SHA-256. Copier un fichier situé ailleurs exige votre
-accord, fichier par fichier ; l'original n'est jamais modifié et aucune copie
-n'écrase un fichier. Les documents Google natifs restent des liens. Vous
-pouvez, si vous le demandez, conserver vos sources à leur emplacement
-d'origine ; `_sources/` n'est alors pas supprimé.
+`_sources/` vous appartient. Le démarrage le crée vide s'il n'existe pas ;
+ensuite, le plugin ne fait que le lire : il n'y écrit, ne déplace, ne renomme
+et ne supprime jamais rien, et n'ajoute aucune règle `.gitignore`, afin que vous
+puissiez versionner les originaux. Déposez ou copiez vous-même vos documents où
+vous le souhaitez dans `_sources/`, y compris dans des sous-répertoires de votre
+choix, ou fournissez des liens. Les documents Google natifs restent des liens.
+Vous pouvez, si vous le demandez, conserver vos sources à leur emplacement
+d'origine.
+
+Avant de lire les sources, le plugin lance la synchronisation `sync-sources`.
+Elle tient l'index dans `_project-design/sources/` (`index.json`, qui fait
+foi, et `index.md`, généré pour la lecture) avec, pour chaque fichier, un
+identifiant stable (`SRC-001`), son chemin et ses anciens chemins, son
+empreinte SHA-256, son type et sa taille. Elle détecte les fichiers nouveaux,
+modifiés, déplacés ou renommés, supprimés et en double, et vous en donne un
+résumé. Elle range sous `_project-design/sources/md/` une copie Markdown de
+chaque PDF (pages repérées, annotations), Word (commentaires et modifications
+suivies), PowerPoint (notes de l'orateur), Excel et CSV (un tableau par
+onglet). Les fichiers Markdown et texte sont lus directement, les images sont
+seulement indexées. Un PDF scanné est signalé « OCR nécessaire » ; un échec de
+conversion est noté sans interrompre la synchronisation. La conversion des PDF
+utilise le paquet Python `pypdf`, à installer avec
+`python3 -m pip install pypdf`. Les skills lisent d'abord ces copies et citent
+toujours l'original. Ce dossier est versionné avec le projet : après un conflit
+Git sur l'index, relancez simplement la synchronisation.
+
+Dans un projet qui utilisait l'ancien index `_sources/source-index.md`, la
+première synchronisation en reprend les entrées. Elle ne supprime pas
+l'ancien fichier : retirez vous-même `_sources/source-index.md` et
+`_sources/links.md`, ainsi que la règle `/_sources/` du `.gitignore` si vous
+souhaitez versionner les originaux, et mettez à jour les mentions éventuelles
+dans votre README, `CLAUDE.md`, `AGENTS.md` ou `.gitattributes`.
 
 Chaque source est lue intégralement : un document dont le texte extrait est
 quasi vide est lu par reconnaissance de caractères ou page par page, et les
@@ -396,7 +418,9 @@ Le dépôt du projet en est la mémoire. Lancez `/project-design:chatbot` dans
 Claude Code, ou nommez le skill `chatbot` dans Codex. Il demande « Quelle est
 ta question sur le projet ? », puis répond à chaque question en lisant tous les
 documents de `_sources/` (y compris transcriptions et comptes rendus de
-réunion) et tous les livrables de `_project-design/`.
+réunion), d'abord par leurs copies Markdown, et tous les livrables de
+`_project-design/`. Il vérifie seulement que l'index est à jour, sans le
+modifier, et vous propose de relancer la synchronisation s'il ne l'est pas.
 
 Chaque réponse suit le même format :
 
@@ -417,7 +441,7 @@ skill rappelle d'abord, en une ligne, qu'il n'écrit rien et quel skill le
 ferait (ou, pour les colonnes Vérifié, Effort, Valeur et Priorité, que vous
 les remplissez vous-même), puis donne ce qu'il peut lire (par exemple la
 valeur actuelle). Pour qu'une réunion puisse être citée, déposez sa transcription
-ou son compte rendu dans `_sources/`. `_sources/` étant ignoré par Git, la
+ou son compte rendu dans `_sources/`. Si `_sources/` est exclu de Git, la
 mémoire complète n'existe que sur le poste qui détient les sources.
 
 ## Prompts utiles
@@ -481,11 +505,13 @@ mon-projet/
 │   ├── project-canvas.md
 │   ├── functional-design.md      # si le skill direct est demandé
 │   ├── product-backlog.md        # créé avec functional-design
+│   ├── sources/                  # géré par sync-sources, ne pas modifier
+│   │   ├── index.json
+│   │   ├── index.md
+│   │   └── md/                   # copies Markdown, même arborescence
 │   └── documents/
 │       └── project-canvas.docx   # seulement si Word est demandé
-└── _sources/                     # créé au démarrage, ignoré par Git
-    ├── source-index.md
-    ├── links.md
+└── _sources/                     # à vous ; le plugin le lit seulement
     └── …                         # vos documents et réunions, rangés librement
 ```
 
