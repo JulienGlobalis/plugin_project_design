@@ -323,5 +323,18 @@ class FunctionalDesignContractTests(unittest.TestCase):
         self.assertIn("propose removing that reference from the Canvas", backlog)
 
 
+class FunctionalDesignBacklogTakeoverTests(unittest.TestCase):
+    def test_functional_design_stops_writing_a_backlog_taken_over(self) -> None:
+        skill = " ".join(SKILL.read_text(encoding="utf-8").split())
+        backlog = " ".join(BACKLOG.read_text(encoding="utf-8").split())
+        self.assertIn("METHODOLOGY VERSION 0.13", skill)
+        self.assertIn("## After Takeover by product-backlog", BACKLOG.read_text(encoding="utf-8"))
+        for text in (skill, backlog):
+            self.assertIn("Once `product-backlog` manages the backlog (marker « Géré par `product-backlog` »), "
+                          "never write `_project-design/product-backlog.md`", text)
+        self.assertIn("propose a renumbering with an old → new table and apply it only after the user validates it",
+                      backlog)
+
+
 if __name__ == "__main__":
     unittest.main()

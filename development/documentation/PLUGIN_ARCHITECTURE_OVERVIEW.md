@@ -46,7 +46,9 @@ read-only consultation skill: it answers questions from `_sources/` and
 `project-memory` owns the shared project memory (`_project-design/memory/`),
 a working memory shared through Git that complements the native memory of
 Claude Code and Codex; it is neither a business artefact nor a document.
-The other five
+`product-backlog` takes over the backlog seeded by `functional-design`,
+structures it in EPICs and User Stories, and estimates it;
+`document-product-backlog` renders it. The other three
 specialized skills are explicit placeholders. A placeholder stabilizes the
 architecture and discovery contract but provides no operational methodology.
 
@@ -129,7 +131,7 @@ Knowledge Model -> Project Model -> project-framing -> Project Canvas
                                                            -> Functional Design
                                                                   -> document-functional-design
 
-Project Canvas + designed and validated functional and/or technical Scope
+Functional Design + backlog seeded by functional-design
         |
         v
 product-backlog -> Product Backlog -> document-product-backlog
@@ -246,13 +248,16 @@ No shared model depends on a skill. No skill may redefine a shared model.
   date), reference documents table, and version history table, with the
   user-decided versioning rules and their documentary restitution (cover page
   and « Sources et versions » page).
-- **Status:** defined, version 0.2 (plugin release 0.10.0: reference
-  documents `Document | Document description | Date` without abbreviation or
-  location, and version difference tables).
+- **Status:** defined, version 0.3 (plugin release 0.11.0: spreadsheet
+  restitution with a « Cartouche » tab, client versions, and difference
+  sections or tabs; release 0.10.0: reference documents `Document | Document
+  description | Date` without abbreviation or location, and version
+  difference tables).
 - **Location:** `plugins/project-design/shared/document-header/README.md`.
 - **Consumers:** `project-framing`, `functional-design`, the guided approval
-  of `project-design`, `document-project-canvas`, and the five placeholders in
-  their forecast outputs.
+  of `project-design`, `document-project-canvas`, `product-backlog`,
+  `document-product-backlog`, and the three placeholders in their forecast
+  outputs.
 - **Limits:** defines no business content; never stores a version in the
   workflow state.
 
@@ -266,7 +271,7 @@ No shared model depends on a skill. No skill may redefine a shared model.
 - **Location:** `plugins/project-design/shared/core-orientation/README.md`.
 - **Consumers:** every skill, through one line placed before its « Role »
   section (business role, mission, competences, posture, and limits; forecast
-  for the five placeholders), and the shared quality rules.
+  for the three placeholders), and the shared quality rules.
 - **Limits:** relies on the Knowledge Model categories and the shared quality
   rules without redefining them.
 
@@ -335,8 +340,9 @@ by `project-design`. Every specialized skill remains independently callable.
 - **Document produced or consumed:** none.
 - **Direct dependencies:** Canonical Domain Model, Knowledge Model, Project
   Model, shared terminology, shared quality rules, and its runtime references.
-- **Consumers:** `functional-design`, `technical-design`, `product-backlog`,
-  and `document-project-canvas`.
+- **Consumers:** `functional-design`, `technical-design`, and
+  `document-project-canvas`. `product-backlog` never reads or cites the
+  Canvas: it works from the Functional Design.
 - **Responsibilities:** frame context, objectives, stakeholders, users,
   Scope, known technical Constraints, Risks, Decisions, Questions, success
   criteria, readiness, and traceability.
@@ -347,7 +353,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** create, review, and evolve the functional design of products or
   applications and their expected behavior.
-- **Status:** implemented methodology version 0.11; fixture and manual replay
+- **Status:** implemented methodology version 0.12; fixture and manual replay
   pending.
 - **Inputs:** validated Project Canvas or equivalent position, Project View,
   project evidence, and, for updates, the current Functional Design plus a
@@ -393,24 +399,30 @@ by `project-design`. Every specialized skill remains independently callable.
 
 ### `product-backlog`
 
-- **Role:** future transformation of designed and validated Scope into a
-  traceable Product Backlog.
-- **Status:** installed placeholder; backlog methodology and semantics not
-  implemented.
-- **Inputs:** Project Canvas, functional or technical design, existing backlog
-  material, and supplied prioritization or estimation constraints.
-- **Outputs:** future Product Backlog business artefact.
-- **Artefact produced or consumed:** consumes framing and applicable validated
-  design artefacts; will solely own the Product Backlog.
+- **Role:** takeover, structuring, and estimation of the Product Backlog seeded
+  by `functional-design`.
+- **Status:** implemented methodology version 0.1; manual validation pending.
+- **Inputs:** `_project-design/product-backlog.md` seeded by
+  `functional-design`, the Functional Design inventory 2.1, project sources,
+  and the user's answers to seven creation questions (layout, scope, columns,
+  scales, initial expression of needs, audiences, envelope).
+- **Outputs:** `_project-design/product-backlog.md`, organized by EPIC then
+  User Story or by User Story only, with an « Estimation par EPIC » table.
+- **Artefact produced or consumed:** consumes the Functional Design; solely
+  owns the Product Backlog once its marker « Géré par `product-backlog` » is
+  written. Never modifies or cites the Project Canvas, which stays a working
+  document of the framing step.
 - **Document produced or consumed:** none.
-- **Direct dependencies:** Project Model, future shared schemas, and shared
-  quality rules.
-- **Consumers:** `document-product-backlog` and future delivery workflows.
-- **Responsibilities:** traceable Epics, Features, User Stories, technical
-  tasks, dependencies, increments, and methodological organization when the
-  future contract supports them.
-- **Excluded:** new Requirements or Decisions, unsupported backlog items,
-  invented priority, value, effort, estimates, or document formatting.
+- **Direct dependencies:** shared quality rules, core orientation, document
+  header contract, and `scripts/backlog_check.py` for read-only verification.
+- **Consumers:** `document-product-backlog`, `chatbot`, and delivery workflows.
+- **Responsibilities:** EPICs and User Stories traceable to FNC identifiers,
+  implementation types, rules, gap marking against the client's initial
+  expression of needs, story-point proposals marked as proposals, totals,
+  synchronization with inventory 2.1, renumbering only after user validation,
+  and import of spreadsheet values only on the user's request.
+- **Excluded:** new Requirements or Decisions, invented Effort, Value, or
+  Priority (user columns), Canvas changes, and document formatting.
 
 ### `document-project-canvas`
 
@@ -512,31 +524,35 @@ by `project-design`. Every specialized skill remains independently callable.
 
 ### `document-product-backlog`
 
-- **Role:** future documentary restitution of a Product Backlog.
-- **Status:** installed non-operational placeholder.
-- **Inputs:** future validated Product Backlog plus presentation and format
-  constraints.
-- **Outputs:** future Markdown, Google Sheets, Microsoft Excel, Microsoft
-  Word, or Google Docs backlog document.
+- **Role:** documentary restitution of a Product Backlog.
+- **Status:** implemented methodology version 0.1; manual validation pending.
+- **Inputs:** `_project-design/product-backlog.md` managed by
+  `product-backlog`, the requested views (detailed, by EPIC, client version),
+  and the chosen format.
+- **Outputs:** Markdown, Microsoft Excel, Google Sheets (on request only),
+  Microsoft Word, or Google Docs backlog document under
+  `_project-design/documents/`, named `<Title> – <Subtitle> – v<M.m>`.
 - **Artefact produced or consumed:** consumes Product Backlog; produces no
   business artefact.
-- **Document produced or consumed:** will solely own the Product Backlog
-  document representation.
-- **Direct dependencies:** Shared Document Model, assets, quality rules, and
-  terminology.
+- **Document produced or consumed:** solely owns the Product Backlog document
+  representation.
+- **Direct dependencies:** Shared Document Model, document header contract,
+  quality rules, terminology, and `scripts/backlog_check.py`.
 - **Consumers:** human readers and backlog-sharing workflows.
-- **Responsibilities:** future faithful documentary representation only.
+- **Responsibilities:** faithful views, « Cartouche » tab first in
+  spreadsheets, frozen and filterable header row, no merged cell, totals by
+  formula, client version without identifiers or unsourced proposals.
 - **Excluded:** backlog creation or modification, prioritization, estimation,
-  document generation in the placeholder state, scripts, and integrations.
+  and import of typed spreadsheet values (done by `product-backlog`).
 
 ## Artefact and Document Ownership
 
 | Business artefact | Sole owner | Primary consumers | Corresponding document owner |
 | --- | --- | --- | --- |
-| Project Canvas | `project-framing` | `functional-design`, `technical-design`, `product-backlog`, `document-project-canvas` | `document-project-canvas` |
+| Project Canvas | `project-framing` | `functional-design`, `technical-design`, `document-project-canvas` | `document-project-canvas` |
 | Functional Design | `functional-design` | `technical-design` when relevant, `product-backlog`, `document-functional-design` | `document-functional-design` |
 | Technical Design | `technical-design` | `product-backlog`, `document-technical-design` | `document-technical-design` |
-| Product Backlog | `product-backlog` | delivery workflows, `document-product-backlog` | `document-product-backlog` |
+| Product Backlog | `product-backlog` (seeded by `functional-design` until takeover) | delivery workflows, `chatbot`, `document-product-backlog` | `document-product-backlog` |
 
 A business skill owns business meaning. A document skill owns only the
 representation and documentary verification. Global orchestration owns
@@ -555,7 +571,7 @@ neither.
 | Functional documentation | Validated Functional Design | Functional specifications document | Human review and sharing |
 | Technical design | Project Canvas, relevant Project View, and functional Requirements when available | Technical Design | Backlog preparation or technical documentation |
 | Technical documentation | Validated Technical Design | Technical specifications document | Human review and sharing |
-| Backlog preparation | Project Canvas and applicable validated functional or technical design | Product Backlog | Backlog documentation and delivery workflows |
+| Backlog preparation | Seeded backlog and validated Functional Design | Product Backlog | Backlog documentation and delivery workflows |
 | Backlog documentation | Validated Product Backlog | Backlog document | Human review, sharing, and external tools |
 | Project memory consultation | Questions, `_sources/`, and `_project-design/` | Sourced answers in the conversation | The project team; recording, when needed, goes back to the owning skill |
 | Shared project memory | Conversation, artefacts, decisions, and user validation | `_project-design/memory/` (memory, decision register, per-author journal) | Every implemented skill (read), newcomers (onboarding) |
@@ -664,7 +680,6 @@ The combined manual validation of `project-framing` and
 reveal a missing architectural foundation, but its results must remain visible
 when assessing end-to-end maturity.
 
-The minimum designed input required by `product-backlog` and the exact
-coordination between functional and technical design remain deliberately
-methodology-level decisions for their future iterations. They are not reasons
+The exact coordination between functional and technical design remains a
+deliberately methodology-level decision for a future iteration. They are not reasons
 to add another shared model now.

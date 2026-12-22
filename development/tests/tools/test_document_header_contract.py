@@ -178,6 +178,35 @@ class DocumentHeaderContractTests(unittest.TestCase):
         self.assertGreaterEqual(partial, 1)
         self.assertNotIn("<span", self.contract)
 
+    def test_spreadsheet_restitution_and_client_version(self) -> None:
+        section = self.contract.split("## Documentary Restitution", 1)[1].split("\n## ", 1)[0]
+        for rule in (
+            "**first tab** `Header` (FR: « Cartouche »)",
+            "header row in row\n  1, frozen and filterable",
+            "**no merged cell** in any tab, the header tab included",
+            "`<Title> – <Subtitle> – v<M.m>`",
+            "never repeated above the header\n  row of a view tab",
+            "never an internal working file, a Markdown copy, or an\ninternal analysis",
+            "the delivery message reports it",
+        ):
+            self.assertIn(rule, section)
+        differences = self.contract.split("## Version Difference Tables", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("as rich text inside the cell, never as\n  the colour of the whole cell", differences)
+        self.assertIn("« Différences\n  V<N-1> – V<N> »", differences)
+
+    def test_backlog_skills_apply_the_header(self) -> None:
+        backlog = read(BACKLOG)
+        self.assertIn("propose a\n[version difference table]", backlog)
+        self.assertIn("never in the backlog itself", backlog)
+        owner = " ".join(read(SKILLS / "product-backlog/SKILL.md").split())
+        renderer = " ".join(read(SKILLS / "document-product-backlog/SKILL.md").split())
+        for text in (owner, renderer):
+            self.assertNotIn("FORECAST", text)
+        self.assertIn("without a new version for that reason alone", owner)
+        for rule in ("« Cartouche » tab", "no merged cell", "only the reference documents the client knows",
+                     "« Différences V<N-1> – V<N> »", "return to `product-backlog`"):
+            self.assertIn(rule, renderer)
+
     def test_no_before_after_column_anywhere_in_the_plugin(self) -> None:
         pattern = re.compile(r"\|\s*(Avant|Before|Ancien|Old)\s*\|\s*(Après|After|Nouveau|New)\s*\|", re.IGNORECASE)
         for path in PLUGIN_ROOT.rglob("*.md"):

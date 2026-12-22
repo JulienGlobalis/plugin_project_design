@@ -157,26 +157,29 @@ _project-design/
 ## Current Status
 
 The guided `project-design` entry, the `project-framing` and
-`functional-design` business methodologies, the `document-project-canvas`
-documentary methodology, `chatbot`, and `project-memory` are implemented. The first framing/document manual
+`functional-design` and `product-backlog` business methodologies, the
+`document-project-canvas` and `document-product-backlog` documentary
+methodologies, `chatbot`, and `project-memory` are implemented. The first framing/document manual
 replay identified corrections and its focused re-test remains pending.
-Functional-design fixture and manual replay are pending. The other five skill
-entries are explicit placeholders; complete orchestration is also pending.
+Functional-design fixture and manual replay are pending, as are the manual
+replays of the two backlog skills. The other three skill entries
+(`technical-design`, `document-functional-design`, `document-technical-design`)
+are explicit placeholders; complete orchestration is also pending.
 
 Current Project Canvas document formats are native Markdown, Microsoft Word,
 and Google Docs. The methodology uses a default professional structure or a
 compatible supplied template and verifies the native result without changing
 Canvas knowledge.
 
-Future formats for the remaining document placeholders are:
+Current Product Backlog document formats are native Markdown, Google Sheets,
+Microsoft Excel, Microsoft Word, and Google Docs, for three views: detailed,
+by EPIC for costing, and client version. A spreadsheet is produced only on
+request; `backlog_check.py` verifies the Markdown artefact and the `.xlsx` or
+`.docx` files.
 
-- Functional design and technical design: native Markdown, Microsoft Word,
-  or Google Docs.
-- Product Backlog: native Markdown, Google Sheets, Microsoft Excel, Microsoft
-  Word, or Google Docs.
-
-These remaining formats are forecast scope, not currently available
-capabilities.
+Future formats for the remaining document placeholders (functional design
+and technical design) are native Markdown, Microsoft Word, or Google Docs.
+These formats are forecast scope, not currently available capabilities.
 
 ## Shared Foundations
 

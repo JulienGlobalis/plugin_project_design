@@ -8,6 +8,11 @@ They are not automated suites, permanent fixtures, or Golden Outputs. Do not
 store confidential source material, completed client test records, or raw
 customer data in this directory.
 
-Available combined test file:
+Available test files:
 
 - [Project Framing and Project Canvas Document](project-framing.md)
+- [Functional Design](functional-design.md)
+- [Product Backlog](product-backlog.md)
+- [Document Product Backlog](document-product-backlog.md)
+- [Chatbot](chatbot.md)
+- [Project Memory](project-memory.md)

@@ -49,6 +49,10 @@
       recommendation, separately for each file; no version, date, or comment
       was created or changed without the user's decision, and none was written
       in the workflow state.
+- [ ] After a new backlog version following a delivered one, a difference
+      table against that previous version was proposed (rows added, removed,
+      moved between MVP and Outside MVP, changed Effort, Value, or Priority),
+      written only if accepted, and never inside the backlog.
 - [ ] The version history and the change history remain separate: a change
       row never creates a version.
 - [ ] An existing file without a header received it at this update, with the

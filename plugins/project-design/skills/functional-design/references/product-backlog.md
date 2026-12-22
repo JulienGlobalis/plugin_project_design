@@ -3,9 +3,10 @@
 `functional-design` creates `_project-design/product-backlog.md` alongside
 `_project-design/functional-design.md` and keeps both synchronized. The
 backlog is the living list of features that serves as the basis for splitting
-the project. The future `product-backlog` skill will take it over for
-decomposition into epics and stories, harmonization, and prioritization
-support; until then, `functional-design` only seeds and synchronizes it.
+the project. The `product-backlog` skill takes it over, on the user's
+agreement, for decomposition into epics and stories, harmonization, and
+estimation support; until then, `functional-design` seeds and synchronizes
+it.
 
 ## Purpose
 
@@ -97,6 +98,14 @@ référence » table, without modifying the Canvas. The backlog version is indep
 of the Functional Design version: ask the version question for each file
 that a delivery modifies.
 
+When the user creates a new backlog version and a previous version was
+delivered, propose a
+[version difference table](../../../shared/document-header/README.md#version-difference-tables)
+against that previous version: rows added, rows removed, rows moved between
+the MVP and Outside MVP parts, and changed Effort, Value, or Priority values,
+each item named by its ID. Write it only when the user accepts, in the
+delivery message or in the file the user names; never in the backlog itself.
+
 English headings and column labels: `## MVP`, `## Outside MVP`, and `ID |
 Application | Module | Feature | Short description | Profile | Source |
 Verified | Effort (<scale>) | Value (<scale>) | Priority (<scale>)`. Write the
@@ -187,9 +196,10 @@ record in the Functional Design:
   son retrait du projet. » For a feature already Outside MVP, ask only option
   2 as a confirmation.
   - On option 1, move the row to Outside MVP with its ID and user values, as
-    a scope move.
+    a scope move; after the takeover by `product-backlog`, record the scope
+    move in the change history only and let `product-backlog` move the row.
   - On option 2, remove the row from the
-    backlog and the feature from inventory 2.1. Record it with the change type
+    backlog (before the takeover only) and the feature from inventory 2.1. Record it with the change type
     `Withdrawal` in the Functional Design change history, with the ID, name,
     and any Verified, Effort, Value, or Priority value it carried, and mark its
     detailed section as withdrawn.
@@ -203,3 +213,28 @@ addition, move, or withdrawal in the same part may shift it.
 
 Never reorder rows by priority, and never invent an effort, value, priority,
 sprint, release, epic, or user story.
+
+Identifiers stay stable. When the order of the FNC identifiers is lost after
+many changes, propose a renumbering with an old → new table and apply it only
+after the user validates it, in inventory 2.1, the detailed specification,
+the change history, and, before the takeover, the backlog; warn when a
+version was already delivered.
+
+## After Takeover by product-backlog
+
+Once `product-backlog` manages the backlog (marker « Géré par `product-backlog` »), never write `_project-design/product-backlog.md`. The marker is the preamble sentence « Géré par `product-backlog`
+depuis le <date> » and the **Gestion** parameter of the backlog. From then
+on:
+
+- record every feature change (addition, clarification, correction,
+  withdrawal, split) only in inventory 2.1, the detailed specification, and
+  the change history;
+- do not apply scope moves: the MVP and Outside MVP parts belong to
+  `product-backlog`; a move the user chose during a withdrawal (option 1) is
+  recorded as `Scope move` in the change history, and `product-backlog`
+  applies it after asking the user;
+- end the delivery by proposing to run `product-backlog`, which
+  resynchronizes the backlog from the change-history records after its
+  **Repère de synchronisation**;
+- a FNC renumbering validated by the user is recorded in the change history
+  with its old → new table, so that `product-backlog` applies it.

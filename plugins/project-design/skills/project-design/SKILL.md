@@ -100,8 +100,14 @@ Briefly present:
   memory in `_project-design/memory/` (context, decision register, per-author
   journal), versioned with the project and complementary to the native memory
   of Claude Code and Codex;
-- `technical-design`, `product-backlog`, and the three remaining document
-  skills — installed placeholders whose methodologies do not run.
+- `product-backlog` — implemented, independently callable takeover,
+  structuring (EPICs, user stories), and proposed estimation of the backlog
+  seeded by `functional-design`; the guided state machine does not route it;
+- `document-product-backlog` — implemented Markdown, Google Sheets, Excel,
+  Word, or Google Docs restitution of the backlog views;
+- `technical-design`, `document-functional-design`, and
+  `document-technical-design` — installed placeholders whose methodologies do
+  not run.
 
 Explain the `_project-design/` workspace and state file. Ask the user to
 confirm use of the plugin for the project specifications if that explicit

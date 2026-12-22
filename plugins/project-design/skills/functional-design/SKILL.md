@@ -28,7 +28,7 @@ Act as a business analyst.
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.11 (REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS, CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.13 (BACKLOG TAKEOVER BY PRODUCT-BACKLOG, BACKLOG VERSION DIFFERENCES, REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS, CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -289,6 +289,10 @@ invented behavior.
 
 When `_project-design/product-backlog.md` already exists, do not recreate it:
 synchronize it instead and never overwrite user-owned values.
+Once `product-backlog` manages the backlog (marker « Géré par `product-backlog` »), never write `_project-design/product-backlog.md`:
+update only inventory 2.1 and the change history, then propose to run
+`product-backlog`, which resynchronizes the backlog from them. See
+[After Takeover](references/product-backlog.md#after-takeover-by-product-backlog).
 
 ### Update
 
@@ -497,8 +501,8 @@ validation.
 - Hand architecture, integrations, APIs, security mechanisms, infrastructure,
   performance design, and deployment to `technical-design`.
 - Hand epics, user stories, tasks, prioritization support, and increments to
-  `product-backlog` once implemented; until then, only seed and synchronize the
-  backlog feature list and leave Effort, Value, and Priority to the user.
+  `product-backlog`; seed and synchronize the backlog feature list only until
+  its takeover, and leave Effort, Value, and Priority to the user.
 - Hand final-document formatting to `document-functional-design` only after
   that documentary methodology is implemented.
 - Remain independently callable, Spec Kit independent, and free of runtime

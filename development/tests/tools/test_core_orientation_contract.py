@@ -16,11 +16,9 @@ ORIENT_LINE = (
 LABEL_FR = "« Proposition (sans source projet) : »"
 LABEL = "Proposition (sans source projet) :"
 PLACEHOLDERS = {
-    "product-backlog",
     "technical-design",
     "document-functional-design",
     "document-technical-design",
-    "document-product-backlog",
 }
 TEMPLATE = ("Act as ", "**Mission:**", "**Competences:**", "**Posture:**", "**Limits:**")
 
@@ -103,6 +101,14 @@ class CoreOrientationContract(unittest.TestCase):
     def test_backlog_role_keeps_user_owned_columns(self) -> None:
         role = "\n".join(role_section((SKILLS / "product-backlog/SKILL.md").read_text(encoding="utf-8")))
         self.assertIn("the Effort, Value, and Priority columns stay the user's", role)
+
+
+    def test_orientation_places_backlog_proposals(self) -> None:
+        text = ORIENTATION.read_text(encoding="utf-8")
+        self.assertIn("IMPLEMENTED — version 0.2.", text)
+        row = next(line for line in text.splitlines() if line.startswith("| product-backlog |"))
+        self.assertIn("Objectif", row)
+        self.assertIn("Story points proposés", row)
 
 
 if __name__ == "__main__":

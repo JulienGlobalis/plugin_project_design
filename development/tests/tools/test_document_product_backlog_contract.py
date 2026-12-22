@@ -1,0 +1,63 @@
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+SKILL_ROOT = REPOSITORY_ROOT / "plugins/project-design/skills/document-product-backlog"
+REFERENCES = SKILL_ROOT / "references"
+
+
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def flat(text: str) -> str:
+    return " ".join(text.split())
+
+
+class DocumentProductBacklogContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.skill = read(SKILL_ROOT / "SKILL.md")
+        cls.structure = read(REFERENCES / "document-structure.md")
+        cls.formats = read(REFERENCES / "format-guidance.md")
+        cls.checklist = read(REFERENCES / "quality-checklist.md")
+        cls.everything = flat("\n".join((cls.skill, cls.structure, cls.formats, cls.checklist)))
+
+    def test_skill_is_implemented_like_document_project_canvas(self) -> None:
+        self.assertTrue(self.skill.startswith("---\nname: document-product-backlog\n"))
+        self.assertNotIn("placeholder", self.skill.split("---", 2)[1].lower())
+        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.1", self.skill)
+        for heading in ("### 1. Verify the Artefact Boundary", "### 2. Resolve the Documentary Request",
+                        "### 3. Build a Content-Preservation Map", "### 4. Compose the Views",
+                        "### 5. Produce the Requested Format", "### 6. Verify Content and Presentation",
+                        "### 7. Deliver", "## Project Memory", "## Boundaries", "## References"):
+            self.assertIn(heading, self.skill)
+        for link in ("references/document-structure.md", "references/format-guidance.md",
+                     "references/quality-checklist.md", "../../shared/document-model/README.md",
+                     "../../shared/document-header/README.md"):
+            self.assertIn(link, self.skill)
+
+    def test_three_views_and_five_formats(self) -> None:
+        for view in ("« Détaillée »", "« Par EPIC »", "« Version client »"):
+            self.assertIn(view, self.everything)
+        for name in ("native Markdown", "Google Sheets", "Microsoft Excel", "Microsoft Word", "Google Docs"):
+            self.assertIn(name, self.everything)
+
+    def test_spreadsheet_rules(self) -> None:
+        for rule in ("« Cartouche » tab", "row 1 frozen and filterable", "no merged cell",
+                     "`<Titre> – <Sous-titre> – v<M.m>`", "updated in place", "produced only on request",
+                     "totals by formula", "`#C00000`", "backlog_check.py xlsx", "backlog_check.py docx"):
+            self.assertIn(rule, self.everything)
+
+    def test_client_view_and_handovers(self) -> None:
+        for rule in ("no internal ID, internal source, or unvalidated proposal", "« Public cible »",
+                     "listed in the delivery message", "hand over to `product-backlog`",
+                     "return to `product-backlog`", "never changes the artefact"):
+            self.assertIn(rule, self.everything)
+
+
+if __name__ == "__main__":
+    unittest.main()

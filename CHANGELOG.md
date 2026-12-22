@@ -9,6 +9,76 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-22
+
+### Added
+
+- `product-backlog` methodology 0.1 (formerly a placeholder): takes over the
+  backlog seeded by `functional-design` (marker « Géré par
+  `product-backlog` »), asks seven creation questions in one block (layout by
+  EPIC then User Story or by User Story only, scope, columns, scales, initial
+  expression of needs, audiences, envelope), structures EPICs and User Stories
+  traceable to FNC identifiers, 16 implementation types, rules, gap marking
+  against the client's initial expression of needs (red asterisk for new,
+  blue text for enriched), story points proposed as proposals, an
+  « Estimation par EPIC » table with totals, and a « Valeurs à reporter »
+  table that keeps user values when a row is restructured. Effort, Value, and
+  Priority stay the user's. Renumbering of FNC, EPIC, or US identifiers is
+  only proposed, with an old → new table, and applied after the user
+  validates it. Values typed in a produced spreadsheet are imported only on
+  the user's request.
+- `document-product-backlog` methodology 0.1 (formerly a placeholder):
+  detailed, by EPIC, and client views in Markdown, Microsoft Excel, Google
+  Sheets, Microsoft Word, or Google Docs; a spreadsheet only on request, with
+  a first « Cartouche » tab, a frozen and filterable header row, no merged
+  cell, and totals by formula; client version without identifiers or
+  unsourced proposals.
+- Read-only checker `scripts/backlog_check.py` (modes `markdown`, `xlsx`,
+  `docx`): column counts, duplicate identifiers, FNC coverage against
+  inventory 2.1, Canvas citations, totals, lost user values, file name,
+  Cartouche tab, merged cells, red outside changes, frozen and filtered header
+  rows, client-view leaks, and totals without formula. It also checks user
+  columns written by the skill (`--accepted` lists the identifiers whose
+  values the user accepted from a spreadsheet import), identifiers changed
+  without a validated renumbering, the « – client » suffix of a client file
+  name, and that the detailed view of a rendered spreadsheet keeps every row
+  and the user's values.
+- Contract tests for both skills and the checker; manual recipes for
+  `product-backlog` and `document-product-backlog`.
+
+### Changed
+
+- `functional-design` 0.13: once `product-backlog` manages the backlog, it no
+  longer writes `_project-design/product-backlog.md`; it updates inventory 2.1
+  and its change history, then proposes to run `product-backlog`. FNC
+  renumbering is only proposed and applied after the user validates it.
+- `product-backlog` never modifies or cites the Project Canvas, which stays a
+  working document of the framing step; the Canvas changes only on the
+  user's explicit request.
+- Core orientation 0.2: placement of `product-backlog` proposals (EPIC
+  objective, proposed story points) in the backlog, marked as proposals.
+- Three placeholders remain: `technical-design`, `document-functional-design`,
+  and `document-technical-design`.
+
+## [0.11.0] - 2026-12-16
+
+### Added
+
+- Document header contract 0.3: spreadsheet restitution (Google Sheets,
+  Excel) with a first « Cartouche » tab, one tab per view with its header row
+  in row 1, frozen and filterable, no merged cell, and the title and version
+  in the file name; client versions that keep only the reference documents
+  the client knows; difference tables placed in a section or a tab
+  « Différences V<N-1> – V<N> » of a rendered document, red as rich text in
+  spreadsheets.
+- Product Backlog seeded by `functional-design` (0.12): after a new version
+  following a delivered one, a difference table against that version is
+  proposed (rows added, removed, moved between MVP and Outside MVP, changed
+  Effort, Value, or Priority), written only if accepted.
+- Forecast header specification in the `product-backlog` and
+  `document-product-backlog` placeholders, which still generate nothing.
+- Manual recipe for the future `document-product-backlog`.
+
 ## [0.10.0] - 2026-12-16
 
 ### Added
@@ -589,7 +659,9 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.10.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.12.0...main
+[0.12.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.12.0
+[0.11.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.11.0
 [0.10.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.10.0
 [0.9.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.9.0
 [0.8.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.8.0

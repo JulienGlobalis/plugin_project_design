@@ -135,7 +135,9 @@ _project-design/
 ```
 
 External document files use the same documentary directory, for example
-`_project-design/documents/project-canvas.docx`. A native Google Doc remains in
+`_project-design/documents/project-canvas.docx`; a spreadsheet or Word
+restitution of the backlog is named after its header, for example
+`_project-design/documents/Product Backlog – Démo – v1.0.xlsx`. A native Google Doc remains in
 Google Drive and is delivered by link; do not represent its link as a local
 document file.
 

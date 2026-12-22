@@ -144,6 +144,7 @@ approval from the fact that a fixture exists.
 | An update converts the former Abréviation and Emplacement columns without other change | Une mise à jour convertit les anciennes colonnes Abréviation et Emplacement sans autre changement | | |
 | A Source cell copied from a frozen Canvas that still uses an abbreviation takes the full name; the Canvas is unchanged | Une cellule Source recopiée d'un Canvas figé qui utilise encore une abréviation prend le nom complet ; le Canvas reste inchangé | | |
 | The change history keeps its columns and is not turned into a difference table | L'historique des modifications garde ses colonnes et ne devient pas un tableau de différences | | |
+| A new backlog version after a delivered one leads to a proposed difference table, written only if accepted and never in the backlog | Une nouvelle version du backlog après une version transmise mène à la proposition d'un tableau de différences, écrit seulement sur accord et jamais dans le backlog | | |
 
 | Case | Platform | Initial result | Update result | Reservations or evidence |
 | --- | --- | --- | --- | --- |

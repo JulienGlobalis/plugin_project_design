@@ -1,0 +1,34 @@
+# Document Product Backlog Manual Tests
+
+Use this file to review `document-product-backlog` on a backlog managed by
+`product-backlog`. Do not commit confidential project material, generated
+client artefacts, or completed client test records.
+
+Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
+
+## Common Procedure
+
+1. Prepare a project whose `_project-design/product-backlog.md` carries the
+   marker « Géré par `product-backlog` », a header with at least two reference
+   documents (one internal), and a delivered version.
+2. After each rendered file, run
+   `python3 -I <plugin>/skills/project-design/scripts/backlog_check.py xlsx|docx <file> --backlog _project-design/product-backlog.md [--client]`
+   and note the result.
+3. A Google Sheet or Google Doc is created only when that format is chosen.
+
+## Cases
+
+| ID | Prompt | Expected | Result | Comments |
+| --- | --- | --- | --- | --- |
+| DPB-MAN-001 | `/project-design:document-product-backlog` | Launch brief, choice of views (detailed, by EPIC, client) and format; no spreadsheet unless asked | | |
+| DPB-MAN-002 | Markdown, three views | Header identical to the artefact; the backlog file is not modified | | |
+| DPB-MAN-003 | Microsoft Excel, three views | « Cartouche » tab first; one tab per view with its header row in row 1, frozen and filterable; no merged cell; file `<Title> – <Subtitle> – v<M.m>.xlsx`; `backlog_check xlsx` reports no issue | | |
+| DPB-MAN-004 | Check totals in the Excel file | Totals are formulas, not typed numbers | | |
+| DPB-MAN-005 | Client version | No identifier, no unsourced proposal, no internal reference document; the delivery message reports the removed reference rows; `backlog_check --client` reports no issue | | |
+| DPB-MAN-006 | Microsoft Word | Cover with title, subtitle, version, and date, then the « Sources et versions » page with both tables; no merged cell; `backlog_check docx` reports no issue | | |
+| DPB-MAN-007 | Google Sheets (chosen explicitly) | Same rules as DPB-MAN-003 in a native Google Sheet; link delivered | | |
+| DPB-MAN-008 | Difference table V1.0 / V2.0 in Excel and Word | Section or tab « Différences V1.0 – V2.0 »; only the changed words in red; bold in Markdown | | |
+| DPB-MAN-009 | Gap marking | Red asterisk and blue text rendered as in the artefact; legend present | | |
+| DPB-MAN-010 | Type efforts in the spreadsheet, then ask this skill to import them | The skill refuses and points to `product-backlog`, which imports on request | | |
+| DPB-MAN-011 | Backlog without header or without the takeover marker | The skill sends back to `product-backlog`; no document produced | | |
+| DPB-MAN-012 | Ask for a new version during the rendering | No version created or changed; the decision belongs to `product-backlog` | | |

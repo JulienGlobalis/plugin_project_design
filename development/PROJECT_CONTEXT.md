@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-16 (documents de référence sans abréviation et tableaux de différences, 0.10.0)
+Dernière mise à jour : 2026-12-22 (`product-backlog` et `document-product-backlog` publiés en 0.12.0)
 
 ## Utilisation de ce fichier
 
@@ -55,8 +55,9 @@ Compétences prévues :
 - `technical-design` : placeholder installé pour l'étape 2 bis, conception
   technique future,
   complémentaire ou parallèle ;
-- `product-backlog` : placeholder installé pour la transformation future de
-  la conception validée en backlog traçable ;
+- `product-backlog` : méthodologie 0.1 implémentée le 18 décembre 2026,
+  reprise du backlog amorcé par `functional-design`, structuration en EPIC et
+  User Stories, estimation ; recette manuelle en attente ;
 - `document-project-canvas` : méthodologie documentaire version 0.4
   implémentée pour restituer un Project Canvas validé en Markdown natif,
   Microsoft Word ou Google Docs ; premier rejeu manuel réalisé, corrections
@@ -65,8 +66,9 @@ Compétences prévues :
   spécifications fonctionnelles ;
 - `document-technical-design` : placeholder installé pour les futures
   spécifications techniques ;
-- `document-product-backlog` : placeholder installé pour le futur document de
-  backlog ;
+- `document-product-backlog` : méthodologie 0.1 implémentée le 18 décembre
+  2026, vues détaillée, par EPIC et client en Markdown, Excel, Google Sheets
+  (sur demande), Word ou Google Docs ; recette manuelle en attente ;
 - `chatbot` : méthodologie 0.3 (0.1 implémentée le 15 novembre 2026), session de
   questions-réponses en lecture seule sur la mémoire du projet (`_sources/`
   et `_project-design/`) ; recette manuelle en attente ;
@@ -90,13 +92,15 @@ L'architecture cible distingue trois catégories :
    Cette orchestration complète n'est pas implémentée et ne doit pas absorber
    les méthodologies spécialisées.
 2. **Skills métier** — `project-framing` produit le Project Canvas et
-   `functional-design` produit le Functional Design vivant. `technical-design`
-   et `product-backlog` restent des placeholders installés dont les
-   méthodologies et artefacts structurés sont futurs. Aucun skill métier ne
+   `functional-design` produit le Functional Design vivant et amorce le backlog,
+   que `product-backlog` reprend, structure et estime. `technical-design`
+   reste un placeholder installé dont la méthodologie et l'artefact structuré
+   sont futurs. Aucun skill métier ne
    connaît un format documentaire, un template, une mise en forme finale ou
    un export.
 3. **Skills documentaires** — `document-project-canvas` met en forme le Canvas
-   validé sans en devenir propriétaire. Les trois autres skills documentaires
+   validé et `document-product-backlog` le backlog, sans en devenir
+   propriétaires. `document-functional-design` et `document-technical-design`
    restent des placeholders. Aucun ne peut inventer de contenu, résoudre une
    question ou modifier une Decision.
 
@@ -106,12 +110,14 @@ Formats actuellement pris en charge par `document-project-canvas` :
 - Microsoft Word ;
 - Google Docs.
 
+Formats pris en charge par `document-product-backlog` : Markdown natif,
+Microsoft Excel, Google Sheets (sur demande seulement), Microsoft Word et
+Google Docs.
+
 Formats encore prévisionnels et non disponibles :
 
 - `document-functional-design` et `document-technical-design` : Markdown
-  natif, Microsoft Word et Google Docs ;
-- `document-product-backlog` : Markdown natif, Google Sheets, Microsoft Excel,
-  Microsoft Word et Google Docs.
+  natif, Microsoft Word et Google Docs.
 
 Les trois placeholders restants ne contiennent aucune méthodologie, aucun
 exemple runtime, aucun template et aucune intégration. Le skill
@@ -2004,10 +2010,77 @@ des livrables. Décisions, prises après un plan validé avec amendements :
 Versions : `project-framing` 0.16, `functional-design` 0.11,
 `document-project-canvas` 0.7, `chatbot` 0.7, plugin `0.10.0` (manifestes
 Claude `0.10.0` et Codex `0.10.0+codex.20261216164042`). Tests : 232
-passent. Non commité (l'utilisateur gère Git). Rejeu ciblé (trois sous-agents, Word
+passent. Commité (`d21ea8c`), taggé `v0.10.0` et poussé sur `origin` à la
+demande de l'utilisateur. Rejeu ciblé (trois sous-agents, Word
 inclus, Google Docs exclu) réussi, ses ambiguïtés corrigées ; rapport
 `development/tests/executions/2026-12-16-reference-documents-differences-review.md`.
 Recette manuelle à jouer.
+
+## Évolution du 16 décembre 2026 — cartouche du backlog, 0.11.0
+
+Demande utilisateur (section « 5 bis. Cartouche » d'une demande plus large
+sur le backlog, dont le reste n'a pas été fourni). Le contrat 0.10.0 prime :
+pas d'abréviation, tableau de références à trois colonnes, gras en Markdown.
+Décisions validées par l'utilisateur :
+
+- contrat 0.3 : restitution en tableur avec un premier onglet « Cartouche »,
+  un onglet par vue (ligne d'en-tête en ligne 1, figée et filtrable), aucune
+  cellule fusionnée, titre et version dans le nom du fichier (`<Titre> –
+  <Sous-titre> – v<M.m>`) ; version client limitée aux documents connus du
+  client ; tableau de différences en section ou onglet « Différences
+  V<N-1> – V<N> » d'un document rendu, rouge en texte enrichi dans un
+  tableur ;
+- backlog amorcé par `functional-design` (0.12) : proposition d'un tableau de
+  différences à chaque nouvelle version, écrit seulement sur accord ;
+- placeholders `product-backlog` et `document-product-backlog` : spécification
+  prévisionnelle du cartouche, toujours sans génération ; leur méthodologie
+  attend le reste de la demande.
+
+Plugin `0.11.0` (manifestes Claude `0.11.0` et Codex
+`0.11.0+codex.20261216172842`). Tests : 234 passent.
+
+## Évolution du 18 décembre 2026 — `product-backlog` et `document-product-backlog`
+
+Demande utilisateur : implémenter les deux skills de backlog à partir d'une
+méthode éprouvée sur un projet client réel (aucun contenu client repris ;
+exemples fictifs). Design
+`development/documentation/specs/2026-12-18-product-backlog-design.md`, plan
+`development/documentation/plans/2026-12-18-product-backlog-plan.md`.
+Décisions de l'utilisateur :
+
+- seul `product-backlog` définit les EPIC ; l'inventaire 2.1 du Functional
+  Design reste une ligne par module ;
+- un seul rédacteur par fichier : après la reprise (marqueur « Géré par
+  `product-backlog` »), `functional-design` (0.13) n'écrit plus le backlog,
+  met à jour l'inventaire 2.1 et son historique, puis propose de lancer
+  `product-backlog` ;
+- le tableur est optionnel et produit seulement sur demande ; l'import des
+  valeurs saisies dans un tableur produit n'a lieu que sur demande, par
+  `product-backlog` ;
+- colonnes et positions par défaut acceptées, colonne Module visible ;
+- expression de besoin initiale : document du client (jamais le Canvas) ;
+  astérisque rouge pour « Nouveau », texte bleu pour « Enrichi » ;
+  « pas de marquage » retire la colonne Écart ;
+- toute renumérotation (FNC, EPIC, US) est seulement proposée avec un
+  tableau ancien → nouveau, appliquée après validation de l'utilisateur, avec
+  alerte si une version a déjà été livrée ;
+- le Canvas est un document de travail : `product-backlog` ne le modifie ni
+  ne le cite jamais ; il ne change que sur demande explicite de l'utilisateur
+  (question de gel de `functional-design` conservée) ;
+- un Google Sheet de test est autorisé dans le Drive de l'utilisateur, à
+  supprimer après le test.
+
+Script de vérification en lecture seule `backlog_check.py` (modes
+`markdown`, `xlsx`, `docx`). Orientation commune 0.2 (emplacement des
+propositions de `product-backlog`). Restent trois placeholders :
+`technical-design`, `document-functional-design`, `document-technical-design`.
+Recettes manuelles `product-backlog.md` et `document-product-backlog.md` à
+jouer. Plugin `0.12.0` (manifestes Claude `0.12.0` et Codex
+`0.12.0+codex.20261222220026`), qui inclut aussi le cartouche 0.11.0 jamais
+taggé séparément ; 1.0.0 réservée au jour où les trois placeholders seront
+implémentés. Commité, taggé `v0.12.0` et poussé sur `origin` à la demande de
+l'utilisateur. Revue finale indépendante faite, ses défauts importants
+corrigés ; 292 tests passent.
 
 ## Prompt de reprise
 

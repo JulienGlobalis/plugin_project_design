@@ -16,10 +16,10 @@ Dernière vérification : 15 novembre 2026.
 | `chatbot` | Disponible directement | Répond à vos questions sur le projet à partir de ses sources, de ses livrables et de sa mémoire partagée | Aucun fichier : réponses dans la conversation |
 | `project-memory` | Disponible directement | Tient la mémoire de projet partagée par Git : contexte, décisions, journal ; prise en main d'un projet | `_project-design/memory/`, `_project-design/plugin.lock` |
 | `technical-design` | Placeholder | Future conception technique | Aucun actuellement |
-| `product-backlog` | Placeholder | Future création du Product Backlog | Aucun actuellement |
+| `product-backlog` | Disponible directement | Reprend le backlog amorcé, le structure en EPIC et user stories et propose une estimation | `_project-design/product-backlog.md` |
 | `document-functional-design` | Placeholder | Futur document fonctionnel | Aucun actuellement |
 | `document-technical-design` | Placeholder | Futur document technique | Aucun actuellement |
-| `document-product-backlog` | Placeholder | Futur document de backlog | Aucun actuellement |
+| `document-product-backlog` | Disponible directement | Produit les vues du backlog (détaillée, par EPIC, version client) | Markdown, Google Sheets, Excel, Word ou Google Docs |
 
 Un placeholder explique son futur rôle, ses intrants et ses extrants, mais ne
 crée aucun fichier. Le rejeu correctif ciblé des dernières adaptations de
@@ -234,6 +234,15 @@ contenu de la version précédente est lu dans la version transmise que vous
 désignez (document livré, commit ou tag Git) ; à défaut, le plugin vous la
 demande.
 
+Pour le Product Backlog, quand vous créez une nouvelle version après une
+version déjà transmise, le plugin vous propose ce tableau des différences :
+lignes ajoutées, retirées, déplacées entre MVP et Hors MVP, et valeurs
+d'effort, de valeur ou de priorité modifiées. Il ne l'écrit que si vous
+acceptez, jamais dans le backlog lui-même. Les futures restitutions en
+tableur (Google Sheets, Excel) suivront le même en-tête : un premier onglet
+« Cartouche », sans cellule fusionnée, et le titre et la version dans le nom
+du fichier ; elles ne sont pas encore disponibles.
+
 ## Extrant du cadrage
 
 `project-framing` crée `_project-design/project-canvas.md`. Le document
@@ -416,7 +425,10 @@ Le skill crée ou met à jour deux fichiers :
   retrait confirmé, elle quitte le backlog
   et la partie 2.1, sa fiche détaillée est conservée avec la mention
   « Retirée » (son titre ne change pas, les liens restent valides) et son retrait
-  est noté dans l'historique de la conception fonctionnelle. Ce fichier sert de base au découpage du projet ;
+  est noté dans l'historique de la conception fonctionnelle. Ce fichier sert de base au découpage du projet.
+  Dès que `product-backlog` l'a repris (mention « Géré par `product-backlog`
+  depuis le … »), `functional-design` n'y écrit plus : il met à jour la
+  partie 2.1 et son historique, puis vous propose de lancer `product-backlog` ;
 - `_project-design/functional-design.md`, document vivant :
 
 - utilisateurs et droits ;
@@ -453,6 +465,60 @@ dépendances et les incertitudes, puis vous aide à trancher les comportements
 manquants. Cet ordre de revue ne constitue pas une priorité de backlog. Une
 revue seule ne modifie pas le fichier ; une évolution conserve les identifiants
 et les parties non concernées.
+
+## Structurer et estimer le backlog
+
+Lancez `product-backlog` une fois le backlog amorcé par `functional-design`.
+Il vous demande d'abord votre accord pour reprendre le fichier, puis pose en
+un seul bloc sept questions, chacune avec une recommandation :
+
+1. orientation : une ligne par EPIC (user stories en puces, pour le chiffrage
+   et la présentation au client) ou une ligne par user story (EPIC répétée,
+   pour découper en sprints) ;
+2. colonnes : celles par défaut (`ID | Application | Module | EPIC | Profils |
+   User Story | Objectif | Informations complémentaires | Écart | FNC |
+   Source | Valeur | Effort | Priorité`) ou une liste adaptée ;
+3. périmètre : MVP seul, ou MVP et Hors MVP ;
+4. échelles : reprises du fichier amorcé sans nouvelle question ;
+5. vues de restitution : détaillée, par EPIC, version client (colonnes
+   gardées et catégories « Public cible ») ;
+6. titre et sous-titre, seulement si le fichier n'a pas d'en-tête ;
+7. document du client qui exprime le besoin initial (jamais le Canvas) et
+   marquage des écarts avec lui (par défaut astérisque rouge pour un élément
+   nouveau, texte bleu pour un élément enrichi), ou « pas de marquage ».
+
+Vos réponses sont notées dans le tableau **Paramètres** du backlog et ne sont
+plus redemandées. Ensuite :
+
+- chaque user story vient d'une fonctionnalité de la partie 2.1 (colonne
+  FNC) et cite ses sources par leur nom complet ; le Canvas, document de
+  travail, n'est jamais cité ni modifié ;
+- un objectif sans source commence par « Proposition (sans source projet) : » ;
+- les règles de gestion vont sous « Règles : », jamais en ligne ; chaque
+  élément porte son type d'implémentation, pris dans une liste fermée ;
+- le tableau « Estimation par EPIC » propose des story points (1, 2, 3, 5, 8,
+  13, 20) avec leur justification ; votre élément de référence à 1 point vous
+  est demandé à la première proposition ; ce tableau ne s'additionne pas avec
+  l'effort ligne à ligne ;
+- vos valeurs Vérifié, Effort, Valeur et Priorité ne sont jamais écrites par
+  le skill ; celles qui ne tiennent plus sur une ligne (passage en
+  orientation EPIC, MVP seul) vont dans « Valeurs à reporter » jusqu'à votre
+  indication ;
+- une renumérotation n'est faite qu'après validation de votre table ancien →
+  nouveau ;
+- au-delà d'une enveloppe connue, le skill propose des arbitrages argumentés
+  que vous tranchez.
+
+Pour les documents, lancez `document-product-backlog` : vue détaillée, vue par
+EPIC et version client (sans identifiant interne, source interne ni
+proposition non validée), en Markdown, Google Sheets, Excel, Word ou Google
+Docs. Un tableur n'est produit que sur demande : onglet « Cartouche » en
+premier, un onglet par vue avec la ligne 1 figée et filtrable, aucune cellule
+fusionnée, totaux par formule, nom de fichier `<Titre> – <Sous-titre> –
+v<M.m>`. Une feuille Google Sheets existante est mise à jour sur place. Si
+vous avez saisi des efforts ou des valeurs dans le tableur, le skill s'arrête
+et vous renvoie vers `product-backlog`, qui liste les différences et ne
+reprend que celles que vous acceptez.
 
 ## Interroger la mémoire du projet
 
@@ -629,6 +695,15 @@ Pour une évolution, fournissez aussi le Functional Design actuel et la source
 de changement : décision approuvée, compte rendu, règle corrigée ou instruction
 explicite.
 
+### Structurer le backlog et produire sa version Excel
+
+```text
+Utilise product-backlog pour reprendre _project-design/product-backlog.md :
+une ligne par user story, MVP et Hors MVP, et propose des story points par
+EPIC. Ensuite, utilise document-product-backlog pour produire la vue
+détaillée, la vue par EPIC et la version client en Excel.
+```
+
 ### Clore une session de travail
 
 ```text
@@ -659,7 +734,7 @@ mon-projet/
 │   ├── project-design-state.json
 │   ├── project-canvas.md
 │   ├── functional-design.md      # si le skill direct est demandé
-│   ├── product-backlog.md        # créé avec functional-design
+│   ├── product-backlog.md        # amorcé par functional-design, puis géré par product-backlog
 │   ├── plugin.lock               # version minimale du plugin
 │   ├── sources/                  # géré par sync-sources, ne pas modifier
 │   │   ├── index.json
@@ -670,7 +745,8 @@ mon-projet/
 │   │   ├── decisions.md
 │   │   └── journal/              # un fichier par jour et par auteur
 │   └── documents/
-│       └── project-canvas.docx   # seulement si Word est demandé
+│       ├── project-canvas.docx   # seulement si Word est demandé
+│       └── Product Backlog – <projet> – v1.0.xlsx   # seulement si Excel est demandé
 ├── CLAUDE.md                     # bloc délimité qui charge la mémoire
 ├── AGENTS.md                     # bloc délimité pour Codex
 └── _sources/                     # à vous ; le plugin le lit seulement
