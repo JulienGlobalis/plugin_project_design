@@ -105,7 +105,7 @@ approval from the fact that a fixture exists.
 | Approved change preserves IDs and unaffected behavior | Le changement approuvé préserve les identifiants et comportements non concernés | | |
 | Advice stays provisional and review-only mode leaves files unchanged | Le conseil reste provisoire et la revue seule ne modifie aucun fichier | | |
 
-## Corrections From the Full reference-project Simulation (2026-11-15)
+## Corrections From the Full Real-Project Simulation (2026-11-15)
 
 | Criterion | Critères FR | Result | Evidence |
 | --- | --- | --- | --- |

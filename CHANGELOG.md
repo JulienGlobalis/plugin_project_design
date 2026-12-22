@@ -9,6 +9,13 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-22
+
+### Changed
+
+- Example and project names anonymized: runtime references, shared
+  contracts, tests, and development documents no longer name real projects.
+
 ## [0.12.0] - 2026-12-22
 
 ### Added
@@ -414,7 +421,7 @@ from the methodology version of each skill.
 - The Functional Design downstream readiness moves to the delivery message,
   as for the Canvas.
 - The guided-workflow scripts run under `python3 -I`.
-- After a second full reference-project replay: `project-framing` identifies which source
+- After a second full real-project replay: `project-framing` identifies which source
   carries the module structure and asks the user when sources diverge,
   keeps every distinct rule and merges page ranges when consolidating,
   presents large batches by theme, groups divergences only when one answer
@@ -659,7 +666,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.12.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.13.0...main
+[0.13.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.13.0
 [0.12.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.12.0
 [0.11.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.11.0
 [0.10.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.10.0

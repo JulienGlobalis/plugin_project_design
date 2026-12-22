@@ -1,6 +1,6 @@
 {
   "name": "project-design",
-  "version": "0.12.0+codex.20261222220026",
+  "version": "0.13.0+codex.20261222220927",
   "description": "Guided project framing, living functional design, read-only source intake, a shared project memory, Project Canvas document restitution, and a read-only project memory chatbot with enforced artefact boundaries.",
   "author": {
     "name": "Project Design Contributors"

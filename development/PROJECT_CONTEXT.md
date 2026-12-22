@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-22 (`product-backlog` et `document-product-backlog` publiés en 0.12.0)
+Dernière mise à jour : 2026-12-22 (anonymisation, version 0.13.0)
 
 ## Utilisation de ce fichier
 
@@ -1514,9 +1514,8 @@ identique au bundle) et Claude Code par désinstallation puis réinstallation
 
 Demande utilisateur : faire produire directement par `project-framing` et
 `document-project-canvas` le Project Canvas au format stabilisé à la main sur
-l'appel d'offres réel, en reprenant sa structure et ses règles, jamais son contenu.
-Le Canvas de référence se trouve hors dépôt, dans
-`<chemin hors dépôt>`.
+un appel d'offres réel, en reprenant sa structure et ses règles, jamais son
+contenu. Le Canvas de référence se trouve hors dépôt.
 Le classeur Google Sheets associé (onglets Modules, Fonctionnalités,
 Questions, colonne Effort, « Contenu AO ») est explicitement hors champ.
 
@@ -1589,7 +1588,7 @@ puis version publiée `0.3.0` (tag `v0.3.0`, manifestes Claude `0.3.0` et Codex
 
 Non traité, à proposer : la colonne Statut des tableaux du Functional Design
 et son bloc final de capacité à poursuivre, contraires aux conventions du
-Canvas. Le rejeu sur la reference-project reste à faire.
+Canvas. Le rejeu sur le projet de référence reste à faire.
 
 ## Évolution du 15 novembre 2026 — skill `chatbot` 0.1
 
@@ -1613,8 +1612,8 @@ utilisable sur Codex et Claude, a été retenu ; il est livré comme dixième sk
 Design et plan : `development/documentation/specs/2026-11-15-chatbot-design.md`
 et `development/documentation/plans/2026-11-15-chatbot-plan.md`. Test de
 contrat `test_chatbot_contract.py` et recette `development/tests/manual/chatbot.md`
-(15 cas). Deux simulations sur le dépôt reference-project (9 puis 35 tours) ont validé le format
-et la lecture seule ; CR hors Git sous `.local/test-runs/2026-11-15-chatbot-real_project/`.
+(15 cas). Deux simulations sur le dépôt de référence (9 puis 35 tours) ont validé le format
+et la lecture seule ; CR hors Git sous `.local/test-runs/2026-11-15-chatbot-real-project/`.
 Version publiée `0.4.0` (tag `v0.4.0`, manifestes Claude `0.4.0` et Codex
 `0.4.0+codex.20261115174023`) ; la recette manuelle reste à jouer. `_sources/` restant ignoré
 par Git, la mémoire complète n'existe que sur le poste qui détient les sources.
@@ -1643,14 +1642,14 @@ Demande utilisateur, proposition validée :
 
 Version publiée `0.5.0` (tag `v0.5.0`, manifestes Claude `0.5.0` et Codex
 `0.5.0+codex.20261116091208`), qui inclut aussi `project-framing` 0.9 et les
-correctifs des simulations reference-project ci-dessous ; rejeu manuel en attente.
+correctifs des simulations sur projet réel ci-dessous ; rejeu manuel en attente.
 
-### Simulation complète reference-project et correctifs (15 novembre 2026)
+### Simulation complète sur projet réel et correctifs (15 novembre 2026)
 
-Une simulation complète repartant de zéro sur une copie du dépôt reference-project (cadrage
+Une simulation complète repartant de zéro sur une copie du dépôt de référence (cadrage
 53 min, dont 85 % d'extraction ; conception fonctionnelle étape par étape
-13 min ; `chatbot`) a validé le parcours ; rien n'a été conservé et le dépôt
-reference-project est resté inchangé. Correctifs appliqués à la demande de l'utilisateur :
+13 min ; `chatbot`) a validé le parcours ; rien n'a été conservé et le dépôt de
+référence est resté inchangé. Correctifs appliqués à la demande de l'utilisateur :
 
 - `functional-design` 0.4 (non publié) : Vérifié recopié du Canvas à la
   création, vide pour les lignes ajoutées ; types `Withdrawal`/`Scope move` ;
@@ -1671,7 +1670,7 @@ reference-project est resté inchangé. Correctifs appliqués à la demande de l
   (`test_isolated_mode.py`).
 
 Une seconde simulation complète (cadrage 30 min, conception fonctionnelle
-18 min, reprise et `chatbot` 10 min) a confirmé ces correctifs ; le dépôt reference-project
+18 min, reprise et `chatbot` 10 min) a confirmé ces correctifs ; le dépôt de référence
 est resté inchangé et rien n'a été conservé. Ses nouveaux constats ont été
 corrigés à la demande de l'utilisateur, y compris les mineurs : source de la
 structure des modules demandée quand les sources divergent, consolidation
@@ -1687,7 +1686,7 @@ approuvé, et `chatbot` qui n'écrit rien après un « non » à la sortie.
 
 Un rejeu ciblé de ces correctifs (16 novembre 2026, trois volets : cadrage
 22 min, conception fonctionnelle 15 min, reprise et `chatbot` 6 min) n'a
-relevé aucun échec ; le dépôt reference-project est resté inchangé et rien n'a été
+relevé aucun échec ; le dépôt de référence est resté inchangé et rien n'a été
 conservé. Ses nouvelles ambiguïtés ont toutes été corrigées à la demande de
 l'utilisateur, la consigne pour le rangement des lignes étant « au plus
 logique, en indiquant au pire le numéro de ligne » :
@@ -1720,14 +1719,14 @@ champs et règles propres, statut du module « Option » repris du Canvas, et
 colonne « Original location » de l'index des sources pour les fichiers
 déposés.
 
-### Simulation finale reference-project sur la version 0.5.0 (16 novembre 2026)
+### Simulation finale sur projet réel sur la version 0.5.0 (16 novembre 2026)
 
-Passe complète depuis zéro sur une copie du dépôt reference-project : cadrage 66 min
+Passe complète depuis zéro sur une copie du dépôt de référence : cadrage 66 min
 (48 min d'inventaire par cinq sous-agents), conception fonctionnelle étape
 par étape 20 min (24 tours), reprise puis `chatbot` 12 min. Aucun FAIL :
 cadrage 4 PASS et 8 PASS WITH RESERVATIONS, conception fonctionnelle 23 PASS
-et 3 avec réserves, reprise et `chatbot` 11 PASS et 3 avec réserves. Dépôt
-reference-project inchangé (empreinte vérifiée), rien conservé, aucune modification du
+et 3 avec réserves, reprise et `chatbot` 11 PASS et 3 avec réserves. Dépôt de
+référence inchangé (empreinte vérifiée), rien conservé, aucune modification du
 plugin.
 
 Tous ces constats, y compris les mineurs, ont été corrigés le jour même à la
@@ -1748,10 +1747,10 @@ puce « Option proposée par le candidat » ou « Option prévue par la
 consultation » étant conservée dans le backlog pour le chiffrage ; les statuts
 du Functional Design deviennent « Validé », « À confirmer », « À décider ».
 
-Rejeu ciblé court du même jour (mini-corpus reference-project pour le cadrage, Canvas reference-project réel
+Rejeu ciblé court du même jour (mini-corpus réel pour le cadrage, Canvas réel
 pour `functional-design` et `chatbot`, 27 min chacun en parallèle) : aucun
 FAIL, toutes les règles de la 0.5.1 et ces deux changements passent (quatre
-avec réserves). Dépôt reference-project inchangé, rien conservé. Constats tous corrigés
+avec réserves). Dépôt de référence inchangé, rien conservé. Constats tous corrigés
 ensuite à la demande de l'utilisateur (`project-framing` 0.11,
 `functional-design` 0.6, `chatbot` 0.3 ; 139 tests passent). Version publiée
 `0.5.2` (tag `v0.5.2`, manifestes Claude `0.5.2` et Codex
@@ -2081,6 +2080,12 @@ taggé séparément ; 1.0.0 réservée au jour où les trois placeholders seront
 implémentés. Commité, taggé `v0.12.0` et poussé sur `origin` à la demande de
 l'utilisateur. Revue finale indépendante faite, ses défauts importants
 corrigés ; 292 tests passent.
+
+Le 22 décembre 2026, version `0.13.0` (Codex `0.13.0+codex.20261222220927`) :
+anonymisation de tous les noms de projets réels dans le dépôt (exemples
+runtime, contrats partagés, tests, documents de développement) ; le projet
+d'exemple s'appelle désormais « Démo ». L'historique Git déjà poussé et
+`.local/` contiennent encore ces noms ; leur nettoyage reste à décider.
 
 ## Prompt de reprise
 
