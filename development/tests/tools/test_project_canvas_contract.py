@@ -17,10 +17,7 @@ DOCUMENT_SKILL = DOCUMENT_SKILL_ROOT / "SKILL.md"
 DOCUMENT_STRUCTURE = DOCUMENT_SKILL_ROOT / "references/document-structure.md"
 DOCUMENT_CHECKLIST = DOCUMENT_SKILL_ROOT / "references/quality-checklist.md"
 
-SCOPE_HEADER = (
-    "| Application | Module | Fonctionnalité | Description succincte "
-    "| Profil | Source | Vérifié |"
-)
+SCOPE_HEADER = "| Application | Module | EPIC | Description succincte | Source |"
 QUESTIONS_HEADER = "| N° | Application | Module | Question | Réponses apportées |"
 
 
@@ -103,7 +100,7 @@ class ProjectCanvasContractTests(unittest.TestCase):
         modules = self.subsection("5.1")
         self.assertIn("| Application | Module |\n|---|---|", modules)
         self.assertIn(
-            "Le détail des pages de chaque fonctionnalité figure dans la colonne "
+            "Le détail des pages de chaque EPIC figure dans la colonne "
             "Source des tableaux suivants.",
             modules,
         )
@@ -118,40 +115,49 @@ class ProjectCanvasContractTests(unittest.TestCase):
         self.assertEqual(ordered, [(row[0], row[1]) for row in listed])
         self.assertEqual(mvp[0][0], "Démo")
 
-    def test_mvp_paragraphs_explain_verified_profile_and_groupings(self) -> None:
+    def test_no_paragraph_precedes_the_mvp_table(self) -> None:
         intro = self.subsection("5.2").split(SCOPE_HEADER, 1)[0]
-        self.assertIn("La colonne Vérifié", intro)
-        self.assertIn("Partiel", intro)
-        self.assertIn("La colonne Profil", intro)
-        self.assertIn("Administration et paramétrage", intro)
+        self.assertNotIn("La colonne", intro)
+        self.assertNotIn("Vérifié", self.canvas)
 
-    def test_scope_tables_have_empty_verified_column_and_bulleted_cells(self) -> None:
+    def test_scope_tables_have_no_verified_column_and_bulleted_cells(self) -> None:
         for label in ("5.2", "5.3"):
             rows = self.rows(self.subsection(label), SCOPE_HEADER)
             self.assertGreaterEqual(len(rows), 1)
             for row in rows:
-                self.assertEqual(len(row), 7, row)
-                self.assertEqual(row[6], "", "the Verified column must stay empty")
-                for cell in (row[3], row[4], row[5]):
+                self.assertEqual(len(row), 5, row)
+                for cell in (row[3], row[4]):
                     self.assertTrue(cell.startswith("• "), cell)
 
-    def test_features_start_with_an_infinitive_verb_without_novelty_marker(self) -> None:
+    def test_epics_start_with_an_infinitive_verb_without_novelty_marker(self) -> None:
         rows = [
             row
             for label in ("5.2", "5.3")
             for row in self.rows(self.subsection(label), SCOPE_HEADER)
         ]
-        features = [row[2] for row in rows]
-        for feature in features:
-            self.assertRegex(feature.split()[0], r"(?:er|ir|re)$", feature)
-        self.assertEqual(len(features), len(set(features)))
+        epics = [row[2] for row in rows]
+        for epic in epics:
+            self.assertRegex(epic.split()[0], r"(?:er|ir|re)$", epic)
+        self.assertEqual(len(epics), len(set(epics)))
+        for row in rows:
+            self.assertLessEqual(row[3].count("• "), 5, row[3])
         self.assertNotIn("[Nouveau]", self.canvas)
 
-    def test_module_notifications_use_automatic_processing(self) -> None:
-        rows = self.rows(self.subsection("5.2"), SCOPE_HEADER)
-        notify = [row for row in rows if row[2].startswith("Notifier les événements de")]
-        self.assertTrue(notify)
-        self.assertEqual(notify[0][4], "• Traitement automatique")
+    def test_scope_is_not_a_backlog(self) -> None:
+        scope = self.section(5)
+        self.assertEqual(scope.count("\n|---"), 3, "exactly three tables in section 5")
+        for term in ("US-", "EPIC-", "FNC-", "| Profil |", "Effort", "Priorité", "Notifier les événements de",
+                     "Traitement automatique"):
+            self.assertNotIn(term, scope)
+        reference = " ".join(self.reference.split())
+        for term in ("one row per EPIC", "exactly three tables", "not a backlog"):
+            self.assertIn(term, reference)
+
+    def test_old_feature_level_canvas_is_converted_only_on_request(self) -> None:
+        skill = " ".join(self.framing_skill.split())
+        self.assertIn("feature-level Canvas", skill)
+        self.assertIn("only on the user's request", skill)
+        self.assertIn("methodology version 0.19", self.framing_skill)
 
     def test_outside_mvp_has_two_paragraphs_and_options_in_real_modules(self) -> None:
         outside = self.subsection("5.3")
@@ -212,27 +218,36 @@ class ProjectCanvasContractTests(unittest.TestCase):
             "## Document Opening",
             "## Visible Traceability",
             "`Population | Indicative target volume | Main usage`",
-            "`Application \\| Module \\| Feature \\| Short description \\| Profile \\| Source \\| Verified`",
+            "`Application \\| Module \\| EPIC \\| Short description \\| Source`",
             "`No. \\| Application \\| Module \\| Question \\| Answers provided`",
             "`To be provided` (FR:",
-            "## Feature Formulation Rules",
-            "Notifier les événements de",
-            "Traitement automatique",
+            "## EPIC Formulation Rules",
             "Sprint 0",
             "The Canvas never contains a readiness block.",
         ):
             self.assertIn(required, self.reference)
-        for removed in ("**[Nouveau]**", "Removed, replaced by", "included services"):
+        for removed in ("**[Nouveau]**", "Removed, replaced by", "included services",
+                        "## Feature Formulation Rules", "Notifier les événements de",
+                        "Legacy profile names never appear in the Profile cell"):
             self.assertNotIn(removed, self.reference)
+
+    def test_canvas_holds_the_existing_profile_mapping(self) -> None:
+        reference = " ".join(self.reference.split())
+        skill = " ".join(self.framing_skill.split())
+        self.assertIn("`Profil existant | Profil cible | Source`", reference)
+        self.assertIn("Existing-profile mapping", reference)
+        self.assertIn("one grouped question in section 9 covering every unmapped profile", reference)
+        self.assertIn("Only profiles that use the application are mapped", reference)
+        self.assertIn("fix the existing-profile mapping", skill)
+        self.assertIn("the module list and the existing-profile mapping", skill)
 
     def test_large_corpus_fixes_modules_before_splitting_and_consolidates(self) -> None:
         for rule in ("fix the target module list before", "report the capabilities they cannot map",
                      "Consolidate the returned tables centrally"):
             self.assertIn(rule, self.framing_skill)
 
-    def test_shared_module_order_and_unmapped_profiles_are_defined(self) -> None:
+    def test_shared_module_order_is_defined(self) -> None:
         self.assertIn("in the order of its applications in its 5.1 cell", self.reference)
-        self.assertIn("Legacy profile names never appear in the Profile cell", self.reference)
         self.assertIn("one grouped question", self.reference)
 
     def test_undated_exchange_and_restructuring_answers_are_defined(self) -> None:
@@ -249,12 +264,11 @@ class ProjectCanvasContractTests(unittest.TestCase):
         self.assertIn("ask the user which one sets the module list", self.framing_skill)
 
     def test_consolidation_merges_descriptions_and_page_ranges(self) -> None:
-        self.assertIn("keep every distinct business rule of the merged rows", self.framing_skill)
+        self.assertIn("keep every distinct capability of the merged rows", self.framing_skill)
         self.assertIn("merge overlapping page ranges", self.framing_skill)
 
-    def test_question_mention_syntax_and_mixed_profiles(self) -> None:
+    def test_question_mention_syntax(self) -> None:
         self.assertIn("(date à préciser ; question 4)", self.reference)
-        self.assertIn("then `To be defined` as the last bullet", self.reference)
 
     def test_grouping_does_not_override_independent_decisions(self) -> None:
         self.assertIn("only when one answer settles them all", self.reference)
@@ -296,15 +310,21 @@ class ProjectCanvasContractTests(unittest.TestCase):
         self.assertNotIn("This companion assessment is mandatory", self.framing_skill)
         self.assertIn("in\nthe delivery message, never in the Canvas", self.framing_skill)
         self.assertIn("Never add a readiness block", self.structure)
-        for stage in ("functional-design", "technical-design", "backlog preparation"):
+        for stage in ("functional-design", "backlog preparation"):
             self.assertIn(stage, self.framing_skill)
+        self.assertNotIn("`technical-design`", self.framing_skill)
 
-    def test_framing_never_writes_the_verified_column(self) -> None:
-        self.assertIn("Never write, change, or clear a value in\nit", self.framing_skill)
-        self.assertIn("Do not write in the Verified column.", self.framing_skill)
+    def test_framing_creates_no_verified_column(self) -> None:
+        flat = " ".join(self.framing_skill.split())
+        self.assertIn("Create no Verified column", flat)
+        self.assertIn("A column the user added", flat)
+        self.assertNotIn("Do not write in the Verified column.", self.framing_skill)
+        reference = " ".join(self.reference.split())
+        self.assertNotIn("Paragraph Before the 5.2 Table", reference)
+        self.assertIn("A column the user added", reference)
 
     def test_framing_boundary_expects_a_feature_inventory(self) -> None:
-        self.assertIn("A feature inventory in the Functional", self.framing_skill)
+        self.assertIn("An EPIC inventory in the Functional", self.framing_skill)
         self.assertIn("#### Source Extraction", self.framing_skill)
         self.assertIn("Candidate\nquestions for the next batch", self.framing_skill)
 
@@ -329,8 +349,18 @@ class ProjectCanvasContractTests(unittest.TestCase):
     def test_document_reproduces_tables_and_adds_no_readiness(self) -> None:
         self.assertIn("Never\nadd, remove, merge, or reorder a column.", self.document_structure)
         self.assertIn("## No Readiness Block", self.document_structure)
-        self.assertIn("Do not write, change, or clear a value in the Verified column.", self.document_skill)
-        self.assertIn("The Verified column is unchanged", self.document_checklist)
+        self.assertIn("Do not write, change, or clear a value in a column the user added.",
+                      " ".join(self.document_skill.split()))
+        self.assertIn("A column the user added is unchanged", " ".join(self.document_checklist.split()))
+
+    def test_document_reproduces_epic_tables(self) -> None:
+        structure = " ".join(self.document_structure.split())
+        self.assertIn("`Application | Module | EPIC | Description succincte | Source`", structure)
+        self.assertNotIn("Vérifié", structure)
+        self.assertNotIn("Fonctionnalité | Description succincte", structure)
+        self.assertIn("feature-level Canvas", " ".join(self.document_skill.split()))
+        self.assertIn("METHODOLOGY VERSION 0.9", self.document_skill)
+        self.assertNotIn("seven-column", self.document_checklist + self.document_structure)
 
     def test_orchestrator_has_no_mandatory_source_strategy_step(self) -> None:
         orchestrator = ORCHESTRATOR_SKILL.read_text(encoding="utf-8")
@@ -349,9 +379,8 @@ class ProjectCanvasContractTests(unittest.TestCase):
         skill = flat(self.framing_skill)
         reference = flat(self.reference)
         for phrase in (
-            "mapping of every legacy profile cited by the sources to its reference profile",
             "never refer to another part of their own report",
-            "write once a rule that several rows state in different words",
+            "write once a capability that several rows state in different words",
             "remove every reference to a sub-agent report",
             "Cite only pages actually opened and read.",
             "never correct the Canvas silently, even for a defect of your own making",
@@ -373,7 +402,6 @@ class ProjectCanvasContractTests(unittest.TestCase):
         reference = " ".join(self.reference.split())
         for phrase in (
             "For a small corpus, such as one or two short manuals, build the inventory directly",
-            "Only profiles that use the application are mapped",
         ):
             self.assertIn(phrase, skill)
         for phrase in (

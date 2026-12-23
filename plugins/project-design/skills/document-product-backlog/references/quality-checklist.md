@@ -7,10 +7,9 @@
       artefact, the « Paramètres » table included; any other format was
       produced from it.
 - [ ] Every row, cell, user value, source, and proposal label of the
-      artefact appears in the detailed view; nothing was added except the
-      totals, the derived « Périmètre » column of a spreadsheet, and the
-      « Public cible » column.
-- [ ] No Vérifié, Effort, Valeur, or Priorité value was written, changed, or
+      artefact appears in the detailed view (EPIC and User Stories tables);
+      nothing was added except the totals and the « Public cible » column.
+- [ ] No Effort, Valeur, Priorité, or user-added column value was written, changed, or
       cleared; an existing spreadsheet with different user values was handed
       over to `product-backlog` before regeneration.
 - [ ] Rows keep the order of the artefact; never reordered by priority.
@@ -27,7 +26,9 @@
 
 ## Spreadsheets
 
-- [ ] « Cartouche » is the first tab; then one tab per view.
+- [ ] « Cartouche » is the first tab; then one tab per view, the detailed
+      view in two tabs « Vue détaillée – EPIC » and « Vue détaillée – User
+      Stories ».
 - [ ] Row 1 of each view tab is frozen and filterable; no merged cell in any
       tab.
 - [ ] Totals are formulas; the file name follows `<Titre> – <Sous-titre> –

@@ -9,8 +9,11 @@ artefact language. The English labels of this reference are translated, for
 example in French: `Artefact Controls` « Contrôles de l'artefact », `Change
 History` « Historique des modifications », `Property | Value` « Propriété |
 Valeur », `Stable ID` « Identifiant », `Actor ID` « ID acteur », `Rule ID`
-« ID règle », `Message ID` « ID message », `Field ID` « ID champ »,
-`Case ID` « ID cas ». Identifiers keep their form; change types use their
+« ID règle », `Message ID` « ID message », `Case ID` « ID cas »; the
+section 3 rubrics are « Informations générales », « Maquettes », « Actions
+possibles », « Règles d'accès », « Règles de gestion », « Déclencheurs »,
+« Traitements planifiés », « Cas d'usage », « Critères d'acceptation », and
+« Questions et décisions ». Identifiers keep their form; change types use their
 names in the artefact language (see below).
 
 ## Document Header
@@ -46,7 +49,7 @@ a version was already delivered, propose a
 [version difference table](../../../shared/document-header/README.md#version-difference-tables)
 between the current version and the delivered version it started from, read
 from the delivered version itself (document, commit, or tag), otherwise asked
-of the user: sections, feature cards (FNC), processes (PRC), rules (RG), and
+of the user: sections, user stories (US), processes (PRC), rules (RG), and
 messages (MSG) added, removed, or changed, each item named by its identifier.
 It is written only when the user accepts, in the delivery message or, when the
 user asks, in a separate file under `_project-design/documents/`; never in the
@@ -60,15 +63,20 @@ project-wide identifiers and two digits for feature-local ones:
 | Element | Form | Example |
 | --- | --- | --- |
 | Actor | `ACT-NNN` | ACT-001 |
-| Feature | `FNC-NNN` | FNC-001 |
+| User story (feature) | `US-NNN` | US-001 |
 | Global process | `PRC-NNN` | PRC-001 |
 | Global business rule | `RG-NNN` | RG-001 |
-| Interface | `UI-NNN` | UI-001 |
-| Field | `FLD-NNN` | FLD-001 |
 | Message | `MSG-NNN` | MSG-001 |
-| Feature-specific rule | `R-FNC-NNN-NN` | R-FNC-001-01 |
-| Error or exception case | `ERR-FNC-NNN-NN` | ERR-FNC-001-01 |
-| Acceptance criterion | `AC-FNC-NNN-NN` | AC-FNC-001-01 |
+| User-story business rule | `RG-US-NNN-NN` | RG-US-001-01 |
+| Failure case | `ERR-US-NNN-NN` | ERR-US-001-01 |
+| Acceptance criterion | `AC-US-NNN-NN` | AC-US-001-01 |
+
+A feature is a user story: `US-NNN` is the feature identifier of the
+Functional Design, and `product-backlog` takes it over unchanged. Screens and
+fields carry no identifier: the mockups, which the user produces separately,
+hold their detail. An artefact written before methodology 0.16 uses
+`FNC-NNN` (and `R-FNC`, `ERR-FNC`, `AC-FNC`, `UI-`, `FLD-`): convert it only
+as the skill states, never silently.
 
 Keep a project-provided identifier vocabulary when one already exists. An
 identifier is attributed only when its element is written in the artefact: a
@@ -80,7 +88,7 @@ row names it without one.
 Every Status column and the functional maturity of a feature use a closed
 list, written in the artefact language:
 
-- actors (section 1), global and feature-specific rules, feature maturity:
+- actors (section 1), global rules (2.3), user-story maturity:
   `Validated`, `To be confirmed`, or `To be decided` (« Validé », « À
   confirmer », « À décider »), plus, for a rule replaced by another,
   `Replaced by <ID> on <date>` (« Remplacée par <ID> le <date> »). These
@@ -93,11 +101,11 @@ list, written in the artefact language:
   approved), or `To be defined` (wording not written yet) (« Approuvé »,
   « À valider », « À définir »).
 
-A rule, field, or acceptance criterion that no source, answer, or Decision
-supports is written only as a proposal of the
+A rule, access rule, or acceptance criterion that no source, answer, or
+Decision supports is written only as a proposal of the
 [core orientation](../../../shared/core-orientation/README.md): status « À
 confirmer » where the table has one, and its reference cell (Decision or
-evidence reference, Default or source, or the criterion text itself) starts
+evidence reference, Source, or the criterion text itself) starts
 with « Proposition (sans source projet) : » followed by its basis in a few
 words. Record it in « Points en attente » with its full argument until the
 user decides; a proposal the user accepts takes the user's answer as its
@@ -176,6 +184,56 @@ change-history row: the controls record it.
 The current body describes the current applicable design. The change history
 records why it evolved; it does not duplicate the complete evidence trail.
 
+## User Story Extraction
+
+At creation, for each EPIC of the Canvas 5.2 and 5.3 tables, read the
+sources cited by its Source cell, at the cited § and pages, and write its
+user stories:
+
+- one user-visible capability per user story, named with an infinitive verb
+  and generic terms (FR: Lister…, Filtrer…, Rechercher…, Créer…, Éditer…,
+  Visualiser le détail d'un…, Supprimer…, Archiver…, Valider…, Exporter…,
+  Importer…, Générer…, Paramétrer…, Notifier…, Relancer…); group the
+  elementary operations on a simple referential into one user story
+  (« Gérer <référentiel> »);
+- each user story belongs to one EPIC and to the module of that EPIC; write
+  one user story per capability, whatever the profile, manual, or mockup it
+  comes from, with every concerned actor in its fiche;
+- exhaustiveness: when user manuals, legacy menus, or mockups are supplied
+  and the expression of need states that they define the scope, every
+  capability they describe becomes a user story, an exclusion listed in the
+  delivery message with its source for the user to decide, or a question in
+  « Points en attente ». It is never silently dropped;
+- a capability shown only in the mockups, without a stated precedence or
+  scope role, is still source-supported: write its user story with the
+  mockup as its traceability and ask one grouped question listing these user
+  stories so that the client confirms their scope;
+- a capability that fits no EPIC of its module: list the EPICs of the module
+  and ask which one, or propose a new EPIC (name starting with an infinitive
+  verb, module, scope, and the reason), created only on the user's agreement.
+
+The Canvas EPICs are only a first reading of the project: the Functional
+Design amends and enriches them. On the user's agreement, it may create an
+EPIC, rename one, or move a user story to another EPIC of the same module;
+each change is written in the fiches concerned and recorded in the change
+history (`Addition` for a new EPIC, `Clarification` for a rename or a move).
+The Canvas itself is never changed for that reason.
+
+The Functional Design describes the new application: actors are the target
+profiles of the reference document and of section 4 of the Project Canvas
+(section 1), and the Functional Design never contains a mapping of existing
+profiles, nor the name of an existing profile. When a source, for example a
+user manual of the existing system, uses an existing profile, read it through
+the existing-profile mapping of the Project Canvas; when the Canvas does not
+map it, write `To be defined` and ask one grouped question, proposing to
+complete the Canvas mapping with `project-framing`. Only profiles that use
+the application are actors: recipients of a message and participants of a
+circuit or an event are not; name them in the Triggers rubric.
+
+A feature-level Canvas, written before `project-framing` 0.19, already lists
+features in its 5.2 and 5.3 tables: each row becomes one user story, as
+before, and the EPIC stays empty.
+
 ## 1. Users and Rights
 
 French heading: « Utilisateurs et droits ». Describe the users and functional
@@ -208,7 +266,7 @@ Then give one table with one row per module, as in the Canvas module list:
 French column labels: `Application | Module | Fonctionnalités`. The
 Features cell lists every feature of the module, one per bullet, with its
 stable ID linked to its detailed section, using the Canvas cell conventions:
-`• [FNC-012](#…) — Générer les fichiers de prélèvement<br>• …`. When the
+`• [US-012](#…) — Générer les fichiers de prélèvement<br>• …`. When the
 Canvas gives a module several applications, list them separated by commas in
 the Application cell, as in the Canvas 5.1 list. For a module found only in
 the Canvas 5.3 table, take its applications from its 5.3 rows, in their
@@ -218,8 +276,8 @@ after the 5.1 applications in the same Application cell, in order of
 appearance, and report it in the delivery message. The Application cell of each backlog row names one of
 the applications of its module's 2.1 row. The link
 target is the anchor of the feature's detailed heading as generated by the
-Markdown renderer (for example `#31-fnc-001--déposer-une-demande` for
-« 3.1 FNC-001 — Déposer une demande »). Order modules as in the Canvas module
+Markdown renderer (for example `#31-us-001--déposer-une-demande` for
+« 3.1 US-001 — Déposer une demande »). Order modules as in the Canvas module
 list 5.1, then append the modules that appear only in the Canvas 5.3 table, in
 their order of appearance, then the modules created later. A feature added
 later is appended at the end of its module's cell; a module created later
@@ -261,7 +319,7 @@ omit a bullet that has no supported content:
   1. …
   2. …
 - **Résultat :** …
-- **Fonctionnalités :** FNC-001, FNC-002
+- **Fonctionnalités :** US-001, US-002
 - **Règles globales :** RG-001 (or the rule in plain words before 2.3)
 - **Variantes et points ouverts :** …
 ```
@@ -279,19 +337,24 @@ Centralize rules that apply across several Processes, modules, or features:
 | Rule ID | Rule | Applies to | Status | Decision or evidence reference |
 | --- | --- | --- | --- | --- |
 
-Feature-specific rules remain in their feature section. A feature references
+User-story business rules remain in their user story section. A feature references
 a global Rule ID instead of restating it.
 
 ## 3. Detailed Functional Specifications
 
-Create one subsection per inventory feature, headed by its stable ID and name.
-Number subsections in creation order: a feature added later takes the next
-number at the end of section 3, and subsections are never renumbered, so
-that anchors stay stable. When the subsections are created together, at
-step 2 of step-by-step mode or in complete mode, follow inventory 2.1:
-modules in 2.1 order, features in ID order within a module.
+Create one subsection per inventory user story, headed by its stable ID and
+name. Number subsections in creation order: a user story added later takes
+the next number at the end of section 3, and subsections are
+never renumbered, so that anchors stay stable. When the subsections are created
+together, at step 2 of step-by-step mode or in complete mode, follow
+inventory 2.1: modules in 2.1 order, features in ID order within a module.
 
-### 3.x `<Feature ID>` — `<Feature name>`
+Write the rubrics below in this order. A rubric without supported content
+reads `To be defined` (« À définir »), or `None` (« Aucun ») when the sources
+state explicitly that there is none; never drop a rubric and never invent
+content to fill one.
+
+### 3.x `<US ID>` — `<User story name>`
 
 #### General Information
 
@@ -300,94 +363,107 @@ modules in 2.1 order, features in ID order within a module.
 | Stable ID | |
 | Name | |
 | Product / module | |
-| Functional maturity | |
+| EPIC | |
 | Objective | |
 | Target actors | |
+| Functional maturity | |
 | Prerequisites | |
-| Postconditions | |
 | Dependencies | |
-| Applicable global rules | |
 | Traceability | |
 
-Use `To be defined` for unsupported but structurally necessary values. For
-an option of the backlog, the Traceability row states it with the first
-bullet of its backlog description (for example « Option prévue par la
-consultation »). Do not
-use a missing value as a reason to invent a question.
+The EPIC row names the EPIC of the user story: the Canvas EPIC at creation,
+or the EPIC created or amended on the user's agreement (empty for a
+feature-level Canvas). For an option of the backlog, the Traceability row
+states it with the first bullet of its backlog description (for example
+« Option prévue par la consultation »). Do not use a missing value as a
+reason to invent a question.
 
-#### Nominal Scenario
+#### Mockups
 
-Use ordered observable steps. Each step names the acting Actor or solution
-behavior, the action, and the resulting functional state. Avoid technical
-mechanisms.
+The references of the screens that show the user story, each with its
+source (document and page, or mockup file and screen name). Describe no
+field and no layout: the mockups hold them.
 
-#### Alternative Valid Scenarios
+#### Possible Actions
 
-Describe supported variations that still achieve a valid outcome. Do not
-classify these as errors merely because they differ from the nominal path.
+The actions the user can perform in the user story, one per bullet, with an
+infinitive verb (« Créer une demande », « Annuler une demande »).
 
-#### Errors and Exceptions
+#### Access Rules
 
-Use a table when several cases share the same dimensions:
+| Action | Authorized profiles | Condition |
+| --- | --- | --- |
 
-| Case ID | Trigger or condition | Expected handling | Resulting state | Visible feedback | Related message |
-| --- | --- | --- | --- | --- | --- |
+French column labels: `Action | Profils autorisés | Condition`. One row per
+action of Possible Actions; the Condition cell states the business condition
+(for example « demande à l'état Soumise ») or `None`. Do not invent
+permissions.
 
-Keep business rejection, validation error, unavailable dependency, user
-cancellation, and exceptional recovery distinct when the project evidence
-does so.
+#### Business Rules
+
+| ID | Rule | Field or action concerned | Moment | Source |
+| --- | --- | --- | --- | --- |
+
+French column labels: `ID | Règle | Champ ou action concerné | Moment |
+Source`. Constraints on fields (required, format, length, allowed values)
+and checks made at validation, with IDs `RG-US-NNN-NN`. The Moment cell says
+when the rule applies (« À la saisie », « À la validation », « À
+l'enregistrement »…). Do not duplicate a global rule: reference its
+`RG-NNN` in the Rule cell and state only the local qualification. When a
+global rule later replaces a user-story rule, keep the row with « Remplacée
+par RG-NNN le <date> » in the Rule cell so that its identifier still
+resolves, and point every reference to the global rule. A rule without a
+source follows the proposal format of the
+[status values](#status-values).
+
+#### Triggers
+
+| Event | Sending | Recipients | Message |
+| --- | --- | --- | --- |
+
+French column labels: `Événement | Envoi | Destinataires | Message`. The
+notifications, e-mails, and SMS sent by the user story; the Sending cell
+names the channel and the Message cell the `MSG-NNN` of the annex catalog.
+
+#### Scheduled Processing
+
+| Processing | Frequency | Effect | Source |
+| --- | --- | --- | --- |
+
+French column labels: `Traitement | Fréquence | Effet | Source`. Processing
+run on a schedule that belongs to the user story (reminders, purges,
+automatic closures). Do not invent a frequency.
+
+#### Use Cases
+
+The nominal case as numbered observable steps, each naming the acting Actor
+or solution behavior, the action, and the resulting functional state; valid
+variants that still reach a valid outcome are written as steps or short
+lists after the nominal case. Avoid technical mechanisms. Then the failure
+cases:
+
+| ID | Condition | Handling | Visible feedback | Message |
+| --- | --- | --- | --- | --- |
+
+French column labels: `ID | Condition | Traitement | Retour visible |
+Message`, with IDs `ERR-US-NNN-NN`. Keep business rejection, validation
+error, unavailable dependency, user cancellation, and exceptional recovery
+distinct when the project evidence does so.
 
 #### Acceptance Criteria
 
-Give each criterion a stable ID related to the feature. Express observable
-conditions and outcomes. Prefer a clear `Given / When / Then` form only when
-it improves testability; do not force it for declarative rules.
+Give each criterion a stable ID `AC-US-NNN-NN`. Express observable
+conditions and outcomes; prefer a clear `Given / When / Then` form only when
+it improves testability. `product-backlog` takes these criteria into the
+« Critère d'acceptation » column of the user story. Do not invent values,
+thresholds, performance targets, priorities, or test data. Link criteria to
+the use case, rule, trigger, or message they verify.
 
-Do not invent values, thresholds, performance targets, priorities, or test
-data. Link criteria to the scenario, rule, interface, field, or message they
-verify.
+#### Questions and Decisions
 
-#### Questions and Required Decisions
-
-Retain only questions that materially affect the feature or downstream use.
-Identify the expected authority when known. Never hide a conflict inside a
-provisional behavior.
-
-#### Interfaces and Fields
-
-Describe each user-facing or functional interface with a stable Interface ID,
-purpose, target actors, entry conditions, expected actions, outcomes, and
-states. A screen, form, report, import surface, or externally visible
-interaction may be an interface; do not prescribe its technical delivery.
-
-For field-level behavior, use:
-
-| Field ID | Label or information | Expected value / format | Required | Editable | Visibility | Default or source | Validation and behavior | Rule refs | Message refs |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-Record only supported properties. Keep business format and validation distinct
-from database types or implementation widgets. Describe conditional display,
-editability, calculation, and cross-field validation when materially known.
-
-#### Feature-Specific Business Rules
-
-| Rule ID | Rule | Applies when | Result | Status | Decision or evidence reference |
-| --- | --- | --- | --- | --- | --- |
-
-Do not duplicate a global rule. Reference it and state only the feature-local
-qualification. When a global rule later replaces a feature-specific rule,
-keep the feature-specific row with the status « Remplacée par RG-NNN le
-<date> » so that its identifier still resolves, and point every reference to
-the global rule.
-
-#### Messages
-
-List the message references used by the feature:
-
-| Message ID | Trigger | Channel | Recipient or audience | Purpose |
-| --- | --- | --- | --- | --- |
-
-The full message definition belongs to the annex catalog.
+Retain only questions that materially affect the user story or downstream
+use, with the expected authority when known, and the Decisions already taken
+with their source. Never hide a conflict inside a provisional behavior.
 
 ## 4. Annexes
 
@@ -410,7 +486,7 @@ Add only when they reduce ambiguity or duplication:
 
 - functional glossary;
 - shared functional data dictionary;
-- cross-reference index for rules, features, interfaces, and messages;
+- cross-reference index for rules, user stories, and messages;
 - explicitly requested traceability matrix.
 
 Do not add a technical data model, API contract, architecture diagram,
@@ -418,8 +494,7 @@ backlog, release plan, or document-format instructions.
 
 ## Readiness in the Delivery Message
 
-Qualify technical-design and backlog-preparation readiness separately
-in the delivery message, not in the artefact, as for the Project Canvas. In
+Qualify backlog-preparation readiness in the delivery message, not in the artefact, as for the Project Canvas. In
 step-by-step mode, give it after the last step, at every delivery that stops
 before the end, and whenever the user asks. A later update gives it only when
 the change alters it; otherwise one line says it is unchanged.

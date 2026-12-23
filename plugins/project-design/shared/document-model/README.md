@@ -42,7 +42,6 @@ Examples include:
 
 - Project Canvas;
 - Functional Design;
-- Technical Design;
 - Product Backlog.
 
 ### Responsibilities

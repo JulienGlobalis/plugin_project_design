@@ -92,10 +92,6 @@ choices are available, except for the mandatory `project-design` consent gate
 before workspace initialization. Ask only when consent or a missing required
 input, format, or template choice would materially change or block the result.
 
-For a placeholder skill, the brief must state that the methodology is not yet
-implemented, name the forecast inputs and outputs, and clearly say that no
-artefact or document will be generated.
-
 ## Project Workspace Delivery
 
 When a skill generates a durable Markdown artefact or document for a target
@@ -122,7 +118,6 @@ _project-design/
 ├── project-design-state.json
 ├── project-canvas.md
 ├── functional-design.md
-├── technical-design.md
 ├── product-backlog.md
 ├── plugin.lock        # minimum plugin version, see Project Memory
 ├── sources/           # source index and Markdown copies, see Source Workspace
@@ -130,7 +125,6 @@ _project-design/
 └── documents/
     ├── project-canvas.md
     ├── functional-design.md
-    ├── technical-design.md
     └── product-backlog.md
 ```
 

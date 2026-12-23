@@ -15,10 +15,7 @@ ORIENT_LINE = (
 )
 LABEL_FR = "« Proposition (sans source projet) : »"
 LABEL = "Proposition (sans source projet) :"
-PLACEHOLDERS = {
-    "technical-design",
-    "document-technical-design",
-}
+PLACEHOLDERS: set[str] = set()
 TEMPLATE = ("Act as ", "**Mission:**", "**Competences:**", "**Posture:**", "**Limits:**")
 
 
@@ -50,7 +47,7 @@ class CoreOrientationContract(unittest.TestCase):
 
     def test_every_skill_opens_with_the_orientation_then_its_role(self) -> None:
         skills = sorted(path.parent.name for path in SKILLS.glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 11)
+        self.assertEqual(len(skills), 9)
         for name in skills:
             with self.subTest(skill=name):
                 text = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
@@ -94,20 +91,23 @@ class CoreOrientationContract(unittest.TestCase):
 
     def test_functional_design_role_leaves_epics_to_the_backlog(self) -> None:
         role = "\n".join(role_section((SKILLS / "functional-design/SKILL.md").read_text(encoding="utf-8")))
-        self.assertIn("no split into epics or stories", role)
-        self.assertNotIn("EPIC", role)
+        self.assertIn("EPICs created or amended only on the user's agreement", role)
+        self.assertNotIn("no EPIC creation", role)
+        self.assertIn("user stories `US-<num>`", role)
+        self.assertNotIn("no split into epics or stories", role)
 
     def test_backlog_role_keeps_user_owned_columns(self) -> None:
         role = "\n".join(role_section((SKILLS / "product-backlog/SKILL.md").read_text(encoding="utf-8")))
-        self.assertIn("the Effort, Value, and Priority columns stay the user's", role)
+        self.assertIn("the Effort, Value, and Priority columns, and any column the user adds, stay the user's", role)
 
 
     def test_orientation_places_backlog_proposals(self) -> None:
         text = ORIENTATION.read_text(encoding="utf-8")
         self.assertIn("IMPLEMENTED — version 0.2.", text)
         row = next(line for line in text.splitlines() if line.startswith("| product-backlog |"))
-        self.assertIn("Objectif", row)
-        self.assertIn("Story points proposés", row)
+        self.assertIn("Delivery message only", row)
+        self.assertIn("\\<A VALIDER\\>", row)
+        self.assertNotIn("Story points proposés", row)
 
 
 if __name__ == "__main__":

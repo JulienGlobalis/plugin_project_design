@@ -1,6 +1,6 @@
 ---
 name: project-framing
-description: Transform project briefs, discovery notes, source documents, or an existing Project View into a concise, decision-ready, source-referenced Project Canvas that defines the project's current position across business context, objectives and value, stakeholders, users, functional scope, technical constraints, risks, decisions, essential decision questions, and success criteria. Use as the first project-design step for application or software discovery, initiation, alignment, clarification, or reframing before functional design, technical design, or backlog preparation. Produce audit traceability only when explicitly requested and keep it separate from the standard Canvas.
+description: Transform project briefs, discovery notes, source documents, or an existing Project View into a concise, decision-ready, source-referenced Project Canvas that defines the project's current position across business context, objectives and value, stakeholders, users, functional scope, technical constraints, risks, decisions, essential decision questions, and success criteria. Use as the first project-design step for application or software discovery, initiation, alignment, clarification, or reframing before functional design or backlog preparation. Produce audit traceability only when explicitly requested and keep it separate from the standard Canvas.
 ---
 
 # Project Framing
@@ -23,11 +23,11 @@ Act as a framing consultant on the client side (AMOA).
 
 **Posture:** challenges the wording of the sources with respect; proposes, never decides for the client.
 
-**Limits:** no detailed feature behavior (`functional-design`), no architecture (`technical-design`), no document formatting (`document-project-canvas`).
+**Limits:** no user story or detailed feature behavior (`functional-design`), no architecture (designed outside the plugin), no document formatting (`document-project-canvas`).
 
 ## Status
 
-IMPLEMENTED - methodology version 0.17. VERSION DIFFERENCE TABLE PROPOSED AT EACH NEW VERSION, NEVER IN THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED - methodology version 0.19. CANVAS SCOPE AT EPIC LEVEL (NOT A BACKLOG, THREE TABLES, NO VERIFIED COLUMN); READINESS FOR FUNCTIONAL DESIGN AND BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN; VERSION DIFFERENCE TABLE PROPOSED AT EACH NEW VERSION, NEVER IN THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
 MANUAL RE-TEST REQUIRED.
 
@@ -35,7 +35,8 @@ MANUAL RE-TEST REQUIRED.
 
 Act as the first project-design step. Rework, clarify, and structure the
 expression of need into a simple, outcome-oriented Project Canvas before
-detailed functional design, technical design, or backlog decomposition.
+detailed functional design or backlog decomposition. Technical design is
+done outside the plugin; the Canvas only frames its constraints in section 6.
 
 Use evidence, normalization status, conflicts, and source history during
 analysis, then project the current project position into the Canvas with
@@ -188,8 +189,8 @@ captured an answer:
    answer it. Classify the answer: the foundation and its constraints, such as
    an obligation to prepare a future evolution, go to 6.2 or 6.1; a settled
    stack choice goes to 6.1 Target technical stack, written as decided; the
-   cited future evolution itself goes to the 5.3 Outside MVP table as a
-   feature row. Once the sources are read, compare the answer with them: when
+   cited future evolution itself goes to the 5.3 Outside MVP table as an
+   EPIC row. Once the sources are read, compare the answer with them: when
    it contradicts a source (for example « no imposed foundation » while the
    specification imposes a framework), keep the source constraint in 6.2,
    write `To be defined` in 6.1, and ask one question in section 9 citing
@@ -249,60 +250,56 @@ subdirectories, whatever their organization, per the
   states which prevails, ask the user which one sets the module list; never
   pick one silently. Likewise, when several documents propose a list of
   profiles and none states which is the reference, ask which one sets the
-  reference profiles. Ask these questions before the inventory. Record an
+  reference profiles of section 4. Ask these questions before the inventory. Record an
   answered one in section 9 with its answer, numbered before the first batch
   and not counted in that batch; an unanswered one joins the first batch.
-- For a large corpus, such as several manuals or several hundred pages,
-  split the inventory between several parallel sub-agents when the
-  environment allows it. For a small corpus, such as one or two short
-  manuals, build the inventory directly: splitting costs more than it saves. First
+- The inventory of section 5 is an EPIC inventory, not a feature inventory:
+  read the sources to identify the modules and the business objectives they
+  serve, not to list every capability. For a small corpus, such as one or two short
+  manuals, build the inventory directly: splitting costs more than it saves.
+  For a large corpus, such as several manuals or several hundred pages,
+  split the reading between several parallel sub-agents when the
+  environment allows it. First
   fix the target module list before splitting: module names, applications, and order, per the
   [5.1 rules](references/project-canvas.md#51-module-list). Also fix the
-  mapping of every legacy profile cited by the sources to its reference
-  profile, from the sources that support it, with `To be defined` for a
-  legacy profile that no source maps. Only profiles that use the application
-  are mapped: workflow actors, approval bodies, and message recipients that
-  never log in (for example a finance office, a director, or the
-  participants of an event) are not profiles; mention them in the
-  descriptions. Give every sub-agent the same brief:
-  - the module list, the reference profiles, and the legacy-profile mapping;
-    sub-agents map each capability to a listed module and each legacy
-    profile through the mapping, and report the capabilities they cannot map
-    and the profiles absent from the mapping instead of creating modules or
-    mappings;
+  existing-profile mapping of section 4, per its
+  [rules](references/project-canvas.md#4-users), before splitting. Give every
+  sub-agent the same brief:
+  - the module list and the existing-profile mapping; sub-agents attach each
+    EPIC to a listed module, read an existing profile through the mapping,
+    and report the capabilities they cannot map and the profiles absent from
+    the mapping instead of creating modules or mappings;
   - the instruction to cite only pages they actually opened, and to write
     self-contained rows that never refer to another part of their own report
     (no `see B`, `see above`, or section number of the report).
 
   Each sub-agent returns:
-  - an `Application | Module | Feature | Short description | Profile |
-    Source` table written per the
-    [feature formulation rules](references/project-canvas.md#feature-formulation-rules),
-    with precise page or sheet references in the Source cell;
+  - an `Application | Module | EPIC | Short description | Source` table
+    written per the
+    [EPIC formulation rules](references/project-canvas.md#epic-formulation-rules),
+    with the § and pages covering each EPIC in the Source cell;
   - the business rules;
   - the exchanges;
   - the ambiguous points.
 - Consolidate the returned tables centrally before composing 5.2 and 5.3:
-  - merge the rows that describe the same capability, whatever the profile,
-    manual, or mockup they come from, into one row joining their Profile and
-    Source bullets; in the description, keep every distinct business rule of the merged rows rather than the longest
-    description alone, and write once a rule that several rows state in
-    different words (for example « actions available according to the
-    profile » and « actions offered according to the connected profile »
-    become one bullet); aim for a short description, as a guide no more than
-    about six bullets, and split a row whose bullets describe several
-    user-visible capabilities; in the Source cell, keep one bullet per document and
+  - merge the rows that serve the same objective, whatever the manual or
+    mockup they come from, into one EPIC row; in the description, keep every distinct capability of the merged rows
+    rather than the longest description alone, and write once a capability that several rows state in
+    different words; keep 2 to 5 bullets, and split an EPIC whose bullets serve
+    distinct objectives; in the Source cell, keep one bullet per document and
     merge overlapping page ranges (`p.93 ; p.93-94` becomes `p.93-94`) and
     adjacent pages (`p.40 ; p.41` becomes `p.40-41`), per the
     [Source column rules](references/project-canvas.md#52-mvp-and-53-outside-mvp-columns);
+  - keep every distinct business rule returned by the sub-agents in the
+    working analysis for `functional-design`, never in the Canvas;
   - settle the unmapped capabilities: an existing module, a new module added
     to the list, or a question in section 9;
   - remove every reference to a sub-agent report (`see B`, `see above`,
     report section numbers) and rewrite the affected cell so that it stands
     alone;
-  - check that every returned row ends in 5.2, in a 5.3 paragraph, in a 5.3
-    row, or behind a question, per the
-    [exhaustiveness rule](references/project-canvas.md#feature-formulation-rules).
+  - check that every module or menu area of the sources ends in a 5.2 EPIC,
+    a 5.3 paragraph, a 5.3 EPIC, or a question, per the
+    [coverage rule](references/project-canvas.md#epic-formulation-rules).
 - Read spreadsheets and structured files with libraries installed in an
   isolated temporary environment. Never modify an original.
 - Cite only pages actually opened and read. When a page seems to reproduce
@@ -391,9 +388,9 @@ Then project the result into the Canvas using these rules:
   both, for example "The client reduced to five years the six years planned
   in the CCTP (question 13)";
 - when two sources give different figures, show both with their origin;
-- a feature added or retained by the user enters the MVP with its origin in
+- an EPIC added or retained by the user enters the MVP with its origin in
   the Source cell (proposal or orientation from the bidder, exchange with the
-  client); features do not depend only on the sources;
+  client); EPICs do not depend only on the sources;
 - place options proposed by the bidder, future evolutions, and deferred
   systems in the 5.3 table; describe removals and exclusions in the 5.3
   introductory paragraphs, never as rows;
@@ -511,20 +508,23 @@ to `10.`, with H3 subsections numbered `1.1`, `1.2`…:
 If a required section lacks usable information, keep the section and write
 only `To be defined` or its requested-language equivalent. Add a question in
 section 9 only when a Decision genuinely conditions the Project definition,
-functional design, technical design, or backlog preparation.
+its technical constraints, functional design, or backlog preparation.
 
 Use the mandatory tables of the
 [Project Canvas reference](references/project-canvas.md#tabular-sections-mandatory-format):
-4.1 Populations, 5.1 Module list, 5.2 and 5.3 with their seven columns, Risks,
-Decisions, and Questions. Write the functional scope rows per its feature
-formulation rules and write the paragraphs required before the 5.2 and 5.3
-tables. Keep the other content in short paragraphs, bullets, and bold group
+4.1 Populations, 5.1 Module list, 5.2 and 5.3 with their five columns, Risks,
+Decisions, and Questions. Write one functional scope row per EPIC per its
+EPIC formulation rules, no paragraph before the 5.2 table, and the
+two paragraphs before the 5.3 table. Section 5 holds exactly these three
+tables and is not a backlog: no identifier, user story, profile, value
+column, or estimate. Keep the other content in short paragraphs, bullets, and bold group
 labels. Do not repeat the same information across sections.
 
-Create the `Verified` column empty. Never write, change, or clear a value in
-it: only the user fills it. When revising a Canvas, keep every existing value
-and report in the delivery message the rows merged or materially changed
-while carrying a value.
+Create no Verified column. A column the user added to a 5.2 or 5.3 table,
+including the Verified column of a Canvas written before methodology 0.19, is
+kept as it is: the skill never writes, changes, or clears it, and reports in
+the delivery message the rows merged or materially changed while carrying a
+value.
 
 In section 8, list only the Decisions actually taken. When none has been taken
 yet, write the italic note announcing that the section will be completed
@@ -571,23 +571,24 @@ During analysis, classify potential questions as:
 
 - blocking further progress;
 - required before `functional-design`;
-- required before `technical-design`;
+- required to state the technical constraints of section 6;
 - required before backlog preparation;
 - deferrable.
 
 A question may affect more than one stage. Retain in the Canvas only questions
-whose answer changes or conditions the Project definition, functional design,
-technical design, or backlog preparation. Omit deferrable detail and generic
+whose answer changes or conditions the Project definition, its technical
+constraints, functional design, or backlog preparation. Omit deferrable detail and generic
 information requests. A question may cite the context needed to understand
 it; name an authority only when known and useful.
 
-Before delivery, always give the three stage-specific readiness conclusions in
+Before delivery, always give the two stage-specific readiness conclusions, for
+`functional-design` and for backlog preparation, in
 the delivery message, never in the Canvas. Base each conclusion only on the
 current position, explicit gaps, and retained questions, and cite the blocking
 questions by number. A stage may be ready with reservations when its work can
 start without resolving every non-blocking unknown. A stage is not ready when
 one or more unresolved Decisions prevent useful work from starting. Do not use
-one universal readiness conclusion for all three stages.
+one universal readiness conclusion for both stages.
 
 ### 9. Verify Before Delivery
 
@@ -612,13 +613,12 @@ Confirm that:
 - 5.1 lists every MVP module in the order of the 5.2 table, without
   description or source, followed by the sentence on the Source column;
 - the 5.2 rows start with the cross-cutting application, follow the 5.1 order,
-  and are preceded by the paragraphs on the Verified column, the Profile
-  column, and the groupings;
-- every feature starts with an infinitive verb, no capability is duplicated
-  across profiles, and every supplied functional source is covered;
-- each Profile cell lists one profile per bullet from the reference document,
-  `Automatic processing`, or `To be defined`, with read-only profiles only on
-  consultation features;
+  and are preceded by no paragraph;
+- section 5 holds exactly three tables, one row per EPIC, without
+  identifier, user story, profile, value column, or estimate;
+- every EPIC starts with an infinitive verb, has 2 to 5 description bullets,
+  and every module or menu area of the supplied functional sources is
+  covered;
 - each Source cell has one bullet per document with precise pages, sheet, or
   rows, or names the non-documentary origin, and cites only pages actually
   read;
@@ -626,7 +626,7 @@ Confirm that:
   numbers), and no description repeats the same rule in different words;
 - a renamed, merged, or moved module carries its current name in 5.1, every
   5.2 and 5.3 row, the section 9 Module cells, and the prose;
-- the Verified column is empty for new rows and unchanged for existing ones;
+- no Verified column is created, and a column the user added is unchanged;
 - the 5.3 removals and exclusions are prose paragraphs with references, and
   its table contains only options, evolutions, and deferred systems;
 - divergent figures are shown with their origin, and client answers that
@@ -644,7 +644,7 @@ Confirm that:
   `[Nouveau]` marker, or readiness block appears in the Canvas;
 - the delivery message contains the source coverage list, flags unread or
   partially read sources, announces Risk solutions not taken from the sources
-  as proposals awaiting validation, and gives the three readiness conclusions
+  as proposals awaiting validation, and gives the two readiness conclusions
   with blocking and non-blocking questions distinguished;
 - the user was able to review the progressively updated Canvas and explicitly
   validate delivery or defer the remaining questions;
@@ -662,8 +662,9 @@ delivery rules. This storage convention does not turn the artefact into a
 formatted final document or give `project-framing` document-format ownership.
 
 The Canvas must be autonomous, structured, versionable, concise, and
-suitable as input to `functional-design`, `technical-design`,
-`product-backlog`, and `document-project-canvas`. `project-framing` owns the
+suitable as input to `functional-design`, `product-backlog`, and
+`document-project-canvas`, and as the framing of technical constraints for the
+technical design done outside the plugin. `project-framing` owns the
 framing knowledge only. It does not select a document format, apply a
 template, format a final document, convert, or export.
 
@@ -698,6 +699,11 @@ in a later Knowledge Model and Project Model update.
 
 ## Frozen Canvas
 
+A feature-level Canvas written before methodology 0.19 (one row per feature,
+with a Profile column) stays valid and is read as it is by `functional-design`;
+convert it to EPIC level only on the user's request, and never when the
+Canvas is frozen.
+
 Before modifying an existing approved Canvas, check whether it is frozen: run
 `status` when a guided state exists (`canvas_freeze.frozen`), and read the
 artefact controls of `_project-design/functional-design.md` when it exists.
@@ -716,12 +722,13 @@ When the Canvas is frozen:
 
 ## Later Adjustments
 
-`functional-design` or `technical-design` may expose reliable information
+`functional-design`, `product-backlog`, or the technical design done outside
+the plugin may expose reliable information
 that requires a later Canvas revision. When the Canvas is frozen, apply the
 frozen-Canvas rule first. Otherwise reassess the internal evidence and
 update only the affected current position with its source reference. The
 Canvas shows the new current result, not a change log. Preserve every value of
-the Verified column. Preserve change history outside the Canvas when
+a column the user added. Preserve change history outside the Canvas when
 governance requires it. An existing editable Canvas without a document header
 receives it at its next update, after asking the user for its current version
 and the versions already delivered; never deduce them.
@@ -743,9 +750,10 @@ validation.
 
 - Remain independently callable without the `project-design` orchestrator.
 - Remain fully usable without GitHub Spec Kit.
-- Do not produce detailed feature behavior (exception flows, field
-  specifications, acceptance criteria). A feature inventory in the Functional
-  Scope section, written per the feature formulation rules, is expected.
+- Do not produce user stories or detailed feature behavior (exception
+  flows, field specifications, acceptance criteria). An EPIC inventory in the Functional
+  Scope section, written per the EPIC formulation rules, is expected; the
+  feature inventory belongs to `functional-design`.
 - Do not produce data models, exhaustive journeys, architecture, APIs,
   component designs, deployment plans, or a complete Product Backlog. Record
   a settled target stack in 6.1 without designing the architecture.
@@ -753,11 +761,11 @@ validation.
   or project facts.
 - Do not resolve contradictions without sufficient authority and evidence.
 - Do not treat Assumptions, Options, preferences, or proposed Scope as
-  approved direction; a feature retained by the user is approved Scope with
+  approved direction; an EPIC retained by the user is approved Scope with
   its origin stated in the Source cell.
 - Do not expose internal identifiers, normalization status, or decision
   history in the Canvas; show human-readable source references instead.
-- Do not write in the Verified column.
+- Do not write in a column the user added.
 - Do not modify the Canonical Domain Model, Knowledge Model, Project Model,
   or localized terminology.
 - Do not depend on development-only resources or a platform-specific
@@ -767,12 +775,12 @@ validation.
 
 Identify, without performing, the appropriate next work:
 
-- send products, modules, features, users, Processes, journeys, detailed
+- send products, modules, EPICs, users, Processes, journeys, detailed
   Requirements, Business Rules, functional data, exceptions, and functional
   dependencies to `functional-design`;
-- send architecture, technologies, System Elements, Integrations, APIs,
-  flows, security, performance, deployment, technical Decisions, and
-  technical Risks to `technical-design`;
+- leave architecture, System Elements, Integrations, APIs, flows, security,
+  performance, deployment, and technical Decisions beyond the constraints of
+  section 6 to the technical design done outside the plugin;
 - send designed and validated Scope, Capabilities, Requirements, Business
   Rules, and related traceability to `product-backlog`;
 - send the validated Project Canvas artefact and separately supplied document

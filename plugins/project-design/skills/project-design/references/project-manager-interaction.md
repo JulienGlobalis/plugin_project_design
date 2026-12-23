@@ -103,4 +103,4 @@ input. When the validated Canvas permits it, recommend a direct
 Canvas path. The guided state remains complete; this is not a new supported
 state-machine transition. Continue if the user already requested that work;
 otherwise propose it without creating another artefact. Explain a missing
-capability concisely instead of inviting the user to run a placeholder.
+capability concisely instead of inviting the user to run an unsupported route.

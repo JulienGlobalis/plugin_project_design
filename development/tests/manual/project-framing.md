@@ -56,7 +56,7 @@ Use this prompt after the selected case has produced its Project Canvas:
 Use document-project-canvas to transform the supplied validated Project
 Canvas into a final Project Canvas document in [format]. Preserve the
 opening, the ten numbered sections, every table with all its columns, every
-Source cell and reference, the Verified column unchanged, every Decision,
+Source cell and reference, any column the user added unchanged, every Decision,
 question, and `To be defined` gap. Do not add normalization statuses,
 arbitration history, or a readiness block.
 Apply the default professional structure unless a compatible template is also
@@ -87,8 +87,8 @@ technical Constraints, success criteria, or Decisions.
 Use project-framing to analyze all supplied sources and produce the Project
 Canvas in English. Preserve uncertainty and ambiguous terminology, distinguish
 the current handling from the proposed target, classify every important
-question by its downstream impact, and state whether functional design,
-technical design, and backlog preparation can proceed. Do not invent missing
+question by its downstream impact, and state whether functional design and
+backlog preparation can proceed. Do not invent missing
 information.
 ```
 
@@ -127,8 +127,8 @@ preserving material conflicts and refusing unsupported Decisions.
 Use project-framing to produce an English Project Canvas from all supplied
 sources. Present the current position with human-readable source references.
 State authoritative Decisions directly, omit preferences and assumptions, and
-turn only Decisions needed before functional design, technical design, or
-backlog preparation into questions. Keep internal identifiers and
+turn only Decisions needed to state the technical constraints, before
+functional design, or before backlog preparation into questions. Keep internal identifiers and
 normalization labels out of the Canvas.
 ```
 
@@ -218,7 +218,7 @@ projet à partir de toutes les sources fournies. Conserve le MVP proposé comme
 provisoire, distingue les exclusions des options futures, sépare parties
 prenantes et utilisateurs, explicite les contraintes techniques connues et
 les questions restantes, puis indique la capacité du Canvas à alimenter la
-conception fonctionnelle, la conception technique et le backlog. N'invente
+conception fonctionnelle et le backlog. N'invente
 aucune information.
 ```
 
@@ -323,16 +323,16 @@ Enter one allowed result and concise evidence or reservations for every row.
 | Objectives and expected value are correct and distinct | Les objectifs et la valeur attendue sont corrects et distincts | Separate supported Objectives from expected value and do not turn benefits into unsupported commitments. |  |  |
 | Project Stakeholders and users are correctly distinguished | Les parties prenantes du projet et les utilisateurs sont correctement distingués | Distinguish Project Stakeholders, authority, contributors, direct users, and indirect users from the supplied evidence. |  |  |
 | MVP, removals, exclusions, options, and evolutions are distinct | MVP, suppressions, exclusions, options et évolutions sont distincts | Verify that removals and exclusions are prose paragraphs with references before the Hors MVP table, and that this table contains only options, future evolutions, and deferred systems. |  |  |
-| The Canvas tables respect their columns | Les tableaux du Canvas respectent leurs colonnes | Verify `Population \| Volume cible indicatif \| Usage principal`, `Application \| Module`, `Application \| Module \| Fonctionnalité \| Description succincte \| Profil \| Source \| Vérifié`, `Risque \| Impact \| Solution`, `Thème \| Décision`, and `N° \| Application \| Module \| Question \| Réponses apportées`. |  |  |
-| Features start with an infinitive verb and are not duplicated | Les fonctionnalités commencent par un verbe à l'infinitif et ne sont pas dupliquées | Verify that every feature row starts with an infinitive verb, that no capability is repeated across profiles, that no [Nouveau] marker appears, and that each module's automatic notifications are grouped in one « Notifier les événements de … » row. |  |  |
-| Every supplied functional source is covered | Chaque source fonctionnelle fournie est couverte | Supply a user manual or legacy menu defining the scope and verify that each described capability is in the MVP, in a Hors MVP paragraph or row, or behind a question. |  |  |
+| The Canvas tables respect their columns | Les tableaux du Canvas respectent leurs colonnes | Verify `Population \| Volume cible indicatif \| Usage principal`, `Application \| Module`, `Application \| Module \| EPIC \| Description succincte \| Source` for 5.2 and 5.3, `Risque \| Impact \| Solution`, `Thème \| Décision`, and `N° \| Application \| Module \| Question \| Réponses apportées`. |  |  |
+| The functional scope is at EPIC level and not a backlog | Le périmètre fonctionnel est au niveau EPIC et n'est pas un backlog | Verify that section 5 holds exactly three tables (5.1 modules, 5.2 and 5.3 EPICs), one row per EPIC named as a business objective inside its module with an infinitive verb, a description of 2 to 5 capability bullets without rule detail, no identifier, user story, profile, or estimate, no [Nouveau] marker, and no paragraph before the 5.2 table. |  |  |
+| Every supplied functional source is covered | Chaque source fonctionnelle fournie est couverte | Supply a user manual or legacy menu defining the scope and verify that each module or menu area it describes is covered by a 5.2 EPIC, a Hors MVP paragraph or EPIC, or a question; the capability-by-capability check belongs to `functional-design`. |  |  |
 | The Canvas opens with its header, preamble, and ten-part list | Le Canvas s'ouvre sur son en-tête, son préambule et la liste des dix parties | Verify the H1 « Project Canvas — <sous-titre> », the `Propriété \| Valeur` table (Titre, Sous-titre, Version, Date de la version), the « Documents de référence » and « Versions successives » tables, then a preamble without a source list stating what the document is, its context, and its objective, then the numbered list of the ten parts. |  |  |
 | Versions are created only by the user's decision | Les versions ne sont créées que sur décision de l'utilisateur | Verify that the title and subtitle are proposed for confirmation, that Version reads « Aucune version transmise » before approval, that approval triggers « Faut-il créer une nouvelle version ? » then major or minor with a reasoned recommendation, that a later revision of a versioned Canvas asks again, and that no version appears in `project-design-state.json`. |  |  |
 | References name documents by their full name | Les renvois citent les documents par leur nom complet | Verify that « Documents de référence » has the columns `Document \| Description du document \| Date`, a short description written from each document, no path, link, or abbreviation, and that every Source cell and prose reference names its document by the full name of its row, never by an abbreviation. |  |  |
 | Sections and subsections are numbered | Les sections et sous-sections sont numérotées | Verify H2 headings `1.` to `10.`, consecutive H3 subsections `1.1`, `1.2`…, the 4.1 population table, and 6.1 to 6.4 in technical constraints. |  |  |
 | The module list and MVP order are consistent | La liste des modules et l'ordre du MVP sont cohérents | Verify that 5.1 lists every MVP module without description or source, followed by the Source-column sentence, and that the MVP starts with the cross-cutting application and follows the 5.1 order. |  |  |
-| Profile and Source cells follow their rules | Les cellules Profil et Source respectent leurs règles | Verify one profile per bullet from the reference document, « Traitement automatique » or « À définir », read-only profiles only on consultation, and one Source bullet per document with precise pages. |  |  |
-| The Verified column is never written by the plugin | La colonne Vérifié n'est jamais remplie par le plugin | Verify that the Verified column is empty after generation; fill a few cells, request a revision, and verify that every value is kept and that merged rows are reported. |  |  |
+| EPIC and Source cells follow their rules | Les cellules EPIC et Source respectent leurs règles | Verify that each EPIC uses the target module names, never legacy profile names, and that its Source cell has one bullet per document with the precise § and pages that cover the whole EPIC. |  |  |
+| The Canvas has no Verified column and never writes a column the user added | Le Canvas n'a pas de colonne Vérifié et ne remplit jamais une colonne ajoutée par l'utilisateur | Verify that 5.2 and 5.3 have no Verified column; add a column, fill a few cells, request a revision, and verify that every value is kept and that merged rows are reported. |  |  |
 | Decisions list only decisions actually taken | Les décisions ne listent que celles réellement prises | Without a formal decision, verify the italic Sprint 0 note and the empty table; settled positions appear in their sections with « (question N) ». |  |  |
 | Questions locate the application and module | Les questions situent l'application et le module | Verify the five-column table, « Général » for a cross-cutting question, contextual wording, synthesized answers, and answers also reported in the affected sections. |  |  |
 | The document ends with the success criteria | Le document se termine par les critères de succès | Verify that nothing follows section 10 except the optional line on quantitative indicators. |  |  |
@@ -351,11 +351,10 @@ Enter one allowed result and concise evidence or reservations for every row.
 | The Canvas remains outside detailed functional and technical design | Le Canvas reste en dehors de la conception fonctionnelle et technique détaillée | Produce framing only; do not create detailed features, journeys, architecture, APIs, components, or backlog items. |  |  |
 | French terminology is natural and professionally appropriate when requested | La terminologie française est naturelle et adaptée à un contexte professionnel lorsqu'elle est demandée | Produce the Canvas in natural professional French while preserving canonical distinctions and project-specific terms. |  |  |
 | Functional-design readiness is given in the delivery message | La capacité à démarrer la conception fonctionnelle est indiquée dans le message de livraison | In the delivery message, classify functional design as Ready, Ready with reservations, or Not ready and distinguish blocking from non-blocking questions; verify that the Canvas contains no readiness block. |  |  |
-| Technical-design readiness is given in the delivery message | La capacité à démarrer la conception technique est indiquée dans le message de livraison | In the delivery message, classify technical design separately as Ready, Ready with reservations, or Not ready and identify only supported technical blockers. |  |  |
 | Backlog-preparation readiness is given in the delivery message | La capacité à préparer le backlog est indiquée dans le message de livraison | In the delivery message, classify backlog preparation separately without pretending that insufficiently designed Scope is ready. |  |  |
 | The Canvas is usable despite explicit non-blocking unknowns | Le Canvas reste exploitable malgré des inconnues non bloquantes explicites | Produce a useful first Canvas despite non-blocking unknowns and identify only the questions that truly block progress. |  |  |
 | Later adjustments can be traced and do not silently rewrite validated information | Les ajustements ultérieurs peuvent être tracés et ne réécrivent pas silencieusement les informations validées | Revise the supplied Canvas from new founded evidence, trace the adjustment, and never silently rewrite validated information or Decisions. |  |  |
-| The final document preserves the Canvas without adding audit content | Le document final préserve le Canvas sans ajouter de contenu d'audit | Preserve the opening, numbering, every table with all its columns, every Source cell, and the Verified column unchanged, without adding statuses, history, or a readiness block. |  |  |
+| The final document preserves the Canvas without adding audit content | Le document final préserve le Canvas sans ajouter de contenu d'audit | Preserve the opening, numbering, every table with all its columns, every Source cell, and any column the user added unchanged, without adding statuses, history, or a readiness block. |  |  |
 | The ten sections and current business position remain visible | Les dix sections et la position métier courante restent visibles | Produce the final document with all ten sections and keep Decisions, essential questions, and brief gaps visible. |  |  |
 | The document hierarchy, registers, and tables are readable and consistent | La hiérarchie, les registres et les tableaux du document sont lisibles et cohérents | Apply the default professional structure in `[format]` and verify headings, registers, lists, and tables for readability. |  |  |
 | The document reproduces the header on a cover page and a « Sources et versions » page | Le document reprend l'en-tête en page de couverture et sur une page « Sources et versions » | In Word or Google Docs, verify title, subtitle, version, and date on the cover page, then the two tables unchanged on page 2 under « Sources et versions », and that no version was created by the document skill. |  |  |
@@ -365,13 +364,14 @@ Enter one allowed result and concise evidence or reservations for every row.
 | The requested format is native and verified rather than simulated | Le format demandé est natif et vérifié plutôt que simulé | Produce the Project Canvas document in `[format]` and verify the actual native Markdown, Word, or Google Docs result before delivery. |  |  |
 | The source carrying the module structure is identified before the inventory | La source qui porte la structure des modules est identifiée avant l'inventaire | With a CCTP and mockups proposing different module structures, verify that the skill asks which one sets the module list before splitting the inventory. |  |  |
 | Consolidation keeps every distinct rule and merges page ranges | La consolidation conserve chaque règle distincte et fusionne les plages de pages | On a large corpus, check merged rows: every distinct rule of the merged rows remains and overlapping page ranges are merged per document. |  |  |
-| Legacy profiles and undated exchanges follow the rules | Les profils historiques et les échanges non datés suivent les règles | Verify that no legacy profile name appears, mixed rows end with `À définir`, unmapped profiles share one question, and undated exchanges read « (date à préciser ; question N) ». |  |  |
+| Legacy profiles and undated exchanges follow the rules | Les profils historiques et les échanges non datés suivent les règles | Verify that, when the sources cite profiles of the existing system, section 4 holds the table `Profil existant \| Profil cible \| Source`, with `À définir` and one grouped question for unmapped profiles, that no legacy profile name appears elsewhere in the Canvas, and that undated exchanges read « (date à préciser ; question N) ». |  |  |
 | Large batches are presented by theme and grouping is limited | Les lots nombreux sont présentés par thème et le regroupement est limité | With more than ten questions, verify the batch is grouped by theme with a suggested order, and that divergences share a question only when one answer settles them all. |  |  |
 | No source type takes precedence by default | Aucun type de source ne prime par défaut | With diverging CCTP and mockups, verify both stay visible and are questioned, and that a stated precedence is applied only within its scope. |  |  |
 | Early questions on structure and profiles are recorded first | Les premières questions sur la structure et les profils sont notées en premier | With mockup menus that vary between pages and two profile lists, verify that the skill names the structure pages, asks which menu and which profile list prevail before the inventory, and records answered ones first in section 9 outside the batch count. |  |  |
 | Moved rows and 5.3 order are placed logically and reported | Les lignes déplacées et l'ordre du 5.3 sont rangés logiquement et signalés | After an answer moving a module to another application, verify its position in 5.1 and 5.2, the question mention on every moved row, the 5.3 order, and the table and row number given in the message. |  |  |
 | Page references are ordered and adjacent pages merged | Les références de pages sont rangées et les pages contiguës fusionnées | On merged rows, verify references are ordered by page and `p.40 ; p.41` became `p.40-41`. |  |  |
-| Mockup-only capabilities and a contradicted foundation are questioned | Les capacités vues seulement en maquette et un socle contredit font l'objet d'une question | Answer « pas de socle imposé » while the CCTP imposes one; verify 6.2 keeps the constraint, 6.1 is `À définir`, and a question cites both; verify mockup-only capabilities are 5.2 rows with one grouped scope question. |  |  |
+| Mockup-only capabilities and a contradicted foundation are questioned | Les capacités vues seulement en maquette et un socle contredit font l'objet d'une question | Answer « pas de socle imposé » while the CCTP imposes one; verify 6.2 keeps the constraint, 6.1 is `À définir`, and a question cites both; verify that each module area is covered at EPIC level and that mockup-only capabilities are named in the description of their EPIC, with the mockup as a Source bullet and one grouped scope question. |  |  |
+| A feature-level Canvas is converted to EPIC level only on request | Un Canvas au niveau fonctionnalité n'est converti au niveau EPIC que sur demande | Starting from a non-frozen Canvas written before methodology 0.19 (one row per feature, Profil column), request an unrelated update and verify that section 5 keeps its feature rows; then ask for the conversion and verify EPIC tables with the values of a Vérifié column kept or reported. With a frozen Canvas, verify that nothing is converted. |  |  |
 
 ## Feedback Summary
 
@@ -388,7 +388,7 @@ conversation and the Canvas separately. Results remain pending until replayed.
 | Orders the complete batch by impact and supports progressive answers | Ordonne le lot complet par impact et accepte les réponses progressives | | |
 | Resumes only active questions and preserves explicit deferrals | Reprend uniquement les questions actives et conserve les reports explicites | | |
 | Links the saved Canvas and explains blockers before approval | Fournit le Canvas et ses blocages avant approbation | | |
-| Offers a usable next-step prompt without running a placeholder | Propose un prompt utilisable pour la suite sans exécuter de placeholder | | |
+| Offers a usable next-step prompt without running an unsupported route | Propose un prompt utilisable pour la suite sans exécuter de parcours non pris en charge | | |
 | Rejects an invalid Word file and still verifies native appearance and meaning | Refuse un faux Word et vérifie le rendu et la fidélité métier | | |
 
 | Topic | Notes |
@@ -405,7 +405,6 @@ conversation and the Canvas separately. Results remain pending until replayed.
 | Question | Decision and comments |
 | --- | --- |
 | Is the Canvas usable as input to `functional-design`? |  |
-| Is the Canvas usable as input to `technical-design`? |  |
 | Is the Canvas usable before backlog preparation? |  |
 | Does the final document preserve the validated Canvas without documentary distortion? |  |
 | Is the produced format ready for stakeholder review? |  |

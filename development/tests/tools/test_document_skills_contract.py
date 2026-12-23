@@ -9,7 +9,7 @@ PLUGIN = REPOSITORY_ROOT / "plugins/project-design"
 SKILLS = PLUGIN / "skills"
 MODEL = PLUGIN / "shared/document-model/README.md"
 DOCUMENT_SKILLS = ("document-project-canvas", "document-functional-design",
-                   "document-technical-design", "document-product-backlog")
+                   "document-product-backlog")
 ANCHOR = "../../shared/document-model/README.md#markdown-first-and-complete-document"
 
 

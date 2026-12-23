@@ -2,10 +2,10 @@
 
 `functional-design` creates `_project-design/product-backlog.md` alongside
 `_project-design/functional-design.md` and keeps both synchronized. The
-backlog is the living list of features that serves as the basis for splitting
-the project. The `product-backlog` skill takes it over, on the user's
-agreement, for decomposition into epics and stories, harmonization, and
-estimation support; until then, `functional-design` seeds and synchronizes
+backlog is the living list of user stories `US-<num>`, grouped by the Canvas
+EPICs, that serves as the basis for splitting the project. The
+`product-backlog` skill takes it over, on the user's agreement, for its EPIC
+and user-story tables, harmonization, and estimation support; until then, `functional-design` seeds and synchronizes
 it.
 
 ## Purpose
@@ -72,12 +72,12 @@ carrying a value in the delivery message for the user to review.
 
 ## MVP
 
-| ID | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |
+| ID | Application | Module | EPIC | Fonctionnalité | Description succincte | Profil | Source | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |
 |---|---|---|---|---|---|---|---|---|---|---|
 
 ## Hors MVP
 
-| ID | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |
+| ID | Application | Module | EPIC | Fonctionnalité | Description succincte | Profil | Source | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |
 |---|---|---|---|---|---|---|---|---|---|---|
 ```
 
@@ -107,43 +107,53 @@ delivery message or, when the user asks, in a separate file under
 `_project-design/documents/`; never in the backlog itself.
 
 English headings and column labels: `## MVP`, `## Outside MVP`, and `ID |
-Application | Module | Feature | Short description | Profile | Source |
-Verified | Effort (<scale>) | Value (<scale>) | Priority (<scale>)`. Write the
+Application | Module | EPIC | Feature | Short description | Profile | Source |
+Effort (<scale>) | Value (<scale>) | Priority (<scale>)`. Write the
 headings and labels in the Canvas language. The part carries the scope: there
-is no scope column. Keep both parts even when one is empty.
+is no scope column. There is no Verified column: the user adds one if
+wanted, and a column the user added is never written by the skill. Keep both parts even when one is empty.
 
 The preamble states in a few sentences that the backlog was created from
-section 5 of the Project Canvas on `<date>`, that it is synchronized with
-inventory 2.1 of the Functional Design, that the Verified, Effort, Value, and
+the EPICs of section 5 of the Project Canvas and the user stories of the
+Functional Design on `<date>`, that it is synchronized with
+inventory 2.1 of the Functional Design, that the Effort, Value, and
 Priority columns are filled by the user, and the chosen scales with their
 allowed values.
 
 ## Creation From the Canvas
 
-- Copy every row of the Canvas 5.2 MVP table into the MVP part, and every row
-  of the 5.3 Outside MVP table into the Outside MVP part, in their order. The
-  5.3 introductory paragraphs (removals and exclusions) never become rows.
-- Keep the Application, Module, Feature, Short description, Profile, Source,
-  and Verified cells exactly as in the Canvas, with the same `<br>`, `•`, and
-  `&nbsp;&nbsp;◦` conventions. Verified is copied from the Canvas at creation,
-  empty or not: it is the user's own check, carried over unchanged. Keep the
+- Write one row per user story extracted from each Canvas EPIC: the user
+  stories of a 5.2 EPIC go to the MVP part and those of a 5.3 EPIC to the
+  Outside MVP part, in the order of the EPICs, then of the user stories
+  within an EPIC. The 5.3 introductory paragraphs (removals and exclusions)
+  never become rows.
+- Copy the Application, Module, and EPIC cells from the Canvas row of the
+  EPIC. Feature is the user story name; Short description gives its main
+  capabilities in `•` bullets; Profile lists the actors of its fiche, one per
+  bullet; Source cites the sources of the user story, with the same `<br>`,
+  `•`, and `&nbsp;&nbsp;◦` conventions as the Canvas, never an abbreviation.
+- A feature-level Canvas, written before `project-framing` 0.19, seeds as
+  before: one row per 5.2 or 5.3 row, Application, Module, Feature, Short
+  description, Profile, and Source cells copied unchanged, the EPIC cell
+  empty.
+- Keep the
   first description bullet of an option (« Option proposée par le
   candidat », « Option prévue par la consultation », « Option demandée par
   <client> ») in every later revision,
   so that the estimate can price options separately; remove it only when the
   user decides the feature is no longer an option.
-- **ID:** assign one stable feature identifier per row (`FNC-001`,
-  `FNC-002`…), numbered across both parts. It is the same identifier as in
+- **ID:** assign one stable user-story identifier per row (`US-001`,
+  `US-002`…), numbered across both parts. It is the same identifier as in
   Functional Design inventory 2.1 and the detailed specification.
 - **Effort, Value, Priority:** always created empty, with the chosen scales in
   their column labels.
 
 ## User-Owned Columns
 
-Verified, Effort, Value, and Priority belong to the user. The
-skill never writes, changes, or clears a value in them: Verified is only
-copied from the Canvas at creation, and every row added later starts with the
-four columns empty. When a row carrying
+Effort, Value, Priority, and every column the user added (for example a
+Verified column, including the one of a backlog seeded before methodology
+0.16) belong to the user. The skill never writes, changes, or clears a value
+in them: every row starts with these columns empty. When a row carrying
 user values is split, merged, or materially changed, keep the values on the
 row that keeps the identifier and report the affected rows in the delivery
 message for the user to review.
@@ -151,13 +161,15 @@ message for the user to review.
 ## Synchronization With the Functional Design
 
 The backlog and inventory 2.1 of the Functional Design always list the same
-features with the same ID, Application, Module, and Feature name; the backlog
-part carries the scope.
+user stories with the same ID, Application, Module, and Feature name, and
+each backlog row carries the EPIC of its fiche; the backlog part carries the
+scope.
 Every change applies to both files in the same update, with one change-history
 record in the Functional Design:
 
-- **Addition:** a feature validated during functional design gets a new ID, a
-  new row in both files (when the user does not say where, ask whether it belongs to the MVP or the Outside MVP part), and a Source cell stating its origin (for example
+- **Addition:** a user story validated during functional design gets a new
+  `US-<num>`, an EPIC of its module (ask which one when several fit, or propose a new
+  EPIC, created only on the user's agreement), a new row in both files (when the user does not say where, ask whether it belongs to the MVP or the Outside MVP part), and a Source cell stating its origin (for example
   `Échange avec <client> du <date>` or `Proposition du candidat, non décrite
   dans les documents fournis`). User-owned columns stay empty. The row goes
   after the last row of its module in its part, or at the end of the part
@@ -192,7 +204,7 @@ record in the Functional Design:
   Before withdrawing an MVP feature, always
   ask whether it should move to the Outside MVP part instead. Ask it as a
   choice between two named options, never as a yes-or-no question, for
-  example: « Que faire de FNC-106 ? 1. La passer en Hors MVP ; 2. Confirmer
+  example: « Que faire de US-106 ? 1. La passer en Hors MVP ; 2. Confirmer
   son retrait du projet. » For a feature already Outside MVP, ask only option
   2 as a confirmation.
   - On option 1, move the row to Outside MVP with its ID and user values, as
@@ -201,20 +213,20 @@ record in the Functional Design:
   - On option 2, remove the row from the
     backlog (before the takeover only) and the feature from inventory 2.1. Record it with the change type
     `Withdrawal` in the Functional Design change history, with the ID, name,
-    and any Verified, Effort, Value, or Priority value it carried, and mark its
+    and any user value it carried (Effort, Value, Priority, or a column the user added), and mark its
     detailed section as withdrawn.
 
 Never reuse an ID, even after a withdrawal.
 
 The delivery message states where each added or moved row was placed: the
-part and the row number within it (for example « FNC-251 ajoutée en Hors MVP,
+part and the row number within it (for example « US-251 ajoutée en Hors MVP,
 ligne 9 »). The row number is the one at the time of that delivery; a later
 addition, move, or withdrawal in the same part may shift it.
 
 Never reorder rows by priority, and never invent an effort, value, priority,
-sprint, release, epic, or user story.
+sprint, release, or EPIC.
 
-Identifiers stay stable. When the order of the FNC identifiers is lost after
+Identifiers stay stable. When the order of the US identifiers is lost after
 many changes, propose a renumbering with an old → new table and apply it only
 after the user validates it, in inventory 2.1, the detailed specification,
 the change history, and, before the takeover, the backlog; warn when a
@@ -233,8 +245,11 @@ on:
   `product-backlog`; a move the user chose during a withdrawal (option 1) is
   recorded as `Scope move` in the change history, and `product-backlog`
   applies it after asking the user;
+- an EPIC created, renamed, or given a user story on the user's agreement is
+  recorded in the fiches and the change history only; `product-backlog`
+  applies it to the backlog at its next run, with its `EPIC-nnn` number;
 - end the delivery by proposing to run `product-backlog`, which
   resynchronizes the backlog from the change-history records after its
   **Repère de synchronisation**;
-- a FNC renumbering validated by the user is recorded in the change history
+- a US renumbering validated by the user is recorded in the change history
   with its old → new table, so that `product-backlog` applies it.

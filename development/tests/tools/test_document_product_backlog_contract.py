@@ -29,7 +29,7 @@ class DocumentProductBacklogContractTests(unittest.TestCase):
     def test_skill_is_implemented_like_document_project_canvas(self) -> None:
         self.assertTrue(self.skill.startswith("---\nname: document-product-backlog\n"))
         self.assertNotIn("placeholder", self.skill.split("---", 2)[1].lower())
-        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.2", self.skill)
+        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.3", self.skill)
         for heading in ("### 1. Verify the Artefact Boundary", "### 2. Resolve the Documentary Request",
                         "### 3. Build a Content-Preservation Map", "### 4. Compose the Views",
                         "### 5. Produce the Requested Format", "### 6. Verify Content and Presentation",
@@ -57,6 +57,32 @@ class DocumentProductBacklogContractTests(unittest.TestCase):
                      "listed in the delivery message", "hand over to `product-backlog`",
                      "return to `product-backlog`", "never changes the artefact"):
             self.assertIn(rule, self.everything)
+
+
+    def test_views_follow_the_two_tables(self) -> None:
+        structure = flat(self.structure)
+        self.assertIn("« Vue détaillée » renders the EPIC table and the User Stories table", structure)
+        self.assertIn("« Vue par EPIC » renders the EPIC table", structure)
+        self.assertIn("« Vue détaillée – EPIC »", structure)
+        self.assertIn("« Vue détaillée – User Stories »", structure)
+        for removed in ("Écart", "FNC", "Story points", "story points", "Estimation par EPIC",
+                        "Légende des écarts", "EPIC orientation", "US orientation"):
+            self.assertNotIn(removed, self.structure + self.skill + self.formats + self.checklist)
+
+    def test_fnc_identifiers_only_in_conversion_rules(self) -> None:
+        plugin = REPOSITORY_ROOT / "plugins/project-design"
+        allowed = {
+            plugin / "skills/functional-design/SKILL.md",
+            plugin / "skills/functional-design/references/functional-design.md",
+            plugin / "skills/functional-design/references/quality-checklist.md",
+            plugin / "skills/product-backlog/SKILL.md",
+            plugin / "skills/product-backlog/references/backlog-structure.md",
+            plugin / "skills/project-design/scripts/backlog_check.py",
+        }
+        offenders = [str(path.relative_to(plugin)) for path in plugin.rglob("*")
+                     if path.is_file() and path.suffix in {".md", ".py", ".json"}
+                     and "FNC-" in path.read_text(encoding="utf-8") and path not in allowed]
+        self.assertEqual(offenders, [])
 
 
 if __name__ == "__main__":

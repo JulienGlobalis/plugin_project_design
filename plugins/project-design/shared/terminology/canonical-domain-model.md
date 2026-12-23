@@ -590,7 +590,7 @@ Decisions, Risks, Issues, and affected Actors.
 A sponsor or security reviewer may influence the Project without interacting
 with the solution. An advisor or external system may act in a Process without
 having project authority. Merging these concepts would lose a distinction used
-by project-framing, functional-design, technical-design, and product-backlog.
+by project-framing, functional-design, and product-backlog.
 
 ### Keep Need and Requirement Separate
 
@@ -735,8 +735,8 @@ skills or a shared-model boundary.
 ## Open Questions
 
 - Should Objective eventually have a separate Measure concept?
-- Should System Element kinds become canonical after technical-design is
-  implemented?
+- Should System Element kinds become canonical if technical design ever
+  enters the plugin?
 - Does Data Entity become shared once functional and technical models exist?
 - Which relationships need explicit direction or lifecycle semantics?
 - Which concepts require controlled kinds rather than free project

@@ -1,5 +1,12 @@
 # Project Design Plan
 
+> **Status (version 1.0.0, 2026-12-23):** all nine installed skills are
+> implemented. The `technical-design` and `document-technical-design`
+> placeholders were removed: technical design stays outside the plugin, and
+> the Project Canvas only frames its constraints in section 6. The sections
+> below keep the planning history; where they mention technical-design skills
+> or placeholders, they describe the plan before 1.0.0.
+
 ## Vision
 
 Provide a reusable, evidence-aware methodology for designing application and
@@ -176,14 +183,15 @@ until its affected tests have been updated and reviewed.
    `document-project-canvas` implementation.
 10. Iteration 9: implement `functional-design` and its living Functional
     Design artefact; complete fixture and manual replay.
-11. Iteration 10: define and test `technical-design` and its Technical Design
-    artefact as a complementary or parallel step.
+11. Iteration 10 (removed in 1.0.0): define and test `technical-design` and
+    its Technical Design artefact as a complementary or parallel step.
 12. Iteration 11: define and test `product-backlog` and its Product Backlog
     artefact.
 13. Iteration 12: implementation advanced into the combined Iteration 8
     validation; complete validation of `document-project-canvas`.
 14. Iteration 13: define and test `document-functional-design`.
-15. Iteration 14: define and test `document-technical-design`.
+15. Iteration 14 (removed in 1.0.0): define and test
+    `document-technical-design`.
 16. Iteration 15: define and test `document-product-backlog`.
 17. Guided-entry increment: implement consent, workspace initialization,
     persistent workflow state, default stage selection, delivery choice,

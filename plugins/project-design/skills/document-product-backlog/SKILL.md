@@ -27,8 +27,8 @@ Act as a technical writer.
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.2 — THREE VIEWS (DETAILED, BY EPIC, CLIENT)
-IN NATIVE MARKDOWN, GOOGLE SHEETS, MICROSOFT EXCEL, MICROSOFT WORD, AND GOOGLE
+IMPLEMENTED METHODOLOGY VERSION 0.3 — THREE VIEWS (DETAILED: EPIC AND USER
+STORIES TABLES; BY EPIC: EPIC TABLE; CLIENT) IN NATIVE MARKDOWN, GOOGLE SHEETS, MICROSOFT EXCEL, MICROSOFT WORD, AND GOOGLE
 DOCS; VERSION DIFFERENCE TABLE RENDERED ONLY WHEN SUPPLIED BY THE USER;
 MANUAL RE-TEST REQUIRED
 
@@ -64,10 +64,13 @@ native Google Sheet or Google Doc through its verified link. A spreadsheet
 Require the Product Backlog artefact managed by `product-backlog` (its
 preamble carries « Géré par `product-backlog` depuis le … ») and the
 requested views and formats. Reuse the views, client columns, « Public
-cible » categories, and gap legend recorded in its **Paramètres** table
-without asking again. A backlog still seeded by `functional-design` can be
-rendered as one detailed view; propose the `product-backlog` takeover for
-the other views.
+cible » categories recorded in its **Paramètres** table without asking
+again. A backlog still seeded by `functional-design` can be rendered as one
+detailed view of its MVP and Hors MVP parts; propose the `product-backlog`
+takeover for the other views. A backlog in the layout of an earlier version
+of `product-backlog` (`backlog_check.py` reports `old-layout`) is rendered as
+it is only on the user's request; otherwise return to `product-backlog`,
+which converts it.
 
 ## Document Header
 
@@ -88,7 +91,7 @@ defines it; never ask for, create, or change a version or a date:
   rendered, after the business content, as a section (Markdown, Word, Google
   Docs) or a tab (Google Sheets, Excel) « Différences V<N-1> – V<N> », its
   marked words in bold in Markdown and in red `#C00000` in the other formats,
-  and nothing else in red but the gap asterisks of the legend. A difference
+  and nothing else in red. A difference
   table found inside the backlog artefact is not rendered from there: return
   to `product-backlog`, which reports it and proposes moving it.
 - **Missing header:** never invent one; return to `product-backlog`.
@@ -107,10 +110,14 @@ return to `product-backlog`. Never ask for or create a version yourself.
 
 Before regenerating a spreadsheet that already exists (the latest file of
 the same title and subtitle under `_project-design/documents/`, whatever its
-version suffix), compare its Vérifié, Effort, Valeur, and Priorité cells,
-and the Effort of the « Vue par EPIC », with the artefact. When they differ, stop
-and hand over to `product-backlog`, which lists the differences and imports
-only the values the user accepts; never overwrite a typed value.
+version suffix), compare its Effort, Valeur, and Priorité cells, and those of
+any column the user added,
+with the artefact, in every tab that shows them: both tabs of the detailed
+view and the « Vue par EPIC » tab. When they differ, stop and hand over to
+`product-backlog`, which lists the differences and imports only the values
+the user accepts; never overwrite a typed value. When the EPIC tab of the
+detailed view and the « Vue par EPIC » tab carry different values for the
+same EPIC, report both to the user, who decides which one is kept.
 
 ### 2. Resolve the Documentary Request
 
@@ -127,8 +134,8 @@ cell; otherwise apply the default structure.
 
 ### 3. Build a Content-Preservation Map
 
-Map every row, cell, user value, source, `Écart` mark, « Proposition (sans
-source projet) : » label, and header cell of the artefact to one document
+Map every row, cell, user value, source, `***\<A VALIDER\>***` marker,
+« Proposition (sans source projet) : » label, and header cell of the artefact to one document
 location. Also map every non-structural sentence of the document back to the
 artefact or to metadata the user supplied. The only derived content allowed
 is the arithmetic of the totals and the « Public cible » column, both
@@ -138,8 +145,9 @@ computed from the artefact and its **Paramètres**.
 
 Apply the [document structure](references/document-structure.md): columns
 and order as recorded, traceability columns hidden (never deleted) when the
-user asked so, gap marking per the legend, the « Estimation par EPIC »
-table, and a client version without internal identifiers. Rows excluded
+user asked so, the EPIC and User Stories tables of the detailed view, the
+EPIC table of the view by EPIC, and a client version without internal
+identifiers. Rows excluded
 from the client version are listed in the delivery message.
 
 ### 5. Produce the Requested Format
@@ -180,8 +188,8 @@ the task, propose in the delivery message a journal entry, then suggest the
 
 - This skill never changes the artefact: no row, value, estimate, priority,
   source, or header cell is added, removed, or resolved.
-- Never write, change, or clear a value in Vérifié, Effort, Valeur, or
-  Priorité, in the artefact or over a value typed in a spreadsheet.
+- Never write, change, or clear a value in Effort, Valeur, Priorité, or a
+  column the user added, in the artefact or over a value typed in a spreadsheet.
 - Never merge cells, in any tab, the « Cartouche » tab included.
 - Never reorder rows by priority.
 - Never create a version or a date.

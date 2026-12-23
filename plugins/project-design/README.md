@@ -12,11 +12,9 @@ skills/
 ├── chatbot
 ├── project-framing
 ├── functional-design
-├── technical-design
 ├── product-backlog
 ├── document-project-canvas
 ├── document-functional-design
-├── document-technical-design
 └── document-product-backlog
 ```
 
@@ -52,8 +50,7 @@ document-<discipline> -> corresponding document
 
 Every skill starts with a concise launch brief naming the selected skill,
 available and missing inputs, expected deliverables, and any required or
-optional user-supplied model or template. Placeholder skills explicitly state
-that they cannot generate their forecast output.
+optional user-supplied model or template.
 
 Durable Markdown outputs are grouped under `_project-design/` at the root of
 the target project. Business artefacts use stable top-level names such as
@@ -99,9 +96,8 @@ source.
   It stays a proposal until the user or the client validates it.
 - Every skill opens with a short « Role » section: the profession it embodies
   (project director, framing consultant, business analyst, product owner,
-  solution architect, technical writer, documentalist, records keeper), its
-  mission, observable competences, posture, and limits. The placeholders'
-  roles are forecast and specify their future methodology.
+  technical writer, documentalist, records keeper), its mission, observable
+  competences, posture, and limits.
 
 ## Two Memories That Coexist
 
@@ -163,8 +159,9 @@ The guided `project-design` entry, the `project-framing` and
 replay identified corrections and its focused re-test remains pending.
 Functional-design fixture and manual replay are pending, as are the manual
 replays of the two backlog skills and of `document-functional-design`
-(native Markdown only). The other two skill entries (`technical-design`,
-`document-technical-design`) are explicit placeholders; complete orchestration is also pending.
+(native Markdown only). Complete orchestration is also pending. Technical
+design stays outside the plugin: the Canvas only frames its constraints in
+section 6 (target stack, constraints, infrastructure, data migration).
 
 Current Project Canvas document formats are native Markdown, Microsoft Word,
 and Google Docs. The methodology uses a default professional structure or a
@@ -179,8 +176,7 @@ request; `backlog_check.py` verifies the Markdown artefact and the `.xlsx` or
 
 The Functional Design document is produced in native Markdown only, as a
 copy of the whole artefact under its document header. Microsoft Word and
-Google Docs for the Functional Design, and every format of the remaining
-`document-technical-design` placeholder, are forecast scope, not currently
+Google Docs for the Functional Design are forecast scope, not currently
 available capabilities.
 
 ## Shared Foundations

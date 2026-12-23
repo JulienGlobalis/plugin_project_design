@@ -53,14 +53,15 @@ class FunctionalDesignContractTests(unittest.TestCase):
             "### 2.2 Global Processes",
             "## 3. Detailed Functional Specifications",
             "#### General Information",
-            "#### Nominal Scenario",
-            "#### Alternative Valid Scenarios",
-            "#### Errors and Exceptions",
+            "#### Mockups",
+            "#### Possible Actions",
+            "#### Access Rules",
+            "#### Business Rules",
+            "#### Triggers",
+            "#### Scheduled Processing",
+            "#### Use Cases",
             "#### Acceptance Criteria",
-            "#### Questions and Required Decisions",
-            "#### Interfaces and Fields",
-            "#### Feature-Specific Business Rules",
-            "#### Messages",
+            "#### Questions and Decisions",
             "## 4. Annexes",
             "### 4.1 Global Message Catalog",
         ):
@@ -68,9 +69,9 @@ class FunctionalDesignContractTests(unittest.TestCase):
 
     def test_example_inventory_and_details_have_the_same_features(self) -> None:
         section = self.example.split("### 2.1", 1)[1].split("### 2.2", 1)[0]
-        inventory = set(re.findall(r"\bFNC-\d+\b", section))
+        inventory = set(re.findall(r"\bUS-\d+\b", section))
         details = set(
-            re.findall(r"^### 3\.\d+ (FNC-\d+) —", self.example, re.MULTILINE)
+            re.findall(r"^### 3\.\d+ (US-\d+) —", self.example, re.MULTILINE)
         )
         self.assertTrue(inventory)
         self.assertEqual(inventory, details)
@@ -107,8 +108,8 @@ class FunctionalDesignContractTests(unittest.TestCase):
         self.assertIn("references/product-backlog.md", self.skill)
         self.assertIn("_project-design/product-backlog.md", self.skill)
         self.assertIn(
-            "| ID | Application | Module | Fonctionnalité | Description succincte "
-            "| Profil | Source | Vérifié | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |",
+            "| ID | Application | Module | EPIC | Fonctionnalité | Description succincte "
+            "| Profil | Source | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |",
             backlog,
         )
         for rule in ("5.2", "5.3", "always created empty", "never writes", "## MVP",
@@ -150,10 +151,12 @@ class FunctionalDesignContractTests(unittest.TestCase):
                      "verify and adjust", "review the section", "explicit go-ahead"):
             self.assertIn(term, self.skill)
 
-    def test_verified_is_copied_at_creation_and_empty_for_added_rows(self) -> None:
+    def test_seeded_backlog_has_no_verified_column(self) -> None:
         backlog = BACKLOG.read_text(encoding="utf-8")
-        self.assertIn("Verified is copied from the Canvas at creation", backlog)
-        self.assertIn("Verified is copied from the Canvas at creation", self.skill)
+        self.assertNotIn("| Vérifié |", backlog)
+        self.assertIn("no Verified column", " ".join(backlog.split()))
+        self.assertIn("no Verified column", " ".join(self.skill.split()))
+        self.assertNotIn("Verified is created empty", backlog + self.skill)
         self.assertNotIn("Verified, Effort, Value, and Priority backlog columns are empty", self.skill)
         self.assertNotIn("Verified, Effort, Value, and Priority are empty for new rows", self.checklist)
 
@@ -261,6 +264,67 @@ class FunctionalDesignContractTests(unittest.TestCase):
         self.assertIn("## Frozen Canvas", framing)
         self.assertIn("expressly requests", framing)
 
+    def test_feature_identifiers_are_user_stories(self) -> None:
+        self.assertIn("US-001", self.example)
+        self.assertNotIn("FNC-", self.example)
+        self.assertIn("ERR-US-001-01", self.example)
+
+    def test_user_stories_are_extracted_per_canvas_epic(self) -> None:
+        self.assertIn("for each EPIC of the Canvas", self.skill)
+        self.assertIn("exhaustiveness", self.structure)
+
+    def test_seeded_backlog_has_epic_column(self) -> None:
+        backlog = BACKLOG.read_text(encoding="utf-8")
+        self.assertIn("| ID | Application | Module | EPIC | Fonctionnalité |", backlog)
+
+    def test_functional_design_holds_no_profile_mapping(self) -> None:
+        structure = " ".join(self.structure.split())
+        checklist = " ".join(self.checklist.split())
+        self.assertNotIn("write the actor that the sources show carrying the same rights", structure)
+        self.assertIn("never contains a mapping of existing profiles", structure)
+        self.assertIn("existing-profile mapping of the Project Canvas", structure)
+        self.assertIn("no mapping of existing profiles", checklist)
+        self.assertNotIn("no EPIC was created by this skill", checklist)
+
+    def test_functional_design_may_create_and_amend_epics(self) -> None:
+        structure = " ".join(self.structure.split())
+        backlog = " ".join(BACKLOG.read_text(encoding="utf-8").split())
+        self.assertNotIn("never create an EPIC", structure + backlog)
+        self.assertIn("propose a new EPIC", structure)
+        self.assertIn("first reading", structure)
+        self.assertIn("applies it to the backlog at its next run", backlog)
+        product_backlog = " ".join((SKILL_ROOT.parent / "product-backlog/SKILL.md").read_text(encoding="utf-8").split())
+        self.assertIn("EPIC changes recorded by `functional-design`", product_backlog)
+
+    def test_fnc_conversion_only_on_agreement(self) -> None:
+        self.assertIn("FNC-<num>", self.skill)
+        self.assertIn("old → new", self.skill)
+
+    def test_feature_level_canvas_still_seeds(self) -> None:
+        self.assertIn("feature-level Canvas", self.skill)
+
+    def test_user_story_fiche_rubrics(self) -> None:
+        rubrics = ["#### Informations générales", "#### Maquettes", "#### Actions possibles",
+                   "#### Règles d'accès", "#### Règles de gestion", "#### Déclencheurs",
+                   "#### Traitements planifiés", "#### Cas d'usage",
+                   "#### Critères d'acceptation", "#### Questions et décisions"]
+        positions = [self.example.index(r) for r in rubrics]
+        self.assertEqual(positions, sorted(positions))
+        for removed in ("Interfaces et champs", "FLD-", "UI-0", "Scénarios alternatifs"):
+            self.assertNotIn(removed, self.example)
+        for removed in ("#### Interfaces and Fields", "FLD-NNN", "UI-NNN",
+                        "#### Alternative Valid Scenarios", "#### Messages"):
+            self.assertNotIn(removed, self.structure)
+        self.assertIn("RG-US-001-01", self.example)
+        self.assertIn("AC-US-001-01", self.example)
+
+    def test_next_chunk_is_asked_with_dependencies(self) -> None:
+        skill = " ".join(self.skill.split())
+        self.assertIn("ask which module or feature comes next", skill)
+        self.assertIn("dependency", skill)
+        self.assertIn("in full knowledge", skill)
+        self.assertIn("never choose the order alone", skill)
+
     def test_bundle_has_no_development_runtime_dependency(self) -> None:
         for path in SKILL_ROOT.rglob("*"):
             if path.is_file():
@@ -287,7 +351,7 @@ class FunctionalDesignContractTests(unittest.TestCase):
             self.assertIn(phrase, skill)
         for phrase in (
             "## Identifier Formats",
-            "`R-FNC-NNN-NN`",
+            "`RG-US-NNN-NN`",
             "a proposal refused by the user consumes no identifier",
             "## Status Values",
             "« Remplacée par <ID> le <date> »",
@@ -327,7 +391,7 @@ class FunctionalDesignBacklogTakeoverTests(unittest.TestCase):
     def test_functional_design_stops_writing_a_backlog_taken_over(self) -> None:
         skill = " ".join(SKILL.read_text(encoding="utf-8").split())
         backlog = " ".join(BACKLOG.read_text(encoding="utf-8").split())
-        self.assertIn("METHODOLOGY VERSION 0.14", skill)
+        self.assertIn("METHODOLOGY VERSION 0.16", skill)
         self.assertIn("## After Takeover by product-backlog", BACKLOG.read_text(encoding="utf-8"))
         for text in (skill, backlog):
             self.assertIn("Once `product-backlog` manages the backlog (marker « Géré par `product-backlog` »), "

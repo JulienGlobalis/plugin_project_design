@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-23 (version 0.15.0 : tableaux de différences ; 0.14.0 : `document-functional-design` 0.1 et règle Markdown d'abord)
+Dernière mise à jour : 2026-12-23 (version 1.0.0 : retrait de la conception technique, neuf skills tous implémentés, Canvas au niveau EPIC et backlog en deux tableaux ; 0.15.0 : tableaux de différences)
 
 ## Utilisation de ce fichier
 
@@ -41,9 +41,9 @@ projet.
 `project-design` est un plugin Markdown-first et methodology-first destiné à
 structurer la conception de projets applicatifs et logiciels.
 
-Compétences prévues :
+Compétences (version 1.0.0 ; les numéros de méthodologie à jour figurent dans chaque `SKILL.md`) :
 
-- `project-design` : entrée guidée version 0.5, machine d'état schéma 3 implémentée
+- `project-design` : entrée guidée (version 0.9), machine d'état implémentée
   pour présenter les skills, obtenir le consentement, initialiser le répertoire,
   imposer les transitions, reprendre entre conversations et transmettre au
   skill spécialisé ; orchestration complète multi-disciplines future ;
@@ -52,9 +52,6 @@ Compétences prévues :
 - `functional-design` : méthodologie métier version 0.7 implémentée pour
   créer, revoir et faire évoluer un Functional Design vivant à partir d'un
   Canvas validé ; rejeu des quatre fixtures et test manuel en attente ;
-- `technical-design` : placeholder installé pour l'étape 2 bis, conception
-  technique future,
-  complémentaire ou parallèle ;
 - `product-backlog` : méthodologie 0.1 implémentée le 18 décembre 2026,
   reprise du backlog amorcé par `functional-design`, structuration en EPIC et
   User Stories, estimation ; recette manuelle en attente ;
@@ -65,8 +62,6 @@ Compétences prévues :
 - `document-functional-design` : méthodologie 0.1 implémentée le 22 décembre
   2026, Markdown seulement : copie de tout l'artefact sous son cartouche ;
   recette manuelle en attente ;
-- `document-technical-design` : placeholder installé pour les futures
-  spécifications techniques ;
 - `document-product-backlog` : méthodologie 0.1 implémentée le 18 décembre
   2026, vues détaillée, par EPIC et client en Markdown, Excel, Google Sheets
   (sur demande), Word ou Google Docs ; recette manuelle en attente ;
@@ -78,8 +73,10 @@ Compétences prévues :
   (mémoire, registre des décisions, journal par auteur), complémentaire de la
   mémoire native de Claude Code et Codex ; recette manuelle en attente.
 
-Les onze répertoires de skills de l'architecture officielle sont présents.
-Chaque skill spécialisé doit rester utilisable indépendamment.
+Les neuf répertoires de skills sont présents et tous implémentés. Depuis la
+version 1.0.0, la conception technique reste hors du plugin : le Canvas en
+cadre seulement les contraintes dans sa section 6. Chaque skill spécialisé
+doit rester utilisable indépendamment.
 
 ### Catégories de responsabilités
 
@@ -94,15 +91,14 @@ L'architecture cible distingue trois catégories :
    les méthodologies spécialisées.
 2. **Skills métier** — `project-framing` produit le Project Canvas et
    `functional-design` produit le Functional Design vivant et amorce le backlog,
-   que `product-backlog` reprend, structure et estime. `technical-design`
-   reste un placeholder installé dont la méthodologie et l'artefact structuré
-   sont futurs. Aucun skill métier ne
+   que `product-backlog` reprend, structure et estime. La conception technique
+   reste hors du plugin. Aucun skill métier ne
    connaît un format documentaire, un template, une mise en forme finale ou
    un export.
 3. **Skills documentaires** — `document-project-canvas` met en forme le Canvas
    validé, `document-product-backlog` le backlog et
    `document-functional-design` la conception fonctionnelle, sans en devenir
-   propriétaires. `document-technical-design` reste un placeholder. Aucun ne peut inventer de contenu, résoudre une
+   propriétaires. Aucun ne peut inventer de contenu, résoudre une
    question ou modifier une Decision.
 
 Formats actuellement pris en charge par `document-project-canvas` :
@@ -120,11 +116,9 @@ seulement.
 
 Formats encore prévisionnels et non disponibles :
 
-- `document-functional-design` : Microsoft Word et Google Docs ;
-- `document-technical-design` : Markdown natif, Microsoft Word et Google Docs.
+- `document-functional-design` : Microsoft Word et Google Docs.
 
-Les deux placeholders restants ne contiennent aucune méthodologie, aucun
-exemple runtime, aucun template et aucune intégration. Le skill
+Le skill
 `document-project-canvas` contient uniquement sa méthodologie et ses références
 runtime de structure, formats et qualité ; aucun template ou script n'est
 embarqué.
@@ -202,11 +196,9 @@ concurrent.
   `document-<discipline>` pour son document est définitive et obligatoire.
 - Les exemples nécessaires au raisonnement d'un skill installé appartiennent
   à son répertoire `references/` et doivent être liés depuis son `SKILL.md`.
-- Le README racine fournit une notice d'utilisation pour chacun des onze
-  skills avec des prompts d'exemple indépendants de la plateforme. Les
-  exemples des neuf skills implémentés sont exécutables ; ceux des deux
-  placeholders (`technical-design`, `document-technical-design`) sont limités
-  à un contrôle de disponibilité et ne doivent produire aucun artefact.
+- Le README racine fournit une notice d'utilisation pour chacun des neuf
+  skills avec des prompts d'exemple exécutables et indépendants de la
+  plateforme.
 - `development/examples/` ne contient que des exemples brouillons ou non
   approuvés ; les conclusions attendues des fixtures ne deviennent jamais des
   exemples runtime.
@@ -254,8 +246,8 @@ concurrent.
   intrants privés, le second contient les livrables générés.
 - Le choix d'étape propose `project-framing` comme étape 1 par défaut. La
   machine d'état guidée ne route pas encore `functional-design`, qui reste
-  directement appelable. Les placeholders restent visibles mais ne sont
-  jamais présentés comme exécutables.
+  directement appelable. Aucune route non prise en charge n'est présentée
+  comme exécutable.
 - Le Markdown métier reste obligatoire. Word ou Google Docs est un complément
   optionnel dont le format et le modèle local, Drive ou par défaut sont choisis
   avant la collecte du contenu projet.
@@ -2102,9 +2094,9 @@ messages) puis poussé en force sur `origin` (`main` et les quinze tags) et sur
 `github` (`main`) : plus aucune trace de ces noms ; le contenu de `main` est
 inchangé, tous les identifiants de commit ont changé (`v0.15.0` = `1c0adac`).
 Sauvegarde de l'ancien état et table de correspondance des commits sous
-`.local/backups/git-history-before-rewrite-20261223/`. Restent à faire par
-l'utilisateur : remettre la protection de `main` et des tags sur GitLab,
-lancer le nettoyage GitLab (Repository cleanup) avec `commit-map.txt`, faire
+`.local/backups/git-history-before-rewrite-20261223/`. L'utilisateur a
+remis la protection de `main` et des tags sur GitLab et lancé le nettoyage
+GitLab (Repository cleanup) avec `commit-map.txt` ; reste seulement à faire
 re-cloner les éventuels autres postes. `.local/` (jamais suivi par Git)
 garde des sorties brutes de projets réels, sur ce poste seulement.
 
@@ -2175,6 +2167,114 @@ Versions : `project-framing` 0.17, `functional-design` 0.14,
 `0.15.0` (manifestes Claude `0.15.0` et Codex `0.15.0+codex.20261223104256`)), commitée,
 taggée `v0.15.0` et poussée sur `origin` à la demande de l'utilisateur. Guide utilisateur corrigé au passage (tableurs du backlog
 disponibles depuis 0.12.0). Recettes manuelles à jouer.
+
+## Évolution du 23 décembre 2026 — retrait de la conception technique, 1.0.0
+
+Demande utilisateur : après une demande d'implémentation de
+`technical-design` (stack cible, dépendances, mode opératoire d'installation),
+l'utilisateur a choisi de retirer cette partie pour l'instant et de se
+concentrer sur le périmètre fonctionnel (« on reste sur B ») : la section 6
+du Canvas (6.1 Stack technique cible, 6.2 Contraintes techniques, 6.3
+Infrastructure cible, 6.4 Reprise de données) reste inchangée et donne les
+grandes lignes des attentes techniques. Décisions :
+
+- skills `technical-design` et `document-technical-design` supprimés, ainsi
+  que leurs checklists de développement ; le plugin compte neuf skills, tous
+  implémentés ;
+- la conception technique est faite « hors du plugin » ; la capacité à
+  poursuivre du Canvas couvre seulement la conception fonctionnelle et la
+  préparation du backlog, celle du Functional Design seulement le backlog ;
+  les questions qui conditionnent la section 6 restent ;
+- fondations partagées : seules les phrases qui citaient le skill
+  `technical-design` comme consommateur sont retirées ; la conception
+  technique comme activité projet reste mentionnée ; contrat de cartouche
+  0.5 (titre « Conception technique » retiré) ;
+- fichiers historiques (rapports d'exécution, anciens design et plans,
+  entrées passées du CHANGELOG) non réécrits ; `PLAN.md` et `SPEC.md`
+  portent une note d'état 1.0.0 ;
+- nouveau test `test_skill_inventory_contract.py` qui fige les neuf skills.
+
+Versions : `project-design` 0.9, `project-framing` 0.18, `functional-design`
+0.15, plugin `1.0.0` (manifestes Claude `1.0.0` et Codex
+`1.0.0+codex.20261223122916`). Non commité. Recettes manuelles à jouer.
+
+## Évolution du 23 décembre 2026 — Canvas au niveau EPIC et backlog en deux tableaux
+
+Révision demandée par l'utilisateur avant le commit de la 1.0.0 et intégrée
+à cette version. Design
+`development/documentation/specs/2026-12-23-canvas-epic-backlog-tables-design.md`,
+plan `development/documentation/plans/2026-12-23-canvas-epic-backlog-tables-plan.md`.
+Décisions de l'utilisateur :
+
+- le Canvas dégrossit le périmètre et n'est pas un backlog : section 5 en
+  exactement trois tableaux (5.1 modules, 5.2 EPIC MVP, 5.3 EPIC Hors MVP),
+  colonnes `Application | Module | EPIC | Description succincte | Source`,
+  sans identifiant, profil, user story ni estimation, aucun paragraphe
+  avant 5.2 ; un Canvas au niveau fonctionnalité
+  reste valide et n'est converti que sur demande, jamais s'il est figé ;
+- les EPIC du Canvas sont les EPIC de départ du backlog (option A) ; le
+  Canvas n'est qu'une première lecture : avec l'accord de l'utilisateur,
+  `functional-design` peut créer une EPIC, en renommer une ou y déplacer
+  une user story (tracé dans l'historique, Canvas inchangé) ;
+  `product-backlog` reporte ces changements sur confirmation et garde la
+  numérotation `EPIC-<num>` ;
+- plus aucune colonne Vérifié (Canvas, backlog amorcé, tableau EPIC) :
+  l'utilisateur en ajoute une s'il le souhaite ; une colonne ajoutée par
+  l'utilisateur, y compris une colonne Vérifié d'un ancien fichier, est
+  conservée et jamais écrite par le plugin ;
+- `functional-design` : les fonctionnalités deviennent des user stories
+  `US-<num>` (remplacent `FNC` partout), extraites de chaque EPIC du Canvas
+  à partir de sa colonne Source, avec le contrôle d'exhaustivité ; la
+  conception fonctionnelle décrit le renouveau avec les seuls profils
+  cibles, sans aucune correspondance ni nom de profil existant : la
+  correspondance des profils existants est dans le Canvas (section 4,
+  tableau `Profil existant | Profil cible | Source`) ; fiche en dix rubriques (Informations
+  générales, Maquettes, Actions possibles, Règles d'accès, Règles de
+  gestion `RG-US`, Déclencheurs, Traitements planifiés, Cas d'usage avec cas
+  d'échec `ERR-US`, Critères d'acceptation `AC-US`, Questions et
+  décisions) ; « Interfaces et champs », « Messages » et « Scénarios
+  alternatifs valides » retirés (« la maquette aura déjà ces références et
+  je la ferai avec Claude Design ») ; le catalogue 4.1 reste ; rubrique vide
+  « À définir » ou « Aucun » ;
+- section 3 : les trois découpages restent ; par module ou par
+  fonctionnalité, le skill demande la partie suivante après chaque relecture
+  et signale toute dépendance, même soupçonnée ; l'utilisateur décide, le
+  skill ne choisit jamais seul l'ordre (l'idée d'un premier modèle puis
+  d'un ordre par priorité du backlog a été refusée) ;
+- backlog amorcé : colonne EPIC copiée du Canvas, sans colonne Vérifié ;
+  conversion d'un artefact `FNC` en `US` (même numéro) seulement après
+  validation du tableau ancien → nouveau ;
+- `product-backlog` : un tableau EPIC (`ID | Application | Module | EPIC |
+  Description | User Stories | Source | Valeur | Effort |
+  Priorité | Périmètre`) et un tableau User Stories (`ID | EPIC | User Story
+  | Critère d'acceptation | Informations complémentaires | Source | Valeur |
+  Effort | Priorité | Périmètre`), MVP et Hors MVP dans les mêmes tableaux ;
+  phrase « En tant que <profils>, je peux <action> dans l'objectif
+  de <objectif> » (« En tant qu'utilisateur (tous profils) » quand tous les
+  profils sont concernés, « qu' » devant une voyelle, profils joints par
+  « ou »), objectif non défini `***\<A VALIDER\>***` sans
+  proposition à sa place ; retirés : question d'orientation, colonnes
+  Profils, Écart et FNC, expression de besoin initiale, story points
+  proposés et justification, tableau « Estimation par EPIC » ; le skill ne
+  crée, ne découpe ni ne fusionne jamais une user story ; totaux et
+  arbitrages dans le message de livraison ; ancien format converti sur
+  accord sans perte de valeur, par une table ancien → nouveau construite
+  depuis sa colonne FNC (lignes groupées ou éclatées en « Valeurs à
+  reporter ») ; une EPIC est MVP dès qu'une de ses user stories l'est ;
+  les identifiants des critères d'acceptation restent dans la conception
+  fonctionnelle seulement ;
+- `document-product-backlog` : vue détaillée = les deux tableaux (deux
+  onglets dans un tableur), vue par EPIC = le tableau EPIC, plus de marquage
+  des écarts.
+
+Versions : `project-framing` 0.19, `functional-design` 0.16,
+`product-backlog` 0.3, `document-project-canvas` 0.9,
+`document-product-backlog` 0.3 ; plugin toujours `1.0.0` (Codex
+`1.0.0+codex.<horodatage>`). Revue finale indépendante faite, ses défauts
+critiques et importants corrigés ; puis colonnes Vérifié retirées, création
+d'EPIC par `functional-design` et formulation « tous profils », correspondance des profils existants dans le Canvas seulement ; 339 tests
+passent. Non commité. Recettes
+manuelles à jouer.
 
 ## Prompt de reprise
 

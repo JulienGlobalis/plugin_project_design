@@ -152,9 +152,9 @@ Claude Code; in Codex, name the skill in the sentence instead
 - No input is needed. The plugin reads every source completely and writes
   `_project-design/project-canvas.md`: document header (title, subtitle,
   version, reference documents, version history), preamble, list of parts, then
-  ten numbered sections; the module list, the MVP and Outside MVP (with
-  Profile, Source, and Verified columns), Risks, Decisions, and Questions are
-  tables, and every element cites its source.
+  ten numbered sections; the module list, the MVP and Outside MVP EPICs (with
+  a Source column), Risks, Decisions, and Questions are tables,
+  and every element cites its source.
 - The delivery message lists how each source was read, flags any unread
   source, and states which Risk solutions are proposals awaiting validation.
 
@@ -211,8 +211,9 @@ Claude Code; in Codex, name the skill in the sentence instead
   rights, backlog and 2.1, processes, global rules, detailed specifications),
   with your review and the skill's remarks after each step.
 - Output: `_project-design/functional-design.md`, whose 2.1 lists each module
-  with all its features, and `_project-design/product-backlog.md`, with an MVP
-  part and an Outside MVP part created from the Canvas rows, and empty Effort,
+  with all its user stories (`US-<num>`, extracted from the sources of each
+  Canvas EPIC), and `_project-design/product-backlog.md`, with one row per
+  user story under its EPIC in an MVP part and an Outside MVP part, and empty Effort,
   Value, and Priority columns, labelled with your scales, that you fill. Both
   files stay synchronized.
 - Restitution: `/project-design:document-functional-design` produces the
@@ -226,16 +227,16 @@ Claude Code; in Codex, name the skill in the sentence instead
   functional-design and structure it into EPICs and user stories.
   ```
 
-- First questions, in one block with a recommendation each: orientation (one
-  row per EPIC for costing, or one row per user story for sprints), columns,
-  scope (MVP only or MVP and Outside MVP), restitution views, the client
-  document that expresses the initial need, and how to mark gaps with it. The
-  scales of the seeded file are reused.
+- First questions, in one block with a recommendation each: columns, scope
+  (MVP only or MVP and Outside MVP), restitution views, and the title and
+  subtitle when the file has none. The scales of the seeded file are reused.
 - Output: `_project-design/product-backlog.md`, managed by `product-backlog`
-  from then on: user stories traced to their features and sources, an
-  « Estimation par EPIC » table with proposed story points, and your Effort,
-  Value, and Priority values kept. `functional-design` then updates only its
-  inventory 2.1.
+  from then on: an EPIC table and a User Stories table, MVP and Outside MVP
+  rows together with a Périmètre column, each user story written « En tant
+  que …, je peux … dans l'objectif de … » with its acceptance criteria and
+  sources, and your Effort, Value, and Priority values kept. The delivery
+  message gives the totals of your numeric values. `functional-design` then
+  updates only its inventory 2.1.
 - Restitution: `/project-design:document-product-backlog` renders the
   detailed view, the view by EPIC, or the client version in Markdown, Google
   Sheets, Excel, Word, or Google Docs.
@@ -262,7 +263,6 @@ questions are presented again without duplication.
 | Produce the functional specifications (Markdown) | `/project-design:document-functional-design` |
 | Ask questions about the project (sourced answers, read-only) | `/project-design:chatbot` |
 | Set up, log, consolidate, or recover the shared project memory; onboard a newcomer | `/project-design:project-memory` |
-| Check a placeholder (`technical-design`, `document-technical-design`) | `/project-design:<skill>` — it describes its planned coverage and creates nothing |
 
 #### Typical requests
 
@@ -277,13 +277,12 @@ language.
 | Frame directly from sources | `/project-design:project-framing Build a Project Canvas in English from docs/brief.md and docs/workshop-notes.md for /path/to/my-project.` |
 | Create the Functional Design | `/project-design:functional-design Build the Functional Design from the validated _project-design/project-canvas.md, with stable identifiers and the synchronized Product Backlog, without technical architecture.` |
 | Produce the Word document of the Canvas | `/project-design:document-project-canvas Turn the validated Canvas into a professional Word document with the default structure and verify it before delivery.` |
-| Take over the backlog | `/project-design:product-backlog Take over _project-design/product-backlog.md, one row per user story, MVP and Outside MVP, and propose story points per EPIC.` |
+| Take over the backlog | `/project-design:product-backlog Take over _project-design/product-backlog.md, one EPIC table and one User Stories table, MVP and Outside MVP, and give the totals of my Effort values.` |
 | Produce the backlog in Excel | `/project-design:document-product-backlog Produce the detailed view, the view by EPIC, and the client version in Excel and verify the file before delivery.` |
 | Question the project memory | `/project-design:chatbot` then ask questions one after another; say "done" to end the session |
 | Set up the shared project memory | `/project-design:project-memory Initialize the project memory in /path/to/my-project and show me the CLAUDE.md and AGENTS.md blocks before writing.` |
 | Log the session | `/project-design:project-memory Log this session: propose the journal entries and decisions, I will validate them.` |
 | Join a project | `/project-design:project-memory Onboard me: state of the project, last decisions, last journals, plugin version, and Git state.` |
-| Check a placeholder | `/project-design:technical-design Check this skill. If it is still a placeholder, describe its planned coverage and generate nothing.` |
 
 The more the request says (sources, language, format, decisions already
 made), the fewer questions the plugin asks.
@@ -298,14 +297,13 @@ made), the fewer questions the plugin asks.
 | `document-project-canvas` | Implemented | Documentary restitution of the validated Canvas | `_project-design/documents/`, `.docx`, or Google Docs link |
 | `chatbot` | Implemented | Read-only question session on the project memory (`_sources/` and `_project-design/`): answer, sources, follow-up question when unclear | None (answers in the conversation) |
 | `project-memory` | Implemented | Shared project memory versioned with the project, complementary to the native memory of Claude Code and Codex: context, decision register, per-author journal; initialization, session logging, consolidation, onboarding, recovery | `_project-design/memory/`, `_project-design/plugin.lock`, delimited blocks in `CLAUDE.md` and `AGENTS.md` |
-| `technical-design` | Placeholder | Future technical design | None |
-| `product-backlog` | Implemented | Step 3: takeover, EPICs, user stories, and proposed estimation of the backlog | `_project-design/product-backlog.md` |
+| `product-backlog` | Implemented | Step 3: takeover of the backlog, EPICs, user-story sentences, and totals of your values | `_project-design/product-backlog.md` |
 | `document-functional-design` | Implemented | Functional specifications in Markdown, the whole Functional Design under its header | `_project-design/documents/functional-design.md` |
-| `document-technical-design` | Placeholder | Future technical specifications | None |
 | `document-product-backlog` | Implemented | Backlog views in Markdown, Google Sheets, Excel, Word, or Google Docs | `_project-design/documents/product-backlog.md`, `.xlsx`, `.docx`, or a Google link |
 
-A placeholder announces its status and planned inputs and outputs but creates
-no file. Each specialized skill stays directly callable.
+Each specialized skill stays directly callable. Technical design stays outside
+the plugin: the Canvas only frames its constraints in section 6 (target stack,
+technical constraints, target infrastructure, data migration).
 
 ### What the plugin writes in a project
 
@@ -317,7 +315,7 @@ Only after consent, and only what was requested:
 | `_project-design/project-canvas.md` | Project Canvas: current validated position of the project |
 | `_project-design/project-canvas-audit.md` | Traceability audit, only when explicitly requested |
 | `_project-design/functional-design.md` | Living Functional Design, when the skill is called |
-| `_project-design/product-backlog.md` | Backlog seeded from the Canvas by `functional-design`, then managed by `product-backlog` (EPICs, user stories, proposed estimation); Effort, Value, and Priority filled by the user |
+| `_project-design/product-backlog.md` | Backlog seeded from the Canvas by `functional-design`, then managed by `product-backlog` (EPIC table and User Stories table); Effort, Value, and Priority filled by the user |
 | `_project-design/documents/` | Final documents, for example `project-canvas.docx` |
 | `_sources/` (free organization) | Your source documents; the plugin only reads them; originals stay authoritative |
 | `_project-design/sources/` (`index.json`, `index.md`, `md/`) | Source index and Markdown copies written by `sync-sources`; read first by the skills, never edited by hand; PDF conversion needs `pypdf` |
@@ -372,8 +370,7 @@ The step-by-step journey, questions, inputs, and outputs are described in the
 │           ├── project-memory/          # Shared project memory, decisions, journal
 │           ├── product-backlog/         # EPICs, user stories, estimation
 │           ├── document-product-backlog/
-│           ├── document-functional-design/
-│           └── ...                      # Two placeholders
+│           └── document-functional-design/
 ├── development/                         # Tests, fixtures, context, docs (not installed)
 ├── integrations/                        # Platform notes
 ├── AGENTS.md
@@ -555,8 +552,8 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
 - Aucune saisie n'est nécessaire. Le plugin lit intégralement chaque source
   et rédige `_project-design/project-canvas.md` : en-tête (titre, sous-titre,
   version, documents de référence, versions successives), préambule, liste des
-  parties, puis dix sections numérotées ; la liste des modules, le MVP et le
-  Hors MVP (avec colonnes Profil, Source et Vérifié), les risques, les
+  parties, puis dix sections numérotées ; la liste des modules, les EPIC du
+  MVP et du Hors MVP (avec une colonne Source), les risques, les
   décisions et les questions sont en tableaux, et chaque élément cite sa
   source.
 - Le message de livraison indique comment chaque source a été lue, signale
@@ -619,9 +616,10 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
   et droits, backlog et 2.1, processus, règles globales, spécifications
   détaillées), avec votre relecture et les remarques du skill à chaque étape.
 - Extrants : `_project-design/functional-design.md`, dont la partie 2.1 liste
-  chaque module avec toutes ses fonctionnalités, et
-  `_project-design/product-backlog.md`, en deux parties MVP et Hors MVP créées
-  à partir des lignes du Canvas, avec les colonnes Effort, Valeur et Priorité
+  chaque module avec toutes ses user stories (`US-<num>`, extraites des
+  sources de chaque EPIC du Canvas), et `_project-design/product-backlog.md`,
+  une ligne par user story sous son EPIC, en deux parties MVP et Hors MVP,
+  avec les colonnes Effort, Valeur et Priorité
   vides, intitulées selon vos échelles, que vous remplissez. Les deux fichiers
   restent synchronisés.
 - Restitution : `/project-design:document-functional-design` produit les
@@ -637,15 +635,17 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
   ```
 
 - Premières questions, en un bloc, chacune avec une recommandation :
-  orientation (une ligne par EPIC pour le chiffrage, ou une ligne par user
-  story pour les sprints), colonnes, périmètre (MVP seul ou MVP et Hors MVP),
-  vues de restitution, document du client qui exprime le besoin initial et
-  marquage des écarts avec lui. Les échelles du fichier amorcé sont reprises.
+  colonnes, périmètre (MVP seul ou MVP et Hors MVP), vues de restitution, et
+  titre et sous-titre si le fichier n'en a pas. Les échelles du fichier amorcé
+  sont reprises.
 - Extrant : `_project-design/product-backlog.md`, géré dès lors par
-  `product-backlog` : user stories tracées vers leurs fonctionnalités et leurs
-  sources, tableau « Estimation par EPIC » avec story points proposés, et vos
-  valeurs Effort, Valeur et Priorité conservées. `functional-design` ne met
-  plus à jour que son inventaire 2.1.
+  `product-backlog` : un tableau des EPIC et un tableau des User Stories, MVP
+  et Hors MVP dans les mêmes tableaux avec une colonne Périmètre, chaque user
+  story rédigée « En tant que …, je peux … dans l'objectif de … » avec ses
+  critères d'acceptation et ses sources, et vos valeurs Effort, Valeur et
+  Priorité conservées. Le message de livraison donne les totaux de vos
+  valeurs numériques. `functional-design` ne met plus à jour que son
+  inventaire 2.1.
 - Restitution : `/project-design:document-product-backlog` produit la vue
   détaillée, la vue par EPIC ou la version client en Markdown, Google Sheets,
   Excel, Word ou Google Docs.
@@ -672,7 +672,6 @@ attente sont reposées à l'identique, sans doublon.
 | Structurer, estimer ou resynchroniser le backlog | `/project-design:product-backlog` |
 | Produire les vues du backlog (Markdown, Google Sheets, Excel, Word, Google Docs) | `/project-design:document-product-backlog` |
 | Produire les spécifications fonctionnelles (Markdown) | `/project-design:document-functional-design` |
-| Vérifier un placeholder (`technical-design`, `document-technical-design`) | `/project-design:<skill>` — il décrit sa couverture prévue et ne crée rien |
 
 #### Demandes types
 
@@ -686,13 +685,12 @@ préfixe `/project-design:<skill>` et nommer le skill dans la phrase.
 | Cadrer directement à partir de sources | `/project-design:project-framing Construis un Project Canvas en français à partir de docs/brief.md et docs/notes-atelier.md pour /chemin/vers/mon-projet.` |
 | Créer la conception fonctionnelle | `/project-design:functional-design Construis le Functional Design à partir du Canvas validé _project-design/project-canvas.md, avec des identifiants stables et le Product Backlog synchronisé, sans architecture technique.` |
 | Produire le document Word du Canvas | `/project-design:document-project-canvas Transforme le Canvas validé en document Word professionnel avec la structure par défaut et vérifie-le avant livraison.` |
-| Reprendre le backlog | `/project-design:product-backlog Reprends _project-design/product-backlog.md, une ligne par user story, MVP et Hors MVP, et propose des story points par EPIC.` |
+| Reprendre le backlog | `/project-design:product-backlog Reprends _project-design/product-backlog.md, un tableau des EPIC et un tableau des User Stories, MVP et Hors MVP, et donne les totaux de mes valeurs d'effort.` |
 | Produire le backlog en Excel | `/project-design:document-product-backlog Produis la vue détaillée, la vue par EPIC et la version client en Excel et vérifie le fichier avant livraison.` |
 | Interroger la mémoire du projet | `/project-design:chatbot` puis poser ses questions l'une après l'autre ; dire « terminé » pour sortir de la session |
 | Initialiser la mémoire de projet | `/project-design:project-memory Initialise la mémoire de projet dans /chemin/vers/mon-projet et montre-moi les blocs de CLAUDE.md et AGENTS.md avant d'écrire.` |
 | Clore la session | `/project-design:project-memory Clôture la session : propose les entrées de journal et les décisions, je les valide.` |
 | Arriver sur un projet | `/project-design:project-memory Fais-moi la prise en main : état du projet, dernières décisions, derniers journaux, version du plugin et état Git.` |
-| Vérifier un placeholder | `/project-design:technical-design Vérifie ce skill. S'il est encore un placeholder, présente sa couverture prévue et ne génère rien.` |
 
 Plus la demande contient d'informations (sources, langue, format, décisions
 déjà prises), moins le plugin pose de questions.
@@ -707,14 +705,14 @@ déjà prises), moins le plugin pose de questions.
 | `document-project-canvas` | Implémenté | Restitution documentaire du Canvas validé | `_project-design/documents/`, `.docx` ou lien Google Docs |
 | `chatbot` | Implémenté | Session de questions en lecture seule sur la mémoire du projet (`_sources/` et `_project-design/`) : réponse, sources, question complémentaire si besoin | Aucun (réponses dans la conversation) |
 | `project-memory` | Implémenté | Mémoire de projet partagée, versionnée avec le projet, complémentaire de la mémoire native de Claude Code et Codex : contexte, registre des décisions, journal par auteur ; initialisation, clôture de session, consolidation, prise en main, récupération | `_project-design/memory/`, `_project-design/plugin.lock`, blocs délimités dans `CLAUDE.md` et `AGENTS.md` |
-| `technical-design` | Placeholder | Conception technique future | Aucun |
-| `product-backlog` | Implémenté | Étape 3 : reprise, EPIC, user stories et estimation proposée du backlog | `_project-design/product-backlog.md` |
+| `product-backlog` | Implémenté | Étape 3 : reprise du backlog, EPIC, rédaction des user stories et totaux de vos valeurs | `_project-design/product-backlog.md` |
 | `document-functional-design` | Implémenté | Spécifications fonctionnelles en Markdown, toute la conception fonctionnelle sous son cartouche | `_project-design/documents/functional-design.md` |
-| `document-technical-design` | Placeholder | Spécifications techniques futures | Aucun |
 | `document-product-backlog` | Implémenté | Vues du backlog en Markdown, Google Sheets, Excel, Word ou Google Docs | `_project-design/documents/product-backlog.md`, `.xlsx`, `.docx` ou lien Google |
 
-Un placeholder annonce son statut et ses entrées ou sorties prévues, mais ne
-crée aucun fichier. Chaque skill spécialisé reste appelable directement.
+Chaque skill spécialisé reste appelable directement. La conception technique
+reste hors du plugin : le Canvas en cadre seulement les contraintes dans sa
+section 6 (stack cible, contraintes techniques, infrastructure cible, reprise
+de données).
 
 ### Ce que le plugin écrit dans un projet
 
@@ -726,7 +724,7 @@ Uniquement après consentement, et seulement ce qui a été demandé :
 | `_project-design/project-canvas.md` | Project Canvas : position courante validée du projet |
 | `_project-design/project-canvas-audit.md` | Audit de traçabilité, uniquement sur demande explicite |
 | `_project-design/functional-design.md` | Conception fonctionnelle vivante, quand le skill est appelé |
-| `_project-design/product-backlog.md` | Backlog amorcé à partir du Canvas par `functional-design`, puis géré par `product-backlog` (EPIC, user stories, estimation proposée) ; Effort, Valeur et Priorité remplis par l'utilisateur |
+| `_project-design/product-backlog.md` | Backlog amorcé à partir du Canvas par `functional-design`, puis géré par `product-backlog` (tableau des EPIC et tableau des User Stories) ; Effort, Valeur et Priorité remplis par l'utilisateur |
 | `_project-design/documents/` | Documents finaux, par exemple `project-canvas.docx` |
 | `_sources/` (organisation libre) | Vos documents sources ; le plugin les lit seulement ; les originaux font foi |
 | `_project-design/sources/` (`index.json`, `index.md`, `md/`) | Index des sources et copies Markdown écrits par `sync-sources` ; lus en premier par les skills, jamais modifiés à la main ; la conversion des PDF requiert `pypdf` |

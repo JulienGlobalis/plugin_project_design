@@ -50,8 +50,8 @@ preamble must not introduce project information absent from the ten sections.
 | 1. Business Context | H3 subsections according to the sources: organization; activity and volumes; central business notion; existing system; confirmed issues; regulatory and contractual constraints; completed phases |
 | 2. Objectives and Expected Value | Bullets |
 | 3. Project Stakeholders | Bold group labels followed by bullets |
-| 4. Users | 4.1 Populations table, then, when described: responsibilities; validation-circuit functions; rights organization; access rules; target profiles and rights matrix |
-| 5. Functional Scope | 5.1 Module list; 5.2 MVP with its introductory paragraphs; 5.3 Outside MVP with its two introductory paragraphs |
+| 4. Users | 4.1 Populations table, then, when described: responsibilities; validation-circuit functions; rights organization; access rules; target profiles and rights matrix; existing-profile mapping |
+| 5. Functional Scope | Exactly three tables, one row per EPIC in 5.2 and 5.3, not a backlog: 5.1 Module list; 5.2 MVP; 5.3 Outside MVP with its two introductory paragraphs |
 | 6. Technical Constraints | 6.1 Target technical stack; 6.2 Technical constraints to respect, by bold theme; 6.3 Target infrastructure; 6.4 Data migration with Source environment and Scope blocks |
 | 7. Risks | `Risk \| Impact \| Solution` table |
 | 8. Decisions | `Topic \| Decision` table of Decisions actually taken; the italic Sprint 0 note and an empty table when none has been taken |
@@ -65,8 +65,8 @@ confirmed Issues, which belong in Business Context.
 
 The columns of every mandatory table are defined in the
 [Project Canvas reference](project-canvas.md#tabular-sections-mandatory-format).
-The Source column is mandatory in 5.2 and 5.3; the Verified column is always
-created empty and filled only by the user. Never create columns for
+The Source column is mandatory in 5.2 and 5.3; there is no Verified column,
+and a column the user added is never written. Never create columns for
 normalization status, evidence identifiers, authority history,
 contradictions, or arbitration history.
 
@@ -80,9 +80,10 @@ Canvas; do not display the classification label:
 - **Required before functional design:** Actors, Needs, Processes, Scope,
   Business Rules, functional data, or detailed behavior cannot be designed
   responsibly without the answer.
-- **Required before technical design:** architecture, System Elements,
-  Integrations, quality concerns, security, deployment, or technical
-  feasibility cannot be designed responsibly without the answer.
+- **Required to state the technical constraints:** the target stack, the
+  technical constraints, the target infrastructure, or the data migration of
+  section 6 cannot be stated without the answer. Technical design itself is
+  done outside the plugin.
 - **Required before backlog preparation:** validated Scope, ordering inputs,
   or traceability is insufficient for backlog transformation.
 - **Deferrable:** omit it from the Canvas because it does not currently
@@ -94,8 +95,8 @@ understand it, such as a page, a mockup, or a gap between two documents.
 ## Readiness Statement
 
 Never add a readiness block or an eleventh section to the Canvas. Give the
-three stage-specific conclusions for functional design, technical design, and
-backlog preparation in the delivery message, with blocking and non-blocking
+two stage-specific conclusions for functional design and backlog preparation
+in the delivery message, with blocking and non-blocking
 questions distinguished and referenced by their stable question number.
 
 ## Status and Language

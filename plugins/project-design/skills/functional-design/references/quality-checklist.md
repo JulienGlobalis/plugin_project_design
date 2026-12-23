@@ -71,6 +71,10 @@
       by one unless the user asked for all at once.
 - [ ] Section 3 was drafted in the chunk the user chose: whole section, by
       module, or by feature.
+- [ ] By module or by feature, the user was asked which module or feature
+      comes next after each review, any dependency or suspected dependency
+      was reported for the user to decide, and the skill never chose the
+      order alone.
 - [ ] Each step was followed by a request to verify and adjust, then by the
       skill's review and remarks, and the next step started only on the
       user's go-ahead.
@@ -163,24 +167,33 @@
 
 ## Product Backlog File
 
-- [ ] `_project-design/product-backlog.md` exists and was created from every
-      row of the Canvas 5.2 and 5.3 tables, without the 5.3 introductory
-      paragraphs.
+- [ ] `_project-design/product-backlog.md` exists, with one row per user
+      story extracted from each EPIC of the Canvas 5.2 and 5.3 tables (one
+      row per Canvas row for a feature-level Canvas), without the 5.3
+      introductory paragraphs.
+- [ ] Every capability of the sources that define the scope (manuals, menus,
+      mockups) became a user story, an exclusion listed in the delivery
+      message, or a question; mockup-only capabilities share one grouped
+      question; an EPIC was created or amended only on the user's agreement.
+- [ ] Actors are the target profiles only: no mapping of existing profiles
+      and no existing profile name; an existing profile that the Canvas does
+      not map is `To be defined` with one grouped question.
 - [ ] Before creation, the user chose the Effort scale (ideal days or story
       points), the Value scale (MoSCoW or T-shirt size XS to XL), and the
       Priority scale (integer with its upper bound, 5 by default, or T-shirt
       size); an update reuses the scales without asking again.
 - [ ] It has an MVP part (Canvas 5.2 rows) and an Outside MVP part (Canvas 5.3
-      rows), each with the columns `ID | Application | Module | Feature | Short
-      description | Profile | Source | Verified | Effort (<scale>) | Value
+      rows), each with the columns `ID | Application | Module | EPIC | Feature
+      | Short description | Profile | Source | Effort (<scale>) | Value
       (<scale>) | Priority (<scale>)`, labelled in the Canvas language, and the
       preamble restates the chosen scales with their allowed values.
 - [ ] A later scale change updates the labels and preamble only; no existing
       value is converted or cleared.
 - [ ] Inventory 2.1 and the backlog list the same features with the same ID,
       Application, Module, and name; a scope move only moves the backlog row.
-- [ ] Verified was copied from the Canvas at creation; rows added later start
-      with Verified, Effort, Value, and Priority empty; existing user values
+- [ ] No Verified column was created; every row starts with Effort,
+      Value, and Priority empty; the EPIC cell copies the Canvas EPIC (empty
+      only for a feature-level Canvas); existing user values
       are unchanged; affected rows carrying user values are reported in the
       delivery message.
 - [ ] Modules found only in the Canvas 5.3 table follow the 5.1 modules in
@@ -204,39 +217,45 @@
       with an unchanged heading and a « Retirée » body line, and is recorded as `Withdrawal` in the change history
       with its user values; a scope move is recorded as `Scope move`; no ID is
       reused.
-- [ ] No effort, value, priority, sprint, epic, or user story is invented.
+- [ ] No effort, value, priority, sprint, or EPIC is invented.
 - [ ] Global Business Rules are defined once and referenced consistently.
 
-## Feature Specifications
+## User Story Specifications
 
-- [ ] Every inventory feature has one detailed section or a justified
+- [ ] Every inventory user story has one detailed section or a justified
       deferral, and every detail maps to the inventory except a section
       marked withdrawn.
-- [ ] General information preserves supported objectives, actors,
-      prerequisites, postconditions, dependencies, maturity, and traceability.
-- [ ] Nominal behavior is observable and independent from implementation.
-- [ ] Alternative valid scenarios remain distinct from errors and exceptions.
-- [ ] Errors and exceptions state supported triggers, handling, resulting
-      states, and feedback without inventing recovery behavior.
-- [ ] Acceptance criteria are observable, testable, traceable, and contain no
-      invented threshold or test data.
+- [ ] Each fiche has its ten rubrics in order: general information, mockups,
+      possible actions, access rules, business rules, triggers, scheduled
+      processing, use cases, acceptance criteria, questions and decisions; an
+      empty rubric reads « À définir », or « Aucun » when the sources say so.
+- [ ] General information preserves supported module, EPIC, objective,
+      actors, maturity, prerequisites, dependencies, and traceability.
+- [ ] Mockups give screen references with their source and no field-level
+      screen design; no Interface or Field table or identifier is written.
+- [ ] Access rules give, for each possible action, the authorized profiles
+      and the condition, without invented permissions.
+- [ ] Business rules `RG-US-NNN-NN` state the field or action concerned and
+      the moment; they do not duplicate or contradict global rules, and one
+      replaced by a global rule keeps its row with « Remplacée par RG-NNN le
+      <date> ».
+- [ ] Triggers name the event, channel, recipients, and catalog message;
+      scheduled processing invents no frequency.
+- [ ] Use cases give an observable nominal case with its valid variants, then
+      failure cases `ERR-US-NNN-NN` with handling, visible feedback, and
+      message, without inventing recovery behavior.
+- [ ] Acceptance criteria `AC-US-NNN-NN` are observable, testable, traceable,
+      and contain no invented threshold or test data.
 - [ ] Open Questions are material, actionable, and not disguised proposals.
 
-## Interfaces, Fields, Rules, and Messages
+## Rules and Messages
 
-- [ ] Interfaces describe functional purpose, actors, actions, outcomes, and
-      states without prescribing visual or technical design.
-- [ ] Field definitions distinguish expected information, requirement,
-      editability, visibility, source or default, validation, and behavior.
-- [ ] Field-level rules reference stable Rule and Message IDs where relevant.
-- [ ] Feature-specific rules do not duplicate or contradict global rules; a
-      feature-specific rule replaced by a global rule keeps its row with the
-      status « Remplacée par RG-NNN le <date> ».
-- [ ] Identifiers follow the formats of the structure reference (ACT, FNC,
-      PRC, RG, UI, FLD, MSG, R-FNC-NNN-NN, ERR-FNC-NNN-NN, AC-FNC-NNN-NN);
-      Status columns and feature maturity use the closed lists.
+- [ ] Identifiers follow the formats of the structure reference (ACT, US,
+      PRC, RG, MSG, RG-US-NNN-NN, ERR-US-NNN-NN, AC-US-NNN-NN); an artefact
+      still in `FNC-<num>` was converted only after the user validated the
+      old → new table; Status columns and maturity use the closed lists.
 - [ ] Every message is defined once in the global catalog and referenced by
-      affected features.
+      affected user stories.
 - [ ] Exact message wording is used only when supplied or approved; a
       wording quoted from a source is « À valider », a wording not yet
       written « À définir ».
@@ -261,13 +280,13 @@
 
 - [ ] The artefact contains no architecture, API design, database schema,
       framework, component, infrastructure, or deployment choice.
-- [ ] The Functional Design contains no epic, user story, task, priority,
-      estimate, sprint, or release plan.
+- [ ] An EPIC was created or amended only on the user's agreement and
+      recorded in the change history; the Functional Design contains no backlog
+      user-story sentence, task, priority, estimate, sprint, or release plan.
 - [ ] The skill owns no document template, layout, export, or external format.
 - [ ] Founded Canvas adjustments are reported for upstream review rather than
       silently applied.
-- [ ] Technical-design and backlog-preparation readiness are assessed
-      separately in the delivery message, not in the artefact, without a
+- [ ] Backlog-preparation readiness is assessed in the delivery message, not in the artefact, without a
       completeness score.
 - [ ] The artefact is saved under `_project-design/functional-design.md` and
       the backlog under `_project-design/product-backlog.md` only after

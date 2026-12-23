@@ -281,9 +281,6 @@ knowledge. Normalization must never erase a source path.
   while retaining evidence links.
 - `functional-design` consumes normalized actors, needs, rules, scope, and
   decisions, and traces functional statements to supporting knowledge.
-- `technical-design` consumes current-state evidence, functional needs,
-  constraints, non-functional requirements, risks, and decisions without
-  confusing proposals with approved choices.
 - `product-backlog` consumes normalized scope, requirements, risks, and
   decisions, and keeps every backlog item traceable to project information.
 - Each `document-<discipline>` skill consumes the corresponding validated

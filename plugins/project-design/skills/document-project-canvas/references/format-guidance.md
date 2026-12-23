@@ -41,10 +41,10 @@ Markdown is the default when the user does not request another format.
 - Convert each `<br>` of a cell into a line break inside the same cell. Keep
   the `•` and `◦` characters, and render `&nbsp;&nbsp;◦` as an indented
   sub-bullet line.
-- Place the seven-column 5.2 and 5.3 tables in a landscape section when they
+- Place the 5.2 and 5.3 tables in a landscape section when they
   would otherwise be unreadable; keep the other sections in portrait.
-- Repeat table header rows, keep the Verified column narrow and its cells as
-  supplied, and avoid unreadable column widths.
+- Repeat table header rows, keep a column the user added as supplied, and
+  avoid unreadable column widths.
 - Keep the italic note of section 8 and its empty table.
 - In a version difference table, render each word marked in bold in its
   Markdown version as red text (`C00000`) not in bold, and nothing else in
@@ -65,7 +65,7 @@ been inspected.
 - Apply the same cover page and « Sources et versions » page as for Word,
   separated by native page breaks.
 - Apply the same cell conventions as for Word: line breaks inside cells,
-  `•` and `◦` characters kept, Verified cells as supplied.
+  `•` and `◦` characters kept, cells of a column the user added as supplied.
 - In a version difference table, render each word marked in bold in its
   Markdown version as red text (`#C00000`) not in bold, and nothing else in
   red; this red marking is required by the document header contract.
@@ -86,7 +86,7 @@ content has been verified.
 A template is compatible only when it can represent the cover page, the
 « Sources et versions » page with its two tables, the Canvas opening, all
 numbered sections and subsections, every mandatory table with all its columns,
-including Source and Verified, the source references, and the open questions
+including Source and any column the user added, the source references, and the open questions
 without deleting, merging, or inventing content.
 
 If a template omits a required role, extend it consistently when authorized.

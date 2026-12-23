@@ -37,7 +37,7 @@ Nothing is left out in this version:
 - the parts still marked « À rédiger »;
 - the features marked « (retirée) »;
 - the « Proposition (sans source projet) : » labels;
-- the identifiers (FNC, PRC, RG, MSG, and others) and every reference to a
+- the identifiers (US, PRC, RG, MSG, and others) and every reference to a
   source document, by its full name.
 
 ## Not Added

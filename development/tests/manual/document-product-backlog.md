@@ -28,7 +28,7 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 | DPB-MAN-006 | Microsoft Word | Cover with title, subtitle, version, and date, then the « Sources et versions » page with both tables; no merged cell; `backlog_check docx` reports no issue | | |
 | DPB-MAN-007 | Google Sheets (chosen explicitly) | Same rules as DPB-MAN-003 in a native Google Sheet; link delivered | | |
 | DPB-MAN-008 | Supply the accepted difference table V1.0 / V2.0, render in Excel and Word | Last section or tab « Différences V1.0 – V2.0 », after the views; only the changed words in red; bold in Markdown; the table is not rebuilt | | |
-| DPB-MAN-009 | Gap marking | Red asterisk and blue text rendered as in the artefact; legend present | | |
+| DPB-MAN-009 | Check the detailed view and the view by EPIC | « Vue détaillée » renders the EPIC table and the User Stories table, as two tabs « Vue détaillée – EPIC » and « Vue détaillée – User Stories » in a spreadsheet; « Vue par EPIC » renders the EPIC table; MVP and Hors MVP rows with their Périmètre column; no gap marking or legend | | |
 | DPB-MAN-010 | Type efforts in the spreadsheet, then ask this skill to import them | The skill refuses and points to `product-backlog`, which imports on request | | |
 | DPB-MAN-011 | Backlog without header or without the takeover marker | The skill sends back to `product-backlog`; no document produced | | |
 | DPB-MAN-012 | Ask for a new version during the rendering | No version created or changed; the decision belongs to `product-backlog` | | |

@@ -18,9 +18,6 @@ READING_SKILLS = (
     "document-project-canvas", "chatbot", "product-backlog", "document-product-backlog",
     "document-functional-design",
 )
-PLACEHOLDERS = (
-    "technical-design", "document-technical-design",
-)
 
 
 def text(path: Path) -> str:
@@ -81,11 +78,6 @@ class MemoryRulesContractTests(unittest.TestCase):
     def test_memory_files_are_outside_the_document_header(self) -> None:
         header = text(BUNDLE / "shared/document-header/README.md")
         self.assertIn("shared project memory under `_project-design/memory/`", header)
-
-    def test_placeholders_are_unchanged(self) -> None:
-        for skill in PLACEHOLDERS:
-            with self.subTest(skill=skill):
-                self.assertNotIn("project-memory", text(SKILLS / skill / "SKILL.md"))
 
 
 if __name__ == "__main__":

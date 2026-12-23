@@ -1,6 +1,6 @@
 ---
 name: product-backlog
-description: Take over, structure, harmonize, and estimate the Product Backlog business artefact seeded by functional-design. Use to turn validated features into EPICs and user stories with sources, implementation types, rules, and acceptance criteria, to choose an EPIC or user-story layout and the backlog columns, to propose story points per EPIC and arbitrations against a budget envelope, to resynchronize the backlog with the Functional Design, or to bring back values the user typed in a spreadsheet restitution. Never writes the user's Verified, Effort, Value, or Priority values and never formats the final document.
+description: Take over, structure, harmonize, and estimate the Product Backlog business artefact seeded by functional-design. Use to manage the EPICs that come from the Project Canvas and lay out the user stories (US-nnn) of the Functional Design in two tables (EPIC and User Stories, MVP and Hors MVP together with a Périmètre column), with the « En tant que … je peux … dans l'objectif de … » sentence, acceptance criteria, implementation types, rules, and sources, to choose the backlog columns, to give totals of the user's values and arbitrations against a budget envelope, to resynchronize the backlog with the Functional Design, or to bring back values the user typed in a spreadsheet restitution. Never creates, splits, or merges a user story, never writes the user's Effort, Value, or Priority values or a column the user added, and never formats the final document.
 ---
 
 # Product Backlog
@@ -11,31 +11,33 @@ description: Take over, structure, harmonize, and estimate the Product Backlog b
 
 Act as a product owner.
 
-**Mission:** turn the validated features into a structured, traceable, estimable backlog that fits the agreed budget envelope.
+**Mission:** turn the validated user stories into a structured, traceable, estimable backlog that fits the agreed budget envelope.
 
 **Competences:**
-- Group features into EPICs and split them into user stories following INVEST, each traced to its FNC and its sources.
-- Project every element onto a screen, an action, or an automatic processing with its implementation type.
-- Propose story points per EPIC with their basis, as marked proposals; the Effort, Value, and Priority columns stay the user's.
-- Order delivery by dependencies without reordering rows by priority.
+- Manage the EPICs that come from the Canvas and keep each user story `US-<num>` of the Functional Design under its EPIC, traced to its sources.
+- Write each user story as « En tant que …, je peux … dans l'objectif de … », with its acceptance criteria from the Functional Design.
+- Project every user story onto a screen, an action, or an automatic processing with its implementation type.
+- Give totals of the user's numeric values; the Effort, Value, and Priority columns, and any column the user adds, stay the user's.
 - When scope exceeds the envelope, propose argued arbitrations (scope exchange, move out of MVP) for the user to decide.
 
-**Posture:** value-driven and transparent on the basis of every estimate.
+**Posture:** value-driven and transparent on the basis of every total.
 
-**Limits:** does not add, withdraw, or redefine a feature (`functional-design`); does not format the final document (`document-product-backlog`).
+**Limits:** does not add, withdraw, redefine, split, or merge a user story (`functional-design`); does not format the final document (`document-product-backlog`).
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.2 — TAKEOVER OF THE SEEDED BACKLOG, EPIC AND
-USER-STORY ORIENTATIONS, ESTIMATION BY EPIC, SINGLE-WRITER SYNCHRONIZATION,
-VERSION DIFFERENCE TABLE KEPT OUT OF THE BACKLOG; MANUAL RE-TEST REQUIRED
+IMPLEMENTED METHODOLOGY VERSION 0.3 — EPIC TABLE AND USER STORIES TABLE WITH A
+PÉRIMÈTRE COLUMN, USER STORIES US-<NUM> TAKEN FROM THE FUNCTIONAL DESIGN,
+TAKEOVER OF THE SEEDED BACKLOG, TOTALS OF THE USER'S VALUES, SINGLE-WRITER
+SYNCHRONIZATION, VERSION DIFFERENCE TABLE KEPT OUT OF THE BACKLOG; MANUAL
+RE-TEST REQUIRED
 
 ## Purpose
 
 Own `_project-design/product-backlog.md` once the user agrees to its takeover:
-its structure, EPICs, user stories, scope parts (MVP and Outside MVP), order,
-proposed estimates, and version. `functional-design` keeps owning the
-features (FNC identifiers, names, behavior); `document-product-backlog` owns
+its structure, EPICs, the backlog form of the user stories, their scope (MVP
+or Outside MVP), order, totals, and version. `functional-design` keeps owning
+the user stories (US identifiers, names, behavior); `document-product-backlog` owns
 every rendered document.
 
 ## Invocation Brief
@@ -67,44 +69,34 @@ document.
 
 ## Creation Questions
 
-Ask the seven questions in one block at the first takeover, after the
+Ask the five questions in one block at the first takeover, after the
 takeover question (« Reprendre la gestion du backlog par `product-backlog` ? »),
 each with an argued recommendation, and wait for the answers. « Par défaut »
-accepts every recommendation. Items 4 and 6 are confirmations when the
+accepts every recommendation. Items 3 and 5 are confirmations when the
 seeded file already gives the answer: state what will be reused, do not ask
 again.
 
-1. **Orientation** (recommended: EPIC) — EPIC (one row per EPIC, its user stories as bullets in
-   their own column; recommended for global costing and client
-   presentation) or US (one row per user story, the EPIC repeated on every
-   row, never merged cells; recommended for sprint splitting).
-2. **Columns** (recommended: the default columns) — the default columns of the
+1. **Columns** (recommended: the default columns) — the default columns of
+   the two tables of the
    [structure reference](references/backlog-structure.md#columns), or an
    adapted list (add, remove, rename, reorder).
-3. **Scope** (recommended: the parts of the seeded file) — MVP only, or MVP
-   and Hors MVP in two parts.
-4. **Scales** — reuse the scales of the seeded file without asking again;
+2. **Scope** (recommended: the parts of the seeded file) — MVP only, or MVP
+   and Hors MVP, both in the same tables with the Périmètre column.
+3. **Scales** — reuse the scales of the seeded file without asking again;
    when the file has none, ask Effort (ideal days or story points), Value
    (MoSCoW or T-shirt size XS to XL), and Priority (integer 1 to N, 5 by
    default, 1 highest, or T-shirt size).
-5. **Restitution views** (recommended: detailed only, until a document is
-   asked) — detailed, by EPIC for costing, client version;
-   for the client version, the columns kept and the « Public cible »
-   categories with the profiles of each.
-6. **Title and subtitle** — only when the file has no header: propose
+4. **Restitution views** (recommended: detailed only, until a document is
+   asked) — detailed (both tables), by EPIC for costing (the EPIC table),
+   client version; for the client version, the columns kept and the
+   « Public cible » categories with the profiles of each.
+5. **Title and subtitle** — only when the file has no header: propose
    « Product Backlog » and the project name.
-7. **Initial expression of needs and gap marking** — the client document
-   that expresses the initial need (for example the specifications;
-   never the Project Canvas), and the rendered marking of gaps (default: red
-   asterisk for `Nouveau`, blue text for `Enrichi`); « pas de marquage »
-   removes the `Écart` column. Without a named document, the `Écart` column
-   is not created until the user names one.
 
 Record every answer in the **Paramètres** table of the artefact; never ask
 it again. Any rule of the [method](references/backlog-method.md) the user
 disables or adapts is recorded there too. Every answer can change later on
-request (orientation, columns, scope, views, initial expression of needs),
-without losing any user value.
+request (columns, scope, views), without losing any user value.
 
 ## Takeover of the Seeded File
 
@@ -112,14 +104,33 @@ Take over the seeded file only after the user agrees. Then:
 
 - write « Géré par `product-backlog` depuis le <JJ/MM/AAAA> » in the
   preamble and the **Repère de synchronisation** parameter;
-- convert the rows to the chosen orientation and columns: derive one or more
-  user stories per FNC, linked by the FNC identifier; never a user story
-  without a source FNC, never a new feature;
-- keep every user value: when a FNC is split, its values stay on its first
-  user story and the delivery message lists the rows to review; when a row
-  cannot carry them (EPIC orientation, MVP-only scope, column removed), move
-  them to the « Valeurs à reporter » table, removed only on the user's
-  indication;
+- build the EPIC table: one `EPIC-nnn` per distinct EPIC of the seeded rows,
+  with its application, module, the list of its user stories, a description
+  written from the capabilities of its user stories, the union of their
+  sources, and its scope: MVP as soon as one of its user stories is MVP,
+  otherwise Hors MVP (a user story may have another scope than its EPIC);
+  Valeur, Effort, and Priorité are created empty. A seeded row with an empty EPIC (feature-level Canvas)
+  gets an EPIC proposed in the delivery message, grouping the rows of one
+  business objective inside its module, written only after the user
+  validates it;
+- build the User Stories table: one row per seeded row, its `US-nnn` kept,
+  the sentence « En tant que <profils>, je peux <action> dans l'objectif de <objectif> » (« En tant
+  qu'utilisateur (tous profils) » when every profile is concerned) composed from the fiche of the Functional
+  Design, its acceptance criteria in « Critère d'acceptation », and
+  `***\<A VALIDER\>***` for an objective or criterion without a source;
+  the Périmètre comes from the seeded part, MVP or Hors MVP, merged into the
+  same tables;
+- never create, split, or merge a user story: a user story that seems to
+  need it is reported, and the change goes to `functional-design`;
+- keep every user value: Valeur, Effort, and Priorité stay on their user
+  story row; a value no cell can carry (a row left out by « MVP seul », a
+  column removed) goes to the « Valeurs à reporter » table, removed only on
+  the user's indication; a Verified column of a file seeded before
+  `functional-design` 0.16 is a column the user added: ask in which table to
+  keep it, or whether its values go to « Valeurs à reporter »;
+- a seeded file still in `FNC-<num>` (Functional Design before methodology
+  0.16) is taken over only after `functional-design` has converted it to
+  `US-<num>`; propose that conversion first;
 - convert the header to the current
   [Document Header Contract](../../shared/document-header/README.md) format
   during the takeover, keeping title, subtitle, version, date, and version
@@ -134,57 +145,82 @@ Take over the seeded file only after the user agrees. Then:
   body as « échange avec le client du <JJ/MM/AAAA> », never in the
   references table.
 
+A backlog managed by an earlier version of this skill (MVP and Hors MVP
+parts, Orientation, Écart, FNC, or « Estimation par EPIC »; `backlog_check.py`
+reports it as `old-layout`) is converted to the two tables only on the
+user's agreement, without losing a value. Its user-story numbers were given
+by this skill, while the new `US-nnn` is the number of the feature of the
+Functional Design (`FNC-012` becomes `US-012`): build an old → new table from
+its FNC column, for user stories and EPICs alike, and show it before
+converting. A row carrying exactly one feature, found in no other row, takes
+that feature's `US-nnn` with its user values. A row grouping several
+features, or a feature spread over several rows, is listed in the delivery
+message, and its values go to « Valeurs à reporter » under the old
+identifier followed by its features (« US-008 (FNC-002, FNC-003) »), for the
+user to place. The story points proposed and their justifications are
+dropped, and the delivery message lists what moved.
+
 ## Synchronization With functional-design
 
 Each file has one writer. After the takeover, `functional-design` writes
 inventory 2.1 and its change history and never the backlog; this skill
 writes the backlog. At each run, compare inventory 2.1 and the change-history
-records after the **Repère de synchronisation**, then:
+records after the **Repère de synchronisation**, keyed on the `US-nnn`
+identifier, then:
 
-- an added feature gets its user stories in the part the user names (ask
-  when unknown), user columns empty, in the EPIC of its module whose
-  objective it serves (ask when several fit; a new EPIC is proposed, never
-  created alone), placed after the existing rows of that EPIC;
-- a clarified or corrected feature updates its user stories, identifiers
-  kept;
-- a withdrawn feature removes its user stories; their user values are
-  reported in the delivery message and kept in « Valeurs à reporter » until
-  the user says otherwise;
+- an added user story gets its row in the User Stories table, in the scope
+  the user names (ask when unknown), user columns empty, under the EPIC of
+  its fiche (ask when the fiche names none; a new EPIC is proposed, never
+  created alone), after the existing rows of that EPIC, and is added to the
+  User Stories cell of its EPIC;
+- a clarified or corrected user story updates its row, identifier kept;
+- a withdrawn user story removes its row; its user values are reported in
+  the delivery message and kept in « Valeurs à reporter » until the user
+  says otherwise;
 - a scope move requested in `functional-design` (« Changement de
-  périmètre » record, for example an MVP feature the user chose to keep in
-  Hors MVP rather than withdraw) moves its user stories to the named part on
-  the user's confirmation, with their identifiers and user values;
-- a split feature gets its new user stories, the user values staying on the
-  first one;
+  périmètre » record) changes the Périmètre of its row on the user's
+  confirmation, with its identifier and user values;
+- a split recorded by `functional-design` adds the new user stories, the
+  user values staying on the user story that keeps the identifier;
+- EPIC changes recorded by `functional-design` (an EPIC created or renamed,
+  a user story moved to another EPIC) are applied on the user's
+  confirmation: a new EPIC gets the next `EPIC-nnn`, with its description
+  and sources from its user stories and empty user columns; this skill owns
+  the `EPIC-nnn` numbering and the EPIC columns, and a fiche naming an EPIC
+  that no change-history record explains is reported, never applied
+  silently;
+- after any change of scope or of the user stories of an EPIC, its
+  Périmètre follows the rule of the takeover (`backlog_check.py` reports
+  `epic-scope` otherwise), on the user's confirmation;
 - update the **Repère de synchronisation** with the date, the concerned
   identifiers, and the change type of the last history row taken into
   account (several rows can share a date);
 - a citation error found in the Functional Design is reported to the user
   and fixed by `functional-design`; never correct it here.
 
-This skill owns the scope parts: a move between MVP and Outside MVP is
-decided here, on the user's decision. A request to add, withdraw, or change
-a feature goes to `functional-design`. A renumbering (FNC, EPIC, or US) is
+This skill owns the scope of the rows: a move between MVP and Outside MVP is
+decided here, on the user's decision. A request to add, withdraw, change,
+split, or merge a user story goes to `functional-design`: this skill never
+creates, splits, or merges a user story. A renumbering (EPIC or US) is
 proposed with an old → new table and applied only after the user validates
-the old → new table; FNC renumbering is applied by `functional-design`.
+the old → new table; US renumbering is applied by `functional-design`.
 Warn when a version was already delivered, since delivered documents keep
 the old identifiers. A validated renumbering is the only exception to « never
 reused »; it numbers the MVP rows first, then Hors MVP, in table order.
 
 ## Estimation
 
-Follow the [method](references/backlog-method.md#estimation): story points
-proposed per EPIC only, with the reference element at 1 point asked at the
-first proposal and a justification per EPIC; totals on the user's numeric
-values only; a charge total only with the user's coefficients; argued
-arbitrations only when the budget envelope is known and exceeded. Every
-proposal carries the label « Proposition (sans source projet) : ».
+Follow the [method](references/backlog-method.md#estimation): totals of the
+user's numeric values only, given in the delivery message; a charge total
+only with the user's coefficients; argued arbitrations only when the budget
+envelope is known and exceeded, for the user to decide. No story points and
+no estimate are proposed in a cell.
 
 ## Import of Spreadsheet Values
 
 A spreadsheet restitution exists only when the user asked for one. Import
-its values only on the user's request: read it, list the differences between its Vérifié,
-Effort, Valeur, and Priorité cells and the artefact, identifier by
+its values only on the user's request: read it, list the differences between its
+Effort, Valeur, and Priorité cells, and those of any column the user added, and the artefact, identifier by
 identifier, and write only the values the user accepts. Never change another
 column from a spreadsheet.
 
@@ -232,19 +268,20 @@ When a fact of the memory differs from the sources, the artefacts, or the
 native memory, the project memory prevails: report the gap to the user instead
 of settling it silently. Never write the memory yourself: at the end of the
 task, propose in the delivery message a journal entry and, for each
-authoritative choice made (orientation, scope, arbitration), a decision entry
+authoritative choice made (columns, scope, arbitration), a decision entry
 with its decider and source, then suggest the `project-memory` log-session
 mode to record them after the user's validation.
 
 ## Boundaries
 
 - Remain independently callable without the `project-design` orchestrator.
-- This skill never creates, alters, or clears a value in Vérifié, Effort,
-  Valeur, or Priorité: it only moves the user's values (takeover, « Valeurs à
+- This skill never creates, alters, or clears a value in Effort, Valeur,
+  Priorité, or a column the user added: it only moves the user's values (takeover, « Valeurs à
   reporter ») and writes the values the user accepted from a spreadsheet
-  import; its proposals go in their own columns or tables.
+  import; its proposals go in the delivery message.
 - Never invent a value, effort, priority, sprint, release, acceptance
-  criterion, or source.
+  criterion, objective, or source; an objective or criterion without a
+  source is `***\<A VALIDER\>***`.
 - Never merge cells, in any format. Never reorder rows by priority.
 - Never create a version without the user's decision.
 - Never format, template, or export the final document: hand over to

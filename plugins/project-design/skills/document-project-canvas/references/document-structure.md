@@ -65,16 +65,16 @@ same columns, rows, order, and cell content:
 
 - 4.1 `Population | Volume cible indicatif | Usage principal`;
 - 5.1 `Application | Module`;
-- 5.2 and 5.3 `Application | Module | Fonctionnalité | Description succincte
-  | Profil | Source | Vérifié`;
+- 5.2 and 5.3 `Application | Module | EPIC | Description succincte | Source`,
+  one row per EPIC (a feature-level Canvas keeps its own columns);
 - 7 `Risque | Impact | Solution`;
 - 8 `Thème | Décision`, including an empty table under its italic note;
 - 9 `N° | Application | Module | Question | Réponses apportées`.
 
 Use the English or other-language column labels written in the Canvas. Never
 add, remove, merge, or reorder a column. Never split a table into lists or
-repeated subsections. Reproduce the Verified column as it is, including empty
-cells; never write in it.
+repeated subsections. Reproduce a column the user added as it is, including
+empty cells; never write in it.
 
 ## Source References
 

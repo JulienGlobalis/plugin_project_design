@@ -1,5 +1,13 @@
 # Version 0.1.0 Unreleased Specification
 
+> **Historical specification.** This file describes the 0.1.0 iteration and is
+> kept as history. As of version 1.0.0 (2026-12-23), all nine installed skills
+> are implemented, and the `technical-design` and `document-technical-design`
+> placeholders were removed: technical design stays outside the plugin, framed
+> only by the technical constraints of Project Canvas section 6. See
+> `PROJECT_CONTEXT.md` and the Plugin Architecture Overview for the current
+> state.
+
 ## Iteration Objective
 
 Implement the guided `project-design` entry, `functional-design`, and

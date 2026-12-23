@@ -21,8 +21,8 @@ A spreadsheet is produced only on request.
   bullets kept as line breaks inside the cell; no merged cell, ever.
 - **Totals by formula** (`SUM` over the rows of the view), never typed
   numbers.
-- **Colour:** gap marking per the legend; the marked words of a difference
-  tab in red `#C00000` as rich text, only in its last version column.
+- **Colour:** the marked words of a difference tab in red `#C00000` as rich
+  text, only in its last version column; no other colour.
 - **Hidden columns:** hide (never delete) the traceability columns the user
   asked to hide, so that the sheet stays readable back by identifier.
 
@@ -31,8 +31,8 @@ connector: create the spreadsheet, write values, set `frozenRowCount: 1` and
 a basic filter on each view tab, write formulas with `update_formulas`, and
 use `textFormatRuns` for red words. An existing Google Sheet is updated in
 place (same file, same link, same sharing): rewrite its tabs instead of
-creating a new spreadsheet. Before that, compare its Vérifié, Effort, Valeur,
-and Priorité cells with the artefact and hand over to `product-backlog` when
+creating a new spreadsheet. Before that, compare its Effort, Valeur, and
+Priorité cells, and those of any column the user added, with the artefact and hand over to `product-backlog` when
 they differ. Read the spreadsheet back after writing.
 
 **Microsoft Excel:** use the platform's native spreadsheet tooling (for
@@ -41,8 +41,8 @@ example a spreadsheet skill or library available in the session); save under
 its user cells the same way.
 
 In Google Sheets, write colours as exact fractions of 255: red `#C00000` is
-`{"red": 0.7529412}` (192/255) and blue `#0070C0` is `{"green": 0.4392157,
-"blue": 0.7529412}`; a shorter decimal is stored one step lower (`#BF0000`).
+`{"red": 0.7529412}` (192/255); a shorter decimal is stored one step lower
+(`#BF0000`).
 A text run covering the whole cell is stored as the cell's text colour, which
 is expected.
 

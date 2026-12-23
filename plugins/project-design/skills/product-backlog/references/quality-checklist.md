@@ -9,35 +9,48 @@ Check before every delivery of `_project-design/product-backlog.md`.
 
 ## Content
 
-- [ ] Every user story derives from a FNC of inventory 2.1; no feature was
-      created, withdrawn, or redefined here.
-- [ ] Every FNC of inventory 2.1 is in a row or in **Fonctionnalités non
-      reprises**.
+- [ ] The backlog has one EPIC table and one User Stories table, MVP and Hors
+      MVP rows together, each row with its Périmètre; rows follow the order
+      MVP then Hors MVP, by module order of inventory 2.1, user stories in
+      the order of the EPIC table.
+- [ ] Every user story is a `US-nnn` of inventory 2.1, under the EPIC of its
+      fiche; no user story was created, split, merged, withdrawn, or
+      redefined here.
+- [ ] Every US of inventory 2.1 is in a row or in **Fonctionnalités non
+      reprises**; every EPIC lists exactly the user stories that name it,
+      and every story names an EPIC of the EPIC table.
+- [ ] An EPIC is MVP as soon as one of its user stories is MVP, otherwise
+      Hors MVP.
+- [ ] EPIC changes recorded by `functional-design` were applied on the
+      user's confirmation; a fiche EPIC that no record explains is reported,
+      never applied silently.
+- [ ] Every user story reads « En tant que <profils>, je peux <action>
+      dans l'objectif de <objectif> », « En tant qu'utilisateur (tous
+      profils) » when every profile is concerned; an objective or criterion
+      without a source is `***\<A VALIDER\>***`, with no proposal in the
+      cell.
 - [ ] Every source is cited by its full document name with its location;
       the Project Canvas is never cited.
-- [ ] Every objective, criterion, or rule has a source, or starts with
-      « Proposition (sans source projet) : ».
 - [ ] Implementation types come from the closed list, in its order; business
       rules sit under « Règles : », never as rows.
-- [ ] The order inside each EPIC is constant; profiles, types, and sources
-      keep the order of **Paramètres**.
-- [ ] The `Écart` column marks only what the initial expression of needs
-      lacks or what enriches it, with the justifying source.
+- [ ] Profiles, types, and sources keep the order of **Paramètres**.
 
 ## User Values
 
-- [ ] The skill never writes, changes, or clears a value in Vérifié, Effort,
-      Valeur, or Priorité.
+- [ ] The skill never writes, changes, or clears a value in Effort, Valeur,
+      Priorité, or a column the user added.
 - [ ] Every value of the previous file is still on its row or in « Valeurs à
       reporter »; rows to review are listed in the delivery message.
+- [ ] An old layout was converted through an old → new table built from its
+      FNC column and shown to the user; grouped or split rows went to
+      « Valeurs à reporter » under their old identifier and features.
 - [ ] Rows are never reordered by priority.
 
 ## Estimation
 
-- [ ] Story points are proposed per EPIC only, on 1, 2, 3, 5, 8, 13, 20,
-      with a justification and the reference element at 1 point.
-- [ ] Totals cover numeric user values only; the EPIC table total is never
-      added to the per-row effort.
+- [ ] Totals, given in the delivery message, cover numeric user values only;
+      EPIC-level values are never added to the user-story values.
+- [ ] No story points or estimate are proposed in a cell.
 - [ ] Arbitrations are proposed only against a known envelope, for the user
       to decide.
 

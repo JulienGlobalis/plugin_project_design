@@ -39,14 +39,14 @@ source of reusable project facts.
 
 | Date | ID concernés | Type de changement | Motif ou source | Statut de décision |
 | --- | --- | --- | --- | --- |
-| À définir | FNC-001, MSG-001 | Création | Conception fonctionnelle initiale à partir du Canvas fourni | Brouillon de travail |
+| À définir | US-001, MSG-001, MSG-002 | Création | Conception fonctionnelle initiale à partir du Canvas fourni | Brouillon de travail |
 
 ## 1. Utilisateurs et droits
 
 | ID acteur | Acteur ou rôle | Responsabilités | Interactions principales | Droits ou limites connus | Statut |
 | --- | --- | --- | --- | --- | --- |
-| ACT-001 | Responsable associatif | Déposer une demande et consulter son état | FNC-001 | À définir | Validé |
-| ACT-002 | Agent d'accueil | Examiner et accepter ou refuser une demande | FNC-001 | À définir | Validé |
+| ACT-001 | Responsable associatif | Déposer une demande et consulter son état | US-001 | À définir | Validé |
+| ACT-002 | Agent d'accueil | Examiner et accepter ou refuser une demande | US-001 | À définir | Validé |
 
 ## 2. Spécifications générales
 
@@ -56,7 +56,7 @@ La liste détaillée des fonctionnalités, leur périmètre (MVP ou hors MVP), l
 
 | Application | Module | Fonctionnalités |
 | --- | --- | --- |
-| Réservations | Demandes | • [FNC-001](#31-fnc-001--déposer-une-demande) — Déposer une demande |
+| Réservations | Demandes | • [US-001](#31-us-001--déposer-une-demande) — Déposer une demande |
 
 ### 2.2 Processus globaux
 
@@ -71,7 +71,7 @@ La liste détaillée des fonctionnalités, leur périmètre (MVP ou hors MVP), l
   3. Décision.
   4. Consultation de l'état.
 - **Résultat :** la demande possède un état consultable.
-- **Fonctionnalités :** FNC-001
+- **Fonctionnalités :** US-001
 - **Variantes et points ouverts :** le mode d'approbation doit être décidé.
 
 ### 2.3 Règles de gestion globales
@@ -80,71 +80,77 @@ La liste détaillée des fonctionnalités, leur périmètre (MVP ou hors MVP), l
 
 ## 3. Spécifications fonctionnelles détaillées
 
-### 3.1 FNC-001 — Déposer une demande
+### 3.1 US-001 — Déposer une demande
 
 #### Informations générales
 
 | Propriété | Valeur |
 | --- | --- |
-| Identifiant | FNC-001 |
+| Identifiant | US-001 |
 | Nom | Déposer une demande |
 | Produit / module | Réservations / Demandes |
-| Maturité fonctionnelle | À confirmer |
+| EPIC | Gérer les demandes de réservation |
 | Objectif | Permettre à ACT-001 de transmettre une demande de réservation |
 | Acteurs cibles | ACT-001 |
+| Maturité fonctionnelle | À confirmer |
 | Prérequis | Le responsable associatif accède au service |
-| Postconditions | La demande est enregistrée avec un état consultable |
 | Dépendances | Le mode d'approbation reste à décider |
-| Règles globales applicables | À définir |
-| Traçabilité | Project Canvas — Démo (version 1.0), périmètre fonctionnel et question d'approbation ; Cahier des charges de l'outil de réservation des salles (§4.2 p.9) |
+| Traçabilité | Project Canvas — Démo (version 1.0), EPIC « Gérer les demandes de réservation » ; Cahier des charges de l'outil de réservation des salles (§4.2 p.9) |
 
-#### Scénario nominal
+#### Maquettes
+
+À définir.
+
+#### Actions possibles
+
+- Saisir une demande de réservation.
+- Transmettre la demande.
+
+#### Règles d'accès
+
+| Action | Profils autorisés | Condition |
+| --- | --- | --- |
+| Saisir une demande de réservation | ACT-001 | Aucune |
+| Transmettre la demande | ACT-001 | Toutes les informations obligatoires sont renseignées |
+
+#### Règles de gestion
+
+| ID | Règle | Champ ou action concerné | Moment | Source |
+| --- | --- | --- | --- | --- |
+| RG-US-001-01 | La salle et la date souhaitée sont obligatoires | Salle demandée, date souhaitée | À la validation | Cahier des charges de l'outil de réservation des salles (§4.2 p.9) |
+| RG-US-001-02 | Une demande ne porte que sur un créneau libre | Date souhaitée | À la validation | Cahier des charges de l'outil de réservation des salles (§4.2 p.9) |
+
+#### Déclencheurs
+
+| Événement | Envoi | Destinataires | Message |
+| --- | --- | --- | --- |
+| Demande transmise | Courriel | ACT-002 | MSG-002 |
+
+#### Traitements planifiés
+
+Aucun.
+
+#### Cas d'usage
 
 1. ACT-001 ouvre la saisie d'une demande.
 2. Le service demande les informations de réservation.
 3. ACT-001 renseigne les informations obligatoires et transmet la demande.
 4. Le service enregistre la demande et confirme sa prise en compte.
 
-#### Scénarios alternatifs valides
-
-À définir.
-
-#### Erreurs et exceptions
-
-| ID cas | Déclencheur ou condition | Traitement attendu | État résultant | Retour visible | Message lié |
-| --- | --- | --- | --- | --- | --- |
-| ERR-FNC-001-01 | Une information obligatoire manque | La transmission est refusée et le champ concerné est signalé | La demande n'est pas transmise | Le champ concerné est identifié | MSG-001 |
+| ID | Condition | Traitement | Retour visible | Message |
+| --- | --- | --- | --- | --- |
+| ERR-US-001-01 | Une information obligatoire manque | La transmission est refusée | L'information à compléter est identifiée | MSG-001 |
 
 #### Critères d'acceptation
 
-- **AC-FNC-001-01** — Lorsque toutes les informations obligatoires sont
+- **AC-US-001-01** — Lorsque toutes les informations obligatoires sont
   valides, la demande est enregistrée et un état consultable lui est associé.
-- **AC-FNC-001-02** — Lorsqu'une information obligatoire manque, la demande
+- **AC-US-001-02** — Lorsqu'une information obligatoire manque, la demande
   n'est pas transmise et l'information concernée est identifiée.
 
-#### Questions et décisions nécessaires
+#### Questions et décisions
 
 - Quel mode d'approbation doit s'appliquer après le dépôt ?
-- Quelles informations de réservation sont obligatoires ?
-
-#### Interfaces et champs
-
-##### UI-001 — Formulaire de demande
-
-| ID champ | Libellé ou information | Valeur ou format attendu | Obligatoire | Modifiable | Visibilité | Valeur par défaut ou source | Validation et comportement | Règles | Messages |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FLD-001 | Salle demandée | Salle existante | À définir | Oui | ACT-001 | Aucune | Une valeur doit être fournie avant transmission | À définir | MSG-001 |
-| FLD-002 | Date souhaitée | Date de réservation | À définir | Oui | ACT-001 | Aucune | Les règles de disponibilité restent à définir | À définir | MSG-001 |
-
-#### Règles de gestion propres à la fonctionnalité
-
-À définir.
-
-#### Messages
-
-| ID message | Déclencheur | Canal | Destinataire ou public | Objet |
-| --- | --- | --- | --- | --- |
-| MSG-001 | Une information obligatoire manque | Information à l'écran | ACT-001 | Identifier l'information à compléter |
 
 ## 4. Annexes
 
@@ -153,3 +159,4 @@ La liste détaillée des fonctionnalités, leur périmètre (MVP ou hors MVP), l
 | ID message | Nom | Canal | Déclencheur | Destinataire ou public | Contenu fonctionnel ou formulation exacte approuvée | Informations dynamiques | Conditions | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | MSG-001 | Information obligatoire manquante | Information à l'écran | Transmission incomplète | ACT-001 | Indiquer l'information à compléter ; formulation exacte à définir | Libellé de l'information | Au moins une information obligatoire manque | À définir |
+| MSG-002 | Nouvelle demande à examiner | Courriel | Demande transmise | ACT-002 | Informer l'agent d'accueil qu'une demande attend son examen ; formulation exacte à définir | Salle, date souhaitée, demandeur | Aucune | À définir |

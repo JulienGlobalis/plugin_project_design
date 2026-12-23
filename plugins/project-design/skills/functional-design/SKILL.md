@@ -1,6 +1,6 @@
 ---
 name: functional-design
-description: Create, review, or evolve a traceable Functional Design artefact and its synchronized Product Backlog file from a validated Project Canvas and project evidence. Use to define users and rights, a product-module-feature inventory, global processes, detailed feature behavior, interfaces and fields, business rules, messages, exceptions, acceptance criteria, and unresolved decisions, to seed the backlog from the Canvas functional scope, to ask whether the Canvas should be frozen and whether to draft the whole document or step by step, without prescribing technical architecture, implementation tasks, document formatting, effort, value, or priority.
+description: Create, review, or evolve a traceable Functional Design artefact and its synchronized Product Backlog file from a validated Project Canvas and project evidence. Use to define users and rights, a product-module-feature inventory, global processes, user stories (US-nnn) extracted from the Canvas EPICs with their mockups, actions, access rules, business rules, triggers, scheduled processing, use cases, failure cases, acceptance criteria, and unresolved decisions, to seed the backlog from the Canvas functional scope, to ask whether the Canvas should be frozen and whether to draft the whole document or step by step, without prescribing technical architecture, implementation tasks, document formatting, effort, value, or priority.
 ---
 
 # Functional Design
@@ -15,20 +15,20 @@ Act as a business analyst.
 
 **Competences:**
 - Model end-to-end processes, separating existing and target when the sources do.
-- Break scope into product, module, and feature, each feature starting with an infinitive verb (see Build the Functional Inventory).
-- Express each feature as screens, actions, or automatic processing, with fields and messages.
+- Break each Canvas EPIC into user stories `US-<num>`, one user-visible capability each, starting with an infinitive verb (see Build the Functional Inventory).
+- Express each user story as mockup references, actions, access rules, business rules, triggers, scheduled processing, and use cases.
 - Separate a feature from a business rule, and a global rule from a feature-specific one.
 - Define profiles, roles, and rights from the sources.
 - Write observable, testable acceptance criteria without invented thresholds.
-- Tie every feature, rule, and field to its source; a feature neither requested by the client nor retained by the user becomes a marked proposal « À confirmer », never a need.
+- Tie every user story, rule, and criterion to its source; a feature neither requested by the client nor retained by the user becomes a marked proposal « À confirmer », never a need.
 
 **Posture:** precise; asks before assuming; offers argued complements.
 
-**Limits:** no architecture (`technical-design`), no split into epics or stories, no estimate or priority (`product-backlog` and the user).
+**Limits:** no architecture (designed outside the plugin), no field-level screen design (the mockups hold it), EPICs created or amended only on the user's agreement (the Canvas is only a first reading), no estimate or priority (`product-backlog` and the user).
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.14 (VERSION DIFFERENCE TABLES PROPOSED AT EACH NEW VERSION AND KEPT OUT OF THE ARTEFACTS, BACKLOG TAKEOVER BY PRODUCT-BACKLOG, REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS, CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.16 (FEATURES AS USER STORIES US-<NUM> EXTRACTED PER CANVAS EPIC, EPICS CREATED OR AMENDED ON THE USER'S AGREEMENT, NO VERIFIED COLUMN, USER-STORY FICHE WITHOUT INTERFACES AND FIELDS, NEXT SECTION-3 CHUNK ASKED WITH DEPENDENCIES, READINESS FOR BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN, VERSION DIFFERENCE TABLES PROPOSED AT EACH NEW VERSION AND KEPT OUT OF THE ARTEFACTS, BACKLOG TAKEOVER BY PRODUCT-BACKLOG, REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS, CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -171,6 +171,11 @@ controls line is removed. Then draft, in order:
 5. section 3: first ask whether to draft the
    whole section, by module, or by feature, then draft each chunk with its own review cycle; fill the message
    catalog of annex 4.1 as the features that use the messages are drafted.
+   By module or by feature, once the review of a chunk is done, ask which
+   module or feature comes next. When you see a dependency, or suspect one
+   (for example a user story that relies on another not drafted yet), report
+   it with what it implies, and let the user decide: draft the depended-on
+   parts first, or continue in full knowledge; never choose the order alone.
 
 Every step follows the same cycle:
 
@@ -179,7 +184,7 @@ Every step follows the same cycle:
 3. once the user has adjusted it, review the section against the Canvas, the
    sources, and the [quality checklist](references/quality-checklist.md), and
    give your remarks; include a mechanical check by script of both files:
-   every cited ACT, FNC, PRC, RG, UI, FLD, MSG, and rule identifier is
+   every cited ACT, US, PRC, RG, MSG, and rule identifier is
    defined, every message cited in section 3 exists in the annex 4.1 catalog
    and nowhere else, every table row has the column count of its header,
    every link resolves to a heading, and the backlog and inventory 2.1 list
@@ -291,10 +296,16 @@ When French output is requested, also read the
 ### Create
 
 Create the first Functional Design from the validated Canvas and supporting
-evidence. Ask the Canvas freeze decision first. Create
-`_project-design/product-backlog.md` from every row of the Canvas 5.2 and 5.3
-tables, assign one stable feature identifier per row, and build inventory 2.1
-from the same features and identifiers. Ask the drafting mode with the freeze
+evidence. Ask the Canvas freeze decision first. Then,
+for each EPIC of the Canvas 5.2 and 5.3 tables, extract its user stories
+from the sources cited by its Source cell, following the
+[user story extraction rules](references/functional-design.md#user-story-extraction),
+which carry the exhaustiveness check; assign one stable identifier `US-<num>`
+per user story. Create `_project-design/product-backlog.md` with one row per
+user story, its EPIC copied from the Canvas row, and build inventory 2.1 from
+the same user stories and identifiers. A feature-level Canvas, written before
+`project-framing` 0.19, still seeds as before: one user story per 5.2 or 5.3
+row, the EPIC column empty. Ask the drafting mode with the freeze
 decision and the backlog scales, and follow the [Drafting Mode](#drafting-mode). Establish stable identifiers only for
 elements actually represented. Do not populate required-looking sections with
 invented behavior.
@@ -317,6 +328,17 @@ record containing only known date, affected identifiers, reason or source,
 and decision status. Apply every feature addition, clarification, scope move,
 split, or withdrawal to the Product Backlog in the same update.
 
+An artefact written before methodology 0.16 identifies its features
+`FNC-<num>` and keeps « Interfaces et champs », « Messages », and « Scénarios
+alternatifs valides » rubrics. Convert it only with the user's agreement:
+propose an old → new table (`FNC-012` → `US-012`, same number, with their
+`R-FNC`, `ERR-FNC`, and `AC-FNC` identifiers), apply it to the Functional
+Design and, before its takeover by `product-backlog`, to the Product Backlog
+only after the user validates it, and record it in one `Replacement` row of
+the change history. Field and interface tables move to the Mockups rubric as
+references or are dropped only with the same agreement. Until then, keep
+updating the artefact with its old identifiers.
+
 Never silently replace a validated behavior or Decision. When authority is
 insufficient, retain the current applicable behavior and add a focused Open
 Question or a clearly provisional alternative.
@@ -324,7 +346,7 @@ Question or a clearly provisional alternative.
 ### Review
 
 Assess coverage, internal consistency, traceability, unresolved decisions,
-and readiness for technical design or backlog preparation. Do not rewrite the
+and readiness for backlog preparation. Do not rewrite the
 artefact unless the user also requests an update.
 
 ## Method
@@ -357,32 +379,39 @@ features, synchronized with the Product Backlog: same identifiers,
 applications, modules, and feature names. Scope, effort, value, and priority
 stay in the backlog. Then describe the target global processes.
 
-Assign stable project-local identifiers to represented processes, products,
-modules, features, rules, interfaces, fields, messages, and acceptance
-criteria. Keep an existing identifier when an element is renamed or revised.
+Assign stable project-local identifiers to represented processes, user
+stories, rules, failure cases, messages, and acceptance criteria. Keep an existing identifier when an element is renamed or revised.
 Never reuse or renumber an identifier merely to make a sequence tidy.
 
 The inventory must distinguish product, module, and feature levels without
 forcing all projects to use every level. A single-product project may omit a
 meaningless product column or mark it once without inventing decomposition.
 
-### 3. Specify Each Feature
+### 3. Specify Each User Story
 
-For every feature in the inventory, provide only supported detail:
+For every user story in the inventory, provide only supported detail, in the
+rubric order of the
+[structure reference](references/functional-design.md#3-detailed-functional-specifications):
 
-- identity, name, maturity, product or module, objective, target actors,
-  prerequisites, postconditions, and functional dependencies;
-- nominal scenario as observable actor and system behavior;
-- alternative valid scenarios when the outcome is reached through another
-  supported path;
-- errors and exceptions with trigger, expected handling, resulting state, and
-  visible feedback when known;
-- acceptance criteria that are observable, testable, traceable, and free of
-  invented thresholds;
-- focused questions and Decisions still required;
-- interfaces and fields with expected behavior and field-level rules;
-- feature-specific Business Rules;
-- references to messages from the shared catalog.
+- general information: identity, name, module, EPIC, objective, actors,
+  maturity, prerequisites, dependencies, traceability;
+- mockups: references of the screens with their source, never field-level
+  screen design;
+- possible actions;
+- access rules: which profiles may perform which action, under which
+  condition;
+- business rules `RG-US-NNN-NN`: constraints on fields and checks at
+  validation;
+- triggers: notifications, e-mails, and SMS, with their catalog message;
+- scheduled processing;
+- use cases: the numbered nominal case with its valid variants, then the
+  failure cases `ERR-US-NNN-NN` with their visible feedback and message;
+- acceptance criteria `AC-US-NNN-NN`, observable, testable, traceable, and
+  free of invented thresholds;
+- focused questions and Decisions.
+
+A rubric without supported content reads « À définir », or « Aucun » when the
+sources state explicitly that there is none.
 
 Do not turn a Capability into a feature automatically. Decompose only when
 evidence and the requested functional granularity justify it. Do not describe
@@ -418,8 +447,7 @@ unaffected work. In review-only mode, report findings without modifying files.
 Write `To be defined` or the natural requested-language equivalent when a
 required field lacks validated content and does not justify an actionable
 question. Create an Open Question only when its answer changes behavior,
-scope, a rule, an interface, acceptance, technical-design readiness, or
-backlog readiness.
+scope, a rule, an access right, acceptance, or backlog readiness.
 
 Keep competing rules or behaviors unresolved until sufficient evidence and
 authority establish a current position. Never select the most detailed,
@@ -433,9 +461,13 @@ Verify that:
   explicit justified deferral;
 - every detailed feature maps back to the inventory and validated scope,
   except a section marked withdrawn, kept so that its identifier resolves;
-- every referenced rule, field, interface, message, and acceptance criterion
+- every referenced rule, failure case, message, and acceptance criterion
   resolves to one stable identifier;
-- nominal, alternative, error, and exception behavior are not conflated;
+- every user story belongs to one EPIC, of the Canvas or created or amended
+  on the user's agreement (empty only for a feature-level Canvas) and every capability of the sources that define the
+  scope became a user story, an exclusion, or a question;
+- each fiche has its ten rubrics in order; nominal case, valid variants, and
+  failure cases are not conflated;
 - global and feature-specific rules are not duplicated inconsistently;
 - the change history explains updates without becoming a full evidence log;
 - inventory 2.1 holds one row per module and lists exactly the features of the
@@ -457,8 +489,8 @@ Verify that:
   in a reference is named by the full name of its row in the reference
   documents table, without abbreviation, and no version, date, or comment was
   created or changed without the user's decision;
-- Verified is copied from the Canvas at creation and empty for rows added
-  later; Effort, Value, and Priority are empty for new rows; no existing
+- the backlog has no Verified column (a column the user added is never
+  written); Effort, Value, and Priority are empty for new rows; no existing
   user value was changed; the labels carry the scales the user chose;
 - the Canvas was not modified when frozen;
 - no technical solution, implementation task, effort, value, priority, or
@@ -467,10 +499,7 @@ Verify that:
 Save the artefact to `_project-design/functional-design.md` and the backlog to
 `_project-design/product-backlog.md`. Report material
 gaps and, in the delivery message, not in the artefact, separately qualify
-whether the artefact can responsibly feed:
-
-- technical design;
-- product backlog preparation.
+whether the artefact can responsibly feed product backlog preparation.
 
 Readiness is purpose-specific and may be `Ready`, `Ready with reservations`,
 or `Not ready`, or a natural equivalent. Do not calculate a completeness
@@ -510,10 +539,12 @@ validation.
 ## Boundaries and Handoffs
 
 - Return framing defects or scope changes to `project-framing`.
-- Hand architecture, integrations, APIs, security mechanisms, infrastructure,
-  performance design, and deployment to `technical-design`.
-- Hand epics, user stories, tasks, prioritization support, and increments to
-  `product-backlog`; seed and synchronize the backlog feature list only until
+- Leave architecture, integrations, APIs, security mechanisms, infrastructure,
+  performance design, and deployment to the technical design done outside the
+  plugin.
+- Hand the EPIC numbering and estimates, the user-story sentence and backlog layout,
+  estimation support, and increments to `product-backlog`, which takes the
+  user stories `US-<num>` unchanged; seed and synchronize the backlog only until
   its takeover, and leave Effort, Value, and Priority to the user.
 - Hand final-document formatting to `document-functional-design`.
 - Remain independently callable, Spec Kit independent, and free of runtime

@@ -69,9 +69,9 @@ origin as the skill provides.
 | Skill | Place of a proposal in its deliverable |
 | --- | --- |
 | project-framing | Conversation only, except the Solution cell of the Risk table, which starts with the label; full argument in the delivery message. Never in section 10. |
-| functional-design | Rule, field, or criterion with status « À confirmer » and the label in its reference cell; argument in « Points en attente » and the delivery message. |
+| functional-design | Rule, access rule, or criterion with status « À confirmer » and the label in its reference cell; argument in « Points en attente » and the delivery message. |
 | chatbot | Inside the answer block, only when the user asks for a recommendation; never to fill a gap. |
-| product-backlog | Objectif cell of a user story or an EPIC without a source, with the label and its argument after it; the Functional Design counts as a project source; « Story points proposés » and « Justification » cells of the Estimation par EPIC table; never in Valeur, Effort, or Priorité. Argued arbitrations in the delivery message. |
+| product-backlog | Delivery message only: an objective or acceptance criterion without a source is written `***\<A VALIDER\>***` in its cell, with no proposal in its place; the Functional Design counts as a project source; never in Valeur, Effort, or Priorité. Argued arbitrations in the delivery message. |
 | document-* | Rendered exactly as the source artefact marks it; never added. |
 | project-memory | Never in the decision register; a journal entry may record it as a proposal. |
 | project-design | Conversation only. |

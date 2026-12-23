@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Check a Product Backlog artefact and its rendered documents.
+r"""Check a Product Backlog artefact and its rendered documents.
 
 Read-only: the script never writes a file. It reports structural defects of
-`_project-design/product-backlog.md` (column counts, identifiers, link with
-inventory 2.1 of the Functional Design, totals, lost user values) and of its
+`_project-design/product-backlog.md` (EPIC and User Stories tables, column
+counts, identifiers, EPIC and user-story links, Périmètre values and the
+scope of each EPIC, the
+`***\<A VALIDER\>***` marker, link with inventory 2.1 of the Functional
+Design, totals, lost or written user values, including those of an old
+layout, old layout) and of its
 `.xlsx` or `.docx` restitution (merged cells, Cartouche tab, frozen and
 filtered header row, header identical to the Markdown, client view, red
 limited to changed passages, totals by formula).
@@ -41,8 +45,12 @@ FNC_PATTERN = re.compile(r"\bFNC-\d{3}\b")
 US_PATTERN = re.compile(r"\bUS-\d{3}\b")
 QUESTION_POINTER = re.compile(r"\(question \d+\)", re.IGNORECASE)
 WITHDRAWN = ("(retirée)", "(withdrawn)")
-PART_SECTIONS = {"mvp", "hors mvp", "outside mvp"}
-ESTIMATE_SECTIONS = {"estimation par epic", "estimate by epic"}
+EPIC_SECTIONS = {"epic"}
+STORY_SECTIONS = {"user stories"}
+OLD_PART_SECTIONS = {"mvp", "hors mvp", "outside mvp"}
+SCOPE_VALUES = {"MVP", "Hors MVP", "Outside MVP"}
+EPIC_ID = re.compile(r"\bEPIC-\d{3}\b")
+UNESCAPED_MARKER = re.compile(r"(?<!\\)<A VALIDER")
 CARRY_OVER_SECTIONS = {"valeurs à reporter", "values to carry over"}
 NOT_CARRIED = {"fonctionnalités non reprises", "features not carried over"}
 USER_COLUMNS = {
@@ -177,12 +185,30 @@ def number(cell: str) -> float | None:
 
 
 def part_tables(tables: list[Table]) -> list[Table]:
-    return [table for table in tables if table.section.lower() in PART_SECTIONS]
+    """The EPIC and User Stories tables of the managed backlog."""
+    return [table for table in tables if table.section.lower() in EPIC_SECTIONS | STORY_SECTIONS]
 
 
-def inventory_features(functional_design: str) -> set[str]:
-    """FNC identifiers of inventory 2.1, withdrawn features excluded."""
-    active: set[str] = set()
+def value_tables(tables: list[Table]) -> list[Table]:
+    """Tables that carry user values: the two managed tables and the parts of a seeded or old file."""
+    return [table for table in tables
+            if table.section.lower() in EPIC_SECTIONS | STORY_SECTIONS | OLD_PART_SECTIONS]
+
+
+def is_total(row: list[str]) -> bool:
+    return bool(row) and plain(row[0]).lower() == "total"
+
+
+def story_tables(tables: list[Table]) -> list[Table]:
+    return [table for table in tables if table.section.lower() in STORY_SECTIONS]
+
+
+def epic_tables(tables: list[Table]) -> list[Table]:
+    return [table for table in tables if table.section.lower() in EPIC_SECTIONS]
+
+
+def inventory_lines(functional_design: str) -> list[str]:
+    lines: list[str] = []
     inside = False
     for line in functional_design.splitlines():
         if re.match(r"^###\s+2\.1\b", line):
@@ -191,10 +217,18 @@ def inventory_features(functional_design: str) -> set[str]:
         if inside and re.match(r"^#{1,3}\s", line):
             break
         if inside and line.strip().startswith("|"):
-            for segment in re.split(r"<br\s*/?>", line):
-                if any(marker in segment for marker in WITHDRAWN):
-                    continue
-                active.update(FNC_PATTERN.findall(segment))
+            lines.append(line)
+    return lines
+
+
+def inventory_features(functional_design: str, pattern: re.Pattern = US_PATTERN) -> set[str]:
+    """User-story identifiers of inventory 2.1, withdrawn features excluded."""
+    active: set[str] = set()
+    for line in inventory_lines(functional_design):
+        for segment in re.split(r"<br\s*/?>", line):
+            if any(marker in segment for marker in WITHDRAWN):
+                continue
+            active.update(pattern.findall(segment))
     return active
 
 
@@ -204,7 +238,7 @@ def not_carried(tables: list[Table]) -> set[str]:
         if [column_name(cell) for cell in table.header] in (["Paramètre", "Valeur"], ["Parameter", "Value"]):
             for row in table.rows:
                 if plain(row[0]).lower() in NOT_CARRIED and len(row) > 1:
-                    found.update(FNC_PATTERN.findall(row[1]))
+                    found.update(US_PATTERN.findall(row[1]))
     return found
 
 
@@ -218,20 +252,25 @@ def check_columns(tables: list[Table]) -> list[Issue]:
     return issues
 
 
+def check_old_layout(tables: list[Table]) -> list[Issue]:
+    for table in tables:
+        names = {column_name(cell) for cell in table.header}
+        if table.section.lower() in OLD_PART_SECTIONS or names & {"FNC", "Écart", "Ecart", "Gap"}:
+            return [Issue("old-layout", f"line {table.line}",
+                          "old backlog layout (MVP / Hors MVP parts, FNC or Écart column); "
+                          "product-backlog converts it to the EPIC and User Stories tables on the user's agreement")]
+    return []
+
+
 def check_identifiers(parts: list[Table]) -> list[Issue]:
     issues: list[Issue] = []
     seen: dict[str, int] = {}
     for table in parts:
         id_column = index_of(table.header, "ID")
-        story_column = index_of(table.header, "User Story")
+        if id_column is None:
+            continue
         for row, line in zip(table.rows, table.row_lines):
-            identifiers = []
-            if id_column is not None and id_column < len(row):
-                identifiers += ID_PATTERN.findall(row[id_column])[:1]
-            if (story_column is not None and story_column < len(row) and identifiers
-                    and identifiers[0].startswith("EPIC-")):
-                identifiers += US_PATTERN.findall(row[story_column])
-            for identifier in identifiers:
+            for identifier in ID_PATTERN.findall(row[id_column])[:1]:
                 if identifier in seen:
                     issues.append(Issue("duplicate-id", f"line {line}",
                                         f"{identifier} already used line {seen[identifier]}"))
@@ -240,36 +279,164 @@ def check_identifiers(parts: list[Table]) -> list[Issue]:
     return issues
 
 
-def row_features(table: Table, row: list[str]) -> list[str]:
-    position = index_of(table.header, "FNC")
-    if position is None:
-        position = index_of(table.header, "ID")
-    if position is None or position >= len(row):
-        return []
-    return FNC_PATTERN.findall(row[position])
+def story_epics(tables: list[Table]) -> dict[str, str | None]:
+    """User-story identifier → the EPIC identifier its EPIC cell names."""
+    found: dict[str, str | None] = {}
+    for table in story_tables(tables):
+        id_column, epic_column = index_of(table.header, "ID"), index_of(table.header, "EPIC")
+        if id_column is None:
+            continue
+        for row in table.rows:
+            for key in US_PATTERN.findall(row[id_column])[:1]:
+                epic = EPIC_ID.findall(row[epic_column]) if epic_column is not None else []
+                found[key] = epic[0] if epic else None
+    return found
 
 
-def check_features(parts: list[Table], tables: list[Table], functional_design: str | None) -> list[Issue]:
+def check_features(tables: list[Table], functional_design: str | None) -> list[Issue]:
     issues: list[Issue] = []
-    used: set[str] = set()
-    for table in parts:
-        for row, line in zip(table.rows, table.row_lines):
-            features = row_features(table, row)
-            if not features:
-                issues.append(Issue("story-without-fnc", f"line {line}", "row without a source FNC"))
-            used.update(features)
-        for row in table.malformed:  # still counts as covering its features
-            used.update(FNC_PATTERN.findall(" ".join(row)))
+    used = set(story_epics(tables))
+    for table in story_tables(tables):
+        for row in table.malformed:  # still counts as covering its user stories
+            used.update(US_PATTERN.findall(" ".join(row[:1])))
     if functional_design is None:
         return issues
     active = inventory_features(functional_design)
+    if not active and inventory_features(functional_design, FNC_PATTERN):
+        return [Issue("fd-old-identifiers", "inventory 2.1",
+                      "the Functional Design still uses FNC identifiers; functional-design converts them "
+                      "to US identifiers on the user's agreement")]
     for feature in sorted(active - used - not_carried(tables)):
-        issues.append(Issue("missing-fnc", "inventory 2.1",
+        issues.append(Issue("missing-us", "inventory 2.1",
                             f"{feature} is in inventory 2.1 but in no backlog row"))
     for feature in sorted(used - active):
-        issues.append(Issue("unknown-fnc", "backlog",
-                            f"{feature} is not an active feature of inventory 2.1"))
+        issues.append(Issue("unknown-us", "backlog",
+                            f"{feature} is not an active user story of inventory 2.1"))
     return issues
+
+
+def check_epic_stories(tables: list[Table]) -> list[Issue]:
+    issues: list[Issue] = []
+    epics_of = story_epics(tables)
+    listed: dict[str, set[str]] = {}
+    for table in epic_tables(tables):
+        id_column, stories = index_of(table.header, "ID"), index_of(table.header, "User Stories")
+        if id_column is None or stories is None:
+            continue
+        for row, line in zip(table.rows, table.row_lines):
+            keys = EPIC_ID.findall(row[id_column])[:1]
+            if not keys:
+                continue
+            listed[keys[0]] = set(US_PATTERN.findall(row[stories]))
+            for story in sorted(listed[keys[0]]):
+                if epics_of.get(story) and epics_of[story] != keys[0]:
+                    issues.append(Issue("epic-story-mismatch", f"line {line}",
+                                        f"{story} is listed under {keys[0]} but its row names {epics_of[story]}"))
+    for story, epic in sorted(epics_of.items()):
+        if epic in listed and story not in listed[epic]:
+            issues.append(Issue("epic-story-mismatch", story,
+                                f"{story} names {epic}, whose User Stories cell does not list it"))
+    return issues
+
+
+REQUIRED_COLUMNS = {
+    "EPIC": (("ID",), ("EPIC",), ("User Stories",), ("Source",), ("Périmètre", "Scope")),
+    "User Stories": (("ID",), ("EPIC",), ("User Story",), ("Source",), ("Périmètre", "Scope")),
+}
+
+
+def check_structure(tables: list[Table]) -> list[Issue]:
+    """The managed backlog holds an EPIC table and a User Stories table with their structural columns."""
+    issues: list[Issue] = []
+    for section, required in REQUIRED_COLUMNS.items():
+        found = [table for table in tables if table.section.lower() == section.lower()]
+        if not found:
+            issues.append(Issue("missing-table", section, f"the « {section} » table is missing"))
+            continue
+        for table in found:
+            for names in required:
+                if index_of(table.header, *names) is None:
+                    issues.append(Issue("missing-column", f"line {table.line}",
+                                        f"« {section} » table without its « {names[0]} » column"))
+    return issues
+
+
+def check_epic_references(tables: list[Table]) -> list[Issue]:
+    """Every story names an existing EPIC, and every story an EPIC lists has a row."""
+    issues: list[Issue] = []
+    epics: set[str] = set()
+    for table in epic_tables(tables):
+        id_column = index_of(table.header, "ID")
+        if id_column is None:
+            continue
+        for row in table.rows:
+            epics.update(EPIC_ID.findall(row[id_column])[:1])
+    rows = story_epics(tables)
+    present = set(rows)
+    for table in story_tables(tables):
+        for row in table.malformed:  # reported as column-count, still a row
+            present.update(US_PATTERN.findall(" ".join(row[:1])))
+    for story, epic in sorted(rows.items()):
+        if epic is None or epic not in epics:
+            issues.append(Issue("unknown-epic", story,
+                                f"{story} names {'no EPIC identifier' if epic is None else epic}, "
+                                "absent from the EPIC table"))
+    for table in epic_tables(tables):
+        id_column, stories = index_of(table.header, "ID"), index_of(table.header, "User Stories")
+        if id_column is None or stories is None:
+            continue
+        for row, line in zip(table.rows, table.row_lines):
+            for story in sorted(set(US_PATTERN.findall(row[stories])) - present):
+                issues.append(Issue("story-without-row", f"line {line}",
+                                    f"{story} is listed by {plain(row[id_column])} but has no User Stories row"))
+    return issues
+
+
+def check_epic_scope(tables: list[Table]) -> list[Issue]:
+    """An EPIC is MVP as soon as one of its user stories is MVP, otherwise Hors MVP."""
+    issues: list[Issue] = []
+    scope_of: dict[str, str] = {}
+    for table in story_tables(tables):
+        id_column, scope = index_of(table.header, "ID"), index_of(table.header, "Périmètre", "Scope")
+        if id_column is None or scope is None:
+            continue
+        for row in table.rows:
+            for key in US_PATTERN.findall(row[id_column])[:1]:
+                scope_of[key] = plain(row[scope])
+    for table in epic_tables(tables):
+        id_column, stories, scope = (index_of(table.header, "ID"), index_of(table.header, "User Stories"),
+                                     index_of(table.header, "Périmètre", "Scope"))
+        if None in (id_column, stories, scope):
+            continue
+        for row, line in zip(table.rows, table.row_lines):
+            listed = [scope_of[story] for story in US_PATTERN.findall(row[stories]) if story in scope_of]
+            if not listed:
+                continue
+            expected_mvp = "MVP" in listed
+            if (plain(row[scope]) == "MVP") != expected_mvp:
+                issues.append(Issue("epic-scope", f"line {line}",
+                                    f"{plain(row[id_column])} is « {plain(row[scope])} »; an EPIC is MVP as soon "
+                                    "as one of its user stories is MVP, otherwise Hors MVP"))
+    return issues
+
+
+def check_scope(parts: list[Table]) -> list[Issue]:
+    issues = []
+    for table in parts:
+        position = index_of(table.header, "Périmètre", "Scope")
+        if position is None:
+            continue
+        for row, line in zip(table.rows, table.row_lines):
+            if not is_total(row) and plain(row[position]) not in SCOPE_VALUES:
+                issues.append(Issue("scope-value", f"line {line}",
+                                    f"Périmètre « {plain(row[position])} »: expected MVP or Hors MVP"))
+    return issues
+
+
+def check_marker(backlog: str) -> list[Issue]:
+    return [Issue("unescaped-marker", f"line {backlog.count(chr(10), 0, match.start()) + 1}",
+                  "write `***\\<A VALIDER\\>***`: without backslashes the marker is read as an HTML tag")
+            for match in UNESCAPED_MARKER.finditer(backlog)]
 
 
 def check_canvas(parts: list[Table], tables: list[Table]) -> list[Issue]:
@@ -307,7 +474,7 @@ def check_references(tables: list[Table]) -> list[Issue]:
 def check_totals(tables: list[Table]) -> list[Issue]:
     issues = []
     for table in tables:
-        if table.section.lower() not in ESTIMATE_SECTIONS:
+        if table.section.lower() not in EPIC_SECTIONS:
             continue
         totals = [(row, line) for row, line in zip(table.rows, table.row_lines)
                   if row and plain(row[0]).lower() == "total"]
@@ -328,46 +495,72 @@ def check_totals(tables: list[Table]) -> list[Issue]:
     return issues
 
 
-def user_values(text: str) -> list[tuple[str, str | None, str, str]]:
-    """(key, seeded FNC or None, column, value) for every user value."""
-    values = []
-    tables = parse_tables(text)
-    for table in part_tables(tables):
-        id_column = index_of(table.header, "ID")
+def old_keys(tables: list[Table]) -> dict[str, str]:
+    """Old row identifier → its user story `US-<num>` when the row carried exactly one feature.
+
+    A backlog managed before product-backlog 0.3 numbered its own user stories and linked
+    them to features in an FNC column; a seeded file before functional-design 0.16 used the
+    FNC identifier itself. The feature number is the new user-story number. A row grouping
+    several features, or a feature split over several rows, keeps its old identifier: its
+    values must go to « Valeurs à reporter »."""
+    features: dict[str, list[str]] = {}
+    for table in value_tables(tables):
+        if table.section.lower() not in OLD_PART_SECTIONS:
+            continue
+        id_column, fnc_column = index_of(table.header, "ID"), index_of(table.header, "FNC")
+        if id_column is None:
+            continue
         for row in table.rows:
-            if id_column is None or id_column >= len(row):
+            if is_total(row):
                 continue
             key = plain(row[id_column])
-            seeded = key if FNC_PATTERN.fullmatch(key) else None
+            cell = row[fnc_column] if fnc_column is not None else row[id_column]
+            features[key] = FNC_PATTERN.findall(cell)
+    counts: dict[str, int] = {}
+    for found in features.values():
+        for feature in found:
+            counts[feature] = counts.get(feature, 0) + 1
+    return {key: "US-" + found[0].split("-")[1] for key, found in features.items()
+            if len(found) == 1 and counts[found[0]] == 1}
+
+
+def user_values(text: str) -> list[tuple[str, str, str]]:
+    """(key, column, value) for every user value, keyed by row identifier."""
+    values = []
+    tables = parse_tables(text)
+    mapping = old_keys(tables)
+    for table in value_tables(tables):
+        id_column = index_of(table.header, "ID")
+        for row in table.rows:
+            if id_column is None or id_column >= len(row) or is_total(row):
+                continue
+            key = plain(row[id_column])
+            if table.section.lower() in OLD_PART_SECTIONS:
+                key = mapping.get(key, key)
             for position, label in enumerate(table.header):
                 column = user_column(label)
                 if column and position < len(row) and plain(row[position]):
-                    values.append((key, seeded, column, plain(row[position])))
-    for table in tables:
-        if table.section.lower() not in ESTIMATE_SECTIONS:
-            continue
-        module, epic = index_of(table.header, "Module"), index_of(table.header, "EPIC")
-        effort = index_of(table.header, "Effort")
-        if None in (module, epic, effort):
-            continue
-        for row in table.rows:
-            if len(row) == len(table.header) and plain(row[0]).lower() != "total" and plain(row[effort]):
-                values.append((f"{plain(row[module])} / {plain(row[epic])}", None, "Effort (EPIC)", plain(row[effort])))
-    for key, column, value in carried_over(tables):
-        values.append((key, key if FNC_PATTERN.fullmatch(key) else None, column, value))
+                    values.append((key, column, plain(row[position])))
+    values.extend(carried_over(tables))
     return values
 
 
 def row_cells(text: str) -> dict[str, dict[str, str]]:
-    """User-column cells, empty or not, of every row of the scope parts, by identifier."""
+    """User-column cells, empty or not, of every row carrying user values, by identifier.
+
+    Rows of a seeded or old file are keyed by their user story (see `old_keys`)."""
     cells: dict[str, dict[str, str]] = {}
-    for table in part_tables(parse_tables(text)):
+    tables = parse_tables(text)
+    mapping = old_keys(tables)
+    for table in value_tables(tables):
         id_column = index_of(table.header, "ID")
         if id_column is None:
             continue
+        old = table.section.lower() in OLD_PART_SECTIONS
         for row in table.rows:
-            if id_column < len(row) and len(row) == len(table.header):
-                cells[plain(row[id_column])] = {
+            if id_column < len(row) and len(row) == len(table.header) and not is_total(row):
+                key = plain(row[id_column])
+                cells[mapping.get(key, key) if old else key] = {
                     user_column(label): plain(row[position])
                     for position, label in enumerate(table.header) if user_column(label)
                 }
@@ -379,32 +572,39 @@ def check_written_columns(current: str, previous: str, accepted: set[str] = froz
     issues = []
     before = row_cells(previous)
     reported = carried_over(parse_tables(previous))
+    reported_values = {(column, value) for _, column, value in reported}
     for key, columns in row_cells(current).items():
-        if key not in before or key in accepted:
+        if key in accepted:
             continue
         for column, value in columns.items():
-            if value and not before[key].get(column) and (key, column, value) not in reported:
-                issues.append(Issue("user-column-written", key,
-                                    f"{key}: {column} « {value} » was empty; only the user fills it"))
+            if not value or before.get(key, {}).get(column):
+                continue
+            if (key, column, value) in reported or (key not in before and (column, value) in reported_values):
+                continue
+            issues.append(Issue("user-column-written", key,
+                                f"{key}: {column} « {value} » was empty; only the user fills it"))
     return issues
 
 
 def signatures(text: str) -> dict[tuple[str, ...], str]:
     """EPIC and user-story identifiers by the text they name."""
     found: dict[tuple[str, ...], str] = {}
-    for table in part_tables(parse_tables(text)):
-        positions = [index_of(table.header, name) for name in ("ID", "Module", "EPIC", "User Story")]
-        if None in positions[:3]:
+    tables = parse_tables(text)
+    for table in epic_tables(tables):
+        identifier, module, epic = (index_of(table.header, name) for name in ("ID", "Module", "EPIC"))
+        if None in (identifier, module, epic):
             continue
-        identifier, module, epic, story = positions
         for row in table.rows:
-            if len(row) != len(table.header):
-                continue
-            key = plain(row[identifier])
-            if key.startswith("EPIC-"):
-                found[("EPIC", plain(row[module]), plain(row[epic]))] = key
-            elif key.startswith("US-") and story is not None:
-                found[("US", plain(row[module]), plain(row[epic]), plain(row[story]))] = key
+            if len(row) == len(table.header) and not is_total(row):
+                found[("EPIC", plain(row[module]), plain(row[epic]))] = plain(row[identifier])
+    for table in story_tables(tables):
+        identifier, epic, story = (index_of(table.header, name) for name in ("ID", "EPIC", "User Story"))
+        if None in (identifier, epic, story):
+            continue
+        for row in table.rows:
+            if len(row) == len(table.header):
+                name = EPIC_ID.sub("", plain(row[epic])).strip()
+                found[("US", name, plain(row[story]))] = plain(row[identifier])
     return found
 
 
@@ -436,30 +636,14 @@ def carried_over(tables: list[Table]) -> set[tuple[str, str, str]]:
 
 def check_user_values(current: str, previous: str, accepted: set[str] = frozenset()) -> list[Issue]:
     issues = []
-    now = user_values(current)
-    by_key = {(key, column): value for key, _, column, value in now}
-    tables = parse_tables(current)
-    by_feature: dict[tuple[str, str], str] = {}
-    first_row: dict[str, tuple] = {}
-    for table in part_tables(tables):
-        id_column = index_of(table.header, "ID")
-        for row in table.rows:
-            if id_column is None or not plain(row[id_column]).startswith("US-"):
-                continue  # an EPIC row never inherits the values of one of its FNC
-            for feature in row_features(table, row):
-                first_row.setdefault(feature, (table, row))
-    for feature, (table, row) in first_row.items():
-        for position, label in enumerate(table.header):
-            column = user_column(label)
-            if column and position < len(row):
-                by_feature[(feature, column)] = plain(row[position])
-    kept = carried_over(tables)
-    for key, seeded, column, value in user_values(previous):
-        if key in accepted or by_key.get((key, column)) == value:
+    now = {(key, column): value for key, column, value in user_values(current)}
+    kept = carried_over(parse_tables(current))
+    tables = parse_tables(previous)
+    old = {new: key for key, new in old_keys(tables).items()}
+    for key, column, value in user_values(previous):
+        if key in accepted or now.get((key, column)) == value or (key, column, value) in kept:
             continue
-        if seeded and by_feature.get((seeded, column)) == value:
-            continue
-        if (key, column, value) in kept:
+        if (old.get(key), column, value) in kept:  # carried over under its old identifier
             continue
         issues.append(Issue("user-value-lost", key, f"{key}: {column} « {value} » is no longer in the backlog"))
     return issues
@@ -489,9 +673,18 @@ def check_markdown(backlog: str, functional_design: str | None = None,
         table.malformed = [row for row in table.rows if len(row) != len(table.header)]
         table.rows = [row for row, _ in kept]
         table.row_lines = [line for _, line in kept]
+    old_layout = check_old_layout(tables)
+    issues += old_layout
     issues += check_references(tables)
     issues += check_identifiers(parts)
-    issues += check_features(parts, tables, functional_design)
+    issues += check_features(tables, functional_design)
+    if not old_layout:
+        issues += check_structure(tables)
+        issues += check_epic_references(tables)
+        issues += check_epic_scope(tables)
+    issues += check_epic_stories(tables)
+    issues += check_scope(parts)
+    issues += check_marker(backlog)
     issues += check_canvas(parts, tables)
     issues += check_totals(tables)
     issues += check_differences(backlog)
@@ -655,7 +848,7 @@ def cartouche_gaps(sheet: Sheet, header: dict, client: bool) -> list[str]:
 
 
 INTERNAL_ID = re.compile(r"\b[A-Z]{2,5}-\d{3}\b")
-DETAILED_TABS = ("détaill", "detail")
+DETAILED_TABS = ("détaill", "detail", "par epic", "by epic")
 VERSION_COLUMN = re.compile(r"V\d+\.\d+")
 
 
@@ -685,8 +878,11 @@ def check_detailed_view(sheet: "Sheet", backlog: str) -> list[Issue]:
         if cell.row > 1:
             rows.setdefault(cell.row, {})[cell.column] = cell.text
     shown = {values.get(id_column, "").strip(): values for values in rows.values()}
+    kinds = {key.split("-")[0] for key in shown if ID_PATTERN.fullmatch(key)}
     issues = []
     for key, expected in artefact_rows(backlog).items():
+        if key.split("-")[0] not in kinds:
+            continue  # a spreadsheet shows the EPIC and the User Stories tables in separate tabs
         if key not in shown:
             issues.append(Issue("row-missing", sheet.name, f"{key} is in the artefact but not in this view"))
             continue

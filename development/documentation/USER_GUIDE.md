@@ -15,14 +15,13 @@ Dernière vérification : 15 novembre 2026.
 | `document-project-canvas` | Disponible | Met en forme un Canvas validé sans changer son contenu | Markdown, Word ou Google Docs |
 | `chatbot` | Disponible directement | Répond à vos questions sur le projet à partir de ses sources, de ses livrables et de sa mémoire partagée | Aucun fichier : réponses dans la conversation |
 | `project-memory` | Disponible directement | Tient la mémoire de projet partagée par Git : contexte, décisions, journal ; prise en main d'un projet | `_project-design/memory/`, `_project-design/plugin.lock` |
-| `technical-design` | Placeholder | Future conception technique | Aucun actuellement |
 | `product-backlog` | Disponible directement | Reprend le backlog amorcé, le structure en EPIC et user stories et propose une estimation | `_project-design/product-backlog.md` |
 | `document-functional-design` | Disponible directement | Produit les spécifications fonctionnelles : copie de toute la conception fonctionnelle sous son cartouche | Markdown |
-| `document-technical-design` | Placeholder | Futur document technique | Aucun actuellement |
 | `document-product-backlog` | Disponible directement | Produit les vues du backlog (détaillée, par EPIC, version client) | Markdown, Google Sheets, Excel, Word ou Google Docs |
 
-Un placeholder explique son futur rôle, ses intrants et ses extrants, mais ne
-crée aucun fichier. Le rejeu correctif ciblé des dernières adaptations de
+La conception technique reste hors du plugin : le Canvas en cadre seulement
+les contraintes dans sa section 6 (stack cible, contraintes techniques,
+infrastructure cible, reprise de données). Le rejeu correctif ciblé des dernières adaptations de
 `project-framing` et `document-project-canvas`, ainsi que le rejeu des fixtures
 et le test manuel de `functional-design`, restent à réaliser.
 
@@ -90,7 +89,7 @@ par exemple :
 
 - quel périmètre doit être retenu ;
 - quelle décision bloque la conception fonctionnelle ;
-- quelle contrainte doit être connue avant la conception technique ;
+- quelle contrainte technique (stack, infrastructure, reprise) doit être connue ;
 - quelle information manque avant de préparer un backlog fiable.
 
 Il n'applique aucune limite arbitraire au nombre de questions. Vous pouvez
@@ -179,8 +178,8 @@ canaux ou d'autres applications.
 
 ## En-tête commun : titre, sources et versions
 
-Le Project Canvas, la conception fonctionnelle et le Product Backlog (et
-demain la conception technique) commencent tous par le même en-tête, avant
+Le Project Canvas, la conception fonctionnelle et le Product Backlog
+commencent tous par le même en-tête, avant
 leur contenu métier :
 
 - un cartouche `Propriété | Valeur` : Titre (par défaut le type de document :
@@ -283,32 +282,43 @@ Le périmètre fonctionnel se lit ainsi :
   de référence ; le tableau 5.2 suit cet ordre. Quand plusieurs sources
   proposent un découpage en modules différent (sommaire du CCTP, menu des
   maquettes…), ou quand les menus d'une même source varient d'une page à
-  l'autre, le plugin vous demande lequel retenir avant l'inventaire ; il fait
-  de même quand plusieurs documents proposent une liste de profils. Ces
+  l'autre, le plugin vous demande lequel retenir avant de rédiger les EPIC ; il fait
+  de même quand plusieurs documents proposent une liste de profils. Quand
+  les sources citent des profils de l'existant, la section 4 contient un
+  tableau `Profil existant | Profil cible | Source` ; c'est le seul endroit
+  où ces anciens profils apparaissent : la conception fonctionnelle décrit
+  le renouveau avec les seuls profils cibles. Ces
   premières questions prennent les premiers numéros de la section 9. Un
   module déplacé par une réponse se place à la suite des modules de sa
   nouvelle application, et le plugin vous indique où chaque module ou ligne
   déplacé ou ajouté a été placé (tableau et numéro de ligne). Une capacité
-  vue seulement dans les maquettes reste dans le MVP avec la maquette pour
-  source, et une question groupée vous demande d'en confirmer le périmètre ;
-- 5.2 et 5.3 : tableaux `Application | Module | Fonctionnalité | Description
-  succincte | Profil | Source | Vérifié`. Chaque fonctionnalité commence par un
-  verbe à l'infinitif ; la description porte les règles métier en puces ; le
-  profil reprend les profils du document de référence, ou « Traitement
-  automatique » ; la source cite chaque document avec ses pages précises, ou
-  l'échange, la proposition ou l'orientation d'origine, références rangées
-  par page et pages contiguës fusionnées (`p.40-41`) ;
-- la colonne **Vérifié** est créée vide : vous seul la remplissez (Oui, Non,
-  Partiel) ; le plugin n'y écrit jamais ;
-- vous pouvez ajouter des fonctionnalités qui ne viennent pas des sources ;
-  leur origine figure dans la colonne Source ;
-- le Hors MVP décrit en prose, avec leurs références, les fonctionnalités
+  vue seulement dans les maquettes est nommée dans la description de son
+  EPIC avec la maquette pour source, et une question groupée vous demande
+  d'en confirmer le périmètre ;
+- 5.2 et 5.3 : une ligne par EPIC, tableaux `Application | Module | EPIC |
+  Description succincte | Source`. Le Canvas dégrossit le
+  périmètre : ce n'est pas un backlog (ni identifiant, ni user story, ni
+  profil, ni estimation). Une EPIC est un objectif métier à l'intérieur d'un
+  module, formulé avec un verbe à l'infinitif (« Gérer les demandes de
+  réservation ») ; sa description nomme en 2 à 5 puces ses grandes capacités,
+  sans le détail des règles ; la source cite chaque document avec les § et
+  pages qui couvrent l'EPIC, ou l'échange, la proposition ou l'orientation
+  d'origine, références rangées par page et pages contiguës fusionnées
+  (`p.40-41`) ;
+- il n'y a pas de colonne Vérifié ; vous pouvez ajouter une colonne à votre
+  usage, que le plugin conserve sans jamais y écrire ;
+- vous pouvez ajouter des EPIC qui ne viennent pas des sources ; leur
+  origine figure dans la colonne Source ;
+- le Hors MVP décrit en prose, avec leurs références, les capacités
   supprimées et les éléments exclus de la consultation ; son tableau ne
-  contient que les options, les évolutions futures et les systèmes reportés ;
-  chaque option est rattachée à son vrai module et sa description commence
-  par « Option prévue par la consultation », « Option demandée par <client> »
-  ou « Option proposée par le candidat », mention conservée dans le backlog
-  pour le chiffrage.
+  contient que les EPIC des options, des évolutions futures et des systèmes
+  reportés ; chaque option est rattachée à son vrai module et sa description
+  commence par « Option prévue par la consultation », « Option demandée par
+  <client> » ou « Option proposée par le candidat », mention conservée dans
+  le backlog pour le chiffrage ;
+- un Canvas rédigé avant cette version, au niveau des fonctionnalités, reste
+  valable ; il n'est converti en EPIC que sur votre demande, et jamais s'il
+  est figé.
 
 Le Canvas affiche ses sources : colonne Source, références « (§x p.y) » et
 renvois « (question N) ». Deux chiffres différents sont montrés avec leur
@@ -324,12 +334,12 @@ de la phase d'élaboration du Sprint 0. » ; questions
 apporter » tant qu'il n'y a pas de réponse. La stack arrêtée figure en 6.1.
 
 Lorsque des manuels, menus existants ou maquettes définissent le périmètre,
-chaque fonctionnalité décrite figure dans le MVP, dans le Hors MVP ou derrière
-une question.
+chaque module ou zone de menu décrit est couvert par une EPIC du MVP ou du
+Hors MVP, une exclusion ou une question ; le contrôle capacité par capacité
+revient à `functional-design`.
 
 Le document se termine par les critères de succès. La capacité à lancer la
-conception fonctionnelle, la conception technique et la préparation du backlog
-est indiquée dans le message de livraison, pas dans le Canvas.
+conception fonctionnelle et la préparation du backlog est indiquée dans le message de livraison, pas dans le Canvas.
 
 Le Canvas décrit la position courante du projet. Un audit demandé
 explicitement reste séparé dans
@@ -378,7 +388,15 @@ visuelle et la fidélité au Canvas ; il ne les remplace pas.
 ## Extrant de conception fonctionnelle
 
 `functional-design` s'utilise directement à partir d'un Project Canvas validé.
-La machine d'état guidée ne route pas encore cette étape.
+La machine d'état guidée ne route pas encore cette étape. Pour chaque EPIC du
+Canvas, il lit les sources citées dans sa colonne Source et en extrait les
+user stories, une capacité visible par l'utilisateur chacune, identifiées
+`US-<num>`. Quand des manuels, des menus ou des maquettes définissent le
+périmètre, chaque capacité qu'ils décrivent devient une user story, une
+exclusion que vous tranchez ou une question. Les EPIC du Canvas ne sont
+qu'une première lecture : avec votre accord, la conception fonctionnelle peut
+créer une EPIC, en renommer une ou y déplacer une user story ; le changement
+est tracé dans l'historique, et le Canvas n'est pas modifié pour autant.
 
 Au premier lancement, le skill demande si le Canvas doit être figé ; c'est
 recommandé une fois qu'il a été validé par le client. Un Canvas figé ne change
@@ -402,7 +420,11 @@ Il demande aussi comment rédiger :
      vous pouvez demander à tout moment de tous les rédiger d'un coup ;
   4. les règles de gestion globales (2.3) ;
   5. les spécifications détaillées, en entier, par module ou par
-     fonctionnalité selon votre choix.
+     fonctionnalité selon votre choix ; par module ou par fonctionnalité,
+     après chaque relecture, le skill vous demande quel module ou quelle
+     fonctionnalité traiter ensuite et vous signale toute dépendance, même
+     soupçonnée, avec ce qu'elle implique : vous décidez de rédiger d'abord
+     ce dont elle dépend ou de continuer ; il ne choisit jamais seul l'ordre.
 
   À chaque étape, vous vérifiez et ajustez, puis le skill relit la partie et
   fait ses remarques ; il passe à l'étape suivante sur votre accord. Un
@@ -430,16 +452,18 @@ Il demande aussi comment rédiger :
 Le skill crée ou met à jour deux fichiers :
 
 - `_project-design/product-backlog.md` : deux parties, « MVP » et « Hors
-  MVP », reprenant à la création les lignes des tableaux 5.2 et 5.3 du Canvas,
-  avec un identifiant stable et les colonnes `ID | Application | Module |
-  Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort |
-  Valeur | Priorité`. Avant de le créer, le skill vous demande vos échelles : effort en
+  MVP », avec à la création une ligne par user story extraite des EPIC des
+  tableaux 5.2 et 5.3 du Canvas, son identifiant `US-<num>` et les colonnes
+  `ID | Application | Module | EPIC | Fonctionnalité | Description succincte |
+  Profil | Source | Effort | Valeur | Priorité` (l'EPIC est recopiée
+  de la ligne du Canvas). Avant de le créer, le skill vous demande vos échelles : effort en
   jours idéaux ou en story points, valeur en MoSCoW ou en taille de T-shirt
   (XS à XL), priorité en entier (de 1 à 5 par défaut, ou jusqu'au nombre que
   vous indiquez ; 1 est la priorité la plus haute) ou en taille de T-shirt. Les échelles choisies figurent dans
-  l'intitulé des colonnes. Vous seul remplissez Vérifié, Effort, Valeur et
-  Priorité ; le plugin n'y écrit jamais : à la création, il recopie seulement
-  la colonne Vérifié du Canvas, et toute ligne ajoutée ensuite démarre vide.
+  l'intitulé des colonnes. Vous seul remplissez Effort, Valeur et
+  Priorité, et toute colonne que vous ajoutez (par exemple une colonne
+  Vérifié) ; le plugin n'y écrit jamais : toute ligne, à la création comme
+  ensuite, démarre avec ces colonnes vides.
   Avant de retirer une fonctionnalité, le skill vérifie qu'elle ne répond pas
   à un critère de succès du Canvas ou à une exigence obligatoire des sources,
   et vous le signale le cas échéant ; pour une fonctionnalité du MVP, il
@@ -456,19 +480,23 @@ Le skill crée ou met à jour deux fichiers :
 - `_project-design/functional-design.md`, document vivant :
 
 - utilisateurs et droits ;
-- 2.1 : tableau des modules, avec dans chaque ligne toutes les
-  fonctionnalités du module et un renvoi au Product Backlog, qui porte le
-  reste (mêmes identifiants, modules et noms) ;
+- 2.1 : tableau des modules, avec dans chaque ligne toutes les user
+  stories du module et un renvoi au Product Backlog, qui porte le reste
+  (mêmes identifiants, modules et noms) ;
 - 2.2 : processus globaux ;
 - 2.3 : règles de gestion globales ;
-- spécification détaillée de chaque fonctionnalité, avec scénario nominal,
-  variantes valides, erreurs, exceptions, critères d'acceptation, questions,
-  interfaces, champs, règles et références de messages ;
+- une fiche par user story (`### 3.n US-nnn — <nom>`), avec dans l'ordre :
+  informations générales (dont l'EPIC), maquettes, actions possibles, règles
+  d'accès, règles de gestion, déclencheurs, traitements planifiés, cas
+  d'usage (cas nominal avec ses variantes valides, puis cas d'échec),
+  critères d'acceptation, questions et décisions ; le détail des champs est
+  porté par les maquettes, que vous produisez à part ; une rubrique sans
+  information indique « À définir », ou « Aucun » quand les sources disent
+  qu'il n'y en a pas ;
 - catalogue global des e-mails transactionnels, SMS, notifications et
   informations à l'écran.
 
-La capacité à alimenter la conception technique et le backlog est donnée
-séparément dans le message de livraison (après la dernière étape en mode
+La capacité à alimenter le backlog est donnée dans le message de livraison (après la dernière étape en mode
 étape par étape), pas dans le document.
 
 Les éléments conservent des identifiants stables. Les colonnes Statut
@@ -482,7 +510,10 @@ décisions antérieures. Si vous ajoutez une fonctionnalité sans préciser son
 périmètre, le skill demande si elle va dans le MVP ou en Hors MVP. Toute
 fonctionnalité ajoutée, déplacée ou retirée l'est
 dans les deux fichiers. Ce skill ne produit ni architecture, ni effort, valeur
-ou priorité, ni épopée ou user story, ni document Word ou Google Docs.
+ou priorité, ni numérotation des EPIC (laissée à `product-backlog`), ni document Word ou Google
+Docs. Une conception fonctionnelle plus ancienne, en `FNC-<num>`, n'est
+convertie en `US-<num>` (même numéro) qu'après validation de la table
+ancien → nouveau que le skill vous propose.
 
 Pour le document, lancez `document-functional-design` : il produit
 `_project-design/documents/functional-design.md`, copie exacte de la
@@ -501,44 +532,58 @@ et les parties non concernées.
 
 Lancez `product-backlog` une fois le backlog amorcé par `functional-design`.
 Il vous demande d'abord votre accord pour reprendre le fichier, puis pose en
-un seul bloc sept questions, chacune avec une recommandation :
+un seul bloc cinq questions, chacune avec une recommandation :
 
-1. orientation : une ligne par EPIC (user stories en puces, pour le chiffrage
-   et la présentation au client) ou une ligne par user story (EPIC répétée,
-   pour découper en sprints) ;
-2. colonnes : celles par défaut (`ID | Application | Module | EPIC | Profils |
-   User Story | Objectif | Informations complémentaires | Écart | FNC |
-   Source | Valeur | Effort | Priorité`) ou une liste adaptée ;
-3. périmètre : MVP seul, ou MVP et Hors MVP ;
-4. échelles : reprises du fichier amorcé sans nouvelle question ;
-5. vues de restitution : détaillée, par EPIC, version client (colonnes
-   gardées et catégories « Public cible ») ;
-6. titre et sous-titre, seulement si le fichier n'a pas d'en-tête ;
-7. document du client qui exprime le besoin initial (jamais le Canvas) et
-   marquage des écarts avec lui (par défaut astérisque rouge pour un élément
-   nouveau, texte bleu pour un élément enrichi), ou « pas de marquage ».
+1. colonnes : celles par défaut des deux tableaux, `ID | Application | Module
+   | EPIC | Description | User Stories | Source | Valeur | Effort |
+   Priorité | Périmètre` pour les EPIC et `ID | EPIC | User Story | Critère
+   d'acceptation | Informations complémentaires | Source | Valeur | Effort |
+   Priorité | Périmètre` pour les user stories, ou une liste adaptée ;
+2. périmètre : MVP seul, ou MVP et Hors MVP, dans les mêmes tableaux avec la
+   colonne Périmètre ;
+3. échelles : reprises du fichier amorcé sans nouvelle question ;
+4. vues de restitution : détaillée (les deux tableaux), par EPIC (le tableau
+   des EPIC, pour le chiffrage), version client (colonnes gardées et
+   catégories « Public cible ») ;
+5. titre et sous-titre, seulement si le fichier n'a pas d'en-tête.
 
 Vos réponses sont notées dans le tableau **Paramètres** du backlog et ne sont
 plus redemandées. Ensuite :
 
-- chaque user story vient d'une fonctionnalité de la partie 2.1 (colonne
-  FNC) et cite ses sources par leur nom complet ; le Canvas, document de
-  travail, n'est jamais cité ni modifié ;
-- un objectif sans source commence par « Proposition (sans source projet) : » ;
+- le tableau des EPIC reprend les EPIC du backlog amorcé (`EPIC-<num>`,
+  attribué par `product-backlog`), avec la liste de leurs user stories ; le
+  tableau des User Stories reprend chaque user story avec son identifiant
+  `US-<num>` de la conception fonctionnelle, inchangé, et cite ses sources
+  par leur nom complet ; le Canvas, document de travail, n'est jamais cité
+  ni modifié ;
+- chaque user story est rédigée « En tant que <profils>, je peux <action>
+  dans l'objectif de <objectif> » (« En tant qu'utilisateur (tous profils) »
+  quand tous les profils sont concernés), et ses critères d'acceptation
+  viennent de sa fiche ; un objectif ou un critère sans source s'écrit
+  seulement `***\<A VALIDER\>***`, sans proposition à sa place ;
 - les règles de gestion vont sous « Règles : », jamais en ligne ; chaque
   élément porte son type d'implémentation, pris dans une liste fermée ;
-- le tableau « Estimation par EPIC » propose des story points (1, 2, 3, 5, 8,
-  13, 20) avec leur justification ; votre élément de référence à 1 point vous
-  est demandé à la première proposition ; ce tableau ne s'additionne pas avec
-  l'effort ligne à ligne ;
-- vos valeurs Vérifié, Effort, Valeur et Priorité ne sont jamais écrites par
-  le skill ; celles qui ne tiennent plus sur une ligne (passage en
-  orientation EPIC, MVP seul) vont dans « Valeurs à reporter » jusqu'à votre
+- le skill ne crée, ne découpe ni ne fusionne jamais une user story : une
+  telle demande va à `functional-design` ;
+- vos valeurs Effort, Valeur et Priorité, et celles des colonnes que vous
+  ajoutez, ne sont jamais écrites par le skill ; les valeurs au niveau EPIC
+  et par user story ne s'additionnent pas ; celles qui ne tiennent plus sur
+  une ligne (MVP seul, colonne retirée) vont dans « Valeurs à reporter » jusqu'à votre
   indication ;
+- le message de livraison donne les totaux de vos seules valeurs numériques
+  d'effort ; au-delà d'une enveloppe connue, le skill y propose des
+  arbitrages argumentés que vous tranchez ;
 - une renumérotation n'est faite qu'après validation de votre table ancien →
   nouveau ;
-- au-delà d'une enveloppe connue, le skill propose des arbitrages argumentés
-  que vous tranchez.
+- un backlog géré à l'ancien format (parties MVP et Hors MVP, colonnes
+  Écart ou FNC, tableau d'estimation) n'est converti en deux tableaux que sur
+  votre accord, sans perdre aucune de vos valeurs : le skill vous montre
+  d'abord la table ancien → nouveau des identifiants, et une ligne qui
+  regroupait plusieurs fonctionnalités voit ses valeurs placées dans
+  « Valeurs à reporter » ;
+- une EPIC est MVP dès qu'une de ses user stories l'est ; une EPIC créée,
+  renommée ou modifiée par la conception fonctionnelle est reportée dans le
+  backlog, après votre confirmation, avec son numéro `EPIC-nnn`.
 
 Pour les documents, lancez `document-product-backlog` : vue détaillée, vue par
 EPIC et version client (sans identifiant interne, source interne ni
@@ -587,8 +632,8 @@ session ; en cas de doute sur un message, le skill demande « Sortons-nous de la
 session de questions ? ». La session est en lecture seule : elle ne modifie
 aucun fichier. Si vous répondez « non » à une demande de modification, le
 skill rappelle d'abord, en une ligne, qu'il n'écrit rien et quel skill le
-ferait (ou, pour les colonnes Vérifié, Effort, Valeur et Priorité, que vous
-les remplissez vous-même), puis donne ce qu'il peut lire (par exemple la
+ferait (ou, pour les colonnes Effort, Valeur et Priorité et celles que vous
+ajoutez, que vous les remplissez vous-même), puis donne ce qu'il peut lire (par exemple la
 valeur actuelle). Pour qu'une réunion puisse être citée, déposez sa transcription
 ou son compte rendu dans `_sources/`. Si `_sources/` est exclu de Git, la
 mémoire complète n'existe que sur le poste qui détient les sources. Si une
@@ -732,8 +777,9 @@ explicite.
 
 ```text
 Utilise product-backlog pour reprendre _project-design/product-backlog.md :
-une ligne par user story, MVP et Hors MVP, et propose des story points par
-EPIC. Ensuite, utilise document-product-backlog pour produire la vue
+un tableau des EPIC et un tableau des User Stories, MVP et Hors MVP, et
+donne les totaux de mes valeurs d'effort. Ensuite, utilise
+document-product-backlog pour produire la vue
 détaillée, la vue par EPIC et la version client en Excel.
 ```
 
@@ -750,13 +796,6 @@ valide avant toute écriture.
 ```text
 Utilise project-memory pour ma prise en main du projet : état, dernières
 décisions, derniers journaux, version du plugin et état Git.
-```
-
-### Vérifier un placeholder restant
-
-```text
-Vérifie si technical-design est disponible. S'il s'agit encore d'un
-placeholder, explique ses futurs intrants et extrants sans créer de fichier.
 ```
 
 ## Fichiers obtenus dans un parcours complet actuel

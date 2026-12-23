@@ -24,11 +24,9 @@ VERSIONS_HEADER = "| Version | Date de livraison | Commentaire |"
 SKILLS_WITH_CONTRACT = (
     "project-framing",
     "functional-design",
-    "technical-design",
     "product-backlog",
     "document-project-canvas",
     "document-functional-design",
-    "document-technical-design",
     "document-product-backlog",
 )
 
@@ -52,7 +50,7 @@ class DocumentHeaderContractTests(unittest.TestCase):
             "`M.m`",
             "`DD/MM/YYYY` (FR: `JJ/MM/AAAA`)",
             "Never the date of the last modification",
-            "« Conception fonctionnelle », « Conception technique », « Product Backlog »",
+            "« Conception fonctionnelle », « Product Backlog »",
         ):
             self.assertIn(label, self.contract)
 
@@ -258,7 +256,7 @@ class VersionDifferenceTableRuleTests(unittest.TestCase):
 
     def test_contract_states_the_common_trigger_and_the_renderer_rule(self) -> None:
         contract = flat(read(CONTRACT))
-        self.assertIn("IMPLEMENTED - common document header contract version 0.4.", contract)
+        self.assertIn("IMPLEMENTED - common document header contract version 0.5.", contract)
         for rule in (
             "**Proposal:** at each new version of an artefact, when a version of it was already delivered, the owning "
             "business skill proposes a version difference table and writes it only when the user accepts.",

@@ -30,7 +30,7 @@ Verify every applicable item before delivery.
 - Stakeholders remain distinct from users.
 - The 5.1 module list, the paragraphs before the 5.2 and 5.3 tables, the MVP
   rows, and the Outside MVP rows remain distinct and complete.
-- The 5.2 and 5.3 tables keep their seven columns, and the Questions table its
+- The 5.2 and 5.3 tables keep their columns (six in an EPIC-level Canvas), and the Questions table its
   five columns, with every row and cell.
 - Every Source cell and every prose or `(question N)` reference is
   identical to the Canvas.
@@ -43,7 +43,7 @@ Verify every applicable item before delivery.
   its `Élément | V<N-1> | V<N>` columns and cells; only the words marked in
   its Markdown version are marked, in bold in Markdown and in red in Word or
   Google Docs.
-- The Verified column is unchanged, including empty cells; nothing was
+- A column the user added is unchanged, including empty cells; nothing was
   written in it.
 - Decisions remain distinct from options and proposals; an empty Decisions
   table keeps its italic note.

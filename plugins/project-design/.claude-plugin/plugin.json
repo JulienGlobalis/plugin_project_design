@@ -1,7 +1,7 @@
 {
   "name": "project-design",
-  "version": "0.15.0",
-  "description": "Implemented Project Canvas framing, living Functional Design with a synchronized backlog, Project Canvas document restitution, a shared project memory versioned with the project (context, decisions, journal), and a read-only project memory chatbot, plus separate discipline-specific placeholders.",
+  "version": "1.0.0",
+  "description": "Guided Project Canvas framing, living Functional Design, Product Backlog structuring and estimation, Markdown-first document restitution of the Canvas, the Functional Design, and the backlog, a shared project memory versioned with the project (context, decisions, journal), and a read-only project memory chatbot. Technical design stays outside the plugin, framed by the Canvas technical constraints.",
   "author": {
     "name": "Project Design Contributors"
   },

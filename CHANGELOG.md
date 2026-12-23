@@ -9,6 +9,82 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-23
+
+### Removed
+
+- The `technical-design` and `document-technical-design` placeholders and
+  their development checklists. Technical design stays outside the plugin:
+  the Project Canvas only frames its constraints in section 6 (target stack,
+  technical constraints, target infrastructure, data migration), unchanged.
+
+### Changed
+
+- The plugin now holds nine skills, all implemented.
+- `project-framing` 0.18: the Canvas readiness covers functional design and
+  backlog preparation only; questions that condition section 6 are kept.
+- `functional-design` 0.15: readiness covers backlog preparation only.
+- Guided entry 0.9: no placeholder is listed; the plugin covers framing and
+  functional scope.
+- Document header contract 0.5: the Technical Design title is removed from
+  the default titles and the scope.
+- Shared foundations, manifests, READMEs, user guide, architecture overview,
+  manual recipes and development checklists no longer present a
+  technical-design skill. A new inventory test pins the nine skills.
+- `project-framing` 0.19: the Canvas functional scope stays at EPIC level
+  and is not a backlog. Section 5 has exactly three tables (5.1 modules,
+  5.2 EPIC MVP, 5.3 EPIC Hors MVP) with the columns `Application | Module |
+  EPIC | Description succincte | Source`; no identifier, profile,
+  user story, estimate, or Verified column (a column the user adds is kept
+  and never written). When the sources cite profiles of the existing
+  system, section 4 holds an existing-profile mapping `Profil existant |
+  Profil cible | Source`; the Functional Design describes the new
+  application with target profiles only and holds no mapping. The
+  exhaustiveness check moves to `functional-design`. A feature-level Canvas stays valid and
+  is converted only on the user's request.
+- `functional-design` 0.16: features become user stories `US-<num>`
+  (`RG-US`, `ERR-US`, `AC-US` identifiers), extracted for each EPIC of the
+  Canvas from its Source cell. The user-story fiche has ten rubrics:
+  general information (with its EPIC), mockups, possible actions, access
+  rules, business rules, triggers, scheduled processing, use cases with
+  failure cases, acceptance criteria, questions and decisions; « Interfaces
+  et champs » (UI-/FLD-), « Messages », and « Scénarios alternatifs
+  valides » are removed. The Canvas EPICs are a first reading: on the
+  user's agreement, the Functional Design may create an EPIC, rename one, or
+  move a user story to another EPIC, recorded in the change history. The
+  seeded backlog gains an EPIC column and has no Verified column. Drafting section 3 by module or by
+  feature asks which part comes next and reports dependencies. An `FNC`
+  artefact is converted to `US` only after the user validates the old → new
+  table.
+- `product-backlog` 0.3: one EPIC table and one User Stories table, MVP and
+  Hors MVP together with a Périmètre column; user stories read « En tant
+  que <profils>, je peux … dans l'objectif de … » (« En tant
+  qu'utilisateur (tous profils) » when every profile is concerned), no
+  Verified column, an unsourced objective is
+  `***\<A VALIDER\>***`; `EPIC-<num>` assigned here, `US-<num>` taken
+  unchanged from the Functional Design. Five creation questions; the
+  orientation, the Écart and FNC columns, the initial expression of needs,
+  proposed story points, and the « Estimation par EPIC » table are removed;
+  totals and arbitrations go in the delivery message. The skill never
+  creates, splits, or merges a user story. An old-layout backlog is
+  converted on the user's agreement without losing a value.
+- `document-product-backlog` 0.3: the detailed view renders both tables
+  (two tabs in a spreadsheet), the view by EPIC renders the EPIC table; gap
+  marking is removed. `document-project-canvas` 0.9 renders the EPIC tables.
+- `backlog_check.py` checks the two tables (both tables and their structural
+  columns present, EPIC ↔ user-story links, unknown EPIC, listed story
+  without row, Périmètre values and EPIC scope, unescaped `<A VALIDER>`
+  markers, US coverage of inventory 2.1), follows user values through the
+  conversion of an old layout and through the takeover, checks the « Vue par
+  EPIC » tab, and reports an old layout or an FNC Functional Design.
+- `product-backlog`: an EPIC is MVP as soon as one of its user stories is
+  MVP; EPIC changes recorded by `functional-design` are applied on the
+  user's confirmation, `product-backlog` keeping the `EPIC-nnn` numbering; an old
+  managed layout is converted through an old → new table built from its FNC
+  column, grouped or split rows going to « Valeurs à reporter ».
+- Core orientation: the placement of proposals for `product-backlog` and
+  `functional-design` follows the new tables.
+
 ## [0.15.0] - 2026-12-23
 
 ### Changed
@@ -738,7 +814,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.15.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v1.0.0...main
+[1.0.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v1.0.0
 [0.15.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.15.0
 [0.14.1]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.14.1
 [0.14.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.14.0

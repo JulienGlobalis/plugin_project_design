@@ -49,9 +49,10 @@ Claude Code and Codex; it is neither a business artefact nor a document.
 `product-backlog` takes over the backlog seeded by `functional-design`,
 structures it in EPICs and User Stories, and estimates it;
 `document-product-backlog` renders it. `document-functional-design` renders
-the Functional Design in native Markdown. The other two
-specialized skills are explicit placeholders. A placeholder stabilizes the
-architecture and discovery contract but provides no operational methodology.
+the Functional Design in native Markdown. All nine skills are implemented.
+Technical design stays outside the plugin: the Project Canvas only frames its
+constraints in section 6 (target stack, technical constraints, target
+infrastructure, data migration).
 
 Every invocation also follows one shared interaction and workspace contract:
 give a concise launch brief before execution, then group durable Markdown
@@ -105,28 +106,22 @@ Source documents
         -> Project Framing
         -> Project Canvas
         -> Functional Design
-        -> Technical Design
         -> Product Backlog
         -> Documents
 ```
 
 This shorthand is a documentation index, not a mandatory execution order.
 
-The precise design flow is not strictly linear. Functional and technical
-design are complementary and may run in parallel when their inputs permit:
+The precise design flow:
 
 ```text
 Source documents
         |
         v
 Knowledge Model -> Project Model -> project-framing -> Project Canvas
-                                                     |       |       |
-                                                     |       |       +-> document-project-canvas
-                                                     |       |             -> Project Canvas document
                                                      |       |
-                                                     |       +-> technical-design
-                                                     |             -> Technical Design
-                                                     |                    -> document-technical-design
+                                                     |       +-> document-project-canvas
+                                                     |             -> Project Canvas document
                                                      |
                                                      +-> functional-design
                                                            -> Functional Design
@@ -138,9 +133,9 @@ Functional Design + backlog seeded by functional-design
 product-backlog -> Product Backlog -> document-product-backlog
 ```
 
-Technical design may consume validated functional Requirements when they are
-available. Neither technical design nor functional design silently rewrites
-the Project Canvas or the other discipline's artefact.
+Neither functional design nor backlog work silently rewrites the Project
+Canvas. Technical design, done outside the plugin, starts from the technical
+constraints of the Canvas and the validated Functional Design.
 
 ## Model View
 
@@ -257,8 +252,7 @@ No shared model depends on a skill. No skill may redefine a shared model.
 - **Location:** `plugins/project-design/shared/document-header/README.md`.
 - **Consumers:** `project-framing`, `functional-design`, the guided approval
   of `project-design`, `document-project-canvas`, `product-backlog`,
-  `document-product-backlog`, `document-functional-design`, and the two
-  placeholders in their forecast outputs.
+  `document-product-backlog`, and `document-functional-design`.
 - **Limits:** defines no business content; never stores a version in the
   workflow state.
 
@@ -271,8 +265,8 @@ No shared model depends on a skill. No skill may redefine a shared model.
 - **Status:** defined, version 0.1 (plugin release 0.9.0).
 - **Location:** `plugins/project-design/shared/core-orientation/README.md`.
 - **Consumers:** every skill, through one line placed before its « Role »
-  section (business role, mission, competences, posture, and limits; forecast
-  for the two placeholders), and the shared quality rules.
+  section (business role, mission, competences, posture, and limits), and the
+  shared quality rules.
 - **Limits:** relies on the Knowledge Model categories and the shared quality
   rules without redefining them.
 
@@ -286,9 +280,6 @@ project-design (stateful guided entry implemented; complete orchestration future
         |
         +-> functional-design -> Functional Design
         |        +-> document-functional-design -> Functional specifications
-        |
-        +-> technical-design -> Technical Design
-        |        +-> document-technical-design -> Technical specifications
         |
         +-> product-backlog -> Product Backlog
                  +-> document-product-backlog -> Product Backlog document
@@ -331,8 +322,8 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `project-framing`
 
 - **Role:** first business-design step; clarify the expression of need.
-- **Status:** implemented methodology version 0.16; corrective manual re-test
-  pending.
+- **Status:** implemented methodology version 0.19 (functional scope at EPIC
+  level); corrective manual re-test pending.
 - **Inputs:** Project View, Knowledge Assertions, structured project data, raw
   sources, user clarifications, and output constraints.
 - **Outputs:** one structured, versionable, traceable Project Canvas.
@@ -341,20 +332,22 @@ by `project-design`. Every specialized skill remains independently callable.
 - **Document produced or consumed:** none.
 - **Direct dependencies:** Canonical Domain Model, Knowledge Model, Project
   Model, shared terminology, shared quality rules, and its runtime references.
-- **Consumers:** `functional-design`, `technical-design`, and
-  `document-project-canvas`. `product-backlog` never reads or cites the
+- **Consumers:** `functional-design` and `document-project-canvas`; technical
+  design done outside the plugin reads its section 6. `product-backlog` never reads or cites the
   Canvas: it works from the Functional Design.
 - **Responsibilities:** frame context, objectives, stakeholders, users,
-  Scope, known technical Constraints, Risks, Decisions, Questions, success
+  Scope at EPIC level (module list, MVP and Outside MVP EPICs, no identifier,
+  user story, profile, or estimate), known technical Constraints, Risks, Decisions, Questions, success
   criteria, readiness, and traceability.
-- **Excluded:** detailed functional design, technical design, backlog
+- **Excluded:** detailed functional design, technical design (outside the
+  plugin), backlog
   decomposition, document formatting, export, and unsupported resolution.
 
 ### `functional-design`
 
 - **Role:** create, review, and evolve the functional design of products or
   applications and their expected behavior.
-- **Status:** implemented methodology version 0.12; fixture and manual replay
+- **Status:** implemented methodology version 0.16; fixture and manual replay
   pending.
 - **Inputs:** validated Project Canvas or equivalent position, Project View,
   project evidence, and, for updates, the current Functional Design plus a
@@ -366,49 +359,31 @@ by `project-design`. Every specialized skill remains independently callable.
 - **Document produced or consumed:** none.
 - **Direct dependencies:** Canonical Domain Model, Knowledge Model, Project
   Model, shared quality rules, terminology, and its runtime references.
-- **Consumers:** `technical-design` when functional Requirements are useful,
-  `product-backlog`, and `document-functional-design`.
+- **Consumers:** `product-backlog` and `document-functional-design`.
 - **Responsibilities:** stable IDs and controlled change history, Actors and
-  roles, global Processes, product-module-feature inventory, detailed nominal
-  and alternative behavior, errors and exceptions, acceptance criteria,
-  interfaces and fields, global and feature rules, message catalog,
-  traceability, and downstream readiness.
-- **Excluded:** architecture, APIs, database schemas, implementation tasks,
-  backlog priority or estimates, document formatting, complete reframing,
+  roles, global Processes, user stories `US-<num>` extracted from the sources
+  of each Canvas EPIC with the exhaustiveness check, product-module-feature
+  inventory, one fiche per user story (mockup references, possible actions,
+  access rules, business rules, triggers, scheduled processing, use cases
+  with failure cases, acceptance criteria, questions and Decisions), global
+  rules, message catalog, traceability, and downstream readiness.
+- **Excluded:** architecture, APIs, database schemas, field-level screen
+  design (held by the mockups), EPIC creation, implementation tasks, backlog
+  priority or estimates, document formatting, complete reframing,
   unsupported Requirements, and silent Canvas revision.
-
-### `technical-design`
-
-- **Role:** future complementary or parallel technical design.
-- **Status:** installed placeholder; methodology and artefact structure not
-  implemented.
-- **Inputs:** Project Canvas, Project View, functional Requirements when
-  available, existing systems, technical Constraints, standards,
-  Integrations, quality needs, Risks, and Decisions.
-- **Outputs:** future Technical Design business artefact.
-- **Artefact produced or consumed:** consumes the Project Canvas and relevant
-  validated design context; will solely own Technical Design.
-- **Document produced or consumed:** none.
-- **Direct dependencies:** Project Model, future shared schemas, and shared
-  quality rules.
-- **Consumers:** `product-backlog` and `document-technical-design`.
-- **Responsibilities:** architecture, technologies, components,
-  Integrations, APIs, flows, security, performance, hosting, operations,
-  deployment, technical Decisions, Risks, and non-functional Requirements.
-- **Excluded:** runtime implementation, unsupported technology selection,
-  document formatting, complete reframing, and silent Canvas revision.
 
 ### `product-backlog`
 
 - **Role:** takeover, structuring, and estimation of the Product Backlog seeded
   by `functional-design`.
-- **Status:** implemented methodology version 0.1; manual validation pending.
+- **Status:** implemented methodology version 0.3; manual validation pending.
 - **Inputs:** `_project-design/product-backlog.md` seeded by
-  `functional-design`, the Functional Design inventory 2.1, project sources,
-  and the user's answers to seven creation questions (layout, scope, columns,
-  scales, initial expression of needs, audiences, envelope).
-- **Outputs:** `_project-design/product-backlog.md`, organized by EPIC then
-  User Story or by User Story only, with an « Estimation par EPIC » table.
+  `functional-design`, the Functional Design inventory 2.1 and fiches,
+  project sources, and the user's answers to five creation questions
+  (columns, scope, scales, restitution views, title and subtitle).
+- **Outputs:** `_project-design/product-backlog.md` with an EPIC table and a
+  User Stories table, MVP and Outside MVP rows together with a Périmètre
+  column.
 - **Artefact produced or consumed:** consumes the Functional Design; solely
   owns the Product Backlog once its marker « Géré par `product-backlog` » is
   written. Never modifies or cites the Project Canvas, which stays a working
@@ -417,19 +392,23 @@ by `project-design`. Every specialized skill remains independently callable.
 - **Direct dependencies:** shared quality rules, core orientation, document
   header contract, and `scripts/backlog_check.py` for read-only verification.
 - **Consumers:** `document-product-backlog`, `chatbot`, and delivery workflows.
-- **Responsibilities:** EPICs and User Stories traceable to FNC identifiers,
-  implementation types, rules, gap marking against the client's initial
-  expression of needs, story-point proposals marked as proposals, totals,
-  synchronization with inventory 2.1, renumbering only after user validation,
-  and import of spreadsheet values only on the user's request.
-- **Excluded:** new Requirements or Decisions, invented Effort, Value, or
-  Priority (user columns), Canvas changes, and document formatting.
+- **Responsibilities:** EPICs `EPIC-<num>` from the Canvas and user stories
+  `US-<num>` taken unchanged from the Functional Design, the « En tant que …,
+  je peux … dans l'objectif de … » sentence, acceptance criteria from the
+  fiche, implementation types, rules, scope, totals of the user's numeric
+  values and budget arbitrations in the delivery message, synchronization
+  with inventory 2.1, renumbering only after user validation, and import of
+  spreadsheet values only on the user's request.
+- **Excluded:** creating, splitting, or merging a user story (sent to
+  `functional-design`), new Requirements or Decisions, invented Effort,
+  Value, or Priority (user columns), proposed story points, Canvas changes,
+  and document formatting.
 
 ### `document-project-canvas`
 
 - **Role:** documentary restitution of a validated Project Canvas.
-- **Status:** implemented methodology version 0.7; combined manual validation
-  pending.
+- **Status:** implemented methodology version 0.9 (EPIC-level scope tables);
+  combined manual validation pending.
 - **Inputs:** validated Project Canvas plus optional audience, language,
   metadata, compatible template, and delivery constraints.
 - **Outputs:** verified native Markdown, Microsoft Word, or Google Docs
@@ -490,7 +469,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `document-functional-design`
 
 - **Role:** documentary restitution of Functional Design.
-- **Status:** implemented methodology version 0.1, native Markdown only.
+- **Status:** implemented methodology version 0.2, native Markdown only.
 - **Inputs:** `_project-design/functional-design.md` with its document header.
 - **Outputs:** `_project-design/documents/functional-design.md`, a file copy
   of the whole artefact with the « Sources et versions » heading inserted
@@ -507,30 +486,13 @@ by `project-design`. Every specialized skill remains independently callable.
 - **Excluded:** functional design, Requirements or Business Rule creation,
   Word and Google Docs (future), templates, and scripts.
 
-### `document-technical-design`
-
-- **Role:** future documentary restitution of Technical Design.
-- **Status:** installed non-operational placeholder.
-- **Inputs:** future validated Technical Design plus presentation and format
-  constraints.
-- **Outputs:** future Markdown, Word, or Google Docs technical specifications.
-- **Artefact produced or consumed:** consumes Technical Design; produces no
-  business artefact.
-- **Document produced or consumed:** will solely own the Technical Design
-  document representation.
-- **Direct dependencies:** Shared Document Model, assets, quality rules, and
-  terminology.
-- **Consumers:** human readers and sharing workflows.
-- **Responsibilities:** future faithful documentary representation only.
-- **Excluded:** technical design, architecture or technology creation,
-  document generation in the placeholder state, scripts, and integrations.
-
 ### `document-product-backlog`
 
 - **Role:** documentary restitution of a Product Backlog.
-- **Status:** implemented methodology version 0.1; manual validation pending.
+- **Status:** implemented methodology version 0.3; manual validation pending.
 - **Inputs:** `_project-design/product-backlog.md` managed by
-  `product-backlog`, the requested views (detailed, by EPIC, client version),
+  `product-backlog`, the requested views (detailed: EPIC table and User
+  Stories table; by EPIC: EPIC table; client version),
   and the chosen format.
 - **Outputs:** Markdown, Microsoft Excel, Google Sheets (on request only),
   Microsoft Word, or Google Docs backlog document under
@@ -552,9 +514,8 @@ by `project-design`. Every specialized skill remains independently callable.
 
 | Business artefact | Sole owner | Primary consumers | Corresponding document owner |
 | --- | --- | --- | --- |
-| Project Canvas | `project-framing` | `functional-design`, `technical-design`, `document-project-canvas` | `document-project-canvas` |
-| Functional Design | `functional-design` | `technical-design` when relevant, `product-backlog`, `document-functional-design` | `document-functional-design` |
-| Technical Design | `technical-design` | `product-backlog`, `document-technical-design` | `document-technical-design` |
+| Project Canvas | `project-framing` | `functional-design`, `document-project-canvas` | `document-project-canvas` |
+| Functional Design | `functional-design` | `product-backlog`, `document-functional-design` | `document-functional-design` |
 | Product Backlog | `product-backlog` (seeded by `functional-design` until takeover) | delivery workflows, `chatbot`, `document-product-backlog` | `document-product-backlog` |
 
 A business skill owns business meaning. A document skill owns only the
@@ -568,12 +529,10 @@ neither.
 | Evidence intake | Source artefacts and user clarifications | Addressable source corpus | Knowledge preparation |
 | Knowledge preparation | Source corpus and canonical vocabulary | Assertions, provenance, epistemic state, relationships | Project normalization |
 | Project normalization | Knowledge Model and canonical vocabulary | Project View and Knowledge Basis | Applicable business skills |
-| Project framing | Project View, knowledge, or sources | Project Canvas | Functional design, technical design, backlog preparation when sufficiently designed, or Canvas documentation |
+| Project framing | Project View, knowledge, or sources | Project Canvas | Functional design, backlog preparation when sufficiently designed, or Canvas documentation |
 | Canvas documentation | Validated Project Canvas | Project Canvas document | Human review and sharing |
-| Functional design | Project Canvas and relevant Project View | Functional Design | Technical design when useful, backlog preparation, or functional documentation |
+| Functional design | Project Canvas and relevant Project View | Functional Design | Backlog preparation or functional documentation |
 | Functional documentation | Validated Functional Design | Functional specifications document | Human review and sharing |
-| Technical design | Project Canvas, relevant Project View, and functional Requirements when available | Technical Design | Backlog preparation or technical documentation |
-| Technical documentation | Validated Technical Design | Technical specifications document | Human review and sharing |
 | Backlog preparation | Seeded backlog and validated Functional Design | Product Backlog | Backlog documentation and delivery workflows |
 | Backlog documentation | Validated Product Backlog | Backlog document | Human review, sharing, and external tools |
 | Project memory consultation | Questions, `_sources/`, and `_project-design/` | Sourced answers in the conversation | The project team; recording, when needed, goes back to the owning skill |
@@ -599,9 +558,6 @@ neither.
   through Project Model and Knowledge Model traceability.
 - Document skills indirectly depend on the project evidence chain carried by
   their input artefacts.
-- Placeholder skills indirectly depend on canonical semantics through the
-  Project Model even when they do not link the Canonical Domain Model
-  directly.
 
 ### Forbidden Dependencies
 
@@ -664,25 +620,23 @@ passes through Knowledge Model and Project Model review.
   script reads or writes.
 - The workflow state records no absolute path; `_project-design/plugin.lock`
   states the minimum plugin version of the project.
-- Do not create output files for placeholder skills or silently overwrite an
-  unrelated existing deliverable.
+- Do not silently overwrite an unrelated existing deliverable.
 
 ## Roadmap Readiness
 
 The four shared architectural foundations are complete at their current
-conceptual scope. `functional-design` methodology version 0.1 is implemented
+conceptual scope. `functional-design` methodology version 0.16 is implemented
 without changing those stable models. Its fixture and manual replay remain the
 next quality gate.
 
-The next logical methodology implementation is `technical-design`, after the
-Functional Design replay confirms its producer-consumer boundary and any
-founded corrections are applied.
+Version 1.0.0 removed the two technical-design placeholders: the plugin
+covers framing, functional scope, and the backlog, and leaves technical design
+outside, framed by section 6 of the Canvas. All nine skills are implemented;
+their manual replays remain the next quality gate.
 
 The combined manual validation of `project-framing` and
 `document-project-canvas` remains an outstanding quality gate. It does not
 reveal a missing architectural foundation, but its results must remain visible
 when assessing end-to-end maturity.
 
-The exact coordination between functional and technical design remains a
-deliberately methodology-level decision for a future iteration. They are not reasons
-to add another shared model now.
+None of these open points is a reason to add another shared model now.

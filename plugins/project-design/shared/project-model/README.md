@@ -392,9 +392,6 @@ versions of normalized project truth.
 - `functional-design` consumes Actor, Need, Capability, Process, Requirement,
   Business Rule, Scope, Decision, and Open Question elements and their
   relationships.
-- `technical-design` consumes Requirement, Constraint, System Element,
-  Integration, Transition, Risk, Issue, Option, and Decision elements across
-  Existing, Target, and Transition perspectives.
 - `product-backlog` consumes normalized Scope, Need, Capability, Requirement,
   Business Rule, Risk, Decision, and related traceability.
 - Each `document-<discipline>` skill consumes the corresponding validated

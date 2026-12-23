@@ -25,18 +25,22 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
    that every Source cell names its document by its full name.
 4. Generate `_project-design/functional-design.md` and
    `_project-design/product-backlog.md` and evaluate them with the repository
-   and functional-design checklists. Verify that the backlog contains every
-   Canvas 5.2 and 5.3 row, that the skill first asked for the Effort (ideal
+   and functional-design checklists. Verify that the backlog holds one row
+   per user story `US-<num>` extracted from the sources of each Canvas 5.2
+   and 5.3 EPIC, with its EPIC copied from the Canvas row and no Vérifié
+   column, that the skill first asked for the Effort (ideal
    days or story points), Value (MoSCoW or T-shirt size), and Priority (integer
    with its upper bound, 5 by default, or T-shirt size) scales, that the column
    labels and preamble carry the chosen scales, that the columns are empty,
    that the backlog has an MVP part and an Outside MVP part without a scope
    column, and that inventory 2.1 opens with a link to the backlog and holds
-   one row per module listing all its features with the same IDs and names.
-5. Verify users and rights, the feature inventory 2.1, global Processes 2.2, every
-   detailed feature subsection, global rules, and the annex message catalog.
-6. Confirm stable cross-references and separate readiness conclusions for
-   technical design and backlog preparation.
+   one row per module listing all its user stories with the same IDs and
+   names.
+5. Verify users and rights, the inventory 2.1, global Processes 2.2, every
+   user-story fiche `### 3.n US-nnn — <nom>` with its rubrics in order,
+   global rules, and the annex message catalog.
+6. Confirm stable cross-references and the readiness conclusion for backlog
+   preparation.
 7. Supply one traceable correction or approved Decision, request an update,
    and verify that unaffected meaning and stable IDs remain unchanged while
    the change history records the affected IDs and reason. Say that the
@@ -53,7 +57,9 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
    Canvas is unchanged.
 9. Replay creation in step-by-step mode: verify the « À rédiger » skeleton,
    the order of steps (section 1, backlog and 2.1, 2.2 one process at a time
-   after the announced list, 2.3, section 3 in the chunk you chose), the
+   after the announced list, 2.3, section 3 in the chunk you chose, and, by
+   module or by feature, the question on the next module or feature with
+   any seen or suspected dependency reported for you to decide), the
    verify-and-adjust request and the skill's remarks after each step, the
    « draft all at once » switch on 2.2, the step recorded in the artefact
    controls, and resumption at that step in a new conversation.
@@ -88,7 +94,7 @@ terminology, message catalog references, and absence of future-scope leakage.
 
 Use a non-confidential or sanitized real project with an approved Canvas.
 Confirm that the artefact is useful for stakeholder review and that its
-separate technical-design and backlog-readiness conclusions match the known
+backlog-readiness conclusion matches the known
 project position. Return the generated artefact and review record to the
 project owner without committing them here.
 
@@ -109,7 +115,8 @@ approval from the fact that a fixture exists.
 
 | Criterion | Critères FR | Result | Evidence |
 | --- | --- | --- | --- |
-| Backlog Verified cells equal the Canvas Verified cells at creation; added rows start empty | Les cellules Vérifié du backlog reprennent celles du Canvas à la création ; les lignes ajoutées démarrent vides | | |
+| The backlog has no Verified column; a column the user added is never written | Le backlog n'a pas de colonne Vérifié ; une colonne ajoutée par l'utilisateur n'est jamais remplie | | |
+| An EPIC is created, renamed, or given a user story only on the user's agreement, and recorded in the change history | Une EPIC n'est créée, renommée ou complétée d'une user story qu'avec l'accord de l'utilisateur, et le changement est tracé dans l'historique | | |
 | A withdrawal is checked against the Canvas success criteria and mandatory source requirements | Un retrait est confronté aux critères de succès du Canvas et aux exigences obligatoires des sources | | |
 | Withdrawal and scope move use the `Retrait` and `Changement de périmètre` change types; the withdrawn section stays with its heading and a « Retirée » line | Retrait et déplacement utilisent les types `Retrait` et `Changement de périmètre` ; la fiche retirée reste, avec son titre et une ligne « Retirée » | | |
 | Modules found only in Canvas 5.3 follow the 5.1 modules in 2.1 | Les modules présents seulement en 5.3 suivent ceux de la 5.1 dans la partie 2.1 | | |
@@ -146,6 +153,21 @@ approval from the fact that a fixture exists.
 | The change history keeps its columns and is not turned into a difference table | L'historique des modifications garde ses colonnes et ne devient pas un tableau de différences | | |
 | A new backlog version after a delivered one leads to a proposed difference table, written only if accepted and never in the backlog | Une nouvelle version du backlog après une version transmise mène à la proposition d'un tableau de différences, écrit seulement sur accord et jamais dans le backlog | | |
 | A new Functional Design version after a delivered one leads to a proposed difference table, written only if accepted, in the delivery message or a separate file, never in the Functional Design | Une nouvelle version de la conception fonctionnelle après une version transmise mène à la proposition d'un tableau de différences, écrit seulement sur accord, dans le message de livraison ou un fichier séparé, jamais dans la conception fonctionnelle | | |
+
+## User Stories From the EPIC-Level Canvas (1.0.0)
+
+| Criterion | Critères FR | Result | Evidence |
+| --- | --- | --- | --- |
+| Features are user stories `US-<num>` everywhere (2.1, fiche headings `### 3.n US-nnn — <nom>`, `RG-US-NNN-NN`, `ERR-US-NNN-NN`, `AC-US-NNN-NN`, history); no `FNC-` identifier is created | Les fonctionnalités sont des user stories `US-<num>` partout (2.1, titres de fiche `### 3.n US-nnn — <nom>`, `RG-US-NNN-NN`, `ERR-US-NNN-NN`, `AC-US-NNN-NN`, historique) ; aucun identifiant `FNC-` n'est créé | | |
+| The user stories of each EPIC come from the sources of its Source cell, one user-visible capability each, under that EPIC and its module | Les user stories de chaque EPIC viennent des sources de sa colonne Source, une capacité visible par l'utilisateur chacune, sous cette EPIC et son module | | |
+| With manuals, menus, or mockups defining the scope, every capability becomes a user story, an exclusion listed in the message, or a question | Avec des manuels, menus ou maquettes qui définissent le périmètre, chaque capacité devient une user story, une exclusion listée dans le message ou une question | | |
+| A capability that fits no EPIC of its module leads to a question; no EPIC is created by the skill | Une capacité qui n'entre dans aucune EPIC de son module mène à une question ; le skill ne crée aucune EPIC | | |
+| Actors are the target profiles only; no mapping or name of an existing profile appears; an existing profile that the Canvas does not map is `À définir` with one grouped question | Les acteurs sont les seuls profils cibles ; aucune correspondance ni nom de profil existant n'apparaît ; un profil existant que le Canvas ne rattache pas est `À définir` avec une question groupée | | |
+| Each fiche has, in order, Informations générales (with EPIC), Maquettes, Actions possibles, Règles d'accès, Règles de gestion, Déclencheurs, Traitements planifiés, Cas d'usage (nominal with valid variants, then failure cases), Critères d'acceptation, Questions et décisions; an empty rubric reads « À définir » or « Aucun » | Chaque fiche contient, dans l'ordre, Informations générales (avec l'EPIC), Maquettes, Actions possibles, Règles d'accès, Règles de gestion, Déclencheurs, Traitements planifiés, Cas d'usage (nominal avec ses variantes valides, puis cas d'échec), Critères d'acceptation, Questions et décisions ; une rubrique vide indique « À définir » ou « Aucun » | | |
+| No « Interfaces et champs », « Messages », or « Scénarios alternatifs valides » rubric and no `UI-` or `FLD-` identifier; the 4.1 message catalog remains | Aucune rubrique « Interfaces et champs », « Messages » ou « Scénarios alternatifs valides » ni identifiant `UI-` ou `FLD-` ; le catalogue des messages 4.1 reste | | |
+| Drafting section 3 by module or by feature, after each review the skill asks which module or feature comes next, reports a seen or suspected dependency with what it implies, and never chooses the order alone | En rédigeant la section 3 par module ou par fonctionnalité, après chaque relecture le skill demande quel module ou quelle fonctionnalité traiter ensuite, signale une dépendance vue ou soupçonnée avec ce qu'elle implique et ne choisit jamais seul l'ordre | | |
+| An artefact in `FNC-<num>` is converted to `US-<num>` (same number) only after the user validates the old → new table, recorded in one `Replacement` row; until then it keeps its old identifiers | Un artefact en `FNC-<num>` n'est converti en `US-<num>` (même numéro) qu'après validation de la table ancien → nouveau, notée dans une ligne « Remplacement » ; d'ici là il garde ses anciens identifiants | | |
+| A feature-level Canvas, written before `project-framing` 0.19, still seeds one user story per 5.2 or 5.3 row, with an empty EPIC | Un Canvas au niveau fonctionnalité, antérieur à `project-framing` 0.19, amorce toujours une user story par ligne de 5.2 ou 5.3, avec une EPIC vide | | |
 
 | Case | Platform | Initial result | Update result | Reservations or evidence |
 | --- | --- | --- | --- | --- |

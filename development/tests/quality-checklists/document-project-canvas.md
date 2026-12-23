@@ -24,6 +24,10 @@
 - [ ] Stakeholders remain distinct from users.
 - [ ] MVP, Outside MVP, exclusions, future Options, and Unresolved Scope remain
       distinct when present.
+- [ ] The 5.2 and 5.3 tables keep their EPIC-level columns `Application |
+      Module | EPIC | Description succincte | Source`; a
+      feature-level Canvas written before `project-framing` 0.19 keeps its own
+      columns.
 - [ ] Decisions remain distinct from Assumptions, Options, preferences, and
       proposals.
 - [ ] Risks remain distinct from confirmed Issues.

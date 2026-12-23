@@ -5,24 +5,22 @@ them; record the change in the **Règles adaptées** parameter.
 
 ## Hierarchy
 
-Application > Module > EPIC > FNC > US.
+Application > Module > EPIC > US.
 
-- An **EPIC** is a « super feature » grouping the features of one business
-  object or one goal inside a module, named with an infinitive verb
-  (« Gérer les demandes »).
-- A **FNC** is a feature of inventory 2.1 of the Functional Design.
-- A **US** is a user story derived from one FNC, named with an infinitive
-  verb. One user story per FNC by default; several only when the FNC combines
-  distinct actions, or when the sources show different profiles or
-  objectives (INVEST: independent, negotiable, valuable, estimable, small,
-  testable). Never a user story without a source FNC, never a new feature.
+- An **EPIC** is a business objective inside a module, named with an
+  infinitive verb (« Gérer les demandes de réservation »). The EPICs of the
+  Canvas are the starting EPICs: the backlog seeded by `functional-design`
+  carries them, and this skill manages them from the takeover on (identifier,
+  description, order, new EPIC on the user's decision).
+- A **US** is a user story of inventory 2.1 of the Functional Design,
+  identified `US-nnn` there. This skill never creates, splits, or merges a
+  user story: such a change goes to `functional-design`, which follows INVEST
+  (independent, negotiable, valuable, estimable, small, testable).
 
 ## Typical Modules
 
-Propose, never impose: Accueil, Connexion, Éléments transverses, the business
-modules, Administration, and a technical takeover module (data migration,
-existing-system takeover). The modules stay those of inventory 2.1; a new
-module is a feature change and goes to `functional-design`.
+The modules stay those of inventory 2.1; a new module is a feature change
+and goes to `functional-design`.
 
 ## Order Inside an EPIC
 
@@ -51,28 +49,31 @@ Its type comes from this closed list, in this order:
 15. `recherche`
 16. `reprise de données`
 
-Write them in the Informations complémentaires cell as `Type : <types>`, in
-this order. A type outside the list is a proposal to the user, never a
+Write them in the Informations complémentaires cell of the User Stories
+table as `Type : <types>`, in this order. A type outside the list is a proposal to the user, never a
 silent addition.
 
 ## Business Rules
 
 A business rule is never a backlog row: it goes under « Règles : » in the
 Informations complémentaires of the user stories it constrains, with its
-`RG-nnn` identifier when the Functional Design has one.
+`RG-US-nnn-nn` or `RG-nnn` identifier from the Functional Design.
 
 ## Detail Level
 
-Stay macroscopic on complex modules (one user story per significant
-capability, details in Informations complémentaires); detail the screens,
-actions, and automatic processing as bullets.
+Stay macroscopic: the detail of a user story lives in its fiche of the
+Functional Design; the backlog keeps its types, rules, triggers, and
+scheduled processing as short bullets.
 
-## Sources of the Informations Complémentaires
+## Sources of the Cells
 
-Take rules, acceptance criteria, screens, and fields from section 3 of the
-Functional Design when it details the feature, otherwise from the cited
-sources. Write nothing without a source; a useful idea without a source is a
-proposal starting with « Proposition (sans source projet) : ».
+Take the profiles, the objective, the acceptance criteria, the rules, the
+triggers, and the scheduled processing from the fiche of the user story in
+section 3 of the Functional Design, otherwise from the cited sources. Write
+nothing without a source: an objective or an acceptance criterion without a
+source is `***\<A VALIDER\>***`, and a useful idea is proposed in the
+delivery message, starting with « Proposition (sans source projet) : »,
+never written in a cell.
 
 ## Constant Order of Lists
 
@@ -93,37 +94,21 @@ a marked proposal; the Canvas itself is never cited. A citation error found
 in the Functional Design is reported to the user and fixed by
 `functional-design`.
 
-## Gaps With the Initial Expression of Needs
-
-When the user named the initial expression of needs, mark in the `Écart`
-column every element absent from it (`Nouveau`) or enriched compared to it
-(`Enrichi`: the need is there, but the backlog adds a rule, a field, a screen,
-an action, or a profile it does not state), with the source that justifies
-it. A rewording alone is not a gap. The marking applies to the user story: in
-rendered documents, the asterisk follows the user story text and the blue
-colours that text (the bullet in EPIC orientation). The rendered marking (colour,
-asterisk) follows the **Légende des écarts** parameter and appears only in
-rendered documents.
-
 ## Estimation
 
-- **Story points:** proposed per EPIC only, on the modified Fibonacci scale
-  1, 2, 3, 5, 8, 13, 20 (20 is the cap; split a larger EPIC). At the first
-  proposal, ask the user which element is worth 1 point, recommending the
-  simplest one (a list and a form). Give a justification per EPIC.
-- **Proposals:** every proposed figure and justification starts with
-  « Proposition (sans source projet) : » until the user adopts it; the
-  argument goes in the Justification cell, or after the proposal in the same
-  cell for an Objectif; it never
-  goes into Valeur, Effort, or Priorité.
-- **Totals:** sum only « Nb d'éléments » and the user's numeric Effort
-  (ideal days or story points); never Priorité or Valeur, and no total for
-  T-shirt sizes or MoSCoW. A development
-  total is in ideal days. A charge total (management, testing, deployment)
-  only with coefficients the user supplies, recorded in **Paramètres**.
+- **Totals:** in the delivery message, sum only the user's numeric Effort
+  values (ideal days or story points), per EPIC and per scope, and only when
+  they are all numbers; never Priorité or Valeur, and no total for T-shirt
+  sizes or MoSCoW. A charge total (management, testing, deployment) only with
+  coefficients the user supplies, recorded in **Paramètres**. The EPIC-level
+  Effort typed by the user and the sum of its user stories are shown side by
+  side, never added together.
 - **Envelope:** when the user or a source gives a budget envelope and the
   total exceeds it, propose argued arbitrations (exchange of scope, move to
-  Hors MVP, simplification) for the user to decide; never apply one alone.
+  Hors MVP, simplification) in the delivery message for the user to decide;
+  never apply one alone.
+- No figure is proposed in a cell: this skill proposes no story points and no
+  estimate.
 
 ## Numbering
 

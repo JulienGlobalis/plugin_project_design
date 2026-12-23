@@ -54,11 +54,12 @@
 - [ ] The state contains control metadata only and no source content, project
       description, question, answer, or business artefact content.
 - [ ] Stage selection explicitly proposes step 1 `project-framing` by default
-      and does not present placeholder stages as implemented.
+      and does not present an unsupported route as implemented.
 - [ ] Before substantive work, the response briefly names the selected skill,
       available and missing inputs, expected deliverables, and required or
       optional models or templates.
-- [ ] A placeholder clearly states that it generates no artefact or document.
+- [ ] Exactly nine skills are installed, all implemented; no technical-design
+      skill is installed.
 - [ ] Every durable generated Markdown file is stored beneath
       `_project-design/` at the target project root.
 - [ ] Business artefacts and documentary representations use their distinct

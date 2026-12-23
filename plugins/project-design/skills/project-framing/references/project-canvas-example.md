@@ -3,8 +3,7 @@
 This example illustrates the structure, headings, columns, and writing rules
 of a Project Canvas. Its project, organization, documents, and figures are
 fictional. It is not a Golden Output, a fixture result, or a source of
-reusable project facts. The Verified column is empty, as produced by
-`project-framing`, and no version has been delivered yet: the version history
+reusable project facts. No version has been delivered yet: the version history
 stays empty until the user decides to create the first version.
 
 ---
@@ -44,7 +43,7 @@ Le document comprend dix parties :
 2. **Objectifs et valeur attendue** : ce que l'outil doit apporter.
 3. **Parties prenantes** : qui intervient au centre et à l'extérieur.
 4. **Utilisateurs** : les populations et leurs usages.
-5. **Périmètre fonctionnel** : les modules et les fonctionnalités, avec le MVP et le hors MVP.
+5. **Périmètre fonctionnel** : les modules et les EPIC, avec le MVP et le hors MVP.
 6. **Contraintes techniques** : stack cible, contraintes, infrastructure, reprise de données.
 7. **Risques**.
 8. **Décisions**, à compléter lors du Sprint 0.
@@ -99,24 +98,15 @@ tableur partagé (Cahier des charges de l'outil de réservation des salles, §1.
 | Démo | Administration et paramétrage |
 | Réservations | Demandes |
 
-Le détail des pages de chaque fonctionnalité figure dans la colonne Source des tableaux suivants.
+Le détail des pages de chaque EPIC figure dans la colonne Source des tableaux suivants.
 
 ### 5.2 MVP : Démo V1
 
-La colonne Vérifié indique les lignes contrôlées dans les sources par l'équipe : Oui, Non, ou Partiel quand une ligne vérifiée a été fusionnée avec une ligne non vérifiée.
-
-La colonne Profil reprend les profils du cahier des charges (§3.1 p.6) : le profil « lecture » n'apparaît que sur les fonctions de consultation ; les paramètres sont gérés par l'Administrateur.
-
-Les paramétrages et référentiels sont centralisés dans le module Administration et paramétrage. Les exports simples sont intégrés à la ligne de liste correspondante.
-
-| Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié |
-|---|---|---|---|---|---|---|
-| Démo | Accès | S'authentifier | • Identifiant et mot de passe<br>• Code de vérification par courriel | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • Cahier des charges de l'outil de réservation des salles (§4.1 p.8) |  |
-| Démo | Administration et paramétrage | Gérer le référentiel des salles | • Lister, créer, éditer et archiver une salle<br>• Capacité et équipements | • Administrateur | • Cahier des charges de l'outil de réservation des salles (§4.4 p.11) |  |
-| Réservations | Demandes | Créer une demande de réservation | • Choix d'une salle et d'un créneau libres<br>• Demande créée à l'état « En attente » | • Responsable associatif | • Cahier des charges de l'outil de réservation des salles (§4.2 p.9)<br>• Tableur partagé des réservations (onglet 2026, colonnes A-F) |  |
-| Réservations | Demandes | Lister et filtrer les demandes | • Filtres : salle, période, état<br>&nbsp;&nbsp;◦ un responsable associatif ne voit que son association<br>• Export CSV de la liste filtrée | • Administrateur<br>• Agent d'accueil<br>• Agent d'accueil lecture<br>• Responsable associatif | • Cahier des charges de l'outil de réservation des salles (§4.2 p.9-10) |  |
-| Réservations | Demandes | Annuler une réservation acceptée | • Jusqu'à 48 heures avant le créneau, qui redevient libre | • Responsable associatif | • Échange avec le centre du 3 mars 2026 |  |
-| Réservations | Demandes | Notifier les événements de demandes | • Accusé de réception, acceptation, refus | • Traitement automatique | • Cahier des charges de l'outil de réservation des salles (§4.3 p.10) |  |
+| Application | Module | EPIC | Description succincte | Source |
+|---|---|---|---|---|
+| Démo | Accès | Accéder au service | • Authentification par identifiant et mot de passe<br>• Code de vérification par courriel | • Cahier des charges de l'outil de réservation des salles (§4.1 p.8) |
+| Démo | Administration et paramétrage | Gérer le référentiel des salles | • Salles, capacité et équipements<br>• Archivage d'une salle | • Cahier des charges de l'outil de réservation des salles (§4.4 p.11) |
+| Réservations | Demandes | Gérer les demandes de réservation | • Dépôt d'une demande sur un créneau libre<br>• Suivi, filtres et export de la liste<br>• Annulation jusqu'à 48 heures avant le créneau<br>• Notifications aux demandeurs | • Cahier des charges de l'outil de réservation des salles (§4.2-4.3 p.9-10)<br>• Tableur partagé des réservations (onglet 2026, colonnes A-F)<br>• Échange avec le centre du 3 mars 2026 |
 
 ### 5.3 Hors MVP
 
@@ -124,9 +114,9 @@ Le centre a retiré le paiement en ligne des réservations, initialement prévu 
 
 Le cahier des charges exclut la gestion du matériel prêté avec les salles (§2.3 p.5).
 
-| Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié |
-|---|---|---|---|---|---|---|
-| Réservations | Demandes | Synchroniser les réservations avec un agenda partagé | • Option proposée par le candidat | • À définir | • Proposition du candidat, non décrite dans les documents fournis |  |
+| Application | Module | EPIC | Description succincte | Source |
+|---|---|---|---|---|
+| Réservations | Demandes | Synchroniser les réservations avec un agenda partagé | • Option proposée par le candidat<br>• Publication des réservations acceptées dans un agenda partagé | • Proposition du candidat, non décrite dans les documents fournis |
 
 ## 6. Contraintes techniques
 

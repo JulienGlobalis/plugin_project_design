@@ -82,7 +82,7 @@ it for `project-design` when orchestration or a shared contract changes.
   inventing permissions, volumes, retention periods, or thresholds.
 - Transactional e-mail, notification, and screen messages are defined once in
   the annex catalog and referenced by stable IDs.
-- Technical-design and backlog-preparation readiness are assessed separately.
+- Backlog-preparation readiness is assessed.
 
 ## Project Manager Interaction
 

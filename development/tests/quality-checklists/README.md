@@ -7,11 +7,9 @@ for the selected skill:
 - [Project Design](project-design.md)
 - [Project Framing](project-framing.md)
 - [Functional Design](functional-design.md)
-- [Technical Design](technical-design.md)
 - [Product Backlog](product-backlog.md)
 - [Document Project Canvas](document-project-canvas.md)
 - [Document Functional Design](document-functional-design.md)
-- [Document Technical Design](document-technical-design.md)
 - [Document Product Backlog](document-product-backlog.md)
 
 Record every item as `PASS`, `FAIL`, or `NOT APPLICABLE`, and attach concise

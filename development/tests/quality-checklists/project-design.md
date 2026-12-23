@@ -10,7 +10,7 @@
       recommendation or evidence limitation; proposals stay unvalidated.
 - [ ] Deferred questions remain distinct from active questions across resumption.
 - [ ] Approval refers to the saved Canvas, material changes, and readiness;
-      completion recommends an available next action without running placeholders.
+      completion recommends an available next action without an unsupported route.
 - [ ] Invalid Word packages cannot complete delivery or mutate its pending state;
       basic package validation does not replace native visual and content QA.
 
@@ -44,9 +44,9 @@
 - [ ] The proposed order respects dependencies between selected skills.
 - [ ] `project-framing` supplies the Project Canvas before downstream design
       when framing is required.
-- [ ] `functional-design` and `technical-design` may be ordered or parallelized
-      only when their inputs and unresolved questions permit it.
-- [ ] Design skills remain distinct from future document-restitution skills.
+- [ ] Technical design stays outside the plugin; the Canvas only frames its
+      constraints in section 6.
+- [ ] Design skills remain distinct from document-restitution skills.
 - [ ] Each document skill receives only its corresponding validated business
       artefact and remains directly callable.
 - [ ] `project-design` owns global step selection, artefact transmission, and

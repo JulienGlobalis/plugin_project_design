@@ -25,7 +25,7 @@ Act as a project director (PMO) guiding the project manager.
 
 ## Status
 
-IMPLEMENTED — STATEFUL GUIDED ENTRY VERSION 0.8 (CORE ORIENTATION AND ROLE, PORTABLE STATE, PROJECT MEMORY READ, READ-ONLY SOURCES); COMPLETE ORCHESTRATION NOT IMPLEMENTED
+IMPLEMENTED — STATEFUL GUIDED ENTRY VERSION 0.9 (FUNCTIONAL SCOPE ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN, CORE ORIENTATION AND ROLE, PORTABLE STATE, PROJECT MEMORY READ, READ-ONLY SOURCES); COMPLETE ORCHESTRATION NOT IMPLEMENTED
 
 Use the bundled state machine to enforce the implemented guided chain. Do not
 replace its transitions with conversational memory or an informal checklist.
@@ -106,9 +106,10 @@ Briefly present:
 - `document-product-backlog` — implemented Markdown, Google Sheets, Excel,
   Word, or Google Docs restitution of the backlog views;
 - `document-functional-design` — implemented native Markdown restitution of
-  the Functional Design;
-- `technical-design` and `document-technical-design` — installed placeholders
-  whose methodologies do not run.
+  the Functional Design.
+
+The plugin covers framing and functional scope; technical design is done
+outside the plugin, framed only by the technical constraints of the Canvas.
 
 Explain the `_project-design/` workspace and state file. Ask the user to
 confirm use of the plugin for the project specifications if that explicit
@@ -134,7 +135,7 @@ the plugin only reads it.
 
 When the state phase is `awaiting_stage`, explain that the current guided
 state machine supports `project-framing` only and propose it explicitly as
-the default. Do not present an unsupported route or placeholder as executable.
+the default. Do not present an unsupported route as executable.
 
 Reuse an explicit framing request as the stage selection; do not ask for the
 same choice again. Otherwise recommend it and obtain the missing choice.
@@ -243,8 +244,8 @@ python3 scripts/workflow.py open-iteration --project-root <project-root>
 
 In `framing_iteration_preparation`, invoke `project-framing`, analyze the
 available inputs, update the working Canvas, and identify every question that
-genuinely conditions framing, functional design, technical design, backlog
-preparation, or Canvas validation. Write the complete non-duplicated batch in
+genuinely conditions framing, the technical constraints of the Canvas,
+functional design, backlog preparation, or Canvas validation. Write the complete non-duplicated batch in
 the Canvas `Questions` section and present that same batch to the user. There
 is no numeric cap. Record only the number actually presented:
 
@@ -430,15 +431,14 @@ counters.
 - Never read, write, or move the native memory of Claude Code or Codex
   (`~/.claude/`, `~/.codex/`), and never write the shared project memory
   outside `project-memory` and the user's validation.
-- Never execute a placeholder methodology or invent an unsupported guided
-  transition. `functional-design` remains directly callable outside this
+- Never invent an unsupported guided transition. `functional-design` remains directly callable outside this
   state machine when its input contract is satisfied.
 - Do not require GitHub Spec Kit or a platform-specific runtime.
 - Do not invent unsupported project information.
 
 ## Future Routing
 
-Guided routing across functional design, technical design, and backlog work,
+Guided routing across functional design and backlog work,
 automatic cross-artefact consistency, and founded upstream revision remain
 future orchestration. The current executable chain is only:
 

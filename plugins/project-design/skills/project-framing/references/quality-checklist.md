@@ -30,14 +30,13 @@
       fixed before splitting, unmapped capabilities were reported rather than
       turned into modules, and the returned tables were consolidated
       centrally without dropping any row, merged descriptions keep every
-      distinct rule, and overlapping or adjacent page ranges are merged.
-- [ ] Every sub-agent received the same brief: module list, reference
-      profiles, legacy-profile mapping, citing only pages opened, and
-      self-contained rows.
+      distinct capability, and overlapping or adjacent page ranges are merged.
+- [ ] Every sub-agent received the same brief: module list, citing only
+      pages opened, and self-contained EPIC rows.
 - [ ] No cell refers to a sub-agent report (`see B`, `see above`, report
-      section numbers); no description states the same rule twice in
-      different words, and descriptions stay short (about six bullets at
-      most, a row with several capabilities being split).
+      section numbers); no description states the same capability twice in
+      different words, and descriptions keep 2 to 5 bullets (an EPIC serving
+      several objectives being split).
 - [ ] Only pages actually read are cited; a presumed duplicate page is never
       cited without being opened.
 - [ ] The delivery message includes the source coverage list and flags any
@@ -92,7 +91,13 @@
 - [ ] Users starts with 4.1 Populations as a `Population | Indicative target
       volume | Main usage` table, followed only by the described subsections
       among responsibilities, validation-circuit functions, rights
-      organization, access rules, and target profiles and rights matrix.
+      organization, access rules, target profiles and rights matrix, and
+      existing-profile mapping.
+- [ ] When the sources cite profiles of the existing system, the
+      existing-profile mapping `Existing profile | Target profile | Source`
+      maps each one used in the application; unmapped profiles are
+      `To be defined` and share one grouped question in section 9; workflow
+      actors and recipients that never log in are not mapped.
 - [ ] Technical Constraints contains 6.1 Target technical stack, 6.2 Technical
       constraints to respect grouped by bold theme, 6.3 Target infrastructure,
       and 6.4 Data migration with Source environment and Scope blocks.
@@ -111,16 +116,16 @@
       commas.
 - [ ] The sentence stating that page details appear in the Source column
       follows the 5.1 table.
-- [ ] Paragraphs before the 5.2 table explain the Verified column, the Profile
-      column, and the groupings actually used (Administration and settings
-      module, "<Object>: …" modules, exports).
-- [ ] 5.2 and 5.3 use the columns `Application | Module | Feature | Short
-      description | Profile | Source | Verified`.
+- [ ] No paragraph precedes the 5.2 table.
+- [ ] Section 5 holds exactly three tables and is not a backlog: 5.2 and
+      5.3 use one row per EPIC with the columns `Application | Module | EPIC
+      | Short description | Source`, without identifier, user
+      story, profile, value column, or estimate.
 - [ ] Cross-cutting application rows come first, then business applications;
       rows follow the 5.1 module order, and shared-module rows are distributed
       by application in the order of its 5.1 cell.
 - [ ] An answer that renamed, split, merged, or moved a module updated 5.1,
-      every affected 5.2 and 5.3 row (feature names containing the module
+      every affected 5.2 and 5.3 row (EPIC names containing the module
       name included), the section 9 Module cells, and the prose, and the
       question appears in the Source cell of every row whose content, module,
       or application changed.
@@ -137,15 +142,9 @@
 - [ ] 5.3 rows follow the 5.2 application order; within an application, 5.1
       modules first, then modules found only in 5.3; no row uses `Option` as
       its module.
-- [ ] Short descriptions use `•` bullets and `◦` sub-bullets (`<br>` and
-      `&nbsp;&nbsp;◦` in Markdown) and carry business rules, states, filters,
-      and exports.
-- [ ] Each Profile cell lists one profile per bullet from the reference
-      document, `Automatic processing` for scheduled processing and automatic
-      notifications, or `To be defined`; read-only profiles appear only on
-      consultation features; no legacy profile name appears, including the
-      existing-system names cited by the reference document itself, and
-      unmapped legacy profiles are covered by one grouped question.
+- [ ] Short descriptions use 2 to 5 `•` bullets (`<br>` in Markdown) naming
+      the main capabilities of the EPIC, without business-rule detail,
+      field, acceptance criterion, or screen design.
 - [ ] Each Source cell has one bullet per document: full name, then precise
       §, pages, sheet, rows, or columns in parentheses; never a range covering
       the whole document; references are ordered by page and adjacent pages
@@ -155,18 +154,15 @@
       row are listed in one exchange bullet (`questions 16 et 18`). An
       unpaginated structured file other than a spreadsheet is cited by
       element or block name.
-- [ ] The Verified column is empty for every new row; no existing value was
-      written, changed, or cleared, and merged or changed rows carrying a
-      value are reported in the delivery message.
-- [ ] Every feature starts with an infinitive verb and uses the standard
-      formulations ("List and filter the …", "View the record / the details
-      of a …").
-- [ ] Automatic notifications of a module are grouped in one "Notify the
-      events of <module>" row with the `Automatic processing` profile.
-- [ ] No capability is duplicated across profiles.
+- [ ] The skill created no Verified column; in a column the user added, no
+      value was written, changed, or cleared, and merged or changed rows
+      carrying a value are reported in the delivery message.
+- [ ] Every EPIC is a business objective inside a module, starts with an
+      infinitive verb, and names the business object it serves; no two rows
+      describe the same objective.
 - [ ] No `[Nouveau]` or other novelty marker appears; a novelty is mentioned in
       the description when useful.
-- [ ] A feature added or retained by the user appears in the MVP with its
+- [ ] An EPIC added or retained by the user appears in the MVP with its
       origin in the Source cell; options not retained are in 5.3.
 - [ ] Two prose paragraphs with references precede the 5.3 table: removals by
       the source or the client, and exclusions by the consultation.
@@ -176,18 +172,20 @@
       par le candidat »), future evolutions, and deferred systems.
 - [ ] A module is placed in the cross-cutting application only on a source;
       otherwise the user was asked before the inventory.
-- [ ] Only profiles that use the application are mapped; workflow actors and
-      message recipients are mentioned in descriptions, not as profiles.
 - [ ] A renamed module left the section 9 question wording and the names of
       the existing system unchanged.
 - [ ] A stack settled by an answer is in 6.1 with its question, and 6.2 keeps
       only what the choice does not cover; an imposed foundation not yet
       settled is under the first 6.2 theme Foundation.
 - [ ] A small corpus was inventoried directly, without sub-agents.
-- [ ] Every supplied functional source is covered: each capability is a 5.2
-      row, in a 5.3 paragraph, a 5.3 row, or behind a question; capabilities
-      shown only in mockups without a stated precedence are 5.2 rows citing
-      the mockup, covered by one grouped scope question.
+- [ ] Every supplied functional source is covered at EPIC level: each module
+      or menu area is a 5.2 EPIC, in a 5.3 paragraph, a 5.3 EPIC, or behind a
+      question; capabilities shown only in mockups without a stated
+      precedence are named in their EPIC description citing the mockup,
+      covered by one grouped scope question. The capability-by-capability
+      check belongs to `functional-design`.
+- [ ] A feature-level Canvas from before methodology 0.19 was converted to
+      EPIC level only on the user's request, and never when frozen.
 - [ ] No included-services list is added to the functional scope.
 
 ## Visible Traceability and Current Position
@@ -256,8 +254,8 @@
       questions are omitted.
 - [ ] Active and explicitly deferred questions are distinguishable; resumption
       asks only the active subset and preserves deferred blocking consequences.
-- [ ] The delivery message separately qualifies functional design, technical
-      design, and backlog preparation as `Ready`, `Ready with reservations`,
+- [ ] The delivery message separately qualifies functional design and
+      backlog preparation as `Ready`, `Ready with reservations`,
       or `Not ready`, with blocking questions cited by number and non-blocking
       reservations distinguished.
 - [ ] Readiness is qualitative and purpose-specific; no artificial 80-90%
@@ -279,13 +277,13 @@
 
 - [ ] The output does not produce detailed feature behavior, screens,
       field specifications, exhaustive journeys, functional data models,
-      exception catalogs, acceptance criteria, architecture, APIs,
-      components, deployment design, or a complete backlog; the feature
-      inventory and the settled target stack are expected.
-- [ ] Functional, technical, backlog, and document work is handed off without
-      being executed.
+      exception catalogs, acceptance criteria, user stories, architecture,
+      APIs, components, deployment design, or a backlog; the EPIC inventory
+      and the settled target stack are expected.
+- [ ] Functional, backlog, and document work is handed off without being
+      executed; technical design is left to work done outside the plugin.
 - [ ] Any later Canvas adjustment writes the new current position with its
-      reference and preserves every Verified value; history remains internal
+      reference and preserves every value of a column the user added; history remains internal
       or in a separate audit output.
 - [ ] At approval or delivery, and at the end of a delivery that modifies a
       versioned Canvas, the user was asked whether to create a new version,

@@ -55,7 +55,7 @@ traceability, consistency, or decision handling changes.
 - The next steps focus on governance and conflict resolution rather than
   functional or technical design.
 - The Canvas remains a usable decision frame without pretending that
-  functional design, technical design, or backlog preparation is unblocked.
+  functional design or backlog preparation is unblocked.
 
 ## Document Project Canvas-Specific Observations
 

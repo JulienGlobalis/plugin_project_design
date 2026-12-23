@@ -42,31 +42,32 @@ Backlog de démonstration.
 
 | Paramètre | Valeur |
 |---|---|
-| Orientation | US |
-| Fonctionnalités non reprises | FNC-004 |
+| Périmètre | MVP et Hors MVP |
+| Fonctionnalités non reprises | US-004 |
 """
 
-COLUMNS = (
-    "| ID | Application | Module | EPIC | Profils | User Story | Objectif "
-    "| Informations complémentaires | Écart | FNC | Source "
-    "| Valeur (taille T-shirt) | Effort (jours idéaux) | Priorité (1 à 5) |\n"
-    "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+EPIC_COLUMNS = (
+    "| ID | Application | Module | EPIC | Description | User Stories | Source "
+    "| Valeur (taille T-shirt) | Effort (jours idéaux) | Priorité (1 à 5) | Périmètre |\n"
+    "|---|---|---|---|---|---|---|---|---|---|---|\n"
+)
+
+EPIC_ROWS = {
+    "EPIC-001": "| EPIC-001 | Portail | Demandes | Gérer les demandes | • Suivre et déposer | • US-001 Lister les demandes<br>• US-002 Créer une demande | • Cahier des charges Démo (§2 p.3-4) | M | 5 | 1 | MVP |",
+    "EPIC-002": "| EPIC-002 | Portail | Export | Exporter les demandes | • Export | • US-003 Exporter les demandes | • Cahier des charges Démo (§4 p.8) |  | 1 |  | Hors MVP |",
+}
+
+US_COLUMNS = (
+    "| ID | EPIC | User Story | Critère d'acceptation | Informations complémentaires | Source "
+    "| Valeur (taille T-shirt) | Effort (jours idéaux) | Priorité (1 à 5) | Périmètre |\n"
+    "|---|---|---|---|---|---|---|---|---|---|\n"
 )
 
 US_ROWS = {
-    "US-001": "| US-001 | Portail | Demandes | Gérer les demandes | Usager | Lister les demandes | Suivre ses demandes | Type : liste/filtre |  | FNC-001 | Cahier des charges Démo, §2 p.3 | M | 2 | 1 |",
-    "US-002": "| US-002 | Portail | Demandes | Gérer les demandes | Usager | Créer une demande | Déposer une demande | Type : écran de saisie | Nouveau | FNC-002 | Cahier des charges Démo, §2 p.4 |  | 3 |  |",
-    "US-003": "| US-003 | Portail | Export | Exporter les demandes | Agent | Exporter les demandes | Proposition (sans source projet) : archiver | Type : export |  | FNC-003 | Cahier des charges Démo, §4 p.8 |  | 1 |  |",
+    "US-001": "| US-001 | EPIC-001 Gérer les demandes | En tant qu'Usager, je peux lister les demandes dans l'objectif de suivre mes demandes | • La liste affiche mes demandes | Type : liste/filtre | • Conception fonctionnelle (§3.1) | M | 2 | 1 | MVP |",
+    "US-002": "| US-002 | EPIC-001 Gérer les demandes | En tant qu'Usager, je peux créer une demande dans l'objectif de déposer une demande | • La demande est enregistrée | Type : écran de saisie | • Conception fonctionnelle (§3.2) |  | 3 |  | MVP |",
+    "US-003": "| US-003 | EPIC-002 Exporter les demandes | En tant qu'Agent, je peux exporter les demandes dans l'objectif de ***\\<A VALIDER\\>*** | • Le fichier contient les demandes filtrées | Type : export | • Conception fonctionnelle (§3.3) |  | 1 |  | Hors MVP |",
 }
-
-ESTIMATE = """## Estimation par EPIC
-
-| Module | EPIC | Nb d'éléments | Effort (jours idéaux) | Story points proposés | Justification | Hypothèses / commentaire |
-|---|---|---|---|---|---|---|
-| Demandes | Gérer les demandes | 2 | 5 | Proposition (sans source projet) : 3 | Liste et formulaire simples |  |
-| Export | Exporter les demandes | 1 | 1 | Proposition (sans source projet) : 1 | Élément de référence |  |
-| **Total** |  | **{count}** | **{effort}** |  |  |  |
-"""
 
 INVENTORY = """# Conception fonctionnelle — Démo
 
@@ -76,86 +77,178 @@ INVENTORY = """# Conception fonctionnelle — Démo
 
 | Application | Module | Fonctionnalités |
 | --- | --- | --- |
-| Portail | Demandes | • [FNC-001](#a) — Lister les demandes<br>• [FNC-002](#b) — Créer une demande |
-| Portail | Export | • [FNC-003](#c) — Exporter les demandes<br>• FNC-004 — Archiver |
+| Portail | Demandes | • [US-001](#a) — Lister les demandes<br>• [US-002](#b) — Créer une demande |
+| Portail | Export | • [US-003](#c) — Exporter les demandes<br>• US-004 — Archiver |
 
 ### 2.2 Processus globaux
 
-FNC-099 cité ici seulement.
+US-099 cité ici seulement.
+"""
+
+OLD_LAYOUT = HEADER + """
+## MVP
+
+| ID | Application | Module | EPIC | Profils | User Story | Objectif | Informations complémentaires | Écart | FNC | Source | Valeur | Effort | Priorité |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| US-001 | Portail | Demandes | Gérer les demandes | Usager | Lister les demandes | Suivre | Type : liste |  | FNC-001 | Cahier des charges Démo | M | 2 | 1 |
 """
 
 
-def backlog(rows: dict[str, str] | None = None, hors: list[str] | None = None,
-            count: str = "3", effort: str = "6", header: str = HEADER,
-            extra: str = "") -> str:
-    rows = dict(US_ROWS) if rows is None else rows
-    hors_ids = ["US-003"] if hors is None else hors
-    mvp = [line for key, line in rows.items() if key not in hors_ids]
-    out = [line for key, line in rows.items() if key in hors_ids]
+def backlog(rows: dict[str, str] | None = None, epics: dict[str, str] | None = None,
+            header: str = HEADER, extra: str = "", drop: str | None = None,
+            extra_us: str | None = None) -> str:
+    rows = dict(US_ROWS) if rows is None else dict(rows)
+    epics = dict(EPIC_ROWS) if epics is None else epics
+    if drop:
+        rows.pop(drop)
+    if extra_us:
+        rows[extra_us] = US_ROWS["US-003"].replace("US-003", extra_us)
     return (
         header
-        + "\n## MVP\n\n" + COLUMNS + "\n".join(mvp) + "\n"
-        + "\n## Hors MVP\n\n" + COLUMNS + "\n".join(out) + "\n\n"
-        + ESTIMATE.format(count=count, effort=effort)
+        + "\n## EPIC\n\n" + EPIC_COLUMNS + "\n".join(epics.values()) + "\n"
+        + "\n## User Stories\n\n" + US_COLUMNS + "\n".join(rows.values()) + "\n"
         + extra
     )
 
 
-EPIC_BACKLOG = HEADER.replace("| Orientation | US |", "| Orientation | EPIC |") + """
+def with_story_text(text: str) -> str:
+    rows = dict(US_ROWS)
+    rows["US-003"] = rows["US-003"].replace("dans l'objectif de ***\\<A VALIDER\\>***", text)
+    return backlog(rows)
+
+
+def listing_us003_under_epic001() -> str:
+    epics = dict(EPIC_ROWS)
+    epics["EPIC-001"] = epics["EPIC-001"].replace("• US-002 Créer une demande", "• US-002 Créer une demande<br>• US-003 Exporter les demandes")
+    epics["EPIC-002"] = epics["EPIC-002"].replace("• US-003 Exporter les demandes", "")
+    return backlog(epics=epics)
+
+
+def blank(row: str) -> str:
+    """The same row with its Valeur, Effort, and Priorité cells empty."""
+    import re
+    return re.sub(r"\|[^|]*\|[^|]*\|[^|]*\| (MVP|Hors MVP) \|$", r"|  |  |  | \1 |", row)
+
+
+OLD_MANAGED = HEADER + """
 ## MVP
 
 | ID | Application | Module | EPIC | Profils | User Story | Objectif | Informations complémentaires | Écart | FNC | Source | Valeur (taille T-shirt) | Effort (jours idéaux) | Priorité (1 à 5) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| EPIC-001 | Portail | Demandes | Gérer les demandes | Usager | • US-001 Lister les demandes<br>• US-002 Créer une demande | Suivre et déposer | Type : liste/filtre, écran de saisie |  | FNC-001<br>FNC-002 | Cahier des charges Démo, §2 p.3-4 | M | 5 | 1 |
-
-## Hors MVP
-
-| ID | Application | Module | EPIC | Profils | User Story | Objectif | Informations complémentaires | Écart | FNC | Source | Valeur (taille T-shirt) | Effort (jours idéaux) | Priorité (1 à 5) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| EPIC-002 | Portail | Export | Exporter les demandes | Agent | • US-003 Exporter les demandes | Archiver | Type : export |  | FNC-003 | Cahier des charges Démo, §4 p.8 |  | 1 |  |
+| US-007 | Portail | Demandes | Gérer les demandes | Usager | Lister les demandes | Suivre | Type : liste/filtre |  | FNC-001 | Cahier des charges Démo | M | 2 | 1 |
+| US-008 | Portail | Demandes | Gérer les demandes | Usager | Créer et exporter | Déposer | Type : écran de saisie |  | FNC-002<br>FNC-003 | Cahier des charges Démo | S |  |  |
 """
+
+CARRY_OLD = ("\n## Valeurs à reporter\n\n| ID | Effort | Valeur | Priorité |\n"
+             "|---|---|---|---|\n| US-008 (FNC-002, FNC-003) |  | S |  |\n")
+
+
+def converted(values_on: str = "US-001", extra: str = "") -> str:
+    rows = {key: blank(row) for key, row in US_ROWS.items()}
+    rows[values_on] = rows[values_on].replace("|  |  |  | ", "| M | 2 | 1 | ", 1)
+    epics = {key: blank(row) for key, row in EPIC_ROWS.items()}
+    return backlog(rows, epics, extra=extra)
 
 
 def codes(issues) -> list[str]:
     return [issue.code for issue in issues]
 
 
+CARRY = ("\n## Valeurs à reporter\n\n| US | Effort | Valeur | Priorité |\n"
+         "|---|---|---|---|\n| US-001 | 2 |  |  |\n")
+
+
+class ScriptSourceTests(unittest.TestCase):
+    def test_script_compiles_without_warnings(self) -> None:
+        import warnings
+        source = (SCRIPTS / "backlog_check.py").read_text(encoding="utf-8")
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            compile(source, "backlog_check.py", "exec")
+
+
 class MarkdownCheckTests(unittest.TestCase):
     def test_valid_backlog_has_no_issue(self) -> None:
         self.assertEqual(check_markdown(backlog(), INVENTORY), [])
-        self.assertEqual(check_markdown(EPIC_BACKLOG, INVENTORY), [])
 
     def test_row_with_wrong_column_count(self) -> None:
         rows = dict(US_ROWS)
-        rows["US-002"] = rows["US-002"].replace(" Nouveau |", "")
+        rows["US-002"] = rows["US-002"].replace(" Type : écran de saisie |", "")
         self.assertEqual(codes(check_markdown(backlog(rows), INVENTORY)), ["column-count"])
 
     def test_duplicate_us_id(self) -> None:
         rows = dict(US_ROWS)
-        rows["US-002"] = rows["US-002"].replace("US-002", "US-001")
-        self.assertIn("duplicate-id", codes(check_markdown(backlog(rows, hors=["US-003"]))))
-        epic = EPIC_BACKLOG.replace("• US-003 Exporter", "• US-002 Exporter")
-        self.assertEqual(codes(check_markdown(epic)), ["duplicate-id"])
+        rows["US-002"] = rows["US-002"].replace("| US-002 |", "| US-001 |")
+        self.assertIn("duplicate-id", codes(check_markdown(backlog(rows))))
+        epics = dict(EPIC_ROWS)
+        epics["EPIC-002"] = epics["EPIC-002"].replace("| EPIC-002 |", "| EPIC-001 |")
+        self.assertIn("duplicate-id", codes(check_markdown(backlog(epics=epics))))
 
-    def test_fnc_of_inventory_missing_from_backlog(self) -> None:
-        text = backlog().replace("| Fonctionnalités non reprises | FNC-004 |\n", "")
+    def test_old_layout_is_reported(self) -> None:
+        self.assertIn("old-layout", codes(check_markdown(OLD_LAYOUT)))
+
+    def test_functional_design_with_fnc_is_reported(self) -> None:
+        issues = codes(check_markdown(backlog(), INVENTORY.replace("US-", "FNC-")))
+        self.assertIn("fd-old-identifiers", issues)
+        self.assertNotIn("unknown-us", issues)
+
+    def test_unescaped_validation_marker(self) -> None:
+        self.assertIn("unescaped-marker",
+                      codes(check_markdown(with_story_text("dans l'objectif de ***<A VALIDER>***"))))
+
+    def test_escaped_validation_marker_is_valid(self) -> None:
+        self.assertEqual([], codes(check_markdown(with_story_text("dans l'objectif de ***\\<A VALIDER\\>***"))))
+
+    def test_epic_story_mismatch(self) -> None:
+        self.assertIn("epic-story-mismatch", codes(check_markdown(listing_us003_under_epic001())))
+
+    def test_invalid_scope_value(self) -> None:
+        self.assertIn("scope-value", codes(check_markdown(backlog().replace("| Hors MVP |", "| Hors-MVP |", 1))))
+
+    def test_two_table_layout_is_required(self) -> None:
+        epic_only = HEADER + "\n## User Stories\n\n" + US_COLUMNS + "\n".join(US_ROWS.values()) + "\n"
+        self.assertIn("missing-table", codes(check_markdown(epic_only)))
+        renamed = backlog().replace("| Priorité (1 à 5) | Périmètre |", "| Priorité (1 à 5) | Portée |")
+        self.assertIn("missing-column", codes(check_markdown(renamed)))
+
+    def test_listed_story_without_row_and_unknown_epic(self) -> None:
+        epics = dict(EPIC_ROWS)
+        epics["EPIC-002"] = epics["EPIC-002"].replace("• US-003 Exporter les demandes",
+                                                      "• US-003 Exporter les demandes<br>• US-009 Archiver")
+        self.assertEqual(codes(check_markdown(backlog(epics=epics))), ["story-without-row"])
+        rows = dict(US_ROWS)
+        rows["US-003"] = rows["US-003"].replace("EPIC-002 Exporter", "EPIC-009 Exporter")
+        self.assertIn("unknown-epic", codes(check_markdown(backlog(rows))))
+        rows["US-003"] = rows["US-003"].replace("EPIC-009 Exporter", "Exporter")
+        self.assertIn("unknown-epic", codes(check_markdown(backlog(rows))))
+
+    def test_epic_scope_follows_its_stories(self) -> None:
+        epics = dict(EPIC_ROWS)
+        epics["EPIC-001"] = epics["EPIC-001"].replace("| MVP |", "| Hors MVP |")
+        self.assertEqual(codes(check_markdown(backlog(epics=epics))), ["epic-scope"])
+        rows = dict(US_ROWS)
+        rows["US-002"] = rows["US-002"].replace("| MVP |", "| Hors MVP |")
+        self.assertEqual(check_markdown(backlog(rows)), [])
+
+    def test_us_missing_from_backlog(self) -> None:
+        issues = check_markdown(backlog(drop="US-002"), INVENTORY)
+        self.assertIn("missing-us", codes(issues))
+        text = backlog().replace("| Fonctionnalités non reprises | US-004 |\n", "")
         issues = check_markdown(text, INVENTORY)
-        self.assertEqual(codes(issues), ["missing-fnc"])
-        self.assertIn("FNC-004", issues[0].message)
+        self.assertEqual(codes(issues), ["missing-us"])
+        self.assertIn("US-004", issues[0].message)
 
-    def test_fnc_unknown_to_inventory(self) -> None:
-        rows = dict(US_ROWS)
-        rows["US-002"] = rows["US-002"].replace("FNC-002", "FNC-077")
-        self.assertIn("unknown-fnc", codes(check_markdown(backlog(rows), INVENTORY)))
+    def test_us_unknown_to_inventory(self) -> None:
+        self.assertIn("unknown-us", codes(check_markdown(backlog(extra_us="US-099"), INVENTORY)))
 
-    def test_story_without_fnc(self) -> None:
-        rows = dict(US_ROWS)
-        rows["US-002"] = rows["US-002"].replace("| FNC-002 |", "|  |")
-        self.assertIn("story-without-fnc", codes(check_markdown(backlog(rows))))
+    def test_withdrawn_feature_is_not_required(self) -> None:
+        inventory = INVENTORY.replace("• US-004 — Archiver", "• US-004 — Archiver (retirée)")
+        text = backlog().replace("| Fonctionnalités non reprises | US-004 |\n", "")
+        self.assertEqual(check_markdown(text, inventory), [])
 
     def test_source_citing_the_canvas(self) -> None:
         rows = dict(US_ROWS)
-        rows["US-001"] = rows["US-001"].replace("Cahier des charges Démo, §2 p.3", "Project Canvas, § 5.2")
+        rows["US-001"] = rows["US-001"].replace("• Conception fonctionnelle (§3.1)", "• Project Canvas (§5.2)")
         self.assertEqual(codes(check_markdown(backlog(rows))), ["canvas-cited"])
         header = HEADER.replace(
             "| Cahier des charges Démo | Besoin initial du client | 01/12/2026 |",
@@ -164,62 +257,94 @@ class MarkdownCheckTests(unittest.TestCase):
         )
         self.assertEqual(codes(check_markdown(backlog(header=header))), ["canvas-cited"])
 
-    def test_epic_table_total_mismatch(self) -> None:
-        self.assertEqual(codes(check_markdown(backlog(count="7"))), ["total-mismatch"])
-        self.assertEqual(codes(check_markdown(backlog(effort="9"))), ["total-mismatch"])
+    def test_question_pointer_cites_the_canvas(self) -> None:
+        rows = dict(US_ROWS)
+        rows["US-001"] = rows["US-001"].replace("(§3.1)", "(§3.1) (question 2)")
+        self.assertEqual(codes(check_markdown(backlog(rows))), ["canvas-cited"])
 
-    def test_tshirt_scale_has_no_total(self) -> None:
-        text = backlog().replace("| 5 | Proposition", "| M | Proposition").replace(
-            "| 1 | Proposition (sans source projet) : 1", "| S | Proposition (sans source projet) : 1")
-        text = text.replace("| **Total** |  | **3** | **6** |  |  |  |\n", "")
-        self.assertEqual(check_markdown(text), [])
+    def test_user_added_verified_column_is_kept_and_never_written(self) -> None:
+        added = backlog().replace("| Source | Valeur (taille T-shirt)", "| Source | Vérifié | Valeur (taille T-shirt)", 1)
+        added = added.replace("|---|---|---|---|---|---|---|---|---|---|---|\n| EPIC-001",
+                              "|---|---|---|---|---|---|---|---|---|---|---|---|\n| EPIC-001", 1)
+        added = added.replace("(§2 p.3-4) | M |", "(§2 p.3-4) |  | M |").replace("(§4 p.8) |  | 1 |", "(§4 p.8) |  |  | 1 |")
+        self.assertEqual(check_markdown(added), [])
+        written = added.replace("(§2 p.3-4) |  | M |", "(§2 p.3-4) | Oui | M |")
+        self.assertEqual(codes(check_markdown(written, previous=added)), ["user-column-written"])
+        self.assertEqual(codes(check_markdown(added, previous=written)), ["user-value-lost"])
+
+    def test_epic_table_total(self) -> None:
+        total = "| **Total** |  |  |  |  |  |  |  | **{}** |  |  |"
+        good = backlog().replace("| Hors MVP |\n\n## User Stories", "| Hors MVP |\n" + total.format(6) + "\n\n## User Stories")
+        self.assertEqual(check_markdown(good), [])
+        bad = backlog().replace("| Hors MVP |\n\n## User Stories", "| Hors MVP |\n" + total.format(9) + "\n\n## User Stories")
+        self.assertEqual(codes(check_markdown(bad)), ["total-mismatch"])
 
     def test_lost_user_value_is_reported(self) -> None:
         rows = dict(US_ROWS)
         rows["US-001"] = rows["US-001"].replace("| M | 2 | 1 |", "| M |  | 1 |")
-        current = backlog(rows)
-        issues = check_markdown(current, previous=backlog())
-        self.assertEqual(codes(issues), ["user-value-lost"])
-        kept = backlog(rows, extra=(
-            "\n## Valeurs à reporter\n\n| FNC/US | Vérifié | Effort | Valeur | Priorité |\n"
-            "|---|---|---|---|---|\n| US-001 |  | 2 |  |  |\n"))
-        self.assertEqual(check_markdown(kept, previous=backlog()), [])
+        self.assertEqual(codes(check_markdown(backlog(rows), previous=backlog())), ["user-value-lost"])
+        self.assertEqual(check_markdown(backlog(rows, extra=CARRY), previous=backlog()), [])
 
     def test_changed_user_value_is_reported(self) -> None:
         rows = dict(US_ROWS)
         rows["US-001"] = rows["US-001"].replace("| M | 2 | 1 |", "| L | 2 | 1 |")
         self.assertEqual(codes(check_markdown(backlog(rows), previous=backlog())), ["user-value-lost"])
+        epics = dict(EPIC_ROWS)
+        epics["EPIC-001"] = epics["EPIC-001"].replace("| M | 5 | 1 |", "| M | 7 | 1 |")
+        self.assertEqual(codes(check_markdown(backlog(epics=epics), previous=backlog())), ["user-value-lost"])
 
-    def test_seeded_values_follow_their_fnc(self) -> None:
+    def test_seeded_values_follow_their_user_story(self) -> None:
         seeded = HEADER + """
 ## MVP
 
-| ID | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (jours idéaux) | Valeur (taille T-shirt) | Priorité (1 à 5) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| FNC-001 | Portail | Demandes | Lister les demandes | Liste | Usager | Cahier des charges Démo | Oui | 2 | M | 1 |
+| ID | Application | Module | EPIC | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (jours idéaux) | Valeur (taille T-shirt) | Priorité (1 à 5) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| US-001 | Portail | Demandes | Gérer les demandes | Lister les demandes | Liste | Usager | Cahier des charges Démo | Oui | 2 | M | 1 |
 
 ## Hors MVP
 
-| ID | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (jours idéaux) | Valeur (taille T-shirt) | Priorité (1 à 5) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| FNC-004 | Portail | Export | Archiver | Archive | Agent | Cahier des charges Démo |  | 4 |  |  |
+| ID | Application | Module | EPIC | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (jours idéaux) | Valeur (taille T-shirt) | Priorité (1 à 5) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| US-004 | Portail | Export | Exporter les demandes | Archiver | Archive | Agent | Cahier des charges Démo |  | 4 |  |  |
 """
-        issues = check_markdown(backlog(), previous=seeded)
+        rows = {key: blank(row) for key, row in US_ROWS.items()}
+        rows["US-001"] = US_ROWS["US-001"]
+        epics = {key: blank(row) for key, row in EPIC_ROWS.items()}
+        issues = check_markdown(backlog(rows, epics), previous=seeded)
         self.assertEqual(codes(issues), ["user-value-lost", "user-value-lost"])
         messages = " ".join(issue.message for issue in issues)
         self.assertIn("Vérifié", messages)
-        self.assertIn("FNC-004", messages)
+        self.assertIn("US-004", messages)
 
-    def test_seeded_values_copied_onto_an_epic_row(self) -> None:
+    def test_old_managed_layout_values_follow_their_feature(self) -> None:
+        self.assertEqual(check_markdown(converted("US-001", CARRY_OLD), previous=OLD_MANAGED), [])
+        wrong = codes(check_markdown(converted("US-003", CARRY_OLD), previous=OLD_MANAGED))
+        self.assertIn("user-value-lost", wrong)
+        self.assertIn("user-column-written", wrong)
+        self.assertIn("user-value-lost", codes(check_markdown(converted("US-001"), previous=OLD_MANAGED)))
+
+    def test_takeover_writes_no_user_value(self) -> None:
         seeded = HEADER + """
 ## MVP
 
-| ID | Application | Module | Fonctionnalité | Description succincte | Profil | Source | Effort (jours idéaux) | Valeur (taille T-shirt) | Priorité (1 à 5) |
-|---|---|---|---|---|---|---|---|---|---|
-| FNC-001 | Portail | Demandes | Lister les demandes | Liste | Usager | Cahier des charges Démo | 5 | M | 1 |
+| ID | Application | Module | EPIC | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (jours idéaux) | Valeur (taille T-shirt) | Priorité (1 à 5) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| US-001 | Portail | Demandes | Gérer les demandes | Lister | Liste | Usager | Cahier des charges Démo |  | 2 | M | 1 |
+| US-002 | Portail | Demandes | Gérer les demandes | Créer | Saisie | Usager | Cahier des charges Démo |  |  |  |  |
+
+## Hors MVP
+
+| ID | Application | Module | EPIC | Fonctionnalité | Description succincte | Profil | Source | Vérifié | Effort (jours idéaux) | Valeur (taille T-shirt) | Priorité (1 à 5) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| US-003 | Portail | Export | Exporter les demandes | Exporter | Export | Agent | Cahier des charges Démo |  |  |  |  |
 """
-        issues = check_markdown(EPIC_BACKLOG, previous=seeded)
-        self.assertIn("user-value-lost", codes(issues))
+        self.assertEqual(check_markdown(converted("US-001"), previous=seeded), [])
+        rows = {key: blank(row) for key, row in US_ROWS.items()}
+        rows["US-001"] = US_ROWS["US-001"]
+        rows["US-002"] = rows["US-002"].replace("|  |  |  | MVP |", "| S |  |  | MVP |")
+        self.assertEqual(codes(check_markdown(backlog(rows, {k: blank(v) for k, v in EPIC_ROWS.items()}),
+                                              previous=seeded)), ["user-column-written"])
+        self.assertIn("user-column-written", codes(check_markdown(backlog(rows), previous=seeded)))
 
     def test_accepted_import_is_not_reported(self) -> None:
         rows = dict(US_ROWS)
@@ -229,28 +354,17 @@ class MarkdownCheckTests(unittest.TestCase):
                          ["user-column-written", "user-value-lost"])
         self.assertEqual(check_markdown(backlog(rows), previous=backlog(), accepted={"US-001", "US-002"}), [])
 
-    def test_withdrawn_feature_is_not_required(self) -> None:
-        inventory = INVENTORY.replace("• FNC-004 — Archiver", "• FNC-004 — Archiver (retirée)")
-        text = backlog().replace("| Fonctionnalités non reprises | FNC-004 |\n", "")
-        self.assertEqual(check_markdown(text, inventory), [])
-
     def test_dropped_reported_value_is_lost(self) -> None:
         rows = dict(US_ROWS)
         rows["US-001"] = rows["US-001"].replace("| M | 2 | 1 |", "| M |  | 1 |")
-        previous = backlog(rows, extra=(
-            "\n## Valeurs à reporter\n\n| FNC/US | Vérifié | Effort | Valeur | Priorité |\n"
-            "|---|---|---|---|---|\n| US-001 |  | 2 |  |  |\n"))
-        issues = check_markdown(backlog(rows), previous=previous)
+        issues = check_markdown(backlog(rows), previous=backlog(rows, extra=CARRY))
         self.assertEqual(codes(issues), ["user-value-lost"])
         self.assertIn("US-001", issues[0].message)
 
     def test_reported_value_moved_back_to_its_row(self) -> None:
         rows = dict(US_ROWS)
         rows["US-001"] = rows["US-001"].replace("| M | 2 | 1 |", "| M |  | 1 |")
-        previous = backlog(rows, extra=(
-            "\n## Valeurs à reporter\n\n| FNC/US | Vérifié | Effort | Valeur | Priorité |\n"
-            "|---|---|---|---|---|\n| US-001 |  | 2 |  |  |\n"))
-        self.assertEqual(check_markdown(backlog(), previous=previous), [])
+        self.assertEqual(check_markdown(backlog(), previous=backlog(rows, extra=CARRY)), [])
 
     def test_empty_user_column_written(self) -> None:
         rows = dict(US_ROWS)
@@ -259,21 +373,16 @@ class MarkdownCheckTests(unittest.TestCase):
         self.assertEqual(codes(issues), ["user-column-written"])
         self.assertIn("US-002", issues[0].message)
 
-    def test_question_pointer_cites_the_canvas(self) -> None:
-        rows = dict(US_ROWS)
-        rows["US-001"] = rows["US-001"].replace("§2 p.3 |", "§2 p.3 (question 2) |")
-        self.assertEqual(codes(check_markdown(backlog(rows))), ["canvas-cited"])
-
     def test_identifier_changed_without_renumbering(self) -> None:
-        rows = {
-            "US-001": US_ROWS["US-001"],
-            "US-002": US_ROWS["US-002"],
-            "US-003": US_ROWS["US-003"].replace("| US-003 |", "| US-004 |"),
-        }
-        issues = check_markdown(backlog(rows, hors=["US-003"]), previous=backlog())
-        self.assertIn("id-changed", codes(issues))
-        epic = EPIC_BACKLOG.replace("| EPIC-002 |", "| EPIC-003 |")
-        self.assertIn("id-changed", codes(check_markdown(epic, previous=EPIC_BACKLOG)))
+        rows = dict(US_ROWS)
+        rows["US-003"] = rows["US-003"].replace("| US-003 |", "| US-005 |")
+        epics = dict(EPIC_ROWS)
+        epics["EPIC-002"] = epics["EPIC-002"].replace("US-003", "US-005")
+        self.assertIn("id-changed", codes(check_markdown(backlog(rows, epics), previous=backlog())))
+        epics = dict(EPIC_ROWS)
+        epics["EPIC-002"] = epics["EPIC-002"].replace("| EPIC-002 |", "| EPIC-003 |")
+        rows = {key: value.replace("EPIC-002", "EPIC-003") for key, value in US_ROWS.items()}
+        self.assertIn("id-changed", codes(check_markdown(backlog(rows, epics), previous=backlog())))
 
     def test_escaped_pipe_keeps_column_count(self) -> None:
         rows = dict(US_ROWS)
@@ -311,7 +420,7 @@ class MarkdownCheckTests(unittest.TestCase):
             good = Path(directory) / "good.md"
             good.write_text(backlog(), encoding="utf-8")
             bad = Path(directory) / "bad.md"
-            bad.write_text(backlog(count="7"), encoding="utf-8")
+            bad.write_text(backlog().replace("| Hors MVP |", "| Hors-MVP |", 1), encoding="utf-8")
             script = str(SCRIPTS / "backlog_check.py")
 
             def run(*arguments: str) -> subprocess.CompletedProcess:
@@ -321,10 +430,8 @@ class MarkdownCheckTests(unittest.TestCase):
             self.assertEqual(run("markdown", str(good)).returncode, 0)
             result = run("markdown", str(bad))
             self.assertEqual(result.returncode, 1)
-            self.assertIn('"total-mismatch"', result.stdout)
+            self.assertIn('"scope-value"', result.stdout)
             self.assertEqual(run("markdown", str(Path(directory) / "absent.md")).returncode, 2)
-
-
 
 MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 RELS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -418,7 +525,7 @@ def workbook(directory: str, name: str = NAME, **changes) -> Path:
     sheets = changes.get("sheets") or [
         ("Cartouche", changes.get("cartouche", CARTOUCHE), {"view": False, "merged": changes.get("merge_cartouche", False)}),
         ("Vue détaillée", changes.get("detail", DETAIL), changes.get("detail_options", {})),
-        ("Vue par EPIC", BY_EPIC, {}),
+        ("Vue par EPIC", changes.get("by_epic", BY_EPIC), {}),
         ("Différences V1.0 – V2.0", changes.get("differences", DIFFERENCES), {"view": False}),
     ]
     for sheet_name, rows, options in sheets:
@@ -528,6 +635,14 @@ class RenderedDocumentTests(unittest.TestCase):
     def test_detailed_view_changed_user_value(self) -> None:
         detail = DETAIL[:1] + [["US-001", "Gérer les demandes", "Lister les demandes", 4]] + DETAIL[2:]
         self.assertEqual(self.xlsx(detail=detail), ["user-value-mismatch"])
+
+    def test_view_by_epic_user_values_are_checked(self) -> None:
+        by_epic = [["ID", "EPIC", "Effort (jours idéaux)", "Valeur (taille T-shirt)"],
+                   ["EPIC-001", "Gérer les demandes", 5, "M"],
+                   ["EPIC-002", "Exporter les demandes", 1, ""]]
+        self.assertEqual(self.xlsx(by_epic=by_epic), [])
+        by_epic[1][2] = 6
+        self.assertEqual(self.xlsx(by_epic=by_epic), ["user-value-mismatch"])
 
     def test_red_in_version_column_before_comment(self) -> None:
         differences = [["Élément", "V1.0", "V2.0", "Commentaire"],

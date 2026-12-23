@@ -1,6 +1,6 @@
 ---
 name: document-project-canvas
-description: Create, format, and validate a human-facing Project Canvas document from the validated Project Canvas business artefact produced by project-framing. Use for native Markdown, Microsoft Word, or Google Docs delivery, including requests to apply a compatible supplied template or to run documentary restitution immediately after project framing. Preserve all business meaning, structure, source references, Decisions, questions, and the user-owned Verified column without adding or resolving project knowledge.
+description: Create, format, and validate a human-facing Project Canvas document from the validated Project Canvas business artefact produced by project-framing. Use for native Markdown, Microsoft Word, or Google Docs delivery, including requests to apply a compatible supplied template or to run documentary restitution immediately after project framing. Preserve all business meaning, structure, source references, Decisions, questions, and every column the user added without adding or resolving project knowledge.
 ---
 
 # Document Project Canvas
@@ -27,7 +27,7 @@ Act as a technical writer.
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.8 — VERSION DIFFERENCE TABLE RENDERED ONLY WHEN SUPPLIED BY THE USER, AFTER THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS AND VERSION DIFFERENCE TABLES; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED METHODOLOGY VERSION 0.9 — CANVAS SCOPE AT EPIC LEVEL; VERSION DIFFERENCE TABLE RENDERED ONLY WHEN SUPPLIED BY THE USER, AFTER THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS AND VERSION DIFFERENCE TABLES; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; MANUAL RE-TEST REQUIRED
 
 ## Purpose
@@ -175,10 +175,12 @@ location. Preserve:
   separately from options and proposals;
 - Risks separately from confirmed Issues;
 - the 5.1 module list, the paragraphs before the 5.2 and 5.3 tables, the MVP
-  rows, and the Outside MVP rows;
+  EPIC rows, and the Outside MVP EPIC rows; a feature-level Canvas written
+  before `project-framing` 0.19 is rendered as supplied, with its own
+  columns;
 - every cell of the Source column and every `(§x p.y)` or `(question N)`
   reference, verbatim;
-- every cell of the Verified column, unchanged, including empty cells;
+- every cell of a column the user added, unchanged, including empty cells;
 - question numbers, Application and Module cells, and answers.
 
 Also map every planned non-structural sentence in the document back to exact
@@ -199,8 +201,8 @@ Apply the rules in [document structure](references/document-structure.md).
 
 Use the Canvas headings with their numbering. Reproduce the Canvas tables
 exactly, with all their columns and rows, and keep prose as prose: do not
-convert paragraphs into tables or tables into prose. Never write in the
-Verified column.
+convert paragraphs into tables or tables into prose. Never write in a
+column the user added.
 
 Keep the document concise and stakeholder-facing, but preserve every material
 Canvas statement. Include only metadata supplied by the artefact or user.
@@ -295,7 +297,7 @@ validation.
   document without an explicit request for that combined scope.
 - Do not hide uncertainty, divergent figures, `To be defined` gaps, open
   questions, or source references for visual simplicity.
-- Do not write, change, or clear a value in the Verified column.
+- Do not write, change, or clear a value in a column the user added.
 - Do not add a readiness block, appendix, or summary after section 10.
 - Do not modify the Canonical Domain Model, Knowledge Model, Project Model, or
   Project Canvas business contract.

@@ -14,7 +14,7 @@ output.
 - [Missing and contradictory information](#missing-and-contradictory-information)
 - [Tabular sections (mandatory format)](#tabular-sections-mandatory-format)
 - [Functional scope tables](#functional-scope-tables)
-- [Feature formulation rules](#feature-formulation-rules)
+- [EPIC formulation rules](#epic-formulation-rules)
 - [Downstream readiness](#downstream-readiness)
 - [Later adjustments](#later-adjustments)
 
@@ -22,8 +22,9 @@ output.
 
 The Project Canvas is the primary `project-framing` artefact: the identity
 card of the Project. It transforms the available expression of need into a
-shared project understanding that is reliable enough to support functional and
-technical design without repeating the complete framing effort.
+shared project understanding that is reliable enough to support functional
+design, backlog preparation, and the technical design done outside the plugin,
+without repeating the complete framing effort.
 
 It is not a requirements specification, technical architecture, backlog,
 document template, or document-format conversion. Its logical structure is
@@ -132,14 +133,39 @@ providers. Do not infer system interaction from stakeholder status.
   responsibilities (FR: `Responsabilités`); validation-circuit functions (FR:
   `Fonctions des circuits de validation`); rights organization (FR:
   `Organisation des droits`); access rules (FR: `Règles d'accès`); target
-  profiles and rights matrix (FR: `Profils cibles et matrice des droits`).
+  profiles and rights matrix (FR: `Profils cibles et matrice des droits`);
+  existing-profile mapping (FR: `Correspondance des profils existants`).
+- **Existing-profile mapping:** only when the sources cite profiles of the
+  existing system (for example in a user manual) that the reference document
+  does not define, the table `Existing profile | Target profile | Source`
+  (FR: `Profil existant | Profil cible | Source`), one row per existing
+  profile, the target profile being the reference profile that the sources
+  show carrying the same rights. When no source supports the mapping, write
+  `To be defined` and ask one grouped question in section 9 covering every
+  unmapped profile. Only profiles that use the application are mapped:
+  workflow actors, approval bodies, and message recipients that never log in
+  (for example a finance office, a director, or the participants of an
+  event) are not profiles. This table is the only place of the project
+  design where existing profiles appear: the Functional Design describes the
+  new application with the target profiles only.
 
 Do not invent personas or enrich sparse user information into unsupported
-profiles.
+profiles. The reference profiles are the target profiles that the reference
+document (for example the CCTP) defines; names it cites only to describe the
+existing system are legacy names. When several documents propose a profile
+list and none states which is the reference, ask which one is before
+composing section 5 (see [section 9](#9-questions)).
 
 ### 5. Functional Scope
 
-Three subsections, defined in [Functional scope tables](#functional-scope-tables):
+Section 5 roughs out the functional scope; it is not a backlog. It holds
+exactly three tables, defined in [Functional scope tables](#functional-scope-tables),
+and no identifier, user story, profile, value column (effort, value,
+priority), or estimate. The user stories are extracted later by
+`functional-design`, and the EPICs are then managed by `product-backlog`.
+A feature-level Canvas written before methodology 0.19 (one row per feature,
+with a Profile column) stays valid; convert it to EPIC level only on the
+user's request, and never when the Canvas is frozen.
 
 - **5.1 Module list** (FR: `Liste des modules`);
 - **5.2 MVP**, optionally qualified by the target product and release (FR
@@ -232,7 +258,8 @@ The `No. | Application | Module | Question | Answers provided` table
 - Report every answer in the affected sections as well.
 
 Retain only project-specific questions whose answer conditions the Project
-definition, `functional-design`, `technical-design`, or backlog preparation.
+definition, its technical constraints, `functional-design`, or backlog
+preparation.
 The workflow state may count these questions but never contains their
 wording. Resume only the rows marked `To be provided` and reconcile them with
 the pending count. Questions discovered while a guided batch is still pending
@@ -319,7 +346,7 @@ Preserve these distinctions:
 - proposed or optional Scope versus approved Scope;
 - Existing versus Target versus Transition.
 
-The Functional Scope feature inventory is expected; detailed feature
+The Functional Scope is expected at EPIC level; user stories, detailed
 behavior, exception flows, field specifications, full journeys, functional
 data models, and acceptance criteria belong downstream. Architecture,
 components, API contracts, data flows, deployment design, and security design
@@ -348,8 +375,8 @@ belong downstream; the settled target stack belongs in 6.1.
   only within the scope the source gives it: for example « the manuals
   prevail » for the functional scope does not settle a behavior divergence;
   when the scope of the precedence is unclear, ask. A capability shown only in the mockups or manuals follows
-  the exhaustiveness rule of the
-  [Feature Formulation Rules](#feature-formulation-rules).
+  the coverage rule of the
+  [EPIC Formulation Rules](#epic-formulation-rules).
 
 ## Tabular Sections (Mandatory Format)
 
@@ -359,8 +386,9 @@ below.
 | Section | Columns (EN) | Columns (FR) |
 | --- | --- | --- |
 | 4.1 Populations | `Population \| Indicative target volume \| Main usage` | `Population \| Volume cible indicatif \| Usage principal` |
+| 4 Existing-profile mapping | `Existing profile \| Target profile \| Source` | `Profil existant \| Profil cible \| Source` |
 | 5.1 Module list | `Application \| Module` | `Application \| Module` |
-| 5.2 MVP and 5.3 Outside MVP | `Application \| Module \| Feature \| Short description \| Profile \| Source \| Verified` | `Application \| Module \| Fonctionnalité \| Description succincte \| Profil \| Source \| Vérifié` |
+| 5.2 MVP and 5.3 Outside MVP | `Application \| Module \| EPIC \| Short description \| Source` | `Application \| Module \| EPIC \| Description succincte \| Source` |
 | 7 Risks | `Risk \| Impact \| Solution` | `Risque \| Impact \| Solution` |
 | 8 Decisions | `Topic \| Decision` | `Thème \| Décision` |
 | 9 Questions | `No. \| Application \| Module \| Question \| Answers provided` | `N° \| Application \| Module \| Question \| Réponses apportées` |
@@ -406,29 +434,16 @@ below.
   keeps its position. Its rows move with it in 5.2 and 5.3. The delivery
   message states where each moved or created module and its rows were placed
   (table and row number).
-- Under the table, write: "The page details of each feature appear in the
+- Under the table, write: "The page details of each EPIC appear in the
   Source column of the following tables." (FR: « Le détail des pages de chaque
-  fonctionnalité figure dans la colonne Source des tableaux suivants. »).
+  EPIC figure dans la colonne Source des tableaux suivants. »).
 
-### Paragraphs Before the 5.2 Table
-
-Before the MVP table, explain in short paragraphs:
-
-- the **Verified** column: rows checked against the sources by the team, with
-  `Yes`, `No`, or `Partial` when a verified row was merged with an unverified
-  one (FR: `Oui`, `Non`, `Partiel`);
-- the **Profile** column: the reference document from which the profiles come
-  (with its precise reference), the fact that read-only profiles appear only
-  on consultation features, and who manages the parameters;
-- the groupings actually used, without inventing a module: parameters and
-  referentials are centralized in an
-  "Administration and settings" module (FR: « Administration et
-  paramétrage »); features of the same business object are grouped in
-  "<Object>: …" modules (FR: « <Objet> : … »); simple exports are integrated
-  into the corresponding list row, while an export with several states or
-  formats has its own row.
+No paragraph precedes the 5.2 table.
 
 ### 5.2 MVP and 5.3 Outside MVP Columns
+
+One row per EPIC, with the columns
+`Application | Module | EPIC | Short description | Source`.
 
 - **Application:** the target application of the module. Rows of the
   cross-cutting application come first, then those of the business
@@ -444,31 +459,19 @@ Before the MVP table, explain in short paragraphs:
   an application, the rows of the 5.1 modules in the 5.1 order, then the rows
   of the modules found only in 5.3, each group in the order of appearance in
   the sources.
-- **Feature:** see [Feature formulation rules](#feature-formulation-rules).
-- **Short description:** `•` bullets and `◦` sub-bullets carrying the
-  business rules, states, filters, exports, and notable novelties. Exclude
-  acceptance criteria, field specifications, and screen design.
-- **Profile:** one profile per bullet, taken from the technical profiles of
-  the reference document (for example the CCTP), in that document's order.
-  The reference profiles are the target profiles that this document defines;
-  names it cites only to describe the existing system are legacy names. When
-  several documents propose a profile list and none states which is the
-  reference, ask which one is before composing the inventory (see
-  [section 9](#9-questions)).
-  Use `Automatic processing` (FR: `Traitement automatique`) for scheduled
-  processing and automatic notifications, and `To be defined` (FR:
-  `À définir`) when the profile is unknown. Read-only profiles appear only on
-  consultation features. When a source uses a profile that the reference
-  document does not define (for example a legacy profile of a user manual),
-  write the reference profile that the sources show carrying the same rights;
-  when no source supports the mapping, write `To be defined` and ask
-  one grouped question in section 9 covering every unmapped profile. Legacy profile names never appear in the Profile cell. When a
-  row joins mapped and unmapped profiles, list the mapped profiles, then `To be defined` as the last bullet.
+- **EPIC:** see [EPIC formulation rules](#epic-formulation-rules).
+- **Short description:** 2 to 5 `•` bullets naming the main capabilities of
+  the EPIC, one short line each, for example « Création, suivi et annulation
+  des demandes » or « Notifications aux demandeurs ». No business-rule
+  detail, field, acceptance criterion, or screen design: they belong to
+  `functional-design`.
 - **Source:** one bullet per document: the full document name of its row
-  in the reference documents table, then its precise references in
-  parentheses, for example `• Cahier des clauses techniques particulières
+  in the reference documents table, then the § and pages that cover the EPIC
+  in parentheses, for example `• Cahier des clauses techniques particulières
   (§4.1.2.2 p.24 ; §4.2.1 p.25-26)` or `• Manuel utilisateur du référentiel
-  (p.8-10)`; never an abbreviation. Order the references of a
+  (p.8-10)`; never an abbreviation. `functional-design` reads these
+  references to extract the user stories, so they cover the whole EPIC.
+  Order the references of a
   bullet by page; a page-only reference takes its page position among the §
   references, and a § reference without page follows the paginated ones in
   document order. Merge overlapping or adjacent pages of the same reference
@@ -489,38 +492,38 @@ Before the MVP table, explain in short paragraphs:
   them in ascending order: `• Échange avec <client> (date à préciser ;
   questions 16 et 18)` (EN: `questions 16 and 18`). Cite
   precise pages, never a range covering the whole document.
-- **Verified:** always created empty. Only the user fills it (`Yes`, `No`,
-  `Partial`). The skill never writes, changes, or clears a value in it. When a
-  revision merges or materially changes a row that carries a value, keep the
-  cell as it is and report the row in the delivery message for the user to
-  review.
+- **No Verified column:** the Canvas has none. A column the user added to a
+  5.2 or 5.3 table, including the Verified column of a Canvas written before
+  methodology 0.19, is kept as it is: the skill never writes, changes, or
+  clears it, and reports in the delivery message the rows merged or materially
+  changed while carrying a value.
 
 ### 5.2 MVP Content
 
-The validated feature inventory of the first useful target. Features do not
-depend only on the sources: a feature added or retained by the user enters
-the MVP, and its Source cell states its origin (proposal or orientation from
-the bidder, or exchange with the client). Do not include proposed or optional
-features that the user has not retained; place an option in 5.3.
+The validated EPICs of the first useful target. EPICs do not depend only on
+the sources: an EPIC added or retained by the user enters the MVP, and its
+Source cell states its origin (proposal or orientation from the bidder, or
+exchange with the client). Do not include proposed or optional scope that
+the user has not retained; place an option in 5.3.
 
 When an answer renames, splits, merges, or moves a module, update the 5.1
-list, the module of every affected 5.2 and 5.3 row (including feature names
-that contain the module name, such as « Notifier les événements de
-<module> »), the section 9 Module cells, and the prose in the same revision,
-and add the question to the Source cell of every row whose content, module,
-or application changed. Keep unchanged the wording of the questions in
-section 9 and the names of the existing system presented as such (for
-example a legacy menu entry): they record what was asked or what exists.
+list, the module of every affected 5.2 and 5.3 row (including EPIC names
+that contain the module name), the section 9 Module cells, and the prose in
+the same revision, and add the question to the Source cell of every row
+whose content, module, or application changed. Keep unchanged the wording of
+the questions in section 9 and the names of the existing system presented as
+such (for example a legacy menu entry): they record what was asked or what
+exists.
 
 ### 5.3 Outside MVP Content
 
 Before the table, write two prose paragraphs with their references (§, page,
 or question number):
 
-1. the features explicitly removed by the source or by the client;
+1. the capabilities explicitly removed by the source or by the client;
 2. the elements that the consultation excludes or places out of scope.
 
-These elements never become table rows. The table contains only:
+These elements never become table rows. The table contains only EPICs of:
 
 - options, attached to their real module, the first bullet of the Short
   description stating that the row is an option and who carries it:
@@ -536,48 +539,41 @@ These elements never become table rows. The table contains only:
 Keep explicit exclusions distinct from options and deferred work. Never infer
 that an idea is outside MVP merely because it is not listed in the MVP.
 
-## Feature Formulation Rules
+## EPIC Formulation Rules
 
-- **Feature** starts with an infinitive verb and uses generic terms. Examples:
-  - EN: List…, Filter…, Search…, Create…, Edit…, View the details of…,
-    Delete…, Archive…, Duplicate…, Validate…, Close…, Export…, Import…,
-    Generate…, Configure…, Delegate…, Notify…, Remind…
-  - FR: Lister…, Filtrer…, Rechercher…, Créer…, Éditer…, Visualiser le détail
-    d'un…, Supprimer…, Archiver…, Dupliquer…, Valider…, Clôturer…,
-    Exporter…, Importer…, Générer…, Paramétrer…, Déléguer…, Notifier…,
-    Relancer…
-- Standard formulations: "List and filter the …" (FR: « Lister et filtrer les
-  … »), "View the record / the details of a …" (FR: « Visualiser la fiche / le
-  détail d'un … »).
-- One row "Notify the events of <module>" (FR: « Notifier les événements de
-  <module> »), with the `Automatic processing` profile, groups the automatic
-  notifications of a module.
-- Write one user-visible capability per row. Group the elementary operations
-  on a simple referential into one row ("Manage <referential>").
+- An **EPIC** is a business objective inside a module, named with an
+  infinitive verb and the business object it serves, for example « Gérer les
+  demandes de réservation » (EN: « Manage room booking requests »). A module
+  has one or more EPICs; a simple module often has one.
+- Group the capabilities of one objective in one EPIC: listing, creating,
+  editing, validating, exporting, and notifying around the same business
+  object usually form one EPIC. Split an EPIC only when its capabilities
+  serve distinct objectives or distinct populations.
 - **Module** uses the module names of the target product, not those of
   legacy profiles. When target modules are not yet defined, use neutral
   business-domain names.
-- Deduplicate across profiles: one row per capability, with every concerned
-  profile in the Profile cell.
+- Write one row per EPIC; never one row per feature or per profile.
 - Do not tag novelties with a marker; mention a novelty in the description
   when useful.
-- Exhaustiveness: when user manuals, legacy menus, or mockups are supplied and
-  the expression of need states that they define the scope, every capability
-  they describe appears in one of these places:
-  - a 5.2 row;
+- Coverage: when user manuals, legacy menus, or mockups are supplied and the
+  expression of need states that they define the scope, every module or menu
+  area they describe is covered by:
+  - a 5.2 EPIC;
   - a 5.3 introductory paragraph, as removed or excluded;
-  - a 5.3 row, as an option, evolution, or deferred system;
-  - behind a question in section 9.
-  It is never silently dropped.
+  - a 5.3 EPIC, as an option, evolution, or deferred system;
+  - a question in section 9.
+  It is never silently dropped. The capability-by-capability check belongs
+  to `functional-design`, which extracts the user stories of each EPIC.
 - Mockups without a stated precedence or scope role: a capability shown only
-  in the mockups is still source-supported. Write it in 5.2 with the mockup
-  as its Source, and ask one grouped question in section 9 listing these
-  capabilities so that the client confirms their scope.
+  in the mockups is still source-supported. Name it in the description of
+  its EPIC with the mockup as a Source bullet, and ask one grouped question
+  in section 9 listing these capabilities so that the client confirms their
+  scope.
 
 ## Downstream Readiness
 
 The Canvas never contains a readiness block. The delivery message qualifies
-functional design, technical design, and backlog preparation separately as
+functional design and backlog preparation separately as
 `Ready`, `Ready with reservations`, or `Not ready` (natural equivalents in
 the requested language), gives a concise evidence-based reason for each, and
 cites the blocking questions by number, distinguishing non-blocking
@@ -590,7 +586,8 @@ not declare universal completeness or calculate a readiness score.
 
 ## Later Adjustments
 
-Functional or technical design, or Sprint 0, may reveal reliable new
+Functional design, backlog preparation, technical work done outside the
+plugin, or Sprint 0 may reveal reliable new
 information. Revise the Canvas only when the change is:
 
 - supported by a new or corrected source, answer, or Decision;
@@ -607,6 +604,6 @@ Canvas, ask the two-step version question of the
 On a frozen Canvas, adding the header or changing its version requires the
 user's express request.
 Preserve change history in the internal Project View or a separately
-requested audit deliverable. Preserve every value of the Verified column. An
+requested audit deliverable. Preserve every value of a column the user added. An
 approved or amended Canvas re-enters the information cycle as a source
 artefact before a later Project View is normalized.
