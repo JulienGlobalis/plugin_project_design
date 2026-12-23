@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-23 (version 0.14.0 : `document-functional-design` 0.1 et règle Markdown d'abord)
+Dernière mise à jour : 2026-12-23 (version 0.14.1 ; 0.14.0 : `document-functional-design` 0.1 et règle Markdown d'abord)
 
 ## Utilisation de ce fichier
 
@@ -202,11 +202,11 @@ concurrent.
   `document-<discipline>` pour son document est définitive et obligatoire.
 - Les exemples nécessaires au raisonnement d'un skill installé appartiennent
   à son répertoire `references/` et doivent être liés depuis son `SKILL.md`.
-- Le README racine fournit une notice d'utilisation pour chacun des neuf
+- Le README racine fournit une notice d'utilisation pour chacun des onze
   skills avec des prompts d'exemple indépendants de la plateforme. Les
-  exemples des quatre skills implémentés sont exécutables ; ceux des cinq
-  placeholders sont limités à un contrôle de disponibilité et ne doivent
-  produire aucun artefact.
+  exemples des neuf skills implémentés sont exécutables ; ceux des deux
+  placeholders (`technical-design`, `document-technical-design`) sont limités
+  à un contrôle de disponibilité et ne doivent produire aucun artefact.
 - `development/examples/` ne contient que des exemples brouillons ou non
   approuvés ; les conclusions attendues des fixtures ne deviennent jamais des
   exemples runtime.
@@ -2133,6 +2133,10 @@ toujours le Markdown, même pour Word ou Google Docs.
 Version `0.14.0` (manifestes Claude `0.14.0` et Codex
 `0.14.0+codex.20261223091127`), commitée, taggée `v0.14.0` et poussée sur `origin`
 le 23 décembre 2026 à la demande de l'utilisateur ; 300 tests passent.
+Le même jour, version corrective `0.14.1` (Codex `0.14.1+codex.20261223093401`) :
+compte des skills dans la règle du README, lien mort `[0.11.0]` du CHANGELOG
+retiré, exemple « Valbois Prêt » (fictif) remplacé par « Démo ». Copies
+installées dans Claude Code et Codex mises à jour.
 
 ## Prompt de reprise
 

@@ -239,7 +239,7 @@ In Google Sheets and Microsoft Excel, which have no pages:
   1, frozen and filterable;
 - **no merged cell** in any tab, the header tab included;
 - **file name** `<Title> – <Subtitle> – v<M.m>`, for example `Product Backlog
-  – Valbois Prêt – v1.2`, or `<Title> – <Subtitle>` while no version has been
+  – Démo – v1.2`, or `<Title> – <Subtitle>` while no version has been
   delivered; the title and the version are never repeated above the header
   row of a view tab.
 

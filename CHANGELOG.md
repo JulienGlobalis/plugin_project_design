@@ -9,6 +9,17 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-23
+
+### Fixed
+
+- Header contract: the example file name now uses the fictional project
+  « Démo ».
+- Changelog: removed the dead `[0.11.0]` link (0.11.0 was released as part of
+  0.12.0, without its own tag).
+- Project context: the README usage rule now counts eleven skills, nine
+  implemented and two placeholders.
+
 ## [0.14.0] - 2026-12-23
 
 ### Added
@@ -96,7 +107,9 @@ from the methodology version of each skill.
 - Three placeholders remain: `technical-design`, `document-functional-design`,
   and `document-technical-design`.
 
-## [0.11.0] - 2026-12-16
+## 0.11.0 - 2026-12-16
+
+Not tagged separately: released as part of 0.12.0.
 
 ### Added
 
@@ -695,11 +708,11 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.14.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.14.1...main
+[0.14.1]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.14.1
 [0.14.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.14.0
 [0.13.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.13.0
 [0.12.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.12.0
-[0.11.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.11.0
 [0.10.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.10.0
 [0.9.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.9.0
 [0.8.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.8.0
