@@ -26,9 +26,9 @@ Act as a product owner.
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.1 — TAKEOVER OF THE SEEDED BACKLOG, EPIC AND
-USER-STORY ORIENTATIONS, ESTIMATION BY EPIC, SINGLE-WRITER SYNCHRONIZATION;
-MANUAL RE-TEST REQUIRED
+IMPLEMENTED METHODOLOGY VERSION 0.2 — TAKEOVER OF THE SEEDED BACKLOG, EPIC AND
+USER-STORY ORIENTATIONS, ESTIMATION BY EPIC, SINGLE-WRITER SYNCHRONIZATION,
+VERSION DIFFERENCE TABLE KEPT OUT OF THE BACKLOG; MANUAL RE-TEST REQUIRED
 
 ## Purpose
 
@@ -197,12 +197,21 @@ The backlog version is independent of the Functional Design version. The
 « Documents de référence » table lists the Functional Design with its
 version first (it is the first source relied on), then the source documents
 in order of first use, only documents the
-recipient knows, each by its full name. At a new version, propose a
+recipient knows, each by its full name. At each new version, when a version
+was already delivered, propose a
 [version difference table](../../shared/document-header/README.md#version-difference-tables)
-(`Élément | V<N-1> | V<N>`, changed words in bold) against the previous
-delivered version, written only when the user accepts. Its rows cover user
+(`Élément | V<N-1> | V<N>`, changed words in bold) against that delivered
+version, read from the delivered version itself (document, commit, or tag),
+otherwise asked of the user. It is written only when the user accepts, in the
+delivery message or, when the user asks, in a separate file under
+`_project-design/documents/`; never in the backlog itself. Its rows cover user
 stories or EPICs added, removed, moved between MVP and Hors MVP, renamed or
-reworded, and changed Effort, Valeur, or Priorité.
+reworded, and changed Effort, Valeur, or Priorité. When an existing backlog
+already holds a difference table (for example a « Différences V<N-1> – V<N> »
+section written by an earlier version of this skill; `backlog_check.py`
+reports it as `differences-in-artefact`), never rewrite it silently: report
+it and propose moving it to a separate file under `_project-design/documents/`,
+and move it only when the user accepts.
 
 ## Verification
 

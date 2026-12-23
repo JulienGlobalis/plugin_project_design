@@ -29,7 +29,7 @@ class DocumentFunctionalDesignContractTests(unittest.TestCase):
         self.assertTrue(self.skill.startswith("---\nname: document-functional-design\n"))
         frontmatter = self.skill.split("---", 2)[1].lower()
         self.assertNotIn("placeholder", frontmatter)
-        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.1", self.skill)
+        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.2", self.skill)
         self.assertIn("NATIVE MARKDOWN ONLY", self.skill)
         self.assertIn("this version produces native Markdown only", self.everything)
         for heading in ("### 1. Verify the Artefact Boundary", "### 2. Build the Document by Copy",
@@ -43,7 +43,7 @@ class DocumentFunctionalDesignContractTests(unittest.TestCase):
     def test_document_is_the_whole_artefact_plus_one_heading(self) -> None:
         for rule in ("`_project-design/documents/functional-design.md`", "with a file copy, never by retyping",
                      "`## Sources et versions`", "immediately above the line `**Documents de référence**`",
-                     "The only accepted difference is the inserted heading", "Insert nothing else."):
+                     "The only accepted differences are the inserted heading", "Insert nothing else, apart from a supplied difference section"):
             self.assertIn(rule, self.everything)
 
     def test_nothing_is_removed_in_this_version(self) -> None:

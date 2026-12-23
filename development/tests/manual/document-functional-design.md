@@ -30,3 +30,5 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 | DFD-MAN-008 | Artefact with a broken table row | The defect is reported to `functional-design`; the document is not corrected by hand | | |
 | DFD-MAN-009 | Check the delivery message | Path, format, verification result; no readiness block or summary added to the document; a journal entry is proposed when the memory exists | | |
 | DFD-MAN-010 | Check the artefacts after rendering | `_project-design/functional-design.md` and `_project-design/product-backlog.md` unchanged | | |
+| DFD-MAN-011 | Supply the accepted difference table V1.0 / V2.0 | Section « ## Différences V1.0 – V2.0 » appended at the end, cells and bold unchanged; `diff` shows only the inserted heading and this section | | |
+| DFD-MAN-012 | Render an artefact that still holds a difference table | The skill sends back to `functional-design`, which reports it and proposes moving it; the table is not rendered from the artefact | | |

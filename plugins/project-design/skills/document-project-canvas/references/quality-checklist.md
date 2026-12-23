@@ -37,9 +37,12 @@ Verify every applicable item before delivery.
 - The « Documents de référence » table keeps its `Document | Description du
   document | Date` columns and cells; no path, link, or abbreviation was
   added.
-- A version difference table keeps its `Élément | V<N-1> | V<N>` columns and
-  cells; only the words marked in its Markdown version are marked, in bold
-  in Markdown and in red in Word or Google Docs.
+- A version difference table appears only when supplied by the user, never
+  built by the document and never taken from the Canvas; it comes last, after
+  the business content, in a section « Différences V<N-1> – V<N> », and keeps
+  its `Élément | V<N-1> | V<N>` columns and cells; only the words marked in
+  its Markdown version are marked, in bold in Markdown and in red in Word or
+  Google Docs.
 - The Verified column is unchanged, including empty cells; nothing was
   written in it.
 - Decisions remain distinct from options and proposals; an empty Decisions

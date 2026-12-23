@@ -53,6 +53,11 @@
       table against that previous version was proposed (rows added, removed,
       moved between MVP and Outside MVP, changed Effort, Value, or Priority),
       written only if accepted, and never inside the backlog.
+- [ ] After a new Functional Design version following a delivered one, a
+      difference table against that delivered version was proposed, written
+      only if accepted, in the delivery message or a separate file, and never
+      inside the Functional Design; a difference table already in either
+      artefact was reported and moved only on acceptance.
 - [ ] The version history and the change history remain separate: a change
       row never creates a version.
 - [ ] An existing file without a header received it at this update, with the

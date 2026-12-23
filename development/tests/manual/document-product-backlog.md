@@ -27,8 +27,9 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 | DPB-MAN-005 | Client version | No identifier, no unsourced proposal, no internal reference document; the delivery message reports the removed reference rows; `backlog_check --client` reports no issue | | |
 | DPB-MAN-006 | Microsoft Word | Cover with title, subtitle, version, and date, then the « Sources et versions » page with both tables; no merged cell; `backlog_check docx` reports no issue | | |
 | DPB-MAN-007 | Google Sheets (chosen explicitly) | Same rules as DPB-MAN-003 in a native Google Sheet; link delivered | | |
-| DPB-MAN-008 | Difference table V1.0 / V2.0 in Excel and Word | Section or tab « Différences V1.0 – V2.0 »; only the changed words in red; bold in Markdown | | |
+| DPB-MAN-008 | Supply the accepted difference table V1.0 / V2.0, render in Excel and Word | Last section or tab « Différences V1.0 – V2.0 », after the views; only the changed words in red; bold in Markdown; the table is not rebuilt | | |
 | DPB-MAN-009 | Gap marking | Red asterisk and blue text rendered as in the artefact; legend present | | |
 | DPB-MAN-010 | Type efforts in the spreadsheet, then ask this skill to import them | The skill refuses and points to `product-backlog`, which imports on request | | |
 | DPB-MAN-011 | Backlog without header or without the takeover marker | The skill sends back to `product-backlog`; no document produced | | |
 | DPB-MAN-012 | Ask for a new version during the rendering | No version created or changed; the decision belongs to `product-backlog` | | |
+| DPB-MAN-013 | Render a V2.0 without supplying a difference table | No « Différences » section or tab; the document never builds one | | |

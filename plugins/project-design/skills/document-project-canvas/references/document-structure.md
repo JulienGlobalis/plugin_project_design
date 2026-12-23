@@ -94,6 +94,15 @@ The Canvas contains no downstream-readiness block. Do not add one after
 section 10, even when a readiness assessment exists in the framing delivery
 message.
 
+## Version Difference Table
+
+The document never builds a version difference table. It renders only a table
+supplied by the user (the one `project-framing` proposed and the user
+accepted), after the business content of the ten parts, in a last section
+« Différences V<N-1> – V<N> », with its `Élément | V<N-1> | V<N>` columns and
+cells unchanged. A difference table found inside the Canvas is not rendered
+from there: return to `project-framing`.
+
 ## Presentation Hierarchy
 
 Use one document title, one heading level for the ten numbered sections, and

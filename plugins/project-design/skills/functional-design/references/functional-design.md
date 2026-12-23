@@ -41,9 +41,16 @@ sources: never add a separate table of abbreviated sources (such as
 versions only; the change history below keeps tracing the changes made
 between versions. The two never merge. The change history is not a
 [version difference table](../../../shared/document-header/README.md#version-difference-tables)
-and keeps its own columns; a difference table between the current version
-and the delivered version it started from is written only at the user's
-request.
+and keeps its own columns. At each new version of the Functional Design, when
+a version was already delivered, propose a
+[version difference table](../../../shared/document-header/README.md#version-difference-tables)
+between the current version and the delivered version it started from, read
+from the delivered version itself (document, commit, or tag), otherwise asked
+of the user: sections, feature cards (FNC), processes (PRC), rules (RG), and
+messages (MSG) added, removed, or changed, each item named by its identifier.
+It is written only when the user accepts, in the delivery message or, when the
+user asks, in a separate file under `_project-design/documents/`; never in the
+Functional Design itself.
 
 ## Identifier Formats
 

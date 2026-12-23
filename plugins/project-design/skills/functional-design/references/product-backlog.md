@@ -98,13 +98,13 @@ référence » table, without modifying the Canvas. The backlog version is indep
 of the Functional Design version: ask the version question for each file
 that a delivery modifies.
 
-When the user creates a new backlog version and a previous version was
-delivered, propose a
+At each new backlog version, when a previous version was delivered, propose a
 [version difference table](../../../shared/document-header/README.md#version-difference-tables)
 against that previous version: rows added, rows removed, rows moved between
 the MVP and Outside MVP parts, and changed Effort, Value, or Priority values,
-each item named by its ID. Write it only when the user accepts, in the
-delivery message or in the file the user names; never in the backlog itself.
+each item named by its ID. It is written only when the user accepts, in the
+delivery message or, when the user asks, in a separate file under
+`_project-design/documents/`; never in the backlog itself.
 
 English headings and column labels: `## MVP`, `## Outside MVP`, and `ID |
 Application | Module | Feature | Short description | Profile | Source |

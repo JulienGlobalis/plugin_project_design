@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-23 (version 0.14.1 ; 0.14.0 : `document-functional-design` 0.1 et règle Markdown d'abord)
+Dernière mise à jour : 2026-12-23 (version 0.15.0 : tableaux de différences ; 0.14.0 : `document-functional-design` 0.1 et règle Markdown d'abord)
 
 ## Utilisation de ce fichier
 
@@ -2137,6 +2137,35 @@ Le même jour, version corrective `0.14.1` (Codex `0.14.1+codex.20261223093401`)
 compte des skills dans la règle du README, lien mort `[0.11.0]` du CHANGELOG
 retiré, exemple « Valbois Prêt » (fictif) remplacé par « Démo ». Copies
 installées dans Claude Code et Codex mises à jour.
+
+## Évolution du 23 décembre 2026 — tableaux de différences, 0.15.0
+
+Demande utilisateur : aligner le traitement du tableau de différences entre
+versions sur le contrat partagé. Vérification préalable : trois incohérences
+signalées et dix autres constatées, toutes validées par l'utilisateur. Règle
+retenue (contrat de cartouche 0.4) :
+
+- le tableau compare la version courante et la version livrée dont elle est
+  partie ; V<N-1> est lue dans la version livrée, sinon demandée ;
+- déclenchement commun : à chaque nouvelle version, si une version a déjà été
+  livrée, le skill métier propriétaire propose le tableau et ne l'écrit que
+  sur accord (Canvas figé : seulement sur demande expresse) ;
+- jamais dans l'artefact métier : message de livraison ou fichier séparé sous
+  `_project-design/documents/` ;
+- un skill `document-*` ne construit jamais le tableau ; il restitue
+  seulement celui fourni par l'utilisateur, dans une dernière section ou un
+  dernier onglet « Différences V<N-1> – V<N> », après le contenu métier ;
+- un artefact qui contient déjà un tableau n'est pas réécrit en silence : le
+  skill le signale et propose de le déplacer ; `backlog_check.py` signale
+  `differences-in-artefact` pour le backlog ;
+- l'historique des modifications n'est pas un tableau de différences.
+
+Versions : `project-framing` 0.17, `functional-design` 0.14,
+`product-backlog` 0.2, `document-project-canvas` 0.8,
+`document-functional-design` 0.2, `document-product-backlog` 0.2, plugin
+`0.15.0` (manifestes Claude `0.15.0` et Codex `0.15.0+codex.20261223104256`)), commitée,
+taggée `v0.15.0` et poussée sur `origin` à la demande de l'utilisateur. Guide utilisateur corrigé au passage (tableurs du backlog
+disponibles depuis 0.12.0). Recettes manuelles à jouer.
 
 ## Prompt de reprise
 

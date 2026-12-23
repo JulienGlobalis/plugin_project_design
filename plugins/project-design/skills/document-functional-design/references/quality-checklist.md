@@ -16,7 +16,11 @@ Verify every item before delivery.
   format was produced from it.
 - The document was built by file copy, not by retyping.
 - `diff` between the artefact and the document shows only the inserted
-  heading « Sources et versions » and its blank line.
+  heading « Sources et versions » and its blank line, plus the appended
+  « Différences V<N-1> – V<N> » section when one was supplied.
+- A version difference table appears only when supplied by the user, never
+  built by the document and never taken from the artefact; it comes last,
+  after the business content, with its cells and bold marks unchanged.
 - The header table, the « Documents de référence » table, and the
   « Versions successives » table keep every row and cell; no version or date
   was created or changed.
@@ -30,8 +34,8 @@ Verify every item before delivery.
   row.
 - Local links resolve from `_project-design/documents/`, or the broken link
   is reported to `functional-design` as an artefact defect.
-- Nothing was added after section 4: no readiness block, summary, or
-  appendix.
+- Nothing was added after section 4 except a supplied « Différences
+  V<N-1> – V<N> » section: no readiness block, summary, or appendix.
 
 ## Delivery Status
 

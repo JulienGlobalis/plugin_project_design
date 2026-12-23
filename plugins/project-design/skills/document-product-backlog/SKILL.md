@@ -27,9 +27,10 @@ Act as a technical writer.
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.1 — THREE VIEWS (DETAILED, BY EPIC, CLIENT)
+IMPLEMENTED METHODOLOGY VERSION 0.2 — THREE VIEWS (DETAILED, BY EPIC, CLIENT)
 IN NATIVE MARKDOWN, GOOGLE SHEETS, MICROSOFT EXCEL, MICROSOFT WORD, AND GOOGLE
-DOCS; MANUAL RE-TEST REQUIRED
+DOCS; VERSION DIFFERENCE TABLE RENDERED ONLY WHEN SUPPLIED BY THE USER;
+MANUAL RE-TEST REQUIRED
 
 ## Purpose
 
@@ -81,10 +82,15 @@ defines it; never ask for, create, or change a version or a date:
   cell, in any tab; title and version in the file name.
 - **Client version:** the same header, with only the reference documents the
   client knows; report a removed row in the delivery message.
-- **Version differences:** when the artefact or the user supplies a version
-  difference table, render it as a section (Word, Google Docs) or a tab
-  (Google Sheets, Excel) « Différences V<N-1> – V<N> », its marked words in
-  red `#C00000`, and nothing else in red but the gap asterisks of the legend.
+- **Version differences:** never build a version difference table. Only a
+  table supplied by the user (for example the one `product-backlog` proposed
+  and the user accepted, from the delivery message or its separate file) is
+  rendered, after the business content, as a section (Markdown, Word, Google
+  Docs) or a tab (Google Sheets, Excel) « Différences V<N-1> – V<N> », its
+  marked words in bold in Markdown and in red `#C00000` in the other formats,
+  and nothing else in red but the gap asterisks of the legend. A difference
+  table found inside the backlog artefact is not rendered from there: return
+  to `product-backlog`, which reports it and proposes moving it.
 - **Missing header:** never invent one; return to `product-backlog`.
 
 ## Workflow

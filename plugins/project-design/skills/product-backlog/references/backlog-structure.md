@@ -58,10 +58,6 @@ columns, what the « Estimation par EPIC » table is>
 
 | FNC/US | Vérifié | Effort | Valeur | Priorité |
 |---|---|---|---|---|
-
-## Différences V<N-1> – V<N>
-
-<the accepted version difference table, only after a new version>
 ```
 
 The **Repère de synchronisation** names the last history row taken into
@@ -70,7 +66,9 @@ several rows can share a date.
 
 Omit a parameter row that has no value yet, except Gestion, Repère de
 synchronisation, Orientation, Périmètre, Colonnes, and Échelles. Write the
-« Valeurs à reporter » section only while it has rows.
+« Valeurs à reporter » section only while it has rows. The backlog never holds
+a version difference table: an accepted one goes in the delivery message or in
+a separate file under `_project-design/documents/`.
 
 ## Columns
 

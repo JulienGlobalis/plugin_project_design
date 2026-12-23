@@ -288,6 +288,15 @@ class MarkdownCheckTests(unittest.TestCase):
         )
         self.assertEqual(codes(check_markdown(backlog(header=header))), ["references-format"])
 
+    def test_difference_table_inside_the_backlog_is_reported(self) -> None:
+        differences = (
+            "\n## Différences V1.0 – V2.0\n\n| Élément | V1.0 | V2.0 |\n|---|---|---|\n"
+            "| US-001 | Lister | **Lister et trier** |\n"
+        )
+        issues = check_markdown(backlog() + differences, INVENTORY)
+        self.assertEqual(codes(issues), ["differences-in-artefact"])
+        self.assertIn("separate file", issues[0].message)
+
     def test_parse_header_reads_the_cartouche(self) -> None:
         header = backlog_check.parse_header(backlog())
         self.assertEqual(header["title"], "Product Backlog")

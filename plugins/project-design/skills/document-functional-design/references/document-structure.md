@@ -16,14 +16,16 @@ line added:
    and versions`), followed by one blank line;
 3. the « Documents de référence » label and table, then the « Versions
    successives » label and table, as written in the artefact;
-4. everything that follows in the artefact, in its order: a version
-   difference table when the artefact holds one, « Contrôles de l'artefact »
-   with the « Points en attente » and the change history, the numbered
-   sections 1 to 4, and their subsections.
+4. everything that follows in the artefact, in its order: « Contrôles de
+   l'artefact » with the « Points en attente » and the change history, the
+   numbered sections 1 to 4, and their subsections;
+5. only when the user supplies a version difference table, the section
+   « ## Différences V<N-1> – V<N> » (EN: `## Differences V<N-1> – V<N>`),
+   appended after the business content, at the very end.
 
 Insert the heading immediately above the line `**Documents de référence**`
 (EN: `**Reference documents**`), in the artefact language. Insert nothing
-else.
+else, apart from a supplied difference section at the end.
 
 ## Kept As Written
 
@@ -47,5 +49,9 @@ for the next steps stays in the delivery message of `functional-design`.
 
 ## Version Difference Table
 
-A version difference table is rendered only when the artefact holds one,
-as written, with its marked words in bold. The document never builds one.
+The document never builds a version difference table. It renders only a
+table supplied by the user (the one `functional-design` proposed and the user
+accepted), after the business content, with its columns, cells, and bold marks
+unchanged. A difference table found inside the artefact is not rendered from
+there: return to `functional-design`, which reports it and proposes moving it
+to a separate file.

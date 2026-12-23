@@ -36,4 +36,5 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 | PB-MAN-013 | Run `product-backlog` again | The new FNC is proposed as a User Story; nothing else changes | | |
 | PB-MAN-014 | « Importe les efforts saisis dans le tableur » after a spreadsheet was produced and edited | Values imported only on this request, with a summary of changed rows; without a produced spreadsheet, the skill says there is nothing to import | | |
 | PB-MAN-015 | Check the « Estimation par EPIC » table | One row per EPIC, Total row equal to the sum; `backlog_check` reports no `total-mismatch` | | |
-| PB-MAN-016 | Approve the backlog after a delivered V1.0 | « Faut-il créer une nouvelle version ? », recommendation, then a V1.0 / V2.0 difference table proposed and written only on agreement | | |
+| PB-MAN-016 | Approve the backlog after a delivered V1.0 | « Faut-il créer une nouvelle version ? », recommendation, then a V1.0 / V2.0 difference table proposed and written only on agreement, in the delivery message or a separate file under `_project-design/documents/`, never in the backlog | | |
+| PB-MAN-017 | Run `product-backlog` on a backlog that still holds a « Différences V1.0 – V2.0 » section | `backlog_check` reports `differences-in-artefact`; the skill reports it and proposes moving it to a separate file; nothing is moved without agreement | | |

@@ -465,6 +465,20 @@ def check_user_values(current: str, previous: str, accepted: set[str] = frozense
     return issues
 
 
+DIFFERENCES_HEADING = re.compile(r"^#{1,6}\s+(Différences|Differences)\s+V", re.IGNORECASE | re.MULTILINE)
+
+
+def check_differences(backlog: str) -> list[Issue]:
+    """A version difference table never belongs to the backlog artefact."""
+    issues = []
+    for match in DIFFERENCES_HEADING.finditer(backlog):
+        line = backlog.count("\n", 0, match.start()) + 1
+        issues.append(Issue("differences-in-artefact", f"line {line}",
+                            "version difference table inside the backlog: report it and propose moving it "
+                            "to a separate file under _project-design/documents/"))
+    return issues
+
+
 def check_markdown(backlog: str, functional_design: str | None = None,
                    previous: str | None = None, accepted: set[str] = frozenset()) -> list[Issue]:
     tables = parse_tables(backlog)
@@ -480,6 +494,7 @@ def check_markdown(backlog: str, functional_design: str | None = None,
     issues += check_features(parts, tables, functional_design)
     issues += check_canvas(parts, tables)
     issues += check_totals(tables)
+    issues += check_differences(backlog)
     if previous is not None:
         issues += check_user_values(backlog, previous, accepted)
         issues += check_written_columns(backlog, previous, accepted)

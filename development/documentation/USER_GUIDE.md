@@ -224,24 +224,33 @@ corps est remplacée par le nom complet du document, sans autre changement et
 sans nouvelle version sauf décision de votre part. Un Canvas figé n'est
 converti que sur votre demande expresse.
 
-Si vous demandez un tableau des différences entre versions (note de
-livraison, réponse aux retours du client), il compare uniquement la version
-courante et la version transmise dont elle est partie, avec des colonnes
-nommées par version (`Élément | V1.0 | V2.0`), jamais « Avant / Après ». Seuls
-les mots ajoutés ou modifiés sont marqués, dans la colonne de la version
-courante : en gras en Markdown, en rouge en Word et en Google Docs. Le
-contenu de la version précédente est lu dans la version transmise que vous
-désignez (document livré, commit ou tag Git) ; à défaut, le plugin vous la
-demande.
+À chaque nouvelle version du Project Canvas, de la conception fonctionnelle
+ou du Product Backlog, si une version a déjà été transmise, le plugin vous
+propose un tableau des différences. Il ne l'écrit que si vous acceptez, dans
+le message de livraison ou, si vous le demandez, dans un fichier séparé sous
+`_project-design/documents/` ; jamais dans l'artefact lui-même. Pour un Canvas
+figé, il ne le propose que sur votre demande expresse. Le tableau compare
+uniquement la version courante et la version transmise dont elle est partie,
+avec des colonnes nommées par version (`Élément | V1.0 | V2.0`), jamais
+« Avant / Après ». Seuls les mots ajoutés ou modifiés sont marqués, dans la
+colonne de la version courante : en gras en Markdown, en rouge en Word, en
+Google Docs, en Google Sheets et en Excel. Le contenu de la version précédente
+est lu dans la version transmise que vous désignez (document livré, commit ou
+tag Git) ; à défaut, le plugin vous la demande. Pour le Product Backlog, le
+tableau couvre les lignes ajoutées, retirées, déplacées entre MVP et Hors MVP,
+et les valeurs d'effort, de valeur ou de priorité modifiées. L'historique des
+modifications de la conception fonctionnelle n'est pas un tableau des
+différences.
 
-Pour le Product Backlog, quand vous créez une nouvelle version après une
-version déjà transmise, le plugin vous propose ce tableau des différences :
-lignes ajoutées, retirées, déplacées entre MVP et Hors MVP, et valeurs
-d'effort, de valeur ou de priorité modifiées. Il ne l'écrit que si vous
-acceptez, jamais dans le backlog lui-même. Les futures restitutions en
-tableur (Google Sheets, Excel) suivront le même en-tête : un premier onglet
-« Cartouche », sans cellule fusionnée, et le titre et la version dans le nom
-du fichier ; elles ne sont pas encore disponibles.
+Les skills `document-*` ne construisent jamais ce tableau : si vous leur
+fournissez celui que vous avez accepté, ils le reprennent dans une dernière
+section ou un dernier onglet « Différences V<N-1> – V<N> », après le contenu
+métier. Si un artefact contient encore un tableau des différences (écrit par
+une version antérieure du plugin), le skill qui en est propriétaire vous le
+signale et vous propose de le déplacer dans un fichier séparé ; rien n'est
+déplacé sans votre accord. Les restitutions en tableur (Google Sheets, Excel)
+du backlog suivent le même en-tête : un premier onglet « Cartouche », sans
+cellule fusionnée, et le titre et la version dans le nom du fichier.
 
 ## Extrant du cadrage
 

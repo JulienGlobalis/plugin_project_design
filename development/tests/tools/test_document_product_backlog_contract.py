@@ -29,7 +29,7 @@ class DocumentProductBacklogContractTests(unittest.TestCase):
     def test_skill_is_implemented_like_document_project_canvas(self) -> None:
         self.assertTrue(self.skill.startswith("---\nname: document-product-backlog\n"))
         self.assertNotIn("placeholder", self.skill.split("---", 2)[1].lower())
-        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.1", self.skill)
+        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.2", self.skill)
         for heading in ("### 1. Verify the Artefact Boundary", "### 2. Resolve the Documentary Request",
                         "### 3. Build a Content-Preservation Map", "### 4. Compose the Views",
                         "### 5. Produce the Requested Format", "### 6. Verify Content and Presentation",

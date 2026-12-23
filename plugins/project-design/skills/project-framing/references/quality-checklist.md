@@ -292,6 +292,10 @@
       then whether it is major or minor, with a reasoned recommendation; a
       frozen Canvas received the header or a new version only at the user's
       express request; no version was written in the workflow state.
+- [ ] At each new version after a delivered one, a version difference table
+      was proposed, written only on acceptance, in the delivery message or a
+      separate file, never in the Canvas; a difference table already in the
+      Canvas was reported and moved only on acceptance.
 - [ ] Every verification was completed before approval was requested; a
       defect found after approval was reported and corrected only with the
       user's agreement, never silently.

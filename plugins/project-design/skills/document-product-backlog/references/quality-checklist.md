@@ -22,7 +22,8 @@
 - [ ] The client version keeps only the reference documents the client
       knows, and the removed rows are listed in the delivery message.
 - [ ] A difference section or tab exists only when a difference table was
-      supplied; red only on its marked words.
+      supplied by the user, never built by the document; it comes after the
+      business content; bold in Markdown, red only on its marked words.
 
 ## Spreadsheets
 

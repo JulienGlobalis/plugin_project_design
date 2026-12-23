@@ -56,7 +56,7 @@ class ProductBacklogContractTests(unittest.TestCase):
         self.assertTrue(self.skill.startswith("---\nname: product-backlog\n"))
         frontmatter = self.skill.split("---", 2)[1]
         self.assertNotIn("placeholder", frontmatter.lower())
-        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.1", self.skill)
+        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.2", self.skill)
         for heading in ("## Role", "## Status", "## Creation Questions", "## Takeover of the Seeded File",
                         "## Synchronization With functional-design", "## Estimation", "## Project Memory",
                         "## Boundaries", "## References"):

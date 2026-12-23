@@ -27,7 +27,7 @@ Act as a framing consultant on the client side (AMOA).
 
 ## Status
 
-IMPLEMENTED - methodology version 0.16. REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED - methodology version 0.17. VERSION DIFFERENCE TABLE PROPOSED AT EACH NEW VERSION, NEVER IN THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
 MANUAL RE-TEST REQUIRED.
 
@@ -89,7 +89,17 @@ version question of the
 (« Faut-il créer une nouvelle version ? », then major or minor, with a
 reasoned recommendation), and update the header only as the user decides.
 Ask it as well at the end of any later delivery that modifies a Canvas that
-already has a version. Never record the version in the workflow state.
+already has a version. Never record the version in the workflow state. At each
+new version, when a version of the Canvas was already delivered, propose a
+[version difference table](../../shared/document-header/README.md#version-difference-tables)
+against that delivered version, read from the delivered version itself
+(document, commit, or tag), otherwise asked of the user; it is written only
+when the user accepts, in the delivery message or, when the user asks, in a
+separate file under `_project-design/documents/`, never in the Project Canvas
+itself. A frozen Canvas receives one only at the user's express request. When
+an existing Canvas already holds a difference table, never rewrite it
+silently: report it and propose moving it to a separate file under
+`_project-design/documents/`, and move it only when the user accepts.
 
 After approval, never correct the Canvas silently, even for a defect of your
 own making. Report the defect and the proposed correction, apply it only with

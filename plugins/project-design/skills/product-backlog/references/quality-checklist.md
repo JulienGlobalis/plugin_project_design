@@ -47,7 +47,9 @@ Check before every delivery of `_project-design/product-backlog.md`.
       `Document | Description du document | Date`, by full name, without
       the Project Canvas.
 - [ ] No version was created without the user's decision; a difference table
-      was proposed at a new version and written only on acceptance.
+      was proposed at each new version after a delivered one, written only on
+      acceptance, in the delivery message or a separate file, never in the
+      backlog; a table already in the backlog was reported, not rewritten.
 - [ ] Identifiers are stable; any renumbering was validated by the user with
       its old → new table.
 - [ ] Never merge cells, in any format.

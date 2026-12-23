@@ -21,11 +21,12 @@ every view is generated from it. Use the language of the artefact.
 4. « Paramètres », internal files only: a section or tab with the
    **Paramètres** table of the artefact, unchanged, so that the document
    holds every piece of information of the artefact.
-5. The « Différences V<N-1> – V<N> » section or tab, only when the artefact
-   holds that table (written by `product-backlog` after the user accepted
-   it). Red marks only the changed words of the V<N> column, never a
-   Commentaire column. In a client file, its elements are named by their
-   text, without identifier.
+5. The « Différences V<N-1> – V<N> » section or tab, last, only when the user
+   supplies a version difference table (the one `product-backlog` proposed and
+   the user accepted); the document never builds one and never takes it from
+   the backlog artefact. Red marks only the changed words of the V<N> column,
+   never a Commentaire column. In a client file, its elements are named by
+   their text, without identifier.
 
 ## View « Détaillée »
 

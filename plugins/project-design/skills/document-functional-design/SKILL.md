@@ -27,8 +27,9 @@ Act as a technical writer.
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.1 — NATIVE MARKDOWN ONLY, WHOLE ARTEFACT
-REPRODUCED; MANUAL RE-TEST REQUIRED
+IMPLEMENTED METHODOLOGY VERSION 0.2 — NATIVE MARKDOWN ONLY, WHOLE ARTEFACT
+REPRODUCED, VERSION DIFFERENCE TABLE RENDERED ONLY WHEN SUPPLIED BY THE USER;
+MANUAL RE-TEST REQUIRED
 
 ## Purpose
 
@@ -89,7 +90,9 @@ Confirm that the input is the Functional Design artefact: it opens with its
 document header (H1, header table, « Documents de référence », « Versions
 successives »), then « Contrôles de l'artefact » and the numbered sections.
 Return to `functional-design` when the header is missing or the file is not a
-Functional Design artefact.
+Functional Design artefact. Return to it as well when the artefact holds a
+version difference table: `functional-design` reports it and proposes moving
+it to a separate file; the document never renders it from the artefact.
 
 ### 2. Build the Document by Copy
 
@@ -97,14 +100,21 @@ Follow the [document structure](references/document-structure.md). Copy the
 artefact file to `_project-design/documents/functional-design.md` with a file
 copy, never by retyping or regenerating its text, then insert the single
 heading line « ## Sources et versions » and its blank line immediately above
-the line « **Documents de référence** ». Replace an existing document of the
-same path: delivered versions stay in the Git history.
+the line « **Documents de référence** ». Never build a version difference
+table. When a version difference table is supplied by the user (the one
+`functional-design` proposed and the user accepted, from the delivery message
+or its separate file), append it after the business content, at the very end
+of the document, under the heading « ## Différences V<N-1> – V<N> », its cells
+and bold marks unchanged. Replace an existing document of the same path:
+delivered versions stay in the Git history.
 
 ### 3. Verify Content and Presentation
 
 Compare the document with the artefact, for example with
 `diff _project-design/functional-design.md _project-design/documents/functional-design.md`.
-The only accepted difference is the inserted heading and its blank line.
+The only accepted differences are the inserted heading and its blank line,
+and, when the user supplied one, the appended « Différences V<N-1> – V<N> »
+section at the end.
 Any other difference is a documentary defect: rebuild the document by copy.
 Then apply the [quality checklist](references/quality-checklist.md): heading
 order, table delimiters, column counts per row, and links. A defect that is

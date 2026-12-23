@@ -28,7 +28,7 @@ Act as a business analyst.
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.13 (BACKLOG TAKEOVER BY PRODUCT-BACKLOG, BACKLOG VERSION DIFFERENCES, REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS, CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.14 (VERSION DIFFERENCE TABLES PROPOSED AT EACH NEW VERSION AND KEPT OUT OF THE ARTEFACTS, BACKLOG TAKEOVER BY PRODUCT-BACKLOG, REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS, CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -125,6 +125,18 @@ file without a header receives it at its next update, after asking the user
 for its current version and the versions already delivered. Change-history
 rows never create versions, and no version is ever written in the workflow
 state.
+
+At each new version of the Functional Design or of the backlog, when a version
+of that file was already delivered, propose a
+[version difference table](../../shared/document-header/README.md#version-difference-tables)
+against that delivered version, as detailed in the
+[structure reference](references/functional-design.md#document-header) and the
+[backlog reference](references/product-backlog.md); it is written only when the
+user accepts, in the delivery message or in a separate file under
+`_project-design/documents/`, never in either artefact. When an existing
+Functional Design or backlog already holds a difference table, never rewrite it
+silently: report it and propose moving it to a separate file under
+`_project-design/documents/`, and move it only when the user accepts.
 
 ## Drafting Mode
 

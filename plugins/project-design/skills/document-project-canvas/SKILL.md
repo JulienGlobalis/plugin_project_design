@@ -27,7 +27,7 @@ Act as a technical writer.
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.7 — REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS AND VERSION DIFFERENCE TABLES; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED METHODOLOGY VERSION 0.8 — VERSION DIFFERENCE TABLE RENDERED ONLY WHEN SUPPLIED BY THE USER, AFTER THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS AND VERSION DIFFERENCE TABLES; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; MANUAL RE-TEST REQUIRED
 
 ## Purpose
@@ -211,6 +211,14 @@ date, classification, or review decision.
 Do not add a summary or introductory sentence merely to improve presentation.
 Apart from the header values and structural headings, every piece of body text must be mapped from the validated Canvas or explicitly supplied by
 the user for this document.
+
+Never build a version difference table. Only a table supplied by the user
+(the one `project-framing` proposed and the user accepted, from the delivery
+message or its separate file) is rendered, after the business content of the
+ten parts, in a section « Différences V<N-1> – V<N> », with its columns and
+cells unchanged: bold in Markdown, red `#C00000` in Word or Google Docs. A
+difference table found inside the Canvas is not rendered from there: return
+to `project-framing`, which reports it and proposes moving it.
 
 ### 5. Produce the Requested Format
 

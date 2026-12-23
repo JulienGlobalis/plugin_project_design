@@ -9,6 +9,36 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-23
+
+### Changed
+
+- Document header contract 0.4: version difference tables follow one rule
+  for every skill. At each new version, when a version was already
+  delivered, the owning business skill proposes the table and writes it only
+  when the user accepts, in the delivery message or a separate file under
+  `_project-design/documents/`, never in the artefact. A `document-*` skill
+  never builds the table: it renders only a table supplied by the user, in a
+  last « Différences V<N-1> – V<N> » section or tab, after the business
+  content. An artefact that already holds a table is reported and the table
+  is moved only when the user accepts.
+- `project-framing` 0.17: proposes the difference table for the Canvas (a
+  frozen Canvas only on express request).
+- `functional-design` 0.14: proposes it for the Functional Design at each new
+  version, no longer only on request.
+- `product-backlog` 0.2: the backlog template no longer holds a
+  « Différences » section; `backlog_check.py` reports such a section as
+  `differences-in-artefact`.
+- `document-project-canvas` 0.8, `document-functional-design` 0.2 and
+  `document-product-backlog` 0.2: render only a table supplied by the user,
+  after the business content; `document-functional-design` appends it at the
+  end instead of before « Contrôles de l'artefact ».
+
+### Fixed
+
+- User guide: spreadsheet restitutions of the backlog are available since
+  0.12.0, no longer announced as future.
+
 ## [0.14.1] - 2026-12-23
 
 ### Fixed
@@ -708,7 +738,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.14.1...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.15.0...main
+[0.15.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.15.0
 [0.14.1]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.14.1
 [0.14.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.14.0
 [0.13.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.13.0

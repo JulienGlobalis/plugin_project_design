@@ -239,5 +239,75 @@ class DocumentHeaderContractTests(unittest.TestCase):
         self.assertIn("return to\n`project-framing` instead of inventing one", structure)
 
 
+def flat(text: str) -> str:
+    return " ".join(text.split())
+
+
+class VersionDifferenceTableRuleTests(unittest.TestCase):
+    """A difference table is proposed by the business skill, kept out of the
+    artefact, and only rendered by a document skill when the user supplies it."""
+
+    BUSINESS = {
+        "project-framing": (SKILLS / "project-framing/SKILL.md", "never in the Project Canvas itself"),
+        "functional-design": (SKILLS / "functional-design/references/functional-design.md",
+                              "never in the Functional Design itself"),
+        "functional-design backlog": (BACKLOG, "never in the backlog itself"),
+        "product-backlog": (SKILLS / "product-backlog/SKILL.md", "never in the backlog itself"),
+    }
+    DOCUMENT_SKILLS = ("document-project-canvas", "document-functional-design", "document-product-backlog")
+
+    def test_contract_states_the_common_trigger_and_the_renderer_rule(self) -> None:
+        contract = flat(read(CONTRACT))
+        self.assertIn("IMPLEMENTED - common document header contract version 0.4.", contract)
+        for rule in (
+            "**Proposal:** at each new version of an artefact, when a version of it was already delivered, the owning "
+            "business skill proposes a version difference table and writes it only when the user accepts.",
+            "**Rendering:** a `document-<discipline>` skill never builds a version difference table",
+            "**Existing artefact:** an artefact that already holds a version difference table is not rewritten silently",
+        ):
+            self.assertIn(rule, contract)
+
+    def test_business_skills_propose_the_table_at_each_new_version(self) -> None:
+        for name, (path, outside) in self.BUSINESS.items():
+            with self.subTest(skill=name):
+                text = flat(read(path))
+                self.assertRegex(text, r"propose a \[version difference table\]")
+                self.assertIn("written only when the user accepts", text)
+                self.assertIn(outside, text)
+        self.assertNotIn("is written only at the user's request",
+                         flat(read(SKILLS / "functional-design/references/functional-design.md")))
+
+    def test_no_difference_section_in_business_artefact_templates(self) -> None:
+        for path in (SKILLS / "product-backlog/references/backlog-structure.md", CANVAS_EXAMPLE, FD_EXAMPLE,
+                     SKILLS / "project-framing/references/project-canvas.md"):
+            with self.subTest(file=path.name):
+                self.assertNotRegex(read(path), r"(?m)^#+ (Différences|Differences) V")
+
+    def test_existing_difference_table_is_flagged_not_rewritten(self) -> None:
+        for path in (SKILLS / "project-framing/SKILL.md", SKILLS / "functional-design/SKILL.md",
+                     SKILLS / "product-backlog/SKILL.md"):
+            with self.subTest(file=str(path.relative_to(SKILLS))):
+                self.assertIn("propose moving it to a separate file", flat(read(path)))
+
+    def test_document_skills_render_only_a_supplied_table_after_the_content(self) -> None:
+        for skill in self.DOCUMENT_SKILLS:
+            with self.subTest(skill=skill):
+                text = flat(read(SKILLS / skill / "SKILL.md"))
+                self.assertIn("never build a version difference table", text.lower())
+                self.assertIn("supplied by the user", text)
+                self.assertIn("after the business content", text)
+                self.assertIn("« Différences V<N-1> – V<N> »", text)
+                checklist = flat(read(SKILLS / skill / "references/quality-checklist.md"))
+                self.assertIn("supplied by the user", checklist)
+        stale = {
+            SKILLS / "document-product-backlog/SKILL.md": "when the artefact or the user supplies",
+            SKILLS / "document-product-backlog/references/document-structure.md": "only when the artefact holds",
+            SKILLS / "document-functional-design/references/document-structure.md": "when the artefact holds one",
+        }
+        for path, phrase in stale.items():
+            with self.subTest(stale=path.name):
+                self.assertNotIn(phrase, flat(read(path)))
+
+
 if __name__ == "__main__":
     unittest.main()

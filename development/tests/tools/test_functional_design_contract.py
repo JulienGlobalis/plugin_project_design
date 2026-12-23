@@ -327,7 +327,7 @@ class FunctionalDesignBacklogTakeoverTests(unittest.TestCase):
     def test_functional_design_stops_writing_a_backlog_taken_over(self) -> None:
         skill = " ".join(SKILL.read_text(encoding="utf-8").split())
         backlog = " ".join(BACKLOG.read_text(encoding="utf-8").split())
-        self.assertIn("METHODOLOGY VERSION 0.13", skill)
+        self.assertIn("METHODOLOGY VERSION 0.14", skill)
         self.assertIn("## After Takeover by product-backlog", BACKLOG.read_text(encoding="utf-8"))
         for text in (skill, backlog):
             self.assertIn("Once `product-backlog` manages the backlog (marker « Géré par `product-backlog` »), "
