@@ -2096,8 +2096,17 @@ corrigés ; 292 tests passent.
 Le 22 décembre 2026, version `0.13.0` (Codex `0.13.0+codex.20261222220927`) :
 anonymisation de tous les noms de projets réels dans le dépôt (exemples
 runtime, contrats partagés, tests, documents de développement) ; le projet
-d'exemple s'appelle désormais « Démo ». L'historique Git déjà poussé et
-`.local/` contiennent encore ces noms ; leur nettoyage reste à décider.
+d'exemple s'appelle désormais « Démo ». Le 23 décembre 2026, à la demande de
+l'utilisateur, l'historique Git a été réécrit (`git filter-repo`, contenu et
+messages) puis poussé en force sur `origin` (`main` et les quinze tags) et sur
+`github` (`main`) : plus aucune trace de ces noms ; le contenu de `main` est
+inchangé, tous les identifiants de commit ont changé (`v0.15.0` = `1c0adac`).
+Sauvegarde de l'ancien état et table de correspondance des commits sous
+`.local/backups/git-history-before-rewrite-20261223/`. Restent à faire par
+l'utilisateur : remettre la protection de `main` et des tags sur GitLab,
+lancer le nettoyage GitLab (Repository cleanup) avec `commit-map.txt`, faire
+re-cloner les éventuels autres postes. `.local/` (jamais suivi par Git)
+garde des sorties brutes de projets réels, sur ce poste seulement.
 
 ## Évolution du 22 décembre 2026 — `document-functional-design` 0.1
 
