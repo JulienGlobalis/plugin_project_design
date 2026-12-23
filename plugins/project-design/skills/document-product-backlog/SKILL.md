@@ -48,8 +48,11 @@ artefact, the requested views and formats, the documents that will be
 generated, and whether a template is required, optional, or replaced by the
 default structure.
 
-Save a Markdown document to `_project-design/documents/product-backlog.md`,
-a local Excel file under `_project-design/documents/` and a local Word file
+Apply the [Markdown first and complete document](../../shared/document-model/README.md#markdown-first-and-complete-document)
+rule: always write the Markdown document
+`_project-design/documents/product-backlog.md` first, with every piece of
+information of the artefact, even when another format is requested; it is
+the reference for that format. Save a local Excel file under `_project-design/documents/` and a local Word file
 there too, each named `<Titre> – <Sous-titre> – v<M.m>` with its extension
 (without the version part while no version has been delivered). Deliver a
 native Google Sheet or Google Doc through its verified link. A spreadsheet
@@ -107,8 +110,10 @@ only the values the user accepts; never overwrite a typed value.
 
 Use native Markdown when no format is requested, saved as
 `_project-design/documents/product-backlog.md` (delivered versions stay in
-the Git history). Otherwise support Google
-Sheets, Microsoft Excel, Microsoft Word, and Google Docs. Render the views the
+the Git history). Otherwise produce, from the Markdown document, Google
+Sheets, Microsoft Excel, Microsoft Word, or Google Docs, implemented in this
+skill, or a format supplied by the user or defined by another skill the user
+names for the layout, as the shared rule describes. Render the views the
 user asks for among « Détaillée », « Par EPIC », and « Version client »,
 defined in the [document structure](references/document-structure.md). Use a
 supplied template only when it can represent every view, column, and header

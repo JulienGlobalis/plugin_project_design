@@ -13,6 +13,9 @@ Verify every applicable item before delivery.
 
 ## Content Preservation
 
+- The Markdown document `_project-design/documents/project-canvas.md` was written
+  first and holds every piece of information of the artefact; any other
+  format was produced from it.
 - The cover page shows the title, subtitle, version, and version date of the
   Canvas header, unchanged.
 - Page 2, titled « Sources et versions », holds the « Documents de

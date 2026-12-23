@@ -17,7 +17,7 @@ Dernière vérification : 15 novembre 2026.
 | `project-memory` | Disponible directement | Tient la mémoire de projet partagée par Git : contexte, décisions, journal ; prise en main d'un projet | `_project-design/memory/`, `_project-design/plugin.lock` |
 | `technical-design` | Placeholder | Future conception technique | Aucun actuellement |
 | `product-backlog` | Disponible directement | Reprend le backlog amorcé, le structure en EPIC et user stories et propose une estimation | `_project-design/product-backlog.md` |
-| `document-functional-design` | Placeholder | Futur document fonctionnel | Aucun actuellement |
+| `document-functional-design` | Disponible directement | Produit les spécifications fonctionnelles : copie de toute la conception fonctionnelle sous son cartouche | Markdown |
 | `document-technical-design` | Placeholder | Futur document technique | Aucun actuellement |
 | `document-product-backlog` | Disponible directement | Produit les vues du backlog (détaillée, par EPIC, version client) | Markdown, Google Sheets, Excel, Word ou Google Docs |
 
@@ -334,6 +334,21 @@ La fin du cadrage ne signifie pas que toute la conception du projet est terminé
 
 ## Extrant documentaire optionnel
 
+Règles communes aux skills `document-*` :
+
+- le document Markdown, `_project-design/documents/<artefact>.md`, est
+  toujours écrit en premier ; il définit le contenu et sert de référence à
+  tout autre format ;
+- un autre format vient d'un format implémenté par le skill (les autres
+  arriveront dans de futures versions), d'un format que vous fournissez (par
+  exemple un fichier modèle) ou d'un autre skill de mise en forme que vous
+  nommez ; ce dernier ne change que la présentation et son résultat est
+  comparé au Markdown ;
+- le document contient par défaut toutes les informations de l'artefact ;
+  vous choisir les rubriques à garder viendra plus tard, et vous pouvez
+  ensuite modifier le document à votre guise : une nouvelle restitution le
+  remplace, l'ancien restant dans l'historique Git.
+
 Après approbation du Canvas, `document-project-canvas` peut produire :
 
 - `_project-design/documents/project-canvas.md` ;
@@ -460,6 +475,13 @@ fonctionnalité ajoutée, déplacée ou retirée l'est
 dans les deux fichiers. Ce skill ne produit ni architecture, ni effort, valeur
 ou priorité, ni épopée ou user story, ni document Word ou Google Docs.
 
+Pour le document, lancez `document-functional-design` : il produit
+`_project-design/documents/functional-design.md`, copie exacte de la
+conception fonctionnelle avec le titre « Sources et versions » au-dessus des
+tableaux du cartouche. Rien n'est retiré pour l'instant (contrôles,
+historique, points en attente, parties « À rédiger », fonctionnalités
+retirées). Cette version ne produit que du Markdown.
+
 Le plugin recommande un ordre de revue des fonctionnalités selon leurs
 dépendances et les incertitudes, puis vous aide à trancher les comportements
 manquants. Cet ordre de revue ne constitue pas une priorité de backlog. Une
@@ -512,7 +534,9 @@ plus redemandées. Ensuite :
 Pour les documents, lancez `document-product-backlog` : vue détaillée, vue par
 EPIC et version client (sans identifiant interne, source interne ni
 proposition non validée), en Markdown, Google Sheets, Excel, Word ou Google
-Docs. Un tableur n'est produit que sur demande : onglet « Cartouche » en
+Docs. Le document Markdown est toujours écrit en premier et reprend aussi le
+tableau « Paramètres » du backlog (fichiers internes). Un tableur n'est
+produit que sur demande : onglet « Cartouche » en
 premier, un onglet par vue avec la ligne 1 figée et filtrable, aucune cellule
 fusionnée, totaux par formule, nom de fichier `<Titre> – <Sous-titre> –
 v<M.m>`. Une feuille Google Sheets existante est mise à jour sur place. Si
@@ -746,6 +770,7 @@ mon-projet/
 │   │   └── journal/              # un fichier par jour et par auteur
 │   └── documents/
 │       ├── project-canvas.docx   # seulement si Word est demandé
+│       ├── functional-design.md  # si document-functional-design est demandé
 │       └── Product Backlog – <projet> – v1.0.xlsx   # seulement si Excel est demandé
 ├── CLAUDE.md                     # bloc délimité qui charge la mémoire
 ├── AGENTS.md                     # bloc délimité pour Codex

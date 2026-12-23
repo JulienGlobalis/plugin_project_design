@@ -9,6 +9,35 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-23
+
+### Added
+
+- `document-functional-design` methodology 0.1 (formerly a placeholder):
+  produces `_project-design/documents/functional-design.md` in native
+  Markdown only, as a file copy of the whole Functional Design with the
+  « Sources et versions » heading inserted above the header tables; nothing
+  is removed (controls, change history, « Points en attente », parts « À
+  rédiger », withdrawn features); verified by `diff` against the artefact.
+  Word and Google Docs are not available in this version. Two placeholders
+  remain: `technical-design` and `document-technical-design`.
+
+### Changed
+
+- Shared Document Model: new rule « Markdown first and complete document ».
+  Every `document-*` skill writes `_project-design/documents/<artefact>.md`
+  first, holding every piece of information of the artefact; any other
+  format is produced from it, either implemented by the skill, supplied by
+  the user (for example a template file), or defined by another skill the
+  user names for the layout (presentation only, text compared with the
+  Markdown). Choosing which parts to keep is a future evolution; the user may
+  edit the document afterwards.
+- `document-product-backlog`: internal documents now include the
+  « Paramètres » table; the Markdown document is written even when another
+  format is requested.
+- `document-project-canvas`: the Markdown document is written even when Word
+  or Google Docs is requested.
+
 ## [0.13.0] - 2026-12-22
 
 ### Changed
@@ -666,7 +695,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.13.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v0.14.0...main
+[0.14.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.14.0
 [0.13.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.13.0
 [0.12.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.12.0
 [0.11.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.11.0

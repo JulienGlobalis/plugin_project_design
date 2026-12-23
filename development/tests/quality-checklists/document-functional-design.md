@@ -1,17 +1,17 @@
 # Document Functional Design Checklist
 
-## Placeholder Contract — Not Yet Implemented
+Development checklist for `document-functional-design` methodology 0.1. The
+runtime checklist is
+`plugins/project-design/skills/document-functional-design/references/quality-checklist.md`.
 
-- [ ] Input is a validated Functional Design artefact.
-- [ ] Output adds, removes, resolves, or reinterprets no business knowledge.
-- [ ] The future document preserves traceability, status, Decisions, and open
-      questions.
-- [ ] Only Markdown, Microsoft Word, or Google Docs is selected by the future
-      methodology.
-- [ ] No document generation, template, example, or integration is present in
-      the placeholder.
-
-## Future Methodology
-
-`TO BE DEFINED`: specification structure, compatible templates, formatting,
-localization, generation, conversion, and validation rules.
+- [ ] Input is the Functional Design artefact opening with its document
+      header; a missing header is returned to `functional-design`.
+- [ ] The document is a file copy of the artefact with only the heading
+      `## Sources et versions` inserted above « **Documents de référence** ».
+- [ ] `diff` between the artefact and the document shows nothing else.
+- [ ] Nothing is removed: controls, change history, « Points en attente »,
+      parts « À rédiger », and withdrawn features are present.
+- [ ] No version, date, summary, readiness block, or table of contents is
+      added.
+- [ ] Word and Google Docs requests are answered with native Markdown only.
+- [ ] The artefact and the Product Backlog file are unchanged.

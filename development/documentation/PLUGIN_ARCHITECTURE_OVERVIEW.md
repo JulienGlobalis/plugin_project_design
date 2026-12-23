@@ -48,7 +48,8 @@ a working memory shared through Git that complements the native memory of
 Claude Code and Codex; it is neither a business artefact nor a document.
 `product-backlog` takes over the backlog seeded by `functional-design`,
 structures it in EPICs and User Stories, and estimates it;
-`document-product-backlog` renders it. The other three
+`document-product-backlog` renders it. `document-functional-design` renders
+the Functional Design in native Markdown. The other two
 specialized skills are explicit placeholders. A placeholder stabilizes the
 architecture and discovery contract but provides no operational methodology.
 
@@ -256,8 +257,8 @@ No shared model depends on a skill. No skill may redefine a shared model.
 - **Location:** `plugins/project-design/shared/document-header/README.md`.
 - **Consumers:** `project-framing`, `functional-design`, the guided approval
   of `project-design`, `document-project-canvas`, `product-backlog`,
-  `document-product-backlog`, and the three placeholders in their forecast
-  outputs.
+  `document-product-backlog`, `document-functional-design`, and the two
+  placeholders in their forecast outputs.
 - **Limits:** defines no business content; never stores a version in the
   workflow state.
 
@@ -271,7 +272,7 @@ No shared model depends on a skill. No skill may redefine a shared model.
 - **Location:** `plugins/project-design/shared/core-orientation/README.md`.
 - **Consumers:** every skill, through one line placed before its « Role »
   section (business role, mission, competences, posture, and limits; forecast
-  for the three placeholders), and the shared quality rules.
+  for the two placeholders), and the shared quality rules.
 - **Limits:** relies on the Knowledge Model categories and the shared quality
   rules without redefining them.
 
@@ -488,21 +489,23 @@ by `project-design`. Every specialized skill remains independently callable.
 
 ### `document-functional-design`
 
-- **Role:** future documentary restitution of Functional Design.
-- **Status:** installed non-operational placeholder.
-- **Inputs:** future validated Functional Design plus presentation and format
-  constraints.
-- **Outputs:** future Markdown, Word, or Google Docs functional specifications.
+- **Role:** documentary restitution of Functional Design.
+- **Status:** implemented methodology version 0.1, native Markdown only.
+- **Inputs:** `_project-design/functional-design.md` with its document header.
+- **Outputs:** `_project-design/documents/functional-design.md`, a file copy
+  of the whole artefact with the « Sources et versions » heading inserted
+  above the header tables; nothing removed in this version.
 - **Artefact produced or consumed:** consumes Functional Design; produces no
   business artefact.
-- **Document produced or consumed:** will solely own the Functional Design
+- **Document produced or consumed:** solely owns the Functional Design
   document representation.
-- **Direct dependencies:** Shared Document Model, assets, quality rules, and
-  terminology.
+- **Direct dependencies:** Shared Document Model, Document Header Contract,
+  quality rules, terminology, and its runtime references.
 - **Consumers:** human readers and sharing workflows.
-- **Responsibilities:** future faithful documentary representation only.
+- **Responsibilities:** faithful documentary representation, verified by
+  `diff` against the artefact.
 - **Excluded:** functional design, Requirements or Business Rule creation,
-  document generation in the placeholder state, scripts, and integrations.
+  Word and Google Docs (future), templates, and scripts.
 
 ### `document-technical-design`
 

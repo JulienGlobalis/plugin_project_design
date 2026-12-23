@@ -215,6 +215,9 @@ Claude Code; in Codex, name the skill in the sentence instead
   part and an Outside MVP part created from the Canvas rows, and empty Effort,
   Value, and Priority columns, labelled with your scales, that you fill. Both
   files stay synchronized.
+- Restitution: `/project-design:document-functional-design` produces the
+  functional specifications in Markdown, `_project-design/documents/functional-design.md`,
+  a copy of the whole artefact under its document header.
 
 **Step 3: structure and estimate the backlog**
 
@@ -256,9 +259,10 @@ questions are presented again without duplication.
 | Produce the Canvas document (Markdown, Word, Google Docs) | `/project-design:document-project-canvas` |
 | Structure, estimate, or resynchronize the backlog | `/project-design:product-backlog` |
 | Produce the backlog views (Markdown, Google Sheets, Excel, Word, Google Docs) | `/project-design:document-product-backlog` |
+| Produce the functional specifications (Markdown) | `/project-design:document-functional-design` |
 | Ask questions about the project (sourced answers, read-only) | `/project-design:chatbot` |
 | Set up, log, consolidate, or recover the shared project memory; onboard a newcomer | `/project-design:project-memory` |
-| Check a placeholder (`technical-design`, `document-functional-design`, `document-technical-design`) | `/project-design:<skill>` — it describes its planned coverage and creates nothing |
+| Check a placeholder (`technical-design`, `document-technical-design`) | `/project-design:<skill>` — it describes its planned coverage and creates nothing |
 
 #### Typical requests
 
@@ -296,7 +300,7 @@ made), the fewer questions the plugin asks.
 | `project-memory` | Implemented | Shared project memory versioned with the project, complementary to the native memory of Claude Code and Codex: context, decision register, per-author journal; initialization, session logging, consolidation, onboarding, recovery | `_project-design/memory/`, `_project-design/plugin.lock`, delimited blocks in `CLAUDE.md` and `AGENTS.md` |
 | `technical-design` | Placeholder | Future technical design | None |
 | `product-backlog` | Implemented | Step 3: takeover, EPICs, user stories, and proposed estimation of the backlog | `_project-design/product-backlog.md` |
-| `document-functional-design` | Placeholder | Future functional specifications | None |
+| `document-functional-design` | Implemented | Functional specifications in Markdown, the whole Functional Design under its header | `_project-design/documents/functional-design.md` |
 | `document-technical-design` | Placeholder | Future technical specifications | None |
 | `document-product-backlog` | Implemented | Backlog views in Markdown, Google Sheets, Excel, Word, or Google Docs | `_project-design/documents/product-backlog.md`, `.xlsx`, `.docx`, or a Google link |
 
@@ -368,7 +372,8 @@ The step-by-step journey, questions, inputs, and outputs are described in the
 │           ├── project-memory/          # Shared project memory, decisions, journal
 │           ├── product-backlog/         # EPICs, user stories, estimation
 │           ├── document-product-backlog/
-│           └── ...                      # Three placeholders
+│           ├── document-functional-design/
+│           └── ...                      # Two placeholders
 ├── development/                         # Tests, fixtures, context, docs (not installed)
 ├── integrations/                        # Platform notes
 ├── AGENTS.md
@@ -619,6 +624,10 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
   à partir des lignes du Canvas, avec les colonnes Effort, Valeur et Priorité
   vides, intitulées selon vos échelles, que vous remplissez. Les deux fichiers
   restent synchronisés.
+- Restitution : `/project-design:document-functional-design` produit les
+  spécifications fonctionnelles en Markdown,
+  `_project-design/documents/functional-design.md`, copie de tout l'artefact
+  sous son cartouche.
 
 **Étape 3 : structurer et estimer le backlog**
 
@@ -662,7 +671,8 @@ attente sont reposées à l'identique, sans doublon.
 | Initialiser, journaliser, consolider ou récupérer la mémoire de projet partagée ; prendre en main un projet | `/project-design:project-memory` |
 | Structurer, estimer ou resynchroniser le backlog | `/project-design:product-backlog` |
 | Produire les vues du backlog (Markdown, Google Sheets, Excel, Word, Google Docs) | `/project-design:document-product-backlog` |
-| Vérifier un placeholder (`technical-design`, `document-functional-design`, `document-technical-design`) | `/project-design:<skill>` — il décrit sa couverture prévue et ne crée rien |
+| Produire les spécifications fonctionnelles (Markdown) | `/project-design:document-functional-design` |
+| Vérifier un placeholder (`technical-design`, `document-technical-design`) | `/project-design:<skill>` — il décrit sa couverture prévue et ne crée rien |
 
 #### Demandes types
 
@@ -699,7 +709,7 @@ déjà prises), moins le plugin pose de questions.
 | `project-memory` | Implémenté | Mémoire de projet partagée, versionnée avec le projet, complémentaire de la mémoire native de Claude Code et Codex : contexte, registre des décisions, journal par auteur ; initialisation, clôture de session, consolidation, prise en main, récupération | `_project-design/memory/`, `_project-design/plugin.lock`, blocs délimités dans `CLAUDE.md` et `AGENTS.md` |
 | `technical-design` | Placeholder | Conception technique future | Aucun |
 | `product-backlog` | Implémenté | Étape 3 : reprise, EPIC, user stories et estimation proposée du backlog | `_project-design/product-backlog.md` |
-| `document-functional-design` | Placeholder | Spécifications fonctionnelles futures | Aucun |
+| `document-functional-design` | Implémenté | Spécifications fonctionnelles en Markdown, toute la conception fonctionnelle sous son cartouche | `_project-design/documents/functional-design.md` |
 | `document-technical-design` | Placeholder | Spécifications techniques futures | Aucun |
 | `document-product-backlog` | Implémenté | Vues du backlog en Markdown, Google Sheets, Excel, Word ou Google Docs | `_project-design/documents/product-backlog.md`, `.xlsx`, `.docx` ou lien Google |
 

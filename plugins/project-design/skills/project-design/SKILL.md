@@ -105,9 +105,10 @@ Briefly present:
   seeded by `functional-design`; the guided state machine does not route it;
 - `document-product-backlog` — implemented Markdown, Google Sheets, Excel,
   Word, or Google Docs restitution of the backlog views;
-- `technical-design`, `document-functional-design`, and
-  `document-technical-design` — installed placeholders whose methodologies do
-  not run.
+- `document-functional-design` — implemented native Markdown restitution of
+  the Functional Design;
+- `technical-design` and `document-technical-design` — installed placeholders
+  whose methodologies do not run.
 
 Explain the `_project-design/` workspace and state file. Ask the user to
 confirm use of the plugin for the project specifications if that explicit

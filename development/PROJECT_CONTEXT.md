@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-22 (anonymisation, version 0.13.0)
+Dernière mise à jour : 2026-12-23 (version 0.14.0 : `document-functional-design` 0.1 et règle Markdown d'abord)
 
 ## Utilisation de ce fichier
 
@@ -62,8 +62,9 @@ Compétences prévues :
   implémentée pour restituer un Project Canvas validé en Markdown natif,
   Microsoft Word ou Google Docs ; premier rejeu manuel réalisé, corrections
   appliquées et rejeu correctif ciblé en attente ;
-- `document-functional-design` : placeholder installé pour les futures
-  spécifications fonctionnelles ;
+- `document-functional-design` : méthodologie 0.1 implémentée le 22 décembre
+  2026, Markdown seulement : copie de tout l'artefact sous son cartouche ;
+  recette manuelle en attente ;
 - `document-technical-design` : placeholder installé pour les futures
   spécifications techniques ;
 - `document-product-backlog` : méthodologie 0.1 implémentée le 18 décembre
@@ -99,9 +100,9 @@ L'architecture cible distingue trois catégories :
    connaît un format documentaire, un template, une mise en forme finale ou
    un export.
 3. **Skills documentaires** — `document-project-canvas` met en forme le Canvas
-   validé et `document-product-backlog` le backlog, sans en devenir
-   propriétaires. `document-functional-design` et `document-technical-design`
-   restent des placeholders. Aucun ne peut inventer de contenu, résoudre une
+   validé, `document-product-backlog` le backlog et
+   `document-functional-design` la conception fonctionnelle, sans en devenir
+   propriétaires. `document-technical-design` reste un placeholder. Aucun ne peut inventer de contenu, résoudre une
    question ou modifier une Decision.
 
 Formats actuellement pris en charge par `document-project-canvas` :
@@ -114,12 +115,15 @@ Formats pris en charge par `document-product-backlog` : Markdown natif,
 Microsoft Excel, Google Sheets (sur demande seulement), Microsoft Word et
 Google Docs.
 
+Format pris en charge par `document-functional-design` : Markdown natif
+seulement.
+
 Formats encore prévisionnels et non disponibles :
 
-- `document-functional-design` et `document-technical-design` : Markdown
-  natif, Microsoft Word et Google Docs.
+- `document-functional-design` : Microsoft Word et Google Docs ;
+- `document-technical-design` : Markdown natif, Microsoft Word et Google Docs.
 
-Les trois placeholders restants ne contiennent aucune méthodologie, aucun
+Les deux placeholders restants ne contiennent aucune méthodologie, aucun
 exemple runtime, aucun template et aucune intégration. Le skill
 `document-project-canvas` contient uniquement sa méthodologie et ses références
 runtime de structure, formats et qualité ; aucun template ou script n'est
@@ -1213,6 +1217,14 @@ méthodologie des skills futurs.
   Model.
 - Ne pas restructurer de nouveau le dépôt avant qu'un besoin concret soit
   démontré par les prochains skills.
+- Différé le 22 décembre 2026, à la demande de l'utilisateur (« rester sur
+  les mds ») : les skills `document-*` ne servent qu'à la mise en forme,
+  Markdown par défaut. Proposition à reprendre plus tard : dossier versionné
+  `_project-design/templates/` (modèles par artefact et par format,
+  `default.<format>`, index `modeles.md`), ordre de choix demande > modèle de
+  l'artefact > modèle par défaut du format > structure du plugin, et un skill
+  de mise en forme accepté comme modèle (le skill `document-*` prépare le
+  Markdown, le transmet, puis vérifie la fidélité du résultat).
 - Définir les formats et contrats de modèles réellement pris en charge par les
   trois skills documentaires encore futurs avant d'annoncer ces formats comme
   disponibles.
@@ -2086,6 +2098,41 @@ anonymisation de tous les noms de projets réels dans le dépôt (exemples
 runtime, contrats partagés, tests, documents de développement) ; le projet
 d'exemple s'appelle désormais « Démo ». L'historique Git déjà poussé et
 `.local/` contiennent encore ces noms ; leur nettoyage reste à décider.
+
+## Évolution du 22 décembre 2026 — `document-functional-design` 0.1
+
+Décisions de l'utilisateur : chaque skill `document-*` ne sert qu'à la mise en
+forme, Markdown par défaut ; on reste sur le Markdown pour l'instant ; rien
+n'est retiré du document (« ne retire rien, on verra après pour les options et
+les propositions utilisateur pour qu'il ajuste le contenu »).
+
+Le document `_project-design/documents/functional-design.md` est une copie de
+fichier de `_project-design/functional-design.md` (jamais retapée), avec le
+seul titre `## Sources et versions` inséré au-dessus de « **Documents de
+référence** ». Vérification par `diff` : seul ce titre et sa ligne vide
+diffèrent. Contrôles, historique, « Points en attente », parties « À
+rédiger » et fonctionnalités « (retirée) » sont conservés. Word et Google Docs
+sont refusés avec proposition du Markdown. Restent deux placeholders :
+`technical-design` et `document-technical-design`. Pistes ouvertes : options
+pour retirer des parties, propositions à l'utilisateur pour ajuster le
+contenu, autres formats et modèles (voir la note différée). Recette manuelle
+`development/tests/manual/document-functional-design.md` à jouer.
+
+Décision du même jour pour tous les skills `document-*` (règle « Markdown
+first and complete document » du Shared Document Model) : le Markdown
+`_project-design/documents/<artefact>.md` est toujours écrit en premier,
+complet, et sert de référence ; un autre format vient d'un format implémenté
+par le skill (sinon futures versions), d'un format fourni par l'utilisateur
+ou d'un autre skill de mise en forme nommé par l'utilisateur (présentation
+seulement, texte comparé au Markdown). Demander quelles rubriques garder est
+une évolution future ; l'utilisateur modifie ensuite le document comme il
+veut. Conséquences : `document-product-backlog` rend désormais le tableau
+« Paramètres » dans les fichiers internes ; `document-project-canvas` écrit
+toujours le Markdown, même pour Word ou Google Docs.
+
+Version `0.14.0` (manifestes Claude `0.14.0` et Codex
+`0.14.0+codex.20261223091127`), commitée, taggée `v0.14.0` et poussée sur `origin`
+le 23 décembre 2026 à la demande de l'utilisateur ; 300 tests passent.
 
 ## Prompt de reprise
 

@@ -12,6 +12,7 @@ Available test files:
 
 - [Project Framing and Project Canvas Document](project-framing.md)
 - [Functional Design](functional-design.md)
+- [Document Functional Design](document-functional-design.md)
 - [Product Backlog](product-backlog.md)
 - [Document Product Backlog](document-product-backlog.md)
 - [Chatbot](chatbot.md)

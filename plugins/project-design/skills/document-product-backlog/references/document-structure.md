@@ -17,9 +17,11 @@ every view is generated from it. Use the language of the artefact.
    file whose name ends with « – client » (for example `Product Backlog –
    Démo – v1.0 – client.xlsx`), never a tab of the internal file.
 3. « Valeurs à reporter », internal files only, when the artefact has rows
-   in it: a section or tab with the same table. The **Paramètres** table is
-   never rendered.
-4. The « Différences V<N-1> – V<N> » section or tab, only when the artefact
+   in it: a section or tab with the same table.
+4. « Paramètres », internal files only: a section or tab with the
+   **Paramètres** table of the artefact, unchanged, so that the document
+   holds every piece of information of the artefact.
+5. The « Différences V<N-1> – V<N> » section or tab, only when the artefact
    holds that table (written by `product-backlog` after the user accepted
    it). Red marks only the changed words of the V<N> column, never a
    Commentaire column. In a client file, its elements are named by their

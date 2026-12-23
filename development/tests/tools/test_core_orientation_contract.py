@@ -17,7 +17,6 @@ LABEL_FR = "« Proposition (sans source projet) : »"
 LABEL = "Proposition (sans source projet) :"
 PLACEHOLDERS = {
     "technical-design",
-    "document-functional-design",
     "document-technical-design",
 }
 TEMPLATE = ("Act as ", "**Mission:**", "**Competences:**", "**Posture:**", "**Limits:**")

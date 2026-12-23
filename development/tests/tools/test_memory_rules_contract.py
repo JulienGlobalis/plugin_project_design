@@ -16,9 +16,10 @@ from project_memory import build_parser  # noqa: E402
 READING_SKILLS = (
     "project-design", "project-framing", "functional-design",
     "document-project-canvas", "chatbot", "product-backlog", "document-product-backlog",
+    "document-functional-design",
 )
 PLACEHOLDERS = (
-    "technical-design", "document-functional-design", "document-technical-design",
+    "technical-design", "document-technical-design",
 )
 
 
@@ -46,7 +47,7 @@ class MemoryRulesContractTests(unittest.TestCase):
                 self.assertIn("../../shared/quality-rules/README.md#project-memory", body)
                 self.assertIn("_project-design/memory/", body)
         for skill in ("project-framing", "functional-design", "document-project-canvas",
-                      "product-backlog", "document-product-backlog"):
+                      "product-backlog", "document-product-backlog", "document-functional-design"):
             with self.subTest(skill=skill):
                 self.assertIn("Never write the memory yourself", text(SKILLS / skill / "SKILL.md"))
 

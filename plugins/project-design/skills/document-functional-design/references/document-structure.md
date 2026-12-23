@@ -1,0 +1,51 @@
+# Functional Design Document Structure
+
+This is a documentary mapping of the Functional Design artefact, not a second
+business contract: the artefact already carries its structure, and the
+document reproduces it whole.
+
+## Native Markdown Layout
+
+The document `_project-design/documents/functional-design.md` is the
+artefact `_project-design/functional-design.md`, copied as a file, with one
+line added:
+
+1. the H1 and the header table (Titre, Sous-titre, Version, Date de la
+   version), which stand for the cover page;
+2. the inserted unnumbered heading `## Sources et versions` (EN: `## Sources
+   and versions`), followed by one blank line;
+3. the « Documents de référence » label and table, then the « Versions
+   successives » label and table, as written in the artefact;
+4. everything that follows in the artefact, in its order: a version
+   difference table when the artefact holds one, « Contrôles de l'artefact »
+   with the « Points en attente » and the change history, the numbered
+   sections 1 to 4, and their subsections.
+
+Insert the heading immediately above the line `**Documents de référence**`
+(EN: `**Reference documents**`), in the artefact language. Insert nothing
+else.
+
+## Kept As Written
+
+Nothing is left out in this version:
+
+- the artefact controls, the resumption point, and the change history;
+- the « Points en attente » and the questions still open;
+- the statuses « Validé », « À confirmer », and « À décider »;
+- the parts still marked « À rédiger »;
+- the features marked « (retirée) »;
+- the « Proposition (sans source projet) : » labels;
+- the identifiers (FNC, PRC, RG, MSG, and others) and every reference to a
+  source document, by its full name.
+
+## Not Added
+
+No table of contents, summary, readiness assessment, question count,
+approval statement, confidentiality marking, or other narrative is added,
+unless the user supplies it explicitly as document metadata. The readiness
+for the next steps stays in the delivery message of `functional-design`.
+
+## Version Difference Table
+
+A version difference table is rendered only when the artefact holds one,
+as written, with its marked words in bold. The document never builds one.

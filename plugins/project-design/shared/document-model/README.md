@@ -136,15 +136,47 @@ include:
 - Microsoft Excel;
 - PDF.
 
-Markdown is the native format of the plugin. Each document skill declares the
-additional formats it actually supports; a format listed here is not by
-itself an implemented capability.
+Markdown is the native format of the plugin and the first document every
+document skill writes (see
+[Markdown First and Complete Document](#markdown-first-and-complete-document)).
+Each document skill declares the additional formats it actually supports; a
+format listed here is not by itself an implemented capability.
 
 Changing format must not change business content. External formats may require
 a compatible user-supplied template and native platform tooling. A document
 skill must not claim an external format unless the actual native result was
 created and verified. If the requested format is unavailable, it must state
 the limitation and may offer a validated Markdown representation.
+
+## Markdown First and Complete Document
+
+Every document skill applies these two rules, whatever the format requested.
+
+**Markdown first.** The document skill always writes the Markdown document
+first, as `_project-design/documents/<artefact>.md`. It defines the content
+of the document and is the reference for any other format. Another format is
+produced from it in one of three ways only:
+
+1. a format the document skill itself declares as implemented; the other
+   formats wait for a future version of the skill;
+2. a format supplied by the user, for example a template file, applied only
+   when the platform can produce and verify the result;
+3. a format defined by another skill that the user names for the layout: the
+   document skill hands it the Markdown document with the instruction to
+   change the presentation only, never a word, then compares the text of the
+   result with the Markdown document before delivering it.
+
+When none of the three is possible, the document skill states the limitation
+and delivers the Markdown document.
+
+**Complete by default.** The document holds every piece of information of
+the artefact: nothing is left out, summarized, or merged by default. Asking
+the user which parts to keep is a future evolution. Only a view the user
+requests explicitly, such as a client version, leaves out what that view is
+defined to leave out. The document is a starting point: the user may then
+edit it as they wish. The artefact remains the source of truth, and a later
+rendering replaces the document, its previous state staying in the Git
+history.
 
 ## Templates
 
@@ -199,7 +231,8 @@ Every `document-<discipline>` skill:
 
 - consumes one validated business artefact governed by its corresponding
   business skill;
-- produces one document representing that artefact;
+- produces one document representing that artefact, written first in
+  Markdown and complete by default;
 - declares its supported formats and format-specific verification;
 - applies only documentary structure, presentation, compatible templates,
   format generation, and document-level quality control;

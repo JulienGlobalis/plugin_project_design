@@ -49,11 +49,11 @@ generated, and tell the user whether a template is required, optional, or
 replaced by the default professional structure. A compatible template is
 optional unless the user explicitly requires one.
 
-Save a generated Markdown document to
-`_project-design/documents/project-canvas.md` at the target project root. When
-an external format is requested, also save any durable Markdown source that is
-actually generated for that delivery under this directory; do not create an
-artificial Markdown duplicate solely to satisfy the storage convention.
+Apply the [Markdown first and complete document](../../shared/document-model/README.md#markdown-first-and-complete-document)
+rule: always write the Markdown document
+`_project-design/documents/project-canvas.md` first, with every piece of
+information of the Canvas, even when another format is requested; it is the
+reference for that format.
 Save a local Word delivery by default as
 `_project-design/documents/project-canvas.docx`. Deliver a native Google Doc
 through its verified Google Drive link.
@@ -134,11 +134,12 @@ business work to `project-framing`.
 
 ### 2. Resolve the Documentary Request
 
-Use native Markdown when no output format is requested. Otherwise support:
+Use native Markdown when no output format is requested. Otherwise produce,
+from the Markdown document:
 
-- native Markdown;
-- Microsoft Word (`.docx`);
-- native Google Docs.
+- Microsoft Word (`.docx`) or native Google Docs, implemented in this skill;
+- a format supplied by the user, or a format defined by another skill the
+  user names for the layout, as the shared rule describes.
 
 Use the requested language. When none is requested, preserve the Canvas
 language. Do not silently translate project-specific Domain Terms.

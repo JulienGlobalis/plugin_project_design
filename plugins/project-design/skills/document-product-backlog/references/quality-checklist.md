@@ -2,6 +2,10 @@
 
 ## Fidelity
 
+- [ ] The Markdown document `_project-design/documents/product-backlog.md`
+      was written first and holds every piece of information of the
+      artefact, the « Paramètres » table included; any other format was
+      produced from it.
 - [ ] Every row, cell, user value, source, and proposal label of the
       artefact appears in the detailed view; nothing was added except the
       totals, the derived « Périmètre » column of a spreadsheet, and the

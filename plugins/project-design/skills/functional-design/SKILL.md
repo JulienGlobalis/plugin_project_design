@@ -56,7 +56,7 @@ State briefly:
   `_project-design/functional-design.md` and the synchronized
   `_project-design/product-backlog.md`;
 - that no document template is required because final-document restitution
-  belongs to `document-functional-design`, which is not implemented yet.
+  belongs to `document-functional-design`.
 
 When invoked directly and the target has no initialized `_project-design/`
 workspace, obtain explicit consent before creating it. An existing workspace
@@ -503,8 +503,7 @@ validation.
 - Hand epics, user stories, tasks, prioritization support, and increments to
   `product-backlog`; seed and synchronize the backlog feature list only until
   its takeover, and leave Effort, Value, and Priority to the user.
-- Hand final-document formatting to `document-functional-design` only after
-  that documentary methodology is implemented.
+- Hand final-document formatting to `document-functional-design`.
 - Remain independently callable, Spec Kit independent, and free of runtime
   dependency on repository development resources.
 - Do not modify the Canonical Domain Model, Knowledge Model, Project Model, or

@@ -158,13 +158,13 @@ _project-design/
 
 The guided `project-design` entry, the `project-framing` and
 `functional-design` and `product-backlog` business methodologies, the
-`document-project-canvas` and `document-product-backlog` documentary
-methodologies, `chatbot`, and `project-memory` are implemented. The first framing/document manual
+`document-project-canvas`, `document-functional-design`, and
+`document-product-backlog` documentary methodologies, `chatbot`, and `project-memory` are implemented. The first framing/document manual
 replay identified corrections and its focused re-test remains pending.
 Functional-design fixture and manual replay are pending, as are the manual
-replays of the two backlog skills. The other three skill entries
-(`technical-design`, `document-functional-design`, `document-technical-design`)
-are explicit placeholders; complete orchestration is also pending.
+replays of the two backlog skills and of `document-functional-design`
+(native Markdown only). The other two skill entries (`technical-design`,
+`document-technical-design`) are explicit placeholders; complete orchestration is also pending.
 
 Current Project Canvas document formats are native Markdown, Microsoft Word,
 and Google Docs. The methodology uses a default professional structure or a
@@ -177,9 +177,11 @@ by EPIC for costing, and client version. A spreadsheet is produced only on
 request; `backlog_check.py` verifies the Markdown artefact and the `.xlsx` or
 `.docx` files.
 
-Future formats for the remaining document placeholders (functional design
-and technical design) are native Markdown, Microsoft Word, or Google Docs.
-These formats are forecast scope, not currently available capabilities.
+The Functional Design document is produced in native Markdown only, as a
+copy of the whole artefact under its document header. Microsoft Word and
+Google Docs for the Functional Design, and every format of the remaining
+`document-technical-design` placeholder, are forecast scope, not currently
+available capabilities.
 
 ## Shared Foundations
 
