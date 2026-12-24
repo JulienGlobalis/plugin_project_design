@@ -1,6 +1,6 @@
 {
   "name": "project-design",
-  "version": "2.2.0+codex.20261224091727",
+  "version": "2.2.1+codex.20261224104831",
   "description": "Guided project framing, living functional design, Product Backlog structuring and estimation, a meeting secretary, a project tree in three places (hidden .project-design/ working files, sources/, documents/), read-only source intake, a shared project memory, a guided welcome shared by the skills that initializes the project on a single explicit Yes (« Initier le projet ? »), the project memory kept automatically at validated steps (journal entry, decisions validated with the step), and a recommended next step at the end of each step with a read-only project status, Markdown-first document restitution kept up to date in every chosen format, edits made in any document carried back with agreement, and a read-only project memory chatbot with enforced artefact boundaries.",
   "author": {
     "name": "Project Design Contributors"

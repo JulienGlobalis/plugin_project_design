@@ -3,7 +3,7 @@
 - Status: Official architecture overview
 - Review iteration: 8.6
 - Date: 2026-08-05
-- Scope: `project-design` plugin version 2.2.0 (updated 2026-12-24)
+- Scope: `project-design` plugin version 2.2.1 (updated 2026-12-24)
 
 ## Purpose
 

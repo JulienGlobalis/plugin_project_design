@@ -121,11 +121,12 @@ Le seul « Oui » couvre, dans cet ordre :
 3. le compte rendu : ce qui a été créé, ce qui existait déjà et a été
    réutilisé, puis les situations de la section 4 à traiter.
 
-Le bloc géré de `CLAUDE.md` et `AGENTS.md` reçoit une ligne qui dit
-seulement où vivent les faits du projet : dans la mémoire du dépôt, pas dans
-la mémoire locale de Claude Code ou de Codex. Elle n'autorise aucune
-écriture hors des règles de la section 7 : un fait appris en conversation
-est proposé à la prochaine validation, jamais écrit sur-le-champ.
+Le bloc géré de `CLAUDE.md` et `AGENTS.md` reçoit une ligne qui dit où vivent
+les faits du projet partagés avec l'équipe, dans la mémoire du dépôt, et que
+la mémoire locale de Claude Code ou de Codex continue de fonctionner comme
+d'habitude. Elle n'autorise aucune écriture dans la mémoire du dépôt hors des
+règles de la section 7 : un fait appris en conversation est proposé à la
+prochaine validation, jamais écrit sur-le-champ.
 
 **Appel direct d'un autre skill.** Quand `project-framing`,
 `functional-design`, `product-backlog` ou `meeting` est appelé sur un

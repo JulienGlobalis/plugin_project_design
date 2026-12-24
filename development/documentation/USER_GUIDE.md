@@ -3,7 +3,7 @@
 Ce guide résume les actions prises en charge par le plugin, les questions qu'il
 pose, les informations à lui fournir et les livrables obtenus.
 
-Dernière vérification : 24 décembre 2026 (version 2.2.0).
+Dernière vérification : 24 décembre 2026 (version 2.2.1).
 
 ## Capacités disponibles
 

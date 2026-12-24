@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-24 (version 2.2.0 : accueil commun et « Initier le projet ? », mémoire de projet tenue automatiquement aux étapes validées, « Prochaine étape conseillée » et « où en est-on ? », messages en tutoiement ; version 2.1.0 : formats des documents par livrable, famille de documents tenue à jour ensemble, report des modifications faites dans un Word, un Excel ou un document Google, `document-functional-design` en Word et Google Docs ; version 2.0.0 : sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, dix skills tous implémentés ; 1.0.0 : retrait de la conception technique, Canvas au niveau EPIC et backlog en deux tableaux)
+Dernière mise à jour : 2026-12-24 (version 2.2.1 : spec 2.2.0 alignée sur le plugin, la mémoire locale de Claude Code ou de Codex continue de fonctionner comme d'habitude ; version 2.2.0 : accueil commun et « Initier le projet ? », mémoire de projet tenue automatiquement aux étapes validées, « Prochaine étape conseillée » et « où en est-on ? », messages en tutoiement ; version 2.1.0 : formats des documents par livrable, famille de documents tenue à jour ensemble, report des modifications faites dans un Word, un Excel ou un document Google, `document-functional-design` en Word et Google Docs ; version 2.0.0 : sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, dix skills tous implémentés ; 1.0.0 : retrait de la conception technique, Canvas au niveau EPIC et backlog en deux tableaux)
 
 ## Utilisation de ce fichier
 
@@ -41,7 +41,7 @@ projet.
 `project-design` est un plugin Markdown-first et methodology-first destiné à
 structurer la conception de projets applicatifs et logiciels.
 
-Compétences (version 2.2.0 ; les numéros de méthodologie à jour figurent dans chaque `SKILL.md`) :
+Compétences (version 2.2.1 ; les numéros de méthodologie à jour figurent dans chaque `SKILL.md`) :
 
 - `project-design` : entrée guidée (version 0.12), accueil commun et « Initier le projet ? » sur un projet vierge, machine d'état implémentée
   pour présenter les skills, obtenir le consentement, initialiser
@@ -2777,6 +2777,23 @@ conseillée, bloc d'une version précédente).
 Livraison : commit, tag `v2.2.0` et push sur `origin` faits à la fin de ce
 chantier, à titre exceptionnel, comme l'utilisateur l'a demandé ; le journal Git
 fait foi.
+
+## Évolution du 24 décembre 2026 — spec 2.2.0 alignée sur la mémoire locale, 2.2.1
+
+Demande de l'utilisateur : corriger la phrase de la spec 2.2.0 qui plaçait les
+faits du projet « dans la mémoire du dépôt, pas dans la mémoire locale de
+Claude Code ou de Codex ». La spec dit désormais, comme le plugin depuis la
+2.2.0, que les faits du projet partagés avec l'équipe vivent dans la mémoire
+du dépôt et que la mémoire locale de Claude Code ou de Codex continue de
+fonctionner comme d'habitude, y compris pendant un skill. Le plan
+d'implémentation disait déjà la même chose ; les skills, les scripts et les
+règles du plugin sont inchangés. Le guide utilisateur a été vérifié : seule sa
+date de vérification change.
+
+Plugin `2.2.1` (manifestes Claude `2.2.1` et Codex `2.2.1+codex.20261224104831`).
+Livraison : commit, tag `v2.2.1` et push sur `origin` demandés par
+l'utilisateur, puis réinstallation des copies dans Claude Code et Codex ; le
+journal Git fait foi.
 
 ## Prompt de reprise
 

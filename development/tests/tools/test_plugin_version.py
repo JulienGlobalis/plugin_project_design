@@ -20,8 +20,8 @@ class PluginVersionTests(unittest.TestCase):
         self.assertEqual(claude["version"], PLUGIN_VERSION)
         self.assertEqual(codex["version"].split("+", 1)[0], PLUGIN_VERSION)
 
-    def test_plugin_is_version_2_2_0(self) -> None:
-        self.assertEqual(PLUGIN_VERSION, "2.2.0")
+    def test_plugin_is_version_2_2_1(self) -> None:
+        self.assertEqual(PLUGIN_VERSION, "2.2.1")
 
     def test_versions_compare_numerically(self) -> None:
         self.assertGreater(parse_version("0.10.0"), parse_version("0.9.1"))

@@ -9,6 +9,15 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-24
+
+### Fixed
+
+- The 2.2.0 design document now says, like the plugin, that project facts
+  shared with the team live in the project memory and that the local memory
+  of Claude Code or Codex keeps working as usual. The plugin's skills and
+  scripts are unchanged.
+
 ## [2.2.0] - 2026-12-24
 
 ### Added
@@ -1040,7 +1049,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v2.2.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v2.2.1...main
+[2.2.1]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.2.1
 [2.2.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.2.0
 [2.1.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.1.0
 [2.0.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.0.0

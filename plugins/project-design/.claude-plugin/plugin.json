@@ -1,6 +1,6 @@
 {
   "name": "project-design",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Guided Project Canvas framing, living Functional Design, Product Backlog structuring and estimation, Markdown-first document restitution kept up to date in documents/<deliverable>/ (the Canvas and the Functional Design also in Word or Google Docs, the backlog also in Excel or Google Sheets, every document of a deliverable kept up to date together, edits made in any document carried back with the user's agreement), a meeting secretary that files workshop and committee documents in sources/meeting, a project tree in three places (hidden .project-design/ working files, sources/ with init, meeting, and other, and documents/), a shared project memory versioned with the project, a guided welcome shared by the skills that initializes the project on a single explicit Yes (« Initier le projet ? »), the project memory kept automatically at validated steps (journal entry, decisions validated with the step), and a recommended next step at the end of each step with a read-only project status, and a read-only project memory chatbot. Technical design stays outside the plugin, framed by the Canvas technical constraints.",
   "author": {
     "name": "Project Design Contributors"
