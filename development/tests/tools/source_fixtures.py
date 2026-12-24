@@ -7,6 +7,7 @@ PDF files need pypdf, and the tests that use them are skipped without it.
 from __future__ import annotations
 
 from pathlib import Path
+from xml.sax.saxutils import escape
 from zipfile import ZipFile
 
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -98,6 +99,71 @@ def xlsx(path: Path) -> Path:
         "xl/sharedStrings.xml": shared, "xl/styles.xml": styles,
         "xl/worksheets/sheet1.xml": lots, "xl/worksheets/sheet2.xml": planning,
     })
+
+
+def docx_with(path: Path, blocks: list, bold: bool = False) -> Path:
+    """A Word file from blocks: ("h1"|"h2"|"h3", text), a paragraph string or a table (list of rows)."""
+    run_properties = "<w:rPr><w:b/></w:rPr>" if bold else ""
+
+    def paragraph(text: str, style: str = "") -> str:
+        properties = f'<w:pPr><w:pStyle w:val="{style}"/></w:pPr>' if style else ""
+        return f'<w:p>{properties}<w:r>{run_properties}<w:t xml:space="preserve">{escape(text)}</w:t></w:r></w:p>'
+
+    body = []
+    for block in blocks:
+        if isinstance(block, tuple):
+            level, text = block
+            body.append(paragraph(text, f"Titre{level[1]}"))
+        elif isinstance(block, str):
+            body.append(paragraph(block))
+        else:
+            rows = "".join(
+                "<w:tr>" + "".join(f"<w:tc>{paragraph(value)}</w:tc>" for value in row) + "</w:tr>"
+                for row in block
+            )
+            body.append(f"<w:tbl>{rows}</w:tbl>")
+    document = f'<?xml version="1.0"?><w:document xmlns:w="{W_NS}"><w:body>{"".join(body)}</w:body></w:document>'
+    styles = f'<?xml version="1.0"?><w:styles xmlns:w="{W_NS}">' + "".join(
+        f'<w:style w:type="paragraph" w:styleId="Titre{n}"><w:name w:val="heading {n}"/></w:style>'
+        for n in (1, 2, 3)
+    ) + "</w:styles>"
+    return write_zip(path, {"word/document.xml": document, "word/styles.xml": styles})
+
+
+def column_letters(index: int) -> str:
+    letters = ""
+    index += 1
+    while index:
+        index, remainder = divmod(index - 1, 26)
+        letters = chr(65 + remainder) + letters
+    return letters
+
+
+def xlsx_with(path: Path, sheets: dict[str, list[list[str]]]) -> Path:
+    """An Excel file with one tab per entry, every non-empty value as an inline string."""
+    names = list(sheets)
+    listing = "".join(
+        f'<sheet name="{escape(name)}" sheetId="{n}" r:id="rId{n}"/>' for n, name in enumerate(names, start=1)
+    )
+    workbook = f'<?xml version="1.0"?><workbook xmlns="{S_NS}" xmlns:r="{R_NS}"><sheets>{listing}</sheets></workbook>'
+    parts = {
+        "xl/workbook.xml": workbook,
+        "xl/_rels/workbook.xml.rels": rels(
+            *[(f"rId{n}", "worksheet", f"worksheets/sheet{n}.xml") for n in range(1, len(names) + 1)]
+        ),
+    }
+    for n, name in enumerate(names, start=1):
+        rows = ""
+        for number, row in enumerate(sheets[name], start=1):
+            cells = "".join(
+                f'<c r="{column_letters(column)}{number}" t="inlineStr"><is><t xml:space="preserve">{escape(value)}</t></is></c>'
+                for column, value in enumerate(row) if value != ""
+            )
+            rows += f'<row r="{number}">{cells}</row>'
+        parts[f"xl/worksheets/sheet{n}.xml"] = (
+            f'<?xml version="1.0"?><worksheet xmlns="{S_NS}"><sheetData>{rows}</sheetData></worksheet>'
+        )
+    return write_zip(path, parts)
 
 
 def pdf(path: Path, pages: list[str], annotate: bool = False, scanned: bool = False) -> Path:

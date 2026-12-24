@@ -13,7 +13,8 @@ table are in bold.
 
 ## Google Sheets and Microsoft Excel
 
-A spreadsheet is produced only on request.
+A spreadsheet is produced when it is a format chosen for the backlog; the
+client version is produced only on request and is not a family member.
 
 - **File name:** `<Titre> – <Sous-titre> – v<M.m>` (without the version part
   while no version has been delivered).
@@ -39,7 +40,9 @@ creating a new spreadsheet. Before that, compare its Effort, Valeur, and
 Priorité cells, and those of any column the user added, with the artefact and hand over to `product-backlog` when
 they differ. Read the spreadsheet back after writing.
 
-**Microsoft Excel:** use the platform's native spreadsheet tooling (for
+**Microsoft Excel:** Excel is updated in place when possible (values rewritten
+in the existing workbook, formatting kept); otherwise regenerate it after the
+Word-style warning (« ta mise en forme sera perdue, on continue ? »). Use the platform's native spreadsheet tooling (for
 example a spreadsheet skill or library available in the session); save under
 `documents/product-backlog/`. Before regenerating an existing file, compare
 its user cells the same way.

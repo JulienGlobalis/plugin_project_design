@@ -11,7 +11,7 @@ Claude Code.
 
 The plugin structures the design of application and software projects:
 framing with a Project Canvas, a living Functional Design, then documentary
-restitution in Markdown, Microsoft Word, or Google Docs. Its `chatbot` skill
+restitution in Markdown, Microsoft Word, or Google Docs (Excel or Google Sheets for the backlog). Its `chatbot` skill
 turns the repository into the project memory: ask any question and get a
 sourced answer. Its `project-memory` skill keeps a memory shared through Git
 between project managers (context, decisions, journal), alongside the native
@@ -129,11 +129,13 @@ Claude Code; in Codex, name the skill in the sentence instead
 
 **Step 3 — Delivery format**
 
-- The Markdown Canvas is always produced.
-- Question: "Do you also want a Word or Google Docs document?" If yes: "Which
-  template: a local file, a Drive link, or the default structure?"
-- Example answers: `Markdown only.` or
-  `Also a Word document, with the default structure.`
+- The Markdown Canvas is always produced. The plugin says so: « Le Markdown
+  est toujours produit. Présentation neutre pour l'instant : tu pourras plus
+  tard fournir ton propre modèle. »
+- Question: "Word, Google Docs, both, or none besides the Markdown?" The
+  question is asked once for the Canvas and never again once recorded; there
+  is no template question, the presentation is neutral.
+- Example answers: `Markdown only.` or `Also a Word document.`
 
 **Step 4 — Sources and technical foundation**
 
@@ -196,8 +198,8 @@ Claude Code; in Codex, name the skill in the sentence instead
 **Step 8 — Final document (only if requested in step 3)**
 
 - No input is needed: `document-project-canvas` is called automatically and
-  produces `documents/project-canvas/project-canvas.docx` or a native Google
-  Docs link, then verifies it. The Markdown document
+  produces `documents/project-canvas/` documents in each chosen format (a Word
+  file, a native Google Docs link), then verifies them. The Markdown document
   `documents/project-canvas/project-canvas.md` is kept up to date after each
   validated step, without a question.
 - To produce or redo the document outside the guided run:
@@ -222,7 +224,9 @@ Claude Code; in Codex, name the skill in the sentence instead
   expressly ask), then the backlog scales: effort in ideal days or story
   points, value in MoSCoW or T-shirt size (XS to XL), priority as an integer
   (1 to 5 by default, or up to the bound you give; 1 is the highest) or T-shirt size,
-  and the drafting mode: complete document, or step by step (users and
+  the formats of the Functional Design (Word, Google Docs, both, or none
+  besides the Markdown) and of the backlog (Excel, Google Sheets, both, or
+  none), and the drafting mode: complete document, or step by step (users and
   rights, backlog and 2.1, processes, global rules, detailed specifications),
   with your review and the skill's remarks after each step.
 - Output: `.project-design/functional-design.md`, whose 2.1 lists each module
@@ -232,9 +236,10 @@ Claude Code; in Codex, name the skill in the sentence instead
   Value, and Priority columns, labelled with your scales, that you fill. Both
   files stay synchronized.
 - Restitution: `document-functional-design` keeps the functional
-  specifications up to date in Markdown after each validated step,
-  `documents/functional-design/functional-design.md`, a copy of the whole
-  artefact under its document header.
+  specifications up to date after each validated step in
+  `documents/functional-design/`: the Markdown
+  `functional-design.md`, a copy of the whole artefact under its document
+  header, and the Word or Google Docs chosen.
 
 **Step 3: structure and estimate the backlog**
 
@@ -260,9 +265,13 @@ Claude Code; in Codex, name the skill in the sentence instead
   except values you declined at the import, and then only with your
   agreement.
 - Restitution: the Markdown backlog document is kept up to date
-  automatically; `/project-design:document-product-backlog` also renders the
-  detailed view, the view by EPIC, or the client version in Excel, Google
-  Sheets, Word, or Google Docs, on request, in the same folder.
+  automatically with the Excel or Google Sheets chosen at the start of
+  `functional-design` (an Excel is updated in place when possible, a Google
+  Sheets always); `/project-design:document-product-backlog` also renders
+  the view by EPIC (a tab of the family's workbook, kept up to date with it)
+  or the client version (a delivery on request, outside the family), and Word
+  or Google Docs on request: once asked for, they join the family like the
+  other formats.
 
 **Resuming in a new conversation**
 
@@ -320,11 +329,11 @@ made), the fewer questions the plugin asks.
 | `project-framing` | Implemented | Step 1: framing and ten-section Project Canvas | `.project-design/project-canvas.md` |
 | `functional-design` | Implemented | Step 2: living Functional Design and synchronized Product Backlog from a validated Canvas | `.project-design/functional-design.md`, `.project-design/product-backlog.md` |
 | `meeting` | Implemented | Support skill, meeting secretary: files the documents of a workshop or a project committee in `sources/meeting/aaaammjj_<type>` and proposes their indexing; never analyses the meeting | `sources/meeting/aaaammjj_workshop` or `aaaammjj_committee` |
-| `document-project-canvas` | Implemented | Documentary restitution of the validated Canvas | `documents/project-canvas/` (Markdown, `.docx`, or Google Docs link) |
+| `document-project-canvas` | Implemented | Documentary restitution of the validated Canvas, every document kept up to date together | `documents/project-canvas/` (Markdown, `.docx`, or Google Docs link) |
 | `chatbot` | Implemented | Read-only question session on the project memory (`sources/`, `documents/`, and `.project-design/`): answer, sources, follow-up question when unclear; reports a layout gap | None (answers in the conversation) |
 | `project-memory` | Implemented | Shared project memory versioned with the project, complementary to the native memory of Claude Code and Codex: context, decision register, per-author journal; initialization, session logging, consolidation, onboarding, recovery | `.project-design/memory/`, `.project-design/plugin.lock`, delimited blocks in `CLAUDE.md` and `AGENTS.md` |
 | `product-backlog` | Implemented | Step 3: takeover of the backlog, EPICs, user-story sentences, and totals of your values | `.project-design/product-backlog.md` |
-| `document-functional-design` | Implemented | Functional specifications in Markdown, the whole Functional Design under its header | `documents/functional-design/functional-design.md` |
+| `document-functional-design` | Implemented | Functional specifications in Markdown, Word, or Google Docs, the whole Functional Design under its header | `documents/functional-design/functional-design.md`, `.docx`, or a Google Docs link |
 | `document-product-backlog` | Implemented | Backlog views in Markdown, Google Sheets, Excel, Word, or Google Docs | `documents/product-backlog/product-backlog.md`, `.xlsx`, `.docx`, or a Google link |
 
 Each specialized skill stays directly callable. Technical design stays outside
@@ -342,8 +351,9 @@ Only after consent, and only what was requested:
 | `.project-design/project-canvas-audit.md` | Traceability audit, only when explicitly requested |
 | `.project-design/functional-design.md` | Living Functional Design, when the skill is called |
 | `.project-design/product-backlog.md` | Backlog seeded from the Canvas by `functional-design`, then managed by `product-backlog` (EPIC table and User Stories table); Effort, Value, and Priority filled by the user |
-| `documents/<deliverable>/` | Generated documents, one folder per deliverable: `documents/project-canvas/`, `documents/functional-design/`, `documents/product-backlog/`; Markdown always, other formats on request; written by the `document-*` skills only |
+| `documents/<deliverable>/` | Generated documents, one folder per deliverable: `documents/project-canvas/`, `documents/functional-design/`, `documents/product-backlog/`; Markdown always, plus the formats chosen for each deliverable, kept up to date together; written by the `document-*` skills only |
 | `.project-design/documents.json` | Fingerprints of the generated documents, to detect a hand edit; never edited by hand |
+| `.project-design/snapshots/<deliverable>/` | Snapshot of the content generated for each document of the deliverable, to show a hand edit by element; never edited by hand |
 | `sources/` (`init/`, `meeting/`, `other/`) | Your source documents; the plugin only creates the folders, copies a file whose path you gave, and moves a document with your agreement; originals stay authoritative |
 | `.project-design/sources/` (`index.json`, `index.md`, `md/`) | Source index and Markdown copies written by `sync-sources`; read first by the skills, never edited by hand; PDF conversion needs `pypdf` |
 | `.project-design/memory/` (`memoire.md`, `decisions.md`, `journal/`) | Shared project memory, written by `project-memory` only after your validation; one journal file per day and per author |
@@ -373,12 +383,24 @@ the native memory. The plugin never commits or pushes.
 Folder names stay in English whatever the language of the project.
 
 - **Documents kept up to date.** After each validated step, the business skill
-  hands over to its `document-*` skill, which updates the Markdown document
-  without asking; Word, Excel, Google Docs, or Google Sheets stay on request.
-- **Hand edits.** A document edited by hand is detected through the
-  fingerprints in `.project-design/documents.json`, shown to you, and carried
-  back to the artefact through the business skill only with your agreement;
-  it is never overwritten.
+  hands over to its `document-*` skill, which updates every document of the
+  deliverable (the Markdown, always, and the Word, Excel, Google Docs, or
+  Google Sheets chosen at the start of the step) without asking. The Markdown
+  is always produced; the presentation is neutral, and your own template comes
+  in a later version. There is one document per format and no frozen copy at a
+  new version: Word and Excel files are renamed, and you export a PDF to
+  freeze a state.
+- **Hand edits.** A document edited by hand (Markdown, Word, Excel, or Google
+  document) is detected through the fingerprints in
+  `.project-design/documents.json` and the snapshots in
+  `.project-design/snapshots/<deliverable>/`, shown to you by element
+  (`Élément | Dans <document> | Dans le fichier de travail`), and carried back
+  to the working file through the owning business skill only with your
+  agreement; it is never overwritten. If you refuse a difference, that
+  document keeps your edit and is not regenerated until you decide. Before a
+  modified Word is regenerated, the plugin asks: « ta mise en forme sera
+  perdue, on continue ? ». A Word or Excel produced before 2.1.0 is adopted
+  only with your agreement.
 - **New documents in `sources/`.** The plugin proposes to file them in the
   right folder and to index them; a declined indexing is proposed again, in
   one line, in the next conversation.
@@ -482,7 +504,7 @@ Claude Code.
 
 Le plugin structure la conception de projets applicatifs et logiciels :
 cadrage et Project Canvas, conception fonctionnelle vivante, puis restitution
-documentaire en Markdown, Microsoft Word ou Google Docs. Son skill `chatbot`
+documentaire en Markdown, Microsoft Word ou Google Docs (Excel ou Google Sheets pour le backlog). Son skill `chatbot`
 fait du dépôt la mémoire du projet : toute question reçoit une réponse
 sourcée. Son skill `project-memory` tient une mémoire partagée par Git entre
 chefs de projet (contexte, décisions, journal), à côté de la mémoire native de
@@ -605,12 +627,14 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
 
 **Étape 3 — Format de livraison**
 
-- Le Canvas Markdown est toujours produit.
-- Question : « Veux-tu aussi un document Word ou Google Docs ? » Si oui :
-  « Quel modèle : un fichier local, un lien Drive ou la structure par
-  défaut ? »
-- Exemples de réponse : `Markdown seul.` ou
-  `Aussi un document Word, avec la structure par défaut.`
+- Le Canvas Markdown est toujours produit. Le plugin l'annonce : « Le Markdown
+  est toujours produit. Présentation neutre pour l'instant : tu pourras plus
+  tard fournir ton propre modèle. »
+- Question : « Word, Google Docs, les deux, ou aucun en plus du Markdown ? »
+  Elle est posée une fois pour le Canvas et jamais redemandée une fois
+  enregistrée ; il n'y a pas de question de modèle, la présentation est
+  neutre.
+- Exemples de réponse : `Markdown seul.` ou `Aussi un document Word.`
 
 **Étape 4 — Sources et socle technique**
 
@@ -679,8 +703,9 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
 **Étape 8 — Document final (seulement si demandé à l'étape 3)**
 
 - Aucune saisie n'est nécessaire : `document-project-canvas` est appelé
-  automatiquement, produit `documents/project-canvas/project-canvas.docx` ou
-  un lien Google Docs natif, puis le vérifie. Le document Markdown
+  automatiquement, produit les documents de `documents/project-canvas/` dans
+  chaque format choisi (un fichier Word, un lien Google Docs natif), puis les
+  vérifie. Le document Markdown
   `documents/project-canvas/project-canvas.md` est tenu à jour après chaque
   étape validée, sans question.
 - Pour produire ou refaire le document hors du parcours guidé :
@@ -706,7 +731,9 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
   expresse. Puis les échelles du backlog : effort en jours idéaux ou en story
   points, valeur en MoSCoW ou en taille de T-shirt (XS à XL), priorité en entier
   (de 1 à 5 par défaut, ou jusqu'au nombre indiqué ; 1 est la plus haute) ou en taille de T-shirt,
-  et le mode de rédaction : document complet, ou étape par étape (utilisateurs
+  les formats de la conception fonctionnelle (Word, Google Docs, les deux ou
+  aucun en plus du Markdown) et du backlog (Excel, Google Sheets, les deux ou
+  aucun), et le mode de rédaction : document complet, ou étape par étape (utilisateurs
   et droits, backlog et 2.1, processus, règles globales, spécifications
   détaillées), avec votre relecture et les remarques du skill à chaque étape.
 - Extrants : `.project-design/functional-design.md`, dont la partie 2.1 liste
@@ -717,9 +744,9 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
   vides, intitulées selon vos échelles, que vous remplissez. Les deux fichiers
   restent synchronisés.
 - Restitution : `document-functional-design` tient à jour les spécifications
-  fonctionnelles en Markdown après chaque étape validée,
-  `documents/functional-design/functional-design.md`, copie de tout l'artefact
-  sous son cartouche.
+  fonctionnelles après chaque étape validée dans `documents/functional-design/` :
+  le Markdown `functional-design.md`, copie de tout l'artefact sous son
+  cartouche, et le Word ou le Google Docs choisi.
 
 **Étape 3 : structurer et estimer le backlog**
 
@@ -747,9 +774,13 @@ sont données pour Claude Code ; dans Codex, nommer le skill dans la phrase
   valeurs pas encore importées, sauf celles que vous avez refusées à l'import,
   et seulement avec votre accord.
 - Restitution : le document Markdown du backlog est tenu à jour
-  automatiquement ; `/project-design:document-product-backlog` produit aussi,
-  sur demande et dans le même dossier, la vue détaillée, la vue par EPIC ou la
-  version client en Excel, Google Sheets, Word ou Google Docs.
+  automatiquement avec l'Excel ou le Google Sheets choisi au début de
+  `functional-design` (un Excel est mis à jour sur place quand c'est possible,
+  un Google Sheets toujours) ; `/project-design:document-product-backlog`
+  produit aussi la vue par EPIC (un onglet du classeur de la famille, tenu à
+  jour avec lui) ou la version client (une livraison sur demande, hors de la
+  famille), et Word ou Google Docs sur demande : une fois demandés, ils
+  rejoignent la famille comme les autres formats.
 
 **Reprendre dans une nouvelle conversation**
 
@@ -806,11 +837,11 @@ déjà prises), moins le plugin pose de questions.
 | `project-framing` | Implémenté | Étape 1 : cadrage et Project Canvas en dix sections | `.project-design/project-canvas.md` |
 | `functional-design` | Implémenté | Étape 2 : conception fonctionnelle vivante et Product Backlog synchronisé à partir d'un Canvas validé | `.project-design/functional-design.md`, `.project-design/product-backlog.md` |
 | `meeting` | Implémenté | Skill de support, secrétaire de réunion : range les documents d'un atelier ou d'un comité projet dans `sources/meeting/aaaammjj_<type>` et propose leur indexation ; n'analyse jamais la réunion | `sources/meeting/aaaammjj_workshop` ou `aaaammjj_committee` |
-| `document-project-canvas` | Implémenté | Restitution documentaire du Canvas validé | `documents/project-canvas/` (Markdown, `.docx` ou lien Google Docs) |
+| `document-project-canvas` | Implémenté | Restitution documentaire du Canvas validé, tous les documents tenus à jour ensemble | `documents/project-canvas/` (Markdown, `.docx` ou lien Google Docs) |
 | `chatbot` | Implémenté | Session de questions en lecture seule sur la mémoire du projet (`sources/`, `documents/` et `.project-design/`) : réponse, sources, question complémentaire si besoin ; signale un écart d'arborescence | Aucun (réponses dans la conversation) |
 | `project-memory` | Implémenté | Mémoire de projet partagée, versionnée avec le projet, complémentaire de la mémoire native de Claude Code et Codex : contexte, registre des décisions, journal par auteur ; initialisation, clôture de session, consolidation, prise en main, récupération | `.project-design/memory/`, `.project-design/plugin.lock`, blocs délimités dans `CLAUDE.md` et `AGENTS.md` |
 | `product-backlog` | Implémenté | Étape 3 : reprise du backlog, EPIC, rédaction des user stories et totaux de vos valeurs | `.project-design/product-backlog.md` |
-| `document-functional-design` | Implémenté | Spécifications fonctionnelles en Markdown, toute la conception fonctionnelle sous son cartouche | `documents/functional-design/functional-design.md` |
+| `document-functional-design` | Implémenté | Spécifications fonctionnelles en Markdown, Word ou Google Docs, toute la conception fonctionnelle sous son cartouche | `documents/functional-design/functional-design.md`, `.docx` ou lien Google Docs |
 | `document-product-backlog` | Implémenté | Vues du backlog en Markdown, Google Sheets, Excel, Word ou Google Docs | `documents/product-backlog/product-backlog.md`, `.xlsx`, `.docx` ou lien Google |
 
 Chaque skill spécialisé reste appelable directement. La conception technique
@@ -829,8 +860,9 @@ Uniquement après consentement, et seulement ce qui a été demandé :
 | `.project-design/project-canvas-audit.md` | Audit de traçabilité, uniquement sur demande explicite |
 | `.project-design/functional-design.md` | Conception fonctionnelle vivante, quand le skill est appelé |
 | `.project-design/product-backlog.md` | Backlog amorcé à partir du Canvas par `functional-design`, puis géré par `product-backlog` (tableau des EPIC et tableau des User Stories) ; Effort, Valeur et Priorité remplis par l'utilisateur |
-| `documents/<livrable>/` | Documents générés, un dossier par livrable : `documents/project-canvas/`, `documents/functional-design/`, `documents/product-backlog/` ; Markdown toujours, autres formats sur demande ; écrits par les skills `document-*` seulement |
+| `documents/<livrable>/` | Documents générés, un dossier par livrable : `documents/project-canvas/`, `documents/functional-design/`, `documents/product-backlog/` ; Markdown toujours, plus les formats choisis pour chaque livrable, tenus à jour ensemble ; écrits par les skills `document-*` seulement |
 | `.project-design/documents.json` | Empreintes des documents générés, pour détecter une modification à la main ; jamais modifié à la main |
+| `.project-design/snapshots/<livrable>/` | Instantané du contenu généré pour chaque document du livrable, pour montrer une modification à la main élément par élément ; jamais modifié à la main |
 | `sources/` (`init/`, `meeting/`, `other/`) | Vos documents sources ; le plugin crée seulement les dossiers, copie un fichier dont vous avez donné le chemin et déplace un document avec votre accord ; les originaux font foi |
 | `.project-design/sources/` (`index.json`, `index.md`, `md/`) | Index des sources et copies Markdown écrits par `sync-sources` ; lus en premier par les skills, jamais modifiés à la main ; la conversion des PDF requiert `pypdf` |
 | `.project-design/memory/` (`memoire.md`, `decisions.md`, `journal/`) | Mémoire de projet partagée, écrite par `project-memory` seulement après votre validation ; un fichier de journal par jour et par auteur |
@@ -861,13 +893,24 @@ jamais.
 Les noms de dossiers restent en anglais quelle que soit la langue du projet.
 
 - **Documents tenus à jour.** Après chaque étape validée, le skill métier passe
-  la main à son skill `document-*`, qui met à jour le document Markdown sans
-  poser de question ; Word, Excel, Google Docs ou Google Sheets restent sur
-  demande.
-- **Modifications à la main.** Un document modifié à la main est détecté grâce
-  aux empreintes de `.project-design/documents.json`, vous est montré, puis
-  reporté dans l'artefact par le skill métier seulement avec votre accord ; il
-  n'est jamais écrasé.
+  la main à son skill `document-*`, qui met à jour tous les documents du
+  livrable (le Markdown, toujours, et le Word, l'Excel, le Google Docs ou le
+  Google Sheets choisis au début de l'étape) sans poser de question. Le
+  Markdown est toujours produit ; la présentation est neutre et votre propre
+  modèle viendra dans une version ultérieure. Il y a un seul document par
+  format et aucune copie figée à une nouvelle version : les fichiers Word et
+  Excel sont renommés, et vous exportez un PDF pour figer un état.
+- **Modifications à la main.** Un document modifié à la main (Markdown, Word,
+  Excel ou document Google) est détecté grâce aux empreintes de
+  `.project-design/documents.json` et aux instantanés de
+  `.project-design/snapshots/<livrable>/`, vous est montré élément par élément
+  (`Élément | Dans <document> | Dans le fichier de travail`), puis reporté dans
+  le fichier de travail par le skill métier propriétaire seulement avec votre
+  accord ; il n'est jamais écrasé. Si vous refusez une différence, ce document
+  garde votre modification et n'est pas régénéré tant que vous n'avez pas
+  décidé. Avant de régénérer un Word modifié, le plugin demande : « ta mise en
+  forme sera perdue, on continue ? ». Un Word ou un Excel produit avant la
+  2.1.0 n'est adopté qu'avec votre accord.
 - **Nouveaux documents dans `sources/`.** Le plugin propose de les ranger dans
   le bon dossier et de les indexer ; une indexation refusée est reproposée, en
   une ligne, à la conversation suivante.

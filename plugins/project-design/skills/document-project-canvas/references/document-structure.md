@@ -1,6 +1,7 @@
 # Project Canvas Document Structure
 
-Use this default structure when the user supplies no compatible template.
+Use this default structure (the neutral presentation) unless a template recorded
+before 2.1.0 in a guided state applies.
 This is a documentary mapping of the validated Canvas, not a second business
 contract: the Canvas already carries its structure, and the document
 reproduces it.

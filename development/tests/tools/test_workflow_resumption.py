@@ -30,7 +30,7 @@ class WorkflowResumptionIntegrationTests(unittest.TestCase):
             # Conversation 1: initialize, build the Canvas, and present one complete batch.
             self.run_cli(root, "start", "--confirmed")
             self.run_cli(root, "select-stage", "--stage", "project-framing")
-            self.run_cli(root, "set-delivery", "--additional-format", "none")
+            self.run_cli(root, "set-delivery", "--formats", "none")
             self.run_cli(root, "confirm-inputs", "--description-provided")
             self.run_cli(root, "open-iteration")
             canvas = root / ".project-design" / "project-canvas.md"

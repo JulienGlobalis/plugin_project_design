@@ -20,6 +20,7 @@ SCRIPT_DIRECTORY = str(Path(__file__).resolve().parent)
 if SCRIPT_DIRECTORY not in sys.path:
     sys.path.insert(0, SCRIPT_DIRECTORY)
 
+import document_state
 import project_paths
 from init_workspace import WorkspaceError, initialize_workspace, resolve_project_root
 from plugin_version import PLUGIN_VERSION
@@ -275,16 +276,28 @@ def next_action(state: dict[str, Any], lay: Layout) -> str:
         )
     return {
         "awaiting_stage": "Record project-framing when the user already explicitly selected framing; otherwise recommend it and ask for the missing stage choice.",
-        "awaiting_delivery": "Reuse an explicit delivery choice already supplied; otherwise recommend Markdown-only and ask whether Word or Google Docs is required. Resolve the template mode for an external format.",
+        "awaiting_delivery": "Reuse an explicit formats choice already supplied; otherwise ask which formats to produce besides the Markdown, which is always produced: none, Word, Google Docs or both, and announce « Le Markdown est toujours produit. Présentation neutre pour l'instant : tu pourras plus tard fournir ton propre modèle. » in the user's language. Never ask for a template.",
         "awaiting_sources": awaiting_sources_text(lay),
         "framing_iterations": "Open one framing iteration before analyzing sources or changing the working Canvas.",
         "framing_iteration_preparation": f"Use project-framing to analyze the available information, update {canvas}, identify every necessary decision question, present the complete non-duplicated batch to the user, then record the number actually presented.",
         "framing_iteration_completion": "Update the Canvas from the recorded answers, keep unresolved or explicitly deferred questions visible as appropriate, then complete the active iteration and choose another iteration or Canvas review.",
         "framing_recovery": f"This migrated framing state is ambiguous. Read the Questions section of {canvas} without changing or duplicating it, then explicitly recover the existing presented batch with its observed count or confirm that a new iteration may be prepared. Do not infer answers, deferrals, or pending counts from legacy counters.",
         "awaiting_canvas_approval": "Link the saved Project Canvas, summarize material changes, remaining blockers, and separate downstream readiness, then ask for approval or continue framing iterations.",
-        "awaiting_document": "Use document-project-canvas with the recorded delivery choice, verify the native result, then record delivery.",
+        "awaiting_document": awaiting_document_text(lay),
         "complete": f"Report the completed framing delivery and preserve the state file. {canvas_document_text(lay)}Use the Canvas readiness to recommend the next useful action; functional-design is directly callable with a validated ready Canvas, not a guided transition. When the next step starts and canvas_freeze.frozen is null, ask whether to freeze the Canvas (recommended once the client has validated it) and record the answer with set-canvas-freeze. A frozen Canvas changes only on the user's express request or an accepted proposal; scope then evolves in {backlog}. Do not claim that the whole project is complete.",
     }[phase]
+
+
+def awaiting_document_text(lay: Layout) -> str:
+    """The delivery of the formats chosen besides the Markdown; a project not migrated records no member."""
+    record = "" if lay.legacy else (
+        "record each delivered format as a member with document_state.py record --deliverable project-canvas "
+        "--member <docx|google-docs>, "
+    )
+    return (
+        "Use document-project-canvas for each recorded format besides the Markdown (Word, Google Docs), "
+        f"verify each native result, {record}then record the delivery with workflow.py complete-document."
+    )
 
 
 def canvas_document_text(lay: Layout) -> str:
@@ -372,38 +385,42 @@ def select_stage(state: dict[str, Any], stage: str) -> None:
     append_event(state, "stage_selected")
 
 
-def set_delivery(
-    root: Path, state: dict[str, Any], output_format: str, template_mode: str | None,
-    template_reference: str | None
-) -> None:
+FORMAT_NAMES = ("docx", "google-docs")
+
+
+def parse_formats(value: str) -> list[str]:
+    """`none`, `docx`, `google-docs` or both, comma separated, spaces tolerated."""
+    names = [item.strip() for item in value.split(",")]
+    if names == ["none"]:
+        return []
+    if any(name not in FORMAT_NAMES for name in names):
+        raise WorkflowError(
+            "--formats takes none, docx, google-docs or docx,google-docs "
+            "('none' cannot be combined)"
+        )
+    return [name for name in FORMAT_NAMES if name in names]
+
+
+def external_formats(root: Path, state: dict[str, Any]) -> list[str]:
+    """Canvas formats other than Markdown: the registry, else a 2.0.0 state's choice."""
+    recorded = document_state.formats(root, CANVAS)["formats"]
+    if recorded is not None:
+        return [name for name in recorded if name != "markdown"]
+    older = state["delivery"].get("additional_format")
+    return [older] if older is not None else []
+
+
+def set_delivery(root: Path, state: dict[str, Any], chosen: list[str]) -> None:
     require_phase(state, "awaiting_delivery")
-    if output_format == "none":
-        if template_mode or template_reference:
-            raise WorkflowError("template options require an additional document format")
-        selected_format = None
+    if project_paths.layout(root).legacy:
+        if len(chosen) > 1:
+            raise WorkflowError(
+                "Word and Google Docs together need the 2.0.0 layout: migrate the "
+                "project first (layout_migration.py migrate-layout)"
+            )
+        state["delivery"]["additional_format"] = chosen[0] if chosen else None
     else:
-        if template_mode is None:
-            raise WorkflowError("template mode is required for Word or Google Docs")
-        if template_mode in {"local", "drive"} and not template_reference:
-            raise WorkflowError("local and Drive template modes require a template reference")
-        if template_mode == "default" and template_reference:
-            raise WorkflowError("default template mode does not accept a template reference")
-        if template_mode == "local":
-            if not local_path(root, template_reference).is_file():
-                raise WorkflowError("local template reference must be an existing file")
-            template_reference = portable_path(root, template_reference)
-        if template_mode == "drive" and not template_reference.startswith(
-            ("https://drive.google.com/", "https://docs.google.com/")
-        ):
-            raise WorkflowError("Drive template reference must be a Google Drive URL")
-        selected_format = output_format
-    state["delivery"].update(
-        {
-            "additional_format": selected_format,
-            "template_mode": template_mode,
-            "template_reference": template_reference,
-        }
-    )
+        document_state.set_formats(root, CANVAS, chosen)
     state["phase"] = "awaiting_sources"
     append_event(state, "delivery_selected")
 
@@ -598,7 +615,7 @@ def approve_canvas(root: Path, state: dict[str, Any], confirmed: bool) -> None:
     state["framing"]["canvas_path"] = lay.working_file(CANVAS)
     state["phase"] = (
         "awaiting_document"
-        if state["delivery"]["additional_format"] is not None
+        if external_formats(root, state)
         else "complete"
     )
     append_event(state, "canvas_approved")
@@ -652,10 +669,21 @@ def complete_document(
     document_url: str | None
 ) -> None:
     require_phase(state, "awaiting_document")
-    output_format = state["delivery"]["additional_format"]
-    if output_format == "docx":
-        if not document_file:
+    chosen = external_formats(root, state)
+    if not chosen:
+        raise WorkflowError("no external document is configured")
+    if document_file and "docx" not in chosen:
+        raise WorkflowError("Word was not chosen for the Canvas")
+    if document_url and "google-docs" not in chosen:
+        raise WorkflowError("Google Docs was not chosen for the Canvas")
+    if not document_file and not document_url:
+        if "docx" in chosen and "google-docs" not in chosen:
             raise WorkflowError("Word delivery requires --document-file")
+        if "google-docs" in chosen and "docx" not in chosen:
+            raise WorkflowError("Google Docs delivery requires a native document URL")
+        raise WorkflowError("give --document-file and/or --document-url")
+    recorded: dict[str, str] = {}
+    if document_file:
         path = local_path(root, document_file).resolve()
         if not path.is_file() or path.suffix.lower() != ".docx":
             raise WorkflowError("Word delivery must reference an existing .docx file")
@@ -667,15 +695,19 @@ def complete_document(
                 f"Word delivery must be stored under {folder}"
             ) from error
         validate_docx(path)
-        state["document"]["file"] = (Path(folder) / relative).as_posix()
-    elif output_format == "google-docs":
-        if not document_url or not document_url.startswith("https://docs.google.com/document/"):
+        recorded["file"] = (Path(folder) / relative).as_posix()
+    if document_url:
+        if not document_url.startswith("https://docs.google.com/document/"):
             raise WorkflowError("Google Docs delivery requires a native document URL")
-        state["document"]["url"] = document_url
-    else:
-        raise WorkflowError("no external document is configured")
-    state["phase"] = "complete"
-    append_event(state, "document_delivered")
+        recorded["url"] = document_url
+    state["document"].update(recorded)
+    missing = (
+        ("docx" in chosen and not state["document"].get("file"))
+        or ("google-docs" in chosen and not state["document"].get("url"))
+    )
+    if not missing:
+        state["phase"] = "complete"
+        append_event(state, "document_delivered")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -702,10 +734,9 @@ def build_parser() -> argparse.ArgumentParser:
     stage_parser.add_argument("--stage", required=True)
     delivery_parser = command("set-delivery")
     delivery_parser.add_argument(
-        "--additional-format", choices=("none", "docx", "google-docs"), required=True
+        "--formats", required=True,
+        help="Canvas formats besides the Markdown: none, docx, google-docs or docx,google-docs",
     )
-    delivery_parser.add_argument("--template-mode", choices=("default", "local", "drive"))
-    delivery_parser.add_argument("--template-reference")
     input_parser = command("confirm-inputs")
     input_parser.add_argument("--description-provided", action="store_true")
     input_parser.add_argument("--documents-provided", action="store_true")
@@ -754,10 +785,7 @@ def main() -> int:
             if args.command == "select-stage":
                 select_stage(state, args.stage)
             elif args.command == "set-delivery":
-                set_delivery(
-                    root, state, args.additional_format, args.template_mode,
-                    args.template_reference
-                )
+                set_delivery(root, state, parse_formats(args.formats))
             elif args.command == "confirm-inputs":
                 confirm_inputs(
                     state, args.description_provided, args.documents_provided

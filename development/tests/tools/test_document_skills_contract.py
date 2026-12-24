@@ -52,9 +52,9 @@ class DocumentSkillsContractTests(unittest.TestCase):
         self.assertNotIn("never rendered", structure)
 
     def test_document_skills_check_and_record_fingerprints(self) -> None:
-        for name, d, version in (("document-project-canvas", "project-canvas", "0.10"),
-                                 ("document-functional-design", "functional-design", "0.3"),
-                                 ("document-product-backlog", "product-backlog", "0.4")):
+        for name, d, version in (("document-project-canvas", "project-canvas", "0.11"),
+                                 ("document-functional-design", "functional-design", "0.4"),
+                                 ("document-product-backlog", "product-backlog", "0.5")):
             with self.subTest(skill=name):
                 skill = SKILLS / name
                 text = flat(skill / "SKILL.md") + " " + " ".join(

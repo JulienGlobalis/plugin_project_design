@@ -41,6 +41,7 @@ by the document; it comes after the
       tab.
 - [ ] Totals are formulas; the file name follows `<Titre> – <Sous-titre> –
       v<M.m>`.
+- [ ] The whole family was checked before writing (`document_state.py diff`); no member was regenerated while a difference was untreated, and each member was recorded.
 - [ ] A Google Sheet was updated in place, with its link and sharing kept.
 
 ## Client Version

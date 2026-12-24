@@ -222,15 +222,19 @@ functional design, the business skill hands over to its document skill, which
 updates the Markdown document of the deliverable without asking; the document
 then shows the parts still marked « À rédiger », like the working file. In a
 project not migrated, documents are produced only on request, as in 1.0.0.
-Word, Excel, and Google formats stay on request, in the same deliverable
-folder, for example `documents/project-canvas/project-canvas.docx`; a
-spreadsheet or Word restitution of the backlog is named after its header, for
-example `documents/product-backlog/Product Backlog – Démo – v1.0.xlsx`. A
-native Google Doc remains in Google Drive and is delivered by link; do not
-represent its link as a local document file. The document skill records the
-fingerprints of the working file and of the document it wrote in
-`.project-design/documents.json` and checks them before writing again: a
-document edited by hand is never overwritten without the user's agreement.
+The formats chosen for a deliverable (Word, Google Docs, Excel, Google Sheets)
+are kept up to date with its Markdown document, as defined in the Document
+Family and Carrying Back Changes section of the Shared Document Model
+(`../document-model/README.md#document-family-and-carrying-back-changes`). A
+Word or Excel file sits in the same deliverable folder and is named after its
+header, for example `documents/product-backlog/Product Backlog – Démo –
+v1.0.xlsx`. An older `project-canvas.docx` keeps its name until the next new
+version renames it. A native Google Doc remains in Google Drive and is
+delivered by link; do not represent its link as a local document file. The
+document skill records the fingerprints of the working file and of every
+document of the family it wrote in `.project-design/documents.json` and checks
+them before writing again: a document edited by hand is never overwritten
+without the user's agreement.
 
 Only create files supported by an implemented skill and actually requested or
 generated. Keep temporary notes, temporary binaries, and raw inputs out of

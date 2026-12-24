@@ -1,6 +1,6 @@
 # Shared Document Model
 
-- Version: 0.1
+- Version: 0.2
 - Status: Defined
 - Scope: Common contract for documentary restitution
 
@@ -34,9 +34,12 @@ After each validated step, including the step-by-step drafting of the
 functional design, the business skill hands the artefact over to its document
 skill, which updates the Markdown document without asking; the document then
 shows the parts still marked « À rédiger », like the working file. The other
-formats stay on request. The business skill still knows no format: it only
-hands over. In a project not migrated, the 1.0.0 behaviour applies: documents
-are produced only on request and no fingerprint is kept.
+formats are chosen per deliverable and kept up to date with the Markdown (see
+[Document Family and Carrying Back Changes](#document-family-and-carrying-back-changes)).
+A business skill records the chosen formats but never produces or reads a
+document format: it only hands over. In a project not migrated, the 1.0.0
+behaviour applies: documents are produced only on request and no fingerprint
+is kept.
 
 ## Business Artefact
 
@@ -192,7 +195,197 @@ the fingerprints recorded at the previous rendering in
 overwritten without the user's agreement, and the edit can be carried into
 the artefact by its business skill; values typed in the backlog document are
 first brought back by `product-backlog`. A replaced document keeps its
-previous state in the Git history.
+previous state in the Git history. The family of documents, its regeneration,
+and the carrying back of an edit are defined in
+[Document Family and Carrying Back Changes](#document-family-and-carrying-back-changes).
+
+## Document Family and Carrying Back Changes
+
+This section (« Famille de documents et report des modifications ») is the
+single reference for the family of documents of a deliverable, its
+regeneration, the detection of hand edits, and the way an edit is carried back
+into the artefact without the document skill ever writing the working file.
+Each deliverable (`project-canvas`, `functional-design`, `product-backlog`)
+has one hidden working file, written only by its business skill, and one
+family of documents in `documents/<deliverable>/`, written only by its document
+skill.
+
+### Family
+
+The family of a deliverable is the set of the documents produced for it: the
+Markdown document of `documents/<deliverable>/` and every format chosen for
+it. Markdown is always produced and always comes first; a format is a member
+of the family under one name: `markdown`, `docx`, `google-docs`, `xlsx` or
+`google-sheets`. For the backlog, a spreadsheet holds by default the detailed
+view (the EPIC and User Stories tabs, after the « Cartouche » tab); another
+view requested in the same file is part of the family.
+The client version of the backlog is not a family member: it is a delivery,
+produced only on request, never regenerated automatically, and an edit made
+in it is not carried back.
+
+The neutral presentation is the default structure of every document skill: a
+cover page (title, subtitle, version, date), a « Sources et versions » page
+with the two header tables, then the content in the order of the Markdown; no
+colour except the marked words of a difference table; for a spreadsheet, the
+« Cartouche » tab, one tab per view, a frozen and filterable header row and no
+merged cell.
+
+Each member is recorded in `.project-design/documents.json` (one record per
+format, through `document_state.py`), with its location (path or link), the
+fingerprint of the working file, and the fingerprint of the document (local
+file) or its revision marker (Google document). A snapshot of its content as
+generated is kept in `.project-design/snapshots/<deliverable>/<member>.md`:
+the content extracted by the same reader used later to read the member (the
+Markdown as written; Word through its text; Excel and Google Sheets as one
+Markdown table per tab; Google Docs as the Markdown its connector returns).
+The snapshot is the reference for what the user changed, even when the working
+file has evolved since. `document_state.py set-formats --deliverable <d>
+--formats none|docx|google-docs|xlsx|google-sheets|<list>` records the
+formats chosen besides the Markdown. No file or Google document is ever
+deleted: a removed format only stops being updated. Its member stays recorded
+as inactive, and its file or Google document is left untouched.
+
+### Regeneration
+
+At each regeneration decided by a validated step,
+the whole family is regenerated, not only the Markdown. Before regenerating any member, the
+document skill checks the whole family (see below). If an edit has not been
+dealt with, it stops and hands over to the carrying back; nothing is
+regenerated until the edit is dealt with. A refused difference counts as dealt
+with: a refused difference blocks only its own member, never the rest of the
+family (see "Carrying Back an Edit").
+
+- Google Docs and Google Sheets are always updated in place (same file, same
+  link, same sharing).
+- Excel is updated in place when possible (values rewritten in the existing
+  workbook, formatting kept); otherwise it is regenerated with the warning
+  below.
+- Word is regenerated. If it was modified since its generation, even in its
+  formatting only, the skill warns first:
+  « ta mise en forme sera perdue, on continue ? ». If the user refuses, the Word stays as it is and is reported
+  as stale until the user decides.
+
+There is one document per format, always up to date: no frozen copy is created
+at a new version, because the deliverable evolves. To freeze a state, the user
+may export a PDF, outside the plugin. At a new version, only the name follows
+the header contract (`<Titre> – <Sous-titre> – v<M.m>`): the Google document is
+renamed (same link); the Word or Excel file is renamed with
+`document_state.py rename --deliverable <d> --member <m> --to <name>
+--confirmed`, which records its new path. For a difference table, the version
+N-1 is read as the header contract provides, from the delivered version (Git
+commit or tag, or Google revision history), otherwise asked.
+
+`document_content.py verify-docx --markdown <md> --docx <docx>` verifies that
+every paragraph and cell of the Markdown is in the Word, in the same order. A
+Google document is read back through its connector. A member recorded after
+being written goes through `document_state.py record --deliverable <d>
+--member <m> [--location <l>] [--revision <r>] [--content <path>|-]`; a
+Google member needs its link and the content read back by its connector.
+
+### Finding Hand Edits
+
+`document_state.py check --deliverable <d>` (or `check-all`) gives the status
+of each member: `stale` (older than the working file), `edited` (changed by
+hand since its record; for the backlog Markdown, the values typed in the user
+columns are pending values, not edits), `refused`, `exists`, and `unadopted`
+(Word or Excel files of `documents/<d>/` that no member records, and, for the
+Canvas, a Google Docs link recorded only in the guided state).
+
+- Local files (Markdown, Word, Excel): the `UserPromptSubmit` hook compares
+  the fingerprints at each message and reports a member that is stale or
+  edited, without reading its content: it never opens a Word or Excel file.
+  Skills run the same check when they start, in case the hook is not active
+  (Codex).
+- Google Docs and Google Sheets: when a skill of the plugin that touches the
+  deliverable starts, and before any regeneration, the skill compares the
+  current revision with the recorded one through the connector. Without a
+  connector, it says so and does not regenerate that document. For a Google member
+  the revision marker is optional: the connectors do not always give one (Docs gives a
+  `revisionId`; Sheets gives the last revision or modified time of the Drive
+  file). When the marker changed or was never recorded, the skill reads the
+  content through the connector and compares it with the snapshot
+  (`document_state.py diff --google-docs` / `--google-sheets`); it never
+  concludes that nothing changed from a missing marker.
+
+A changed fingerprint is not enough: the document skill extracts the content
+of the member and compares it with its snapshot. Only a difference of content
+is an edit to carry back. A difference of formatting only is not carried back;
+it counts only for the Word warning. `document_state.py diff --deliverable <d>
+[--google-docs <path>|-] [--google-sheets <path>|-]` gives the differences of
+each changed member against its snapshot and `elements`, the differences
+merged across members, with `conflict` when two members (or two tabs) hold
+different values for the same element and `all_values` listing every value;
+for the backlog, each difference carries its owner (see below).
+
+### Carrying Back an Edit
+
+1. The document skill extracts the differences and presents them by element:
+   `Élément | Dans <document> | Dans le fichier de travail`. For the backlog,
+   the element is the identifier and the column; for a written document, the
+   section and the passage. A backlog difference outside the ID-keyed rows
+   (the header, « Paramètres », prose, a row without an ID, a table or tab
+   present on one side only) is shown by its section and passage too.
+2. The user accepts or refuses each difference (a block agreement is
+   possible).
+3. Once the user has decided, the owning business skill writes the accepted differences
+   into the working file, under its usual rules: a trace in the change history (type
+   `Correction` or `Clarification`), stable identifiers, the user's reserved
+   columns (Effort, Value, Priority, added columns) taken over as typed by the
+   user. The document skill never writes the working file.
+   - `project-framing` owns the Canvas. A frozen Canvas changes only on the
+     user's express request; otherwise the difference is refused and the skill
+     says so.
+   - `functional-design` owns the Functional Design.
+   - For the backlog, each column goes to its owner. `product-backlog` owns
+     Vérifié, Effort, Valeur, Priorité, Périmètre and every column the user
+     added, and writes them through its existing import, extended to every
+     member of the family (Markdown, Excel, Google Sheets). Any other column
+     (identifier, application, module, EPIC, description, user story,
+     acceptance criterion, additional information, source) goes first to
+     `functional-design`, then `product-backlog` resynchronizes the backlog.
+     Outside the ID-keyed rows, a row without an ID or a table with an ID
+     column present on one side only goes to `functional-design`; the header,
+     « Paramètres », prose, and a table or tab without an ID column go to the
+     skill that writes the backlog working file (`product-backlog` once its
+     takeover marker « Géré par `product-backlog` » is there).
+4. The whole family is regenerated and the fingerprints and snapshots are
+   updated.
+
+A refused difference blocks only its own member: the document keeps the edit,
+is not regenerated, and stays reported as edited by hand, while the other
+members of the family are still regenerated.
+`document_state.py refuse --deliverable <d> --member <m> [--revision <r>]
+--confirmed` records it on that member only, so it blocks that member and not
+the whole family until the file changes again or the user accepts it or asks
+to cancel the edit (which regenerates the document with the user's agreement).
+A Google member stays refused while its connector reports the revision
+recorded at the refusal; when the revision has changed, the document skill
+reads the content again and shows the new differences.
+
+Two members changed differently: the two versions are shown side by side for
+each element concerned and the user chooses. Nothing is overwritten without
+the user's choice.
+
+When an accepted difference touches an element present in another deliverable
+(a user story renamed in the backlog and in the Functional Design, an EPIC of
+the Canvas), the skill reports it and proposes carrying it back through the
+business skill that owns that other deliverable, which applies its own rules.
+A frozen Canvas is never touched without an express request.
+
+### Projects Created before 2.1.0
+
+A Word, Excel, or Google document produced before 2.1.0 has no fingerprint and
+no snapshot: it is never regenerated on its own initiative. When the owning
+business skill first starts, the plugin reports it and proposes adopting it
+into the family. Before the adoption, the skill asks whether the file holds
+edits to carry back and, if so, compares them with the working file as in
+"Carrying Back an Edit"; `document_content.py diff-files --deliverable <d>
+--base <file> --current <file>` compares two files of the same kind, the
+document and a fresh rendering. Without agreement, the file stays as it is and
+is reported once per conversation. For a deliverable whose creation step is
+past (functional design, backlog), the question of formats is asked once, when
+its owning skill next starts, then recorded. The Canvas choice already
+recorded in the guided state is taken over as is into `documents.json`.
 
 ## Templates
 

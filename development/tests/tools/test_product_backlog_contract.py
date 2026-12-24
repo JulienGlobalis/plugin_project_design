@@ -56,7 +56,7 @@ class ProductBacklogContractTests(unittest.TestCase):
         self.assertTrue(self.skill.startswith("---\nname: product-backlog\n"))
         frontmatter = self.skill.split("---", 2)[1]
         self.assertNotIn("placeholder", frontmatter.lower())
-        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.4", self.skill)
+        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.5", self.skill)
         for heading in ("## Role", "## Status", "## Creation Questions", "## Takeover of the Seeded File",
                         "## Synchronization With functional-design", "## Estimation", "## Project Memory",
                         "## Boundaries", "## References"):
@@ -147,7 +147,7 @@ class ProductBacklogContractTests(unittest.TestCase):
             "document_state.py check --deliverable product-backlog",
             "values_pending",
             "--accepted",
-            "METHODOLOGY VERSION 0.4",
+            "METHODOLOGY VERSION 0.5",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill)
@@ -167,13 +167,14 @@ class ProductBacklogContractTests(unittest.TestCase):
             "an item whose `document` is empty is a cell the user cleared in the document",
             "for an accepted cleared cell, write the empty value",
             # columns covered by the import
-            "and Verified when they added that column",
-            "a value typed in any other column they added is a hand edit",
+            "and every column this skill owns: the Verified column the user added",
+            "every member of the family (Markdown, Excel, Google Sheets)",
             # verification after any import
             "accepted from a spreadsheet or document import",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill)
+        self.assertNotIn("a value typed in any other column they added is a hand edit", skill)
         self.assertNotIn("(and any column they added) in the document", skill)
         self.assertNotIn("accepted from a spreadsheet import", skill)
         checklist = flat(self.checklist)
@@ -188,6 +189,14 @@ class BacklogCarriedBackEditTests(unittest.TestCase):
         for phrase in ("Carried-back document edit", "accepted change", "identifiers kept",
                        "modification de l'utilisateur dans le document, validée le JJ/MM/AAAA", "typed values"):
             self.assertIn(phrase, text)
+
+    def test_difference_outside_the_identified_rows(self) -> None:
+        text = " ".join((SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8").split())
+        for phrase in ("A difference outside the ID-keyed rows", "the header, « Paramètres », or prose",
+                       "traced like the other carried-back differences",
+                       "a request for a new user story or EPIC", "never gets an ID by itself"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 - Status: Official architecture overview
 - Review iteration: 8.6
 - Date: 2026-08-05
-- Scope: `project-design` plugin version 2.0.0 (updated 2026-12-24)
+- Scope: `project-design` plugin version 2.1.0 (updated 2026-12-24)
 
 ## Purpose
 
@@ -53,7 +53,8 @@ a working memory shared through Git that complements the native memory of
 Claude Code and Codex; it is neither a business artefact nor a document.
 `product-backlog` structures the backlog in EPICs and User Stories and
 estimates it; `document-product-backlog` renders it.
-`document-functional-design` renders the Functional Design in native Markdown.
+`document-functional-design` renders the Functional Design in native
+Markdown, Word, or Google Docs.
 Technical design stays outside the plugin: the Project Canvas only frames its
 constraints in section 6 (target stack, technical constraints, target
 infrastructure, data migration).
@@ -89,11 +90,16 @@ whatever the project language:
   deletes a document and never moves one out of `sources/`.
 - In `documents/` only the `document-*` skills write, each in its
   deliverable's subfolder. After each validated step the business skill hands
-  over to its document skill without a question, so the Markdown document stays
-  up to date; other formats stay on request in the same subfolder. The
-  fingerprints of each generation, in `.project-design/documents.json`, detect
-  a hand edit; it is shown to the user, carried back through the business skill
-  only with agreement, and never overwritten.
+  over to its document skill without a question, so the whole family of
+  documents of the deliverable stays up to date: the Markdown, always, and the
+  formats chosen once per deliverable at the start of the step (Word or Google
+  Docs for the Canvas and the Functional Design, Excel or Google Sheets for the
+  backlog), in a neutral presentation. The fingerprints and snapshots of each
+  generation, in `.project-design/documents.json` and
+  `.project-design/snapshots/`, detect a hand edit in any member; it is shown
+  to the user by element, carried back into the working file through the
+  owning business skill only with agreement, and never overwritten (see
+  Document Family and Carrying Back Changes in the Shared Document Model).
 - Effort, Value, and Priority are typed (or cleared) in
   `documents/product-backlog/product-backlog.md` and imported by
   `product-backlog` on request; `document-product-backlog` never regenerates
@@ -279,7 +285,11 @@ No shared model depends on a skill. No skill may redefine a shared model.
 
 - **Role:** discipline-neutral contract between one business artefact and its
   documentary representations.
-- **Status:** defined, version 0.1.
+- **Status:** defined, version 0.2 (plugin release 2.1.0: the section
+  Document Family and Carrying Back Changes defines the family of documents of
+  a deliverable, its regeneration, the detection of hand edits against a
+  snapshot, and the carrying back of an accepted edit by the owning business
+  skill, never by the document skill).
 - **Architectural owner:** shared architecture governance.
 - **Producer:** architecture governance; it has no runtime data producer.
 - **Consumers:** all three `document-<discipline>` skills.
@@ -356,7 +366,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** stateful guided plugin entry now; future global orchestration and cross-step
   coordination.
-- **Status:** implemented methodology version 0.10: consent, initialization of
+- **Status:** implemented methodology version 0.11: consent, initialization of
   the three-folder tree, copy of the initial documents into `sources/init`,
   persistent phase enforcement, stage selection, delivery choice, framing and
   approval gates, specialized-skill handoff, migration of a 1.0.0 project, and
@@ -383,7 +393,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `project-framing`
 
 - **Role:** first business-design step; clarify the expression of need.
-- **Status:** implemented methodology version 0.20 (functional scope at EPIC
+- **Status:** implemented methodology version 0.21 (functional scope at EPIC
   level); corrective manual re-test pending.
 - **Inputs:** Project View, Knowledge Assertions, structured project data, raw
   sources, user clarifications, and output constraints.
@@ -408,7 +418,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** create, review, and evolve the functional design of products or
   applications and their expected behavior.
-- **Status:** implemented methodology version 0.17; fixture and manual replay
+- **Status:** implemented methodology version 0.18; fixture and manual replay
   pending.
 - **Inputs:** validated Project Canvas or equivalent position, Project View,
   project evidence, and, for updates, the current Functional Design plus a
@@ -437,7 +447,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** takeover, structuring, and estimation of the Product Backlog seeded
   by `functional-design`.
-- **Status:** implemented methodology version 0.4; manual validation pending.
+- **Status:** implemented methodology version 0.5; manual validation pending.
 - **Inputs:** `.project-design/product-backlog.md` seeded by
   `functional-design`, the Functional Design inventory 2.1 and fiches,
   project sources, and the user's answers to five creation questions
@@ -468,7 +478,8 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `document-project-canvas`
 
 - **Role:** documentary restitution of a validated Project Canvas.
-- **Status:** implemented methodology version 0.10 (EPIC-level scope tables);
+- **Status:** implemented methodology version 0.11 (EPIC-level scope tables;
+  Word and Google Docs kept up to date with the Markdown, edits carried back);
   combined manual validation pending.
 - **Inputs:** validated Project Canvas plus optional audience, language,
   metadata, compatible template, and delivery constraints.
@@ -553,11 +564,14 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `document-functional-design`
 
 - **Role:** documentary restitution of Functional Design.
-- **Status:** implemented methodology version 0.3, native Markdown only.
+- **Status:** implemented methodology version 0.4: native Markdown, Word, and
+  Google Docs.
 - **Inputs:** `.project-design/functional-design.md` with its document header.
 - **Outputs:** `documents/functional-design/functional-design.md`, a file copy
   of the whole artefact with the « Sources et versions » heading inserted
-  above the header tables; nothing removed in this version.
+  above the header tables; nothing removed in this version. Word and Google
+  Docs are produced from this Markdown in the neutral presentation, verified
+  by `document_content.py verify-docx` or read back through the connector.
 - **Artefact produced or consumed:** consumes Functional Design; produces no
   business artefact.
 - **Document produced or consumed:** solely owns the Functional Design
@@ -568,18 +582,21 @@ by `project-design`. Every specialized skill remains independently callable.
 - **Responsibilities:** faithful documentary representation, verified by
   `diff` against the artefact.
 - **Excluded:** functional design, Requirements or Business Rule creation,
-  Word and Google Docs (future), templates, and scripts.
+  templates (they come in a later version), and the working file, which only
+  `functional-design` writes.
 
 ### `document-product-backlog`
 
 - **Role:** documentary restitution of a Product Backlog.
-- **Status:** implemented methodology version 0.4; manual validation pending.
+- **Status:** implemented methodology version 0.5; manual validation pending.
 - **Inputs:** `.project-design/product-backlog.md` managed by
   `product-backlog`, the requested views (detailed: EPIC table and User
   Stories table; by EPIC: EPIC table; client version),
   and the chosen format.
-- **Outputs:** Markdown, Microsoft Excel, Google Sheets (on request only),
-  Microsoft Word, or Google Docs backlog document under
+- **Outputs:** Markdown, Microsoft Excel, or Google Sheets (the formats
+  chosen at the start of `functional-design`), and Word or Google Docs on
+  request, as members of the family kept up to date together, plus the client
+  version as a delivery outside the family, under
   `documents/product-backlog/`, named `<Title> – <Subtitle> – v<M.m>`.
 - **Artefact produced or consumed:** consumes Product Backlog; produces no
   business artefact.
@@ -713,14 +730,17 @@ passes through Knowledge Model and Project Model review.
 ## Roadmap Readiness
 
 The four shared architectural foundations are complete at their current
-conceptual scope. `functional-design` methodology version 0.17 is implemented
+conceptual scope. `functional-design` methodology version 0.18 is implemented
 without changing those stable models. Its fixture and manual replay remain the
 next quality gate.
 
 Version 1.0.0 removed the two technical-design placeholders: the plugin
 covers framing, functional scope, and the backlog, and leaves technical design
 outside, framed by section 6 of the Canvas. Version 2.0.0 adds the
-three-folder tree, the `meeting` skill, and the layout hook. All ten skills are
+three-folder tree, the `meeting` skill, and the layout hook. Version 2.1.0 adds
+the formats chosen per deliverable, the family of documents kept up to date
+together, `document-functional-design` in Word and Google Docs, and the
+carrying back of edits made in any document. All ten skills are
 implemented; their manual replays remain the next quality gate.
 
 The combined manual validation of `project-framing` and

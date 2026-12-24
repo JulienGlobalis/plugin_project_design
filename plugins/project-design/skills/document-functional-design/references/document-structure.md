@@ -4,6 +4,14 @@ This is a documentary mapping of the Functional Design artefact, not a second
 business contract: the artefact already carries its structure, and the
 document reproduces it whole.
 
+## Word and Google Docs Layout
+
+Neutral presentation, built from the Markdown document: a cover page (title,
+subtitle, version, date), a « Sources et versions » page with the two header
+tables, then the whole artefact in the order of the Markdown. H2 and H3 are
+headings, tables are tables, lists are lists. No colour except the marked words
+of a difference table.
+
 ## Native Markdown Layout
 
 The document `documents/functional-design/functional-design.md` is the artefact `.project-design/functional-design.md`, copied as a file, with one

@@ -392,7 +392,7 @@ class FunctionalDesignContractTests(unittest.TestCase):
             "hand over to `document-functional-design` in Markdown, without asking",
             "including each validated step",
             "`document-product-backlog` (when it changed the seeded backlog)",
-            "METHODOLOGY VERSION 0.17",
+            "METHODOLOGY VERSION 0.18",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill)
@@ -402,7 +402,7 @@ class FunctionalDesignBacklogTakeoverTests(unittest.TestCase):
     def test_functional_design_stops_writing_a_backlog_taken_over(self) -> None:
         skill = " ".join(SKILL.read_text(encoding="utf-8").split())
         backlog = " ".join(BACKLOG.read_text(encoding="utf-8").split())
-        self.assertIn("METHODOLOGY VERSION 0.17", skill)
+        self.assertIn("METHODOLOGY VERSION 0.18", skill)
         self.assertIn("## After Takeover by product-backlog", BACKLOG.read_text(encoding="utf-8"))
         for text in (skill, backlog):
             self.assertIn("Once `product-backlog` manages the backlog (marker « Géré par `product-backlog` »), "
@@ -417,6 +417,14 @@ class FunctionalDesignCarriedBackEditTests(unittest.TestCase):
         for phrase in ("Carried-back document edit", "accepted change", "identifiers kept",
                        "modification de l'utilisateur dans le document, validée le JJ/MM/AAAA", "one change-history row"):
             self.assertIn(phrase, text)
+
+    def test_backlog_difference_outside_the_identified_rows(self) -> None:
+        text = " ".join(SKILL.read_text(encoding="utf-8").split())
+        for phrase in ("A backlog difference outside the ID-keyed rows", "the header, « Paramètres », or prose",
+                       "traced like the other carried-back differences",
+                       "a request for a new user story or EPIC", "never gets an ID by itself"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
 
 
 if __name__ == "__main__":

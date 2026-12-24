@@ -38,6 +38,18 @@ Verify every item before delivery.
 - Nothing was added after section 4 except a supplied « Différences
   V<N-1> – V<N> » section: no readiness block, summary, or appendix.
 
+## Word and Google Docs
+
+- The whole family was checked before writing (`document_state.py diff`); no
+  untreated difference was overwritten, and a refused difference left only its
+  own member as it was.
+- A Word file was verified with `document_content.py verify-docx` (every
+  paragraph and cell of the Markdown, in the same order); a Google Docs was
+  read back through its connector; each member was recorded.
+- Both follow the neutral presentation: cover page, « Sources et versions »
+  page, content in Markdown order, A4 (landscape for a table of more than eight
+  columns), internal links kept when the format allows, nothing removed.
+
 ## Delivery Status
 
 Classify the result as `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`. A

@@ -269,6 +269,13 @@
 
 - [ ] The business artefact is format-neutral and contains no template,
       conversion, export, or final-document formatting logic.
+- [ ] The formats of the Canvas were asked once (`none, Word, Google Docs or both`,
+      Markdown always produced, no template question) and recorded; a
+      difference carried back from a document edited by hand was written only
+      with the user's agreement, traced by `Correction` or `Clarification`,
+      and a frozen Canvas was left unchanged without an express request for
+      each difference (accepting it in the report is not enough; otherwise it
+      was refused and the refusal said so).
 - [ ] The Canvas uses the requested language, with natural French labels when
       French is requested.
 - [ ] Project-specific Domain Terms remain faithful to source vocabulary.

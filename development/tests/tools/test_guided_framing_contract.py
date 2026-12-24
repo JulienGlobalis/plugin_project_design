@@ -30,6 +30,14 @@ class GuidedFramingContractTests(unittest.TestCase):
         self.assertIn("read and resume only the unanswered questions", framing)
         self.assertIn("A deferral must be explicit", framing)
 
+    def test_optional_document_is_recorded_as_a_member_then_completed(self) -> None:
+        orchestration = " ".join(PROJECT_DESIGN_SKILL.read_text(encoding="utf-8").split())
+        section = orchestration[orchestration.index("### 8. Produce and Record the Optional Document"):]
+        section = section[:section.index("### 10.")]
+        self.assertIn("`document_state.py record --deliverable project-canvas --member <docx|google-docs>`", section)
+        self.assertIn("then record the delivery with `workflow.py complete-document`", section)
+        self.assertLess(section.index("document_state.py record"), section.index("workflow.py complete-document"))
+
     def test_workflow_commands_have_one_transition_responsibility(self) -> None:
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertNotIn("record-iteration", workflow)

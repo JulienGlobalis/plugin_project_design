@@ -71,6 +71,12 @@ class ProjectPathsTests(unittest.TestCase):
         )
         self.assertIsNone(deliverable_of("notes.txt"))
 
+    def test_name_matching_several_titles_gives_no_deliverable(self) -> None:
+        titles = {"project-canvas": "Démo", "functional-design": "Démo"}
+        self.assertIsNone(deliverable_of("Démo – Conception fonctionnelle – v1.0.docx", titles))
+        self.assertEqual(deliverable_of("project-canvas.docx", titles), "project-canvas")
+        self.assertEqual(deliverable_of("Démo – Cadrage – v1.0.docx", {"project-canvas": "Démo"}), "project-canvas")
+
     def test_project_root_prefers_the_nearest_workspace(self) -> None:
         modern = self.root / "modern"
         (modern / ".git").mkdir(parents=True)

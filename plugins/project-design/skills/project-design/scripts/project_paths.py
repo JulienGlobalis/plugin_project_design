@@ -62,17 +62,18 @@ def detect(root: Path) -> str:
     return "current"
 
 
+def title_matches(name: str, title: str) -> bool:
+    """True when the file name starts with the title followed by « – » or « - »."""
+    folded = unicodedata.normalize("NFC", name).casefold()
+    prefix = unicodedata.normalize("NFC", title).casefold()
+    return bool(prefix) and folded.startswith(prefix) and folded[len(prefix):].startswith((" – ", " - "))
+
+
 def deliverable_of(name: str, titles: Mapping[str, str] | None = None) -> str | None:
-    """Deliverable a file name belongs to, from its id prefix or its title."""
+    """Deliverable a file name belongs to, from its id prefix or its title (None when several titles match)."""
     folded = unicodedata.normalize("NFC", name).casefold()
     for deliverable in DELIVERABLES:
         if folded.startswith(deliverable):
             return deliverable
-    for deliverable, title in (titles or {}).items():
-        prefix = unicodedata.normalize("NFC", title).casefold()
-        if not prefix or not folded.startswith(prefix):
-            continue
-        rest = folded[len(prefix):]
-        if rest.startswith((" – ", " - ")):
-            return deliverable
-    return None
+    matches = [deliverable for deliverable, title in (titles or {}).items() if title_matches(name, title)]
+    return matches[0] if len(matches) == 1 else None

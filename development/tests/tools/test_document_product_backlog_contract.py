@@ -29,7 +29,7 @@ class DocumentProductBacklogContractTests(unittest.TestCase):
     def test_skill_is_implemented_like_document_project_canvas(self) -> None:
         self.assertTrue(self.skill.startswith("---\nname: document-product-backlog\n"))
         self.assertNotIn("placeholder", self.skill.split("---", 2)[1].lower())
-        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.4", self.skill)
+        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.5", self.skill)
         for heading in ("### 1. Verify the Artefact Boundary", "### 2. Resolve the Documentary Request",
                         "### 3. Build a Content-Preservation Map", "### 4. Compose the Views",
                         "### 5. Produce the Requested Format", "### 6. Verify Content and Presentation",
@@ -71,6 +71,17 @@ class DocumentProductBacklogContractTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill)
         self.assertIn("handed over with the user's agreement", flat(self.checklist))
+
+    def test_differences_outside_the_identified_rows_are_shown_and_handed_over(self) -> None:
+        skill = flat(self.skill)
+        for phrase in (
+            "A difference outside the ID-keyed rows",
+            "is shown with its section and passage",
+            "handed over to its owner (`owner`) like the others",
+            "a row without an ID, or a table with an ID column present on one side only, goes to `functional-design`",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill)
 
     def test_views_follow_the_two_tables(self) -> None:
         structure = flat(self.structure)

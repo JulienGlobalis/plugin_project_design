@@ -27,7 +27,7 @@ Act as a technical writer.
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.10 — CANVAS SCOPE AT EPIC LEVEL; VERSION DIFFERENCE TABLE RENDERED ONLY WHEN HANDED OVER OR SUPPLIED, AFTER THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS AND VERSION DIFFERENCE TABLES; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED METHODOLOGY VERSION 0.11 — WHOLE DOCUMENT FAMILY KEPT IN STEP (MARKDOWN, WORD, GOOGLE DOCS), EDITS CARRIED BACK THROUGH `project-framing`, NEUTRAL PRESENTATION; CANVAS SCOPE AT EPIC LEVEL; VERSION DIFFERENCE TABLE RENDERED ONLY WHEN HANDED OVER OR SUPPLIED, AFTER THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS AND VERSION DIFFERENCE TABLES; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; MANUAL RE-TEST REQUIRED
 
 ## Purpose
@@ -35,7 +35,7 @@ STABILIZED PRE-SALES CANVAS; MANUAL RE-TEST REQUIRED
 Transform one validated Project Canvas business artefact into a readable,
 reviewable, and reusable document without changing its knowledge.
 
-Own document structure, presentation, template application, format creation,
+Own document structure, presentation, application of a template recorded before 2.1.0, format creation,
 and document-level quality only. Keep `project-framing` as the sole owner of
 the Canvas business content.
 
@@ -45,17 +45,16 @@ Before inspecting the artefact, apply the shared
 [Invocation Brief and Project Workspace Delivery contract](../../shared/quality-rules/README.md).
 State briefly that `document-project-canvas` is being used, identify the
 validated Canvas and requested format, name the document that will be
-generated, and tell the user whether a template is required, optional, or
-replaced by the default professional structure. A compatible template is
-optional unless the user explicitly requires one.
+generated, and say that the neutral presentation is used, no template (a
+template recorded before 2.1.0 in a guided state is still applied).
 
 Apply the [Markdown first and complete document](../../shared/document-model/README.md#markdown-first-and-complete-document)
 rule: always write the Markdown document
 `documents/project-canvas/project-canvas.md` first, with every piece of
 information of the Canvas, even when another format is requested; it is the
 reference for that format.
-Save a local Word delivery by default as
-`documents/project-canvas/project-canvas.docx`. Deliver a native Google Doc
+Save a local Word delivery under `documents/project-canvas/` (a file produced
+before 2.1.0 is `documents/project-canvas/project-canvas.docx`). Deliver a native Google Doc
 through its verified Google Drive link.
 
 ## Check Before Writing
@@ -71,16 +70,22 @@ current folder) and read its JSON: `exists`, `working_exists`, `registered`,
 `stale` (the working file changed since the last record), `edited` (the
 document changed by hand since the last record).
 
-- `edited` is true: stop. Show the user the change, meaning the passages of
-  the document that differ from what the working file gives; when `stale` is
-  also true, say that the comparison also shows the working file's own
-  changes. Propose to carry the change into the working file through
-  `project-framing`, with a trace in its history. Nothing is overwritten without the
-  user's agreement.
-- `registered` is false and the document exists (for example a document the
-  migration moved): show the differences with the new rendering and ask.
+- The document has no snapshot: `registered` is false and the document
+  exists (for example a document the migration moved), or `edited` is true
+  and `diff` gives the error `no-snapshot` for the Markdown member (a
+  document recorded by 2.0.0 and edited since). Stop: show the differences
+  with the new rendering and ask, meaning the passages of the document that
+  differ from what the working file gives; when `stale` is also true, say that
+  the comparison also shows the working file's own changes. Propose to carry the change into the
+  working file through `project-framing`, with a trace in its history. Nothing is
+  overwritten without the user's agreement.
+- An edited document that has a snapshot follows the Document Family section
+  below: each member is compared with its snapshot, never with the working
+  file. A refused member is not presented again until its file changes again,
+  or the user accepts the difference, or asks to cancel the edit: read its
+  `refused` flag in `members` of `check` and in `diff`.
 - Otherwise write the document, then run
-  `python3 -I <plugin>/skills/project-design/scripts/document_state.py record --deliverable project-canvas`
+  `python3 -I <plugin>/skills/project-design/scripts/document_state.py record --deliverable project-canvas --member markdown`
   so that the fingerprints of the working file and of the document are stored.
 
 A file the user put directly in `documents/`, or one the migration left
@@ -93,23 +98,153 @@ the 1.0.0 document in `_project-design/documents/` (1.0.0 layout),
 with no check and no record, and only propose the migration.
 
 **Called by a handoff.** When `project-framing` hands over after a validated step, there
-is no presentation and no format question: write the Markdown document only,
-check and record as above. The user's own call keeps the usual presentation.
+is no presentation and no format question: check the whole family, then
+regenerate the Markdown document and every chosen format, as the Document
+Family section below describes. The user's own call keeps the usual presentation.
+
+## Document Family
+
+Apply the [Document Family and Carrying Back Changes](../../shared/document-model/README.md#document-family-and-carrying-back-changes)
+section of the Shared Document Model. The family of `project-canvas` is its Markdown
+document, always produced first, and every format chosen for it: Microsoft Word (`docx`) and Google Docs (`google-docs`), none, one or both.
+The formats are asked by `project-framing`, never asked again once recorded; this skill
+only reads them (`check` shows them in `formats`). It never writes the working
+file, and it never opens a business artefact of another deliverable.
+
+### Check the Whole Family Before Writing
+
+Before writing any member, run `document_state.py check --deliverable project-canvas`
+(see above) and read `members` (`exists`, `stale`, `edited`, `refused`) and
+`unadopted`. Then:
+
+1. For each active Google member, read its content through its connector at
+   launch. Google Docs: Drive `download_file_content` with `exportMimeType: "text/markdown"`, base64
+   decoded, the same call for `record --content` and `diff --google-docs`; if the connector refuses
+   that export type, use Drive `read_file_content` with `includeComments: true` for both, and say so. Its revision marker is optional: when the marker
+   changed or was never recorded, always compare the content with the
+   snapshot. A Google member stays refused while its connector reports the
+   revision recorded at the refusal; when the revision changed, read the
+   content again and present the new differences: pass the connector's current revision to `diff` with `--google-docs-revision`. Without a connector, say so
+   and do not regenerate that member.
+2. Run `python3 -I <plugin>/skills/project-design/scripts/document_state.py diff --deliverable project-canvas`
+   with `--google-docs <file>|-` and `--google-sheets <file>|-` for the
+   Google content read. It reports, per member, the differences against the
+   member's snapshot, merged across members with `all_values` and a
+   `conflict` flag. A refused member is reported as refused; an unreadable or
+   missing member (a Word or Excel file the user deleted or renamed) gives an
+   error for that member only, which you report instead of guessing.
+3. When a member holds a difference that was not refused, the difference is
+   untreated: stop and present the differences, one row per element, in a table
+   `Élément | Dans <document> | Dans le fichier de travail` (the section and passage of the document, the paragraph or cell of the working file).
+   When two members, or two tabs, hold different values for one element
+   (`conflict`), show every value side by side (`all_values`). A difference
+   showing a comment marker « [commentaire Cn] » or tracked-change braces
+   `{--…--}{++…++}` is presented as such: read that comment or change in the
+   Word, show it, and ask what to carry back; a marker or brace is never
+   written into a working file. The user
+   accepts or refuses each row (one block of agreement is possible); nothing
+   is overwritten without the user's choice. Rule: regenerate no member while a
+   difference is untreated.
+4. Hand the accepted differences over to `project-framing`, which writes them
+   under its own rules (a frozen Canvas changes only on the user's express
+   request; otherwise the difference is refused and recorded as such); this skill never writes the working file. Record
+   each refused difference with
+   `python3 -I <plugin>/skills/project-design/scripts/document_state.py refuse --deliverable project-canvas --member <member> [--revision <r>] --confirmed`:
+   that member is not regenerated and stays flagged until its file changes
+   again or the user accepts the difference or asks to cancel the edit. A
+   refused difference blocks only its own member; the other members are
+   regenerated.
+
+### Regenerate the Whole Family
+
+A validated step of the business skill decides the regeneration (the handoff
+needs no presentation and no format question). Regenerate the Markdown
+document first, in full, then each chosen format from it:
+
+- Google Docs and Google Sheets are always updated in place: same file, same
+  link, same sharing.
+- Word is regenerated. When the Word file was edited since its generation,
+  even in its formatting only, warn first. The line before the question says
+  that only the text and tables shown as differences can be carried back, and
+  that comments, footnotes and text boxes added in the Word are lost with the
+  formatting; then ask « ta mise en forme sera perdue, on continue ? ». On
+  refusal, the Word stays as it is and stays flagged as late until the user
+  decides.
+- A Google member whose connector is not available: without a connector, say so and do not regenerate that member.
+
+When the Markdown member is refused, the other members are produced from a
+fresh rendering of the working file written to a temporary file outside the
+project (never in `documents/`), and `document_content.py verify-docx` checks
+the Word against that rendering; the refused Markdown document stays as it is.
+
+There is one document per format and no frozen copy at a new version; to
+freeze a state, the user exports a PDF, outside the plugin. At a new version
+only the name changes, as the header contract names it
+(`<Titre> – <Sous-titre> – v<M.m>.<ext>`): rename a Google document through its
+connector (same link); rename a Word or Excel file with
+`python3 -I <plugin>/skills/project-design/scripts/document_state.py rename --deliverable project-canvas --member <docx|xlsx> --to <name> --confirmed`
+(the Markdown member is never renamed). A file named before 2.1.0 keeps its
+name until the next new version renames it.
+
+### Adding or Removing a Format on Request
+
+When the user asks this skill directly for a format that is not recorded, say in one line
+that it will now be kept up to date with the others, add it with
+`python3 -I <plugin>/skills/project-design/scripts/document_state.py set-formats --deliverable project-canvas --formats <recorded list plus the new one>`,
+then produce it as a family member. Removing a format on request works the same
+way: a removed format only stops being updated. Asking the formats stays with
+the business skills.
+
+### Record Each Member
+
+After writing a member, record it with
+`python3 -I <plugin>/skills/project-design/scripts/document_state.py record --deliverable <d> --member <markdown|docx|google-docs|xlsx|google-sheets> [--location <path or link>] [--revision <r>] [--content <file>|-]`
+(`<d>` is `project-canvas`): a Word or Excel member gives its path under `documents/project-canvas/`, a Google member
+its link and the content read back by its connector (for Google Docs, with the same
+`download_file_content` call as above). A removed format only
+stops being updated: its member stays recorded as inactive, and its file or
+Google document is never deleted.
+
+### Documents Produced before 2.1.0
+
+`check` lists under `unadopted` the Word or Excel files of `documents/project-canvas/`
+produced before 2.1.0 that no member records. They are never regenerated on
+their own. At the first launch, signal them and propose to adopt them into the
+family. Before adopting one, ask whether the file holds changes to take back;
+if so, build a fresh rendering of the working file, of the same format as the old file
+(a Word for a Word, an Excel for an Excel), written to a temporary file
+outside the project (never in `documents/`), and compare it with
+`python3 -I <plugin>/skills/project-design/scripts/document_content.py diff-files --deliverable project-canvas --base <fresh rendering> --current <old file>`.
+Present the differences as above, and say that some may come from the working
+file's own changes since that document was produced: a value of the old file is
+taken back only on the user's choice for that row. Then record the adoption.
+Without the user's agreement the file stays as it is and is signalled once per
+conversation.
 
 ## Guided Workflow State
 
 Remain independently callable, but when
 `.project-design/project-design-state.json` exists or the user invoked the
 guided plugin flow, read it through
-`../project-design/scripts/workflow.py status` before document work. The phase
-rule applies only to the Word or Google Docs delivery recorded in the state:
-produce that delivery only when the phase is `awaiting_document`, and reuse
-the recorded format, template mode, and template reference without asking
-again. A Markdown handoff, or the user's own Markdown request, runs in any
+`../project-design/scripts/workflow.py status` before document work. The phase rule
+applies only to the Word or Google Docs delivery recorded in the state: on the
+guided route, the first Word or Google Docs delivery is produced when the phase is
+`awaiting_document` and recorded with `workflow.py complete-document`; before
+that phase only the Markdown document is written; once the phase is `complete`,
+every later validated update regenerates the whole family (Word with the
+warning, Google Docs in place) and records each member with
+`document_state.py record`; it never changes the state and never calls
+`complete-document`, which only runs in `awaiting_document`. A format added
+later is recorded in the registry only. Reuse the recorded formats without
+asking again. In a guided state, the template recorded before 2.1.0 is still
+applied; otherwise apply the neutral presentation. A Markdown handoff, or the user's own Markdown request, runs in any
 phase, `complete` included, and never changes the state.
 
-After native verification and delivery, run `complete-document` with the
-verified `.docx` path or native Google Docs URL. Do not report the guided flow
+When the phase is `awaiting_document`, after native verification and delivery,
+run `workflow.py complete-document`
+with `--document-file <path>` and/or `--document-url <url>`, one call or two:
+each delivered format is recorded, and the phase completes once every chosen
+format has its document. Do not report the guided flow
 as complete unless that transition succeeds. Never place business content or
 document body text in the state file.
 
@@ -127,7 +262,7 @@ Accept when supplied:
 - output language;
 - approved additional metadata, such as a confidentiality marking (the
   title, subtitle, version, and version date come from the Canvas header);
-- a compatible template, visual identity, or presentation constraints;
+- visual identity or presentation constraints (a template is not applied, templates will come later);
 - confidentiality, accessibility, or delivery constraints.
 
 Do not require optional presentation information before producing a useful
@@ -185,18 +320,17 @@ from the Markdown document:
 Use the requested language. When none is requested, preserve the Canvas
 language. Do not silently translate project-specific Domain Terms.
 
-Use a supplied template only after confirming that it can represent the
-opening, every required section and subsection, explicit gap, Decision,
-question, mandatory table with all its columns, and source reference. Treat blank template fields as
-presentation slots, not permission to invent content.
+Apply the default structure in [document structure](references/document-structure.md).
+A template recorded before 2.1.0 in a guided state is applied only as the
+format guidance allows, and its blank fields are presentation slots, not
+permission to invent content.
 
-When no template is supplied, apply the default structure in
-[document structure](references/document-structure.md).
-
-A template choice may already have been captured by `project-design` or
-`project-framing`. Reuse it without asking again. Otherwise, for Word or Google
-Docs, ask whether the user wants to supply a local template, a Google Drive
-template link, or use the default professional structure.
+Never ask for a template: apply the neutral presentation (cover page with
+title, subtitle, version and date; « Sources et versions » page with the two
+header tables; then the content in Markdown order; no colour except the marked
+words of a difference table; A4, landscape for a table of more than eight
+columns). When the user supplies a template now, do not apply it: say that templates
+will come later; the skill applies the neutral presentation.
 
 ### 3. Build a Content-Preservation Map
 
@@ -298,7 +432,7 @@ Deliver the Markdown content, Word file, or Google Docs link requested by the
 user. State:
 
 - the produced format;
-- whether the default structure or a supplied template was used;
+- whether the neutral presentation or the template recorded before 2.1.0 was used;
 - the document-validation result;
 - any unresolved documentary limitation.
 

@@ -26,7 +26,7 @@ class IsolatedModeTests(unittest.TestCase):
             )
 
     def test_every_script_starts_in_isolated_mode(self) -> None:
-        for script in ("init_workspace.py", "source_workspace.py", "workflow.py", "project_memory.py", "backlog_check.py", "source_intake.py", "document_state.py", "layout_migration.py", "layout_check.py"):
+        for script in ("init_workspace.py", "source_workspace.py", "workflow.py", "project_memory.py", "backlog_check.py", "source_intake.py", "document_state.py", "layout_migration.py", "layout_check.py", "document_content.py"):
             with self.subTest(script=script):
                 result = self.run_isolated(script, "--help")
                 self.assertEqual(result.returncode, 0, result.stderr)

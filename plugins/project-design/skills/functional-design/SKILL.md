@@ -28,7 +28,7 @@ Act as a business analyst.
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.17 (DOCUMENT HANDOFF IN MARKDOWN AFTER EACH VALIDATED STEP, FEATURES AS USER STORIES US-<NUM> EXTRACTED PER CANVAS EPIC, EPICS CREATED OR AMENDED ON THE USER'S AGREEMENT, NO VERIFIED COLUMN, USER-STORY FICHE WITHOUT INTERFACES AND FIELDS, NEXT SECTION-3 CHUNK ASKED WITH DEPENDENCIES, READINESS FOR BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN, VERSION DIFFERENCE TABLES PROPOSED AT EACH NEW VERSION AND KEPT OUT OF THE ARTEFACTS, BACKLOG TAKEOVER BY PRODUCT-BACKLOG, REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS, CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.18 (DOCUMENT FORMATS ASKED IN THE CREATION QUESTION BLOCK AND DIFFERENCES CARRIED BACK FROM THE DOCUMENT FAMILY, DOCUMENT HANDOFF IN MARKDOWN AFTER EACH VALIDATED STEP, FEATURES AS USER STORIES US-<NUM> EXTRACTED PER CANVAS EPIC, EPICS CREATED OR AMENDED ON THE USER'S AGREEMENT, NO VERIFIED COLUMN, USER-STORY FICHE WITHOUT INTERFACES AND FIELDS, NEXT SECTION-3 CHUNK ASKED WITH DEPENDENCIES, READINESS FOR BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN, VERSION DIFFERENCE TABLES PROPOSED AT EACH NEW VERSION AND KEPT OUT OF THE ARTEFACTS, BACKLOG TAKEOVER BY PRODUCT-BACKLOG, REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS, CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -59,7 +59,7 @@ rule here. State briefly:
   `.project-design/functional-design.md` and the synchronized
   `.project-design/product-backlog.md`;
 - that no document template is required because final-document restitution
-  belongs to `document-functional-design`.
+  belongs to `document-functional-design` and the presentation is neutral.
 
 When invoked directly and the target has no initialized `.project-design/`
 workspace, obtain explicit consent before creating it. An existing workspace
@@ -145,6 +145,29 @@ silently: report it and propose moving it to a separate file under
 `documents/functional-design/` (or `documents/product-backlog/`), and move it
 only when the user accepts, by handing it over to the matching `document-*`
 skill.
+
+## Document Formats
+
+In the creation question block (freeze decision, backlog scales, drafting mode,
+titles), also ask the formats once for each deliverable, announcing « Le
+Markdown est toujours produit. Présentation neutre pour l'instant : tu pourras
+plus tard fournir ton propre modèle. » (in the user's language otherwise):
+
+- the formats of the Functional Design (Word, Google Docs): none, one, or both;
+- the formats of the Product Backlog (Excel, Google Sheets): none, one, or
+  both. Word and Google Docs stay possible for the backlog on request, never
+  proposed.
+
+Record each answer with `document_state.py set-formats --deliverable
+functional-design --formats <list> --project-root <root>` and
+`document_state.py set-formats --deliverable product-backlog --formats <list>
+--project-root <root>` (run `document_state.py check --deliverable <d>` first:
+`formats` is `null` when nothing was chosen). The formats are never asked again once recorded. For a deliverable created before 2.1.0 whose formats are `null`,
+the question is asked once at the next launch, then recorded. A format can be
+added or removed later on request; a removed format only stops being updated.
+Never ask for a template. In a 1.0.0 project that has not migrated, skip the formats question (`document_state.py`
+refuses there): documents are produced only on request, as in 1.0.0, and one line
+says that the formats come with the migration.
 
 ## Drafting Mode
 
@@ -528,14 +551,48 @@ exactly as the working file does. When the delivery changed the seeded backlog
 (`.project-design/product-backlog.md`, while `product-backlog` has not taken it
 over), also hand over to `document-product-backlog` (when it changed the seeded
 backlog) in Markdown, without asking. Announce each handoff in one line of the
-delivery message. Word, Excel, and Google formats stay on request only. In a
+delivery message. Word, Excel, and Google documents are produced and kept up to date by the
+document skills for the formats recorded above. In a
 1.0.0 project that has not migrated, there is no automatic handoff.
 
-**Carried-back document edit.** When `document-functional-design` stops on a document edited by hand
-and the user agrees to carry the edit into the working file, apply it as an
-accepted change, identifiers kept, its source being the user's edit with its
-date (« modification de l'utilisateur dans le document, validée le
-JJ/MM/AAAA »). The trace is one change-history row.
+**Documents produced before 2.1.0.** At launch, read `unadopted` from
+`document_state.py check --deliverable functional-design`, and from
+`document_state.py check --deliverable product-backlog` for the backlog while it
+is only seeded (no marker « Géré par `product-backlog` »): when it is not
+empty (a Word or Excel file of the deliverable's folder that no member
+records), signal those files once per conversation and propose their adoption
+into the family, which `document-functional-design` or
+`document-product-backlog` performs (it asks whether the file holds changes to
+take back, compares, and records). The hook never reports them.
+
+**Carried-back document edit.** Carrying back differences follows the shared
+[Document Family and Carrying Back Changes](../../shared/document-model/README.md#document-family-and-carrying-back-changes).
+`functional-design` never reads or writes a Word, Excel, or Google file: it
+receives the differences that `document-functional-design` or
+`document-product-backlog` extracted from a document edited by hand and
+presented as `Élément | Dans <document> | Dans le fichier de travail`. It
+owns the Functional Design and, for the backlog, every column except Vérifié,
+Effort, Valeur, Priorité, Périmètre, and the columns the user added (those
+differences go to `product-backlog`, and everything once `product-backlog`
+manages the backlog goes through its rules). It writes only the differences
+the user accepted into the working file, identifiers kept (identifiers stay stable), each one an
+accepted change whose source is the user's edit with its date (« modification
+de l'utilisateur dans le document, validée le JJ/MM/AAAA »). The trace is one
+change-history row with the type `Correction` or `Clarification`. A backlog
+difference outside the ID-keyed rows is shown with its section and passage:
+while this skill writes the seeded backlog, an accepted change of the header,
+« Paramètres », or prose is written in the backlog and traced like the other
+carried-back differences of the backlog (the source reference where the
+element has one, and one line in the delivery message). A row without an ID,
+or a table with an ID column present on one side only, comes to this skill
+whoever writes the backlog: a row without an ID is a request for a new user
+story or EPIC, handled with the usual rules of an addition (an `Addition`
+row in the change history), and it never gets an ID by itself. A difference the user refuses is left out and the document
+skill records the refusal. When an accepted difference touches an element present in another
+deliverable (a user story renamed in the backlog and in the Functional Design,
+an EPIC of the Canvas), signal it and propose the report through the owning
+skill (`product-backlog`, or `project-framing` for a Canvas, frozen or not,
+which applies its own rule); never carry it there yourself.
 
 ## Artefact Contract
 

@@ -40,10 +40,7 @@ class WorkflowTests(unittest.TestCase):
     def advance_to_iterations(self, output_format: str = "none") -> None:
         self.start()
         self.run_cli("select-stage", "--stage", "project-framing")
-        delivery = ["--additional-format", output_format]
-        if output_format != "none":
-            delivery.extend(["--template-mode", "default"])
-        self.run_cli("set-delivery", *delivery)
+        self.run_cli("set-delivery", "--formats", output_format)
         self.run_cli("confirm-inputs", "--description-provided")
 
     def open_question_batch(self, questions: int) -> dict:
@@ -82,6 +79,7 @@ class WorkflowTests(unittest.TestCase):
     def test_start_refuses_non_empty_folders_without_agreement(self) -> None:
         for relative in ("sources/readme.txt", "documents/x.md"):
             with self.subTest(relative=relative):
+                self.tearDown()  # clean the previous folder before starting from a fresh one
                 self.setUp()
                 target = self.root / relative
                 target.parent.mkdir()
@@ -114,7 +112,7 @@ class WorkflowTests(unittest.TestCase):
     def test_awaiting_sources_asks_for_the_initial_documents(self) -> None:
         self.start()
         self.run_cli("select-stage", "--stage", "project-framing")
-        _, output = self.run_cli("set-delivery", "--additional-format", "none")
+        _, output = self.run_cli("set-delivery", "--formats", "none")
         text = output["next_action"]
         for expected in (
             "sources/init",
@@ -132,7 +130,7 @@ class WorkflowTests(unittest.TestCase):
                 check=False, capture_output=True, text=True).stdout)
             run("start", "--confirmed")
             run("select-stage", "--stage", "project-framing")
-            old = run("set-delivery", "--additional-format", "none")["next_action"]
+            old = run("set-delivery", "--formats", "none")["next_action"]
             self.assertNotIn("source_intake.py", old)
             self.assertIn("never write, move, rename, or delete anything in it", old)
         finally:
@@ -302,19 +300,14 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(migrated["document"]["file"], "documents/project-canvas/project-canvas.docx")
         self.assertNotIn("someone-else", self.state_file().read_text(encoding="utf-8"))
 
-    def test_local_template_inside_the_project_is_stored_relative(self) -> None:
-        self.start()
-        self.run_cli("select-stage", "--stage", "project-framing")
-        template = self.root / "modeles" / "canvas.dotx"
-        template.parent.mkdir()
-        template.write_bytes(b"template")
-        result, output = self.run_cli(
-            "set-delivery", "--additional-format", "docx", "--template-mode", "local",
-            "--template-reference", str(template),
+    def test_older_local_template_missing_is_still_warned(self) -> None:
+        self.advance_to_iterations()
+        state = json.loads(self.state_file().read_text(encoding="utf-8"))
+        state["delivery"].update(
+            additional_format="docx", template_mode="local",
+            template_reference="modeles/canvas.dotx",
         )
-        self.assertEqual(result.returncode, 0, output)
-        self.assertEqual(output["state"]["delivery"]["template_reference"], "modeles/canvas.dotx")
-        template.unlink()
+        self.state_file().write_text(json.dumps(state), encoding="utf-8")
         _, output = self.run_cli("status")
         self.assertTrue(any("template is missing" in item for item in output["warnings"]))
 
@@ -372,7 +365,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_steps_cannot_be_skipped(self) -> None:
         self.start()
-        result, output = self.run_cli("set-delivery", "--additional-format", "none")
+        result, output = self.run_cli("set-delivery", "--formats", "none")
         self.assertEqual(result.returncode, 2)
         self.assertIn("requires phase awaiting_delivery", output["error"])
 
@@ -382,38 +375,180 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("not supported by the guided workflow", output["error"])
 
-    def test_external_delivery_requires_template_mode(self) -> None:
+    def test_formats_value_is_validated(self) -> None:
         self.start()
         self.run_cli("select-stage", "--stage", "project-framing")
-        result, output = self.run_cli("set-delivery", "--additional-format", "docx")
-        self.assertEqual(result.returncode, 2)
-        self.assertIn("template mode is required", output["error"])
+        for value in ("pdf", "none,docx", "", "docx,pdf"):
+            with self.subTest(value=value):
+                result, output = self.run_cli("set-delivery", "--formats", value)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(output["status"], "error")
+        _, status = self.run_cli("status")
+        self.assertEqual(status["phase"], "awaiting_delivery")
 
-    def test_local_template_must_exist(self) -> None:
+    def test_formats_order_and_spaces_are_tolerated(self) -> None:
         self.start()
         self.run_cli("select-stage", "--stage", "project-framing")
+        result, _ = self.run_cli("set-delivery", "--formats", "google-docs, docx")
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(
+            self.canvas_formats(), ["markdown", "docx", "google-docs"]
+        )
+
+    def canvas_formats(self) -> list[str] | None:
+        registry = json.loads(
+            (self.root / ".project-design" / "documents.json").read_text(encoding="utf-8")
+        )
+        return registry["documents"]["project-canvas"]["formats"]
+
+    def approve(self) -> dict:
+        self.complete_answered_iteration(1, ready=True)
+        (self.root / ".project-design" / "project-canvas.md").write_text(
+            "# Project Canvas\n", encoding="utf-8"
+        )
+        return self.run_cli("approve-canvas", "--confirmed")[1]
+
+    def test_set_delivery_records_the_canvas_formats_in_the_registry(self) -> None:
+        self.start()
+        self.run_cli("select-stage", "--stage", "project-framing")
+        result, output = self.run_cli("set-delivery", "--formats", "docx,google-docs")
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual(output["phase"], "awaiting_sources")
+        self.assertIsNone(output["state"]["delivery"]["template_mode"])
+        self.assertIsNone(output["state"]["delivery"]["additional_format"])
+        self.assertEqual(self.canvas_formats(), ["markdown", "docx", "google-docs"])
+
+    def test_markdown_only_goes_straight_to_complete(self) -> None:
+        self.advance_to_iterations("none")
+        self.assertEqual(self.canvas_formats(), ["markdown"])
+        self.assertEqual(self.approve()["phase"], "complete")
+
+    def test_both_formats_need_both_documents(self) -> None:
+        self.advance_to_iterations("docx,google-docs")
+        self.assertEqual(self.approve()["phase"], "awaiting_document")
+        document = self.root / "documents" / "project-canvas" / "project-canvas.docx"
+        self.write_docx(document)
+        result, output = self.run_cli("complete-document", "--document-file", str(document))
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual(output["phase"], "awaiting_document")
+        self.assertEqual(
+            output["state"]["document"]["file"], "documents/project-canvas/project-canvas.docx"
+        )
         result, output = self.run_cli(
-            "set-delivery", "--additional-format", "docx", "--template-mode",
-            "local", "--template-reference", str(self.root / "missing.docx")
+            "complete-document", "--document-url", "https://docs.google.com/document/d/x"
+        )
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual(output["phase"], "complete")
+        self.assertEqual(output["state"]["document"]["url"], "https://docs.google.com/document/d/x")
+        events = [item["event"] for item in output["state"]["history"]]
+        self.assertEqual(events.count("document_delivered"), 1)
+
+    def test_a_document_for_a_format_not_chosen_is_refused(self) -> None:
+        self.advance_to_iterations("docx")
+        self.approve()
+        before = self.state_file().read_bytes()
+        result, output = self.run_cli(
+            "complete-document", "--document-url", "https://docs.google.com/document/d/x"
         )
         self.assertEqual(result.returncode, 2)
-        self.assertIn("existing file", output["error"])
+        self.assertEqual(output["status"], "error")
+        self.assertEqual(self.state_file().read_bytes(), before)
 
-    def test_drive_template_must_be_a_google_url(self) -> None:
+    def test_older_word_choice_keeps_its_template(self) -> None:
+        self.advance_to_iterations("none")
+        (self.root / ".project-design" / "documents.json").unlink()
+        state = json.loads(self.state_file().read_text(encoding="utf-8"))
+        state["delivery"].update(
+            additional_format="docx", template_mode="local",
+            template_reference="modeles/canvas.dotx",
+        )
+        self.state_file().write_text(json.dumps(state), encoding="utf-8")
+        _, status = self.run_cli("status")
+        warnings = status["warnings"]
+        self.assertTrue(any("template is missing" in item for item in warnings))
+        self.assertEqual(self.approve()["phase"], "awaiting_document")
+        document = self.root / "documents" / "project-canvas" / "project-canvas.docx"
+        self.write_docx(document)
+        result, output = self.run_cli("complete-document", "--document-file", str(document))
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual(output["phase"], "complete")
+        self.assertEqual(output["state"]["delivery"]["additional_format"], "docx")
+        self.assertEqual(output["state"]["delivery"]["template_mode"], "local")
+        self.assertEqual(output["state"]["delivery"]["template_reference"], "modeles/canvas.dotx")
+        self.assertEqual(output["warnings"], warnings)
+
+    def test_template_options_are_gone(self) -> None:
         self.start()
         self.run_cli("select-stage", "--stage", "project-framing")
-        result, output = self.run_cli(
-            "set-delivery", "--additional-format", "google-docs",
-            "--template-mode", "drive", "--template-reference",
-            "https://example.com/template"
+        for options in (
+            # `--formats` is given, so only the removed option can make the call fail.
+            ("--formats", "docx", "--additional-format", "docx"),
+            ("--formats", "docx", "--template-mode", "default"),
+            ("--formats", "docx", "--template-reference", "x.dotx"),
+        ):
+            with self.subTest(options=options):
+                result = subprocess.run(
+                    [sys.executable, str(SCRIPT), "set-delivery", "--project-root",
+                     str(self.root), *options],
+                    check=False, capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(f"unrecognized arguments: {options[2]}", result.stderr)
+        _, status = self.run_cli("status")
+        self.assertEqual(status["phase"], "awaiting_delivery")
+
+    def test_delivery_next_action_announces_the_markdown_and_no_template(self) -> None:
+        self.start()
+        _, output = self.run_cli("select-stage", "--stage", "project-framing")
+        text = output["next_action"]
+        self.assertIn(
+            "Le Markdown est toujours produit. Présentation neutre pour l'instant : "
+            "tu pourras plus tard fournir ton propre modèle.", text,
         )
+        self.assertIn("Never ask for a template", text)
+        self.assertIn("none, Word, Google Docs or both", text)
+
+    def test_awaiting_document_next_action_covers_each_format(self) -> None:
+        self.advance_to_iterations("docx")
+        text = self.approve()["next_action"]
+        self.assertIn("each recorded format besides the Markdown", text)
+
+    def test_awaiting_document_next_action_records_each_member_then_completes(self) -> None:
+        self.advance_to_iterations("docx")
+        text = self.approve()["next_action"]
+        self.assertIn("document_state.py record", text)
+        self.assertIn("workflow.py complete-document", text)
+        self.assertLess(text.index("document_state.py record"), text.index("workflow.py complete-document"))
+        self.assertNotIn("record each one with complete-document", text)
+
+    def test_awaiting_document_next_action_of_a_legacy_project_records_no_member(self) -> None:
+        (self.root / "_project-design").mkdir()
+        self.advance_to_iterations("docx")
+        self.complete_answered_iteration(1, ready=True)
+        (self.root / "_project-design" / "project-canvas.md").write_text("# C\n", encoding="utf-8")
+        _, output = self.run_cli("approve-canvas", "--confirmed")
+        self.assertEqual(output["phase"], "awaiting_document")
+        self.assertIn("workflow.py complete-document", output["next_action"])
+        self.assertNotIn("document_state.py record", output["next_action"])
+
+    def test_project_not_migrated_keeps_one_format(self) -> None:
+        (self.root / "_project-design" / "memory").mkdir(parents=True)
+        self.start()
+        self.run_cli("select-stage", "--stage", "project-framing")
+        result, output = self.run_cli("set-delivery", "--formats", "docx,google-docs")
         self.assertEqual(result.returncode, 2)
-        self.assertIn("Google Drive URL", output["error"])
+        self.assertIn("2.0.0 layout", output["error"])
+        result, output = self.run_cli("set-delivery", "--formats", "docx")
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual(output["state"]["delivery"]["additional_format"], "docx")
+        self.assertIsNone(output["state"]["delivery"]["template_mode"])
+        self.assertFalse((self.root / ".project-design").exists())
+        self.assertFalse((self.root / "_project-design" / "documents.json").exists())
 
     def test_inputs_are_required(self) -> None:
         self.start()
         self.run_cli("select-stage", "--stage", "project-framing")
-        self.run_cli("set-delivery", "--additional-format", "none")
+        self.run_cli("set-delivery", "--formats", "none")
         result, output = self.run_cli("confirm-inputs")
         self.assertEqual(result.returncode, 2)
         self.assertIn("description", output["error"])
@@ -421,7 +556,7 @@ class WorkflowTests(unittest.TestCase):
     def test_delivery_leads_directly_to_source_collection(self) -> None:
         self.start()
         self.run_cli("select-stage", "--stage", "project-framing")
-        _, delivery = self.run_cli("set-delivery", "--additional-format", "none")
+        _, delivery = self.run_cli("set-delivery", "--formats", "none")
         self.assertEqual(delivery["phase"], "awaiting_sources")
         self.assertIn("sources/init", delivery["next_action"])
         self.assertIn("set-source-strategy --mode external", delivery["next_action"])
@@ -432,7 +567,7 @@ class WorkflowTests(unittest.TestCase):
     def test_external_opt_out_is_optional_and_keeps_sources(self) -> None:
         self.start()
         self.run_cli("select-stage", "--stage", "project-framing")
-        self.run_cli("set-delivery", "--additional-format", "none")
+        self.run_cli("set-delivery", "--formats", "none")
         result, output = self.run_cli("set-source-strategy", "--mode", "external")
         self.assertEqual(result.returncode, 0)
         self.assertEqual(output["phase"], "awaiting_sources")
@@ -444,7 +579,7 @@ class WorkflowTests(unittest.TestCase):
     def test_reenabling_centralized_sources_requires_confirmation(self) -> None:
         self.start()
         self.run_cli("select-stage", "--stage", "project-framing")
-        self.run_cli("set-delivery", "--additional-format", "none")
+        self.run_cli("set-delivery", "--formats", "none")
         self.run_cli("set-source-strategy", "--mode", "external")
         result, output = self.run_cli("set-source-strategy", "--mode", "centralized")
         self.assertEqual(result.returncode, 2)

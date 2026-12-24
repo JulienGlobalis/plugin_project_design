@@ -179,6 +179,19 @@ approval from the fact that a fixture exists.
 | In a project made with plugin 1.0.0 that has not migrated, the skill keeps the 1.0.0 behaviour and proposes the migration once per conversation, without creating `documents/` | Dans un projet fait avec le plugin 1.0.0 non migré, le skill conserve le comportement 1.0.0 et propose la migration une fois par conversation, sans créer `documents/` | | |
 | The separate version-difference file, when accepted, is handed to `document-functional-design` and lands in `documents/functional-design/` | Le fichier séparé des différences, s'il est accepté, est transmis à `document-functional-design` et arrive dans `documents/functional-design/` | | |
 
+## Document Formats and Carrying Back Edits (2.1.0)
+
+| Criterion | Critères FR | Result | Evidence |
+| --- | --- | --- | --- |
+| The creation block also asks the formats of the Functional Design (Word, Google Docs, both, or none besides the Markdown) and of the backlog (Excel, Google Sheets, both, or none), once, with the Markdown announced as always produced and no template question | Le bloc de création demande aussi les formats de la conception fonctionnelle (Word, Google Docs, les deux ou aucun en plus du Markdown) et du backlog (Excel, Google Sheets, les deux ou aucun), une fois, le Markdown étant annoncé comme toujours produit et sans question de modèle | | |
+| A project of the project « Démo » created before 2.1.0 gets the formats question once, at the next launch of the skill, then never again | Un projet « Démo » créé avant la 2.1.0 reçoit la question des formats une fois, au prochain lancement du skill, puis plus jamais | | |
+| A section edited in the Word of the Functional Design is shown as a difference and, once accepted, written by the skill as an accepted change with its identifiers kept and one history row (`Correction` or `Clarification`); the whole family is then regenerated | Une section modifiée dans le Word de la conception fonctionnelle est montrée comme différence et, une fois acceptée, écrite par le skill comme changement accepté aux identifiants conservés, avec une ligne d'historique (`Correction` ou `Clarification`) ; toute la famille est ensuite régénérée | | |
+| A refused difference leaves the Word as it is, not regenerated and reported as edited by hand; the other documents of the family are regenerated | Une différence refusée laisse le Word tel quel, non régénéré et signalé comme modifié à la main ; les autres documents de la famille sont régénérés | | |
+| A Word and a Markdown changed differently on the same passage are shown side by side and nothing is overwritten without the user's choice | Un Word et un Markdown modifiés différemment sur le même passage sont montrés côte à côte et rien n'est écrasé sans le choix de l'utilisateur | | |
+| A difference touching a user story also present in the backlog is reported with a proposal to carry it there through `product-backlog` | Une différence qui touche une user story présente aussi dans le backlog est signalée avec une proposition de report par `product-backlog` | | |
+| A frozen Canvas: a difference on a Canvas element found in the Functional Design is never carried into the Canvas without the user's express request | Canvas figé : une différence sur un élément du Canvas présent dans la conception fonctionnelle n'est jamais reportée dans le Canvas sans demande expresse | | |
+| A Word produced before 2.1.0 is adopted only with agreement, after asking whether it holds edits to take back | Un Word produit avant la 2.1.0 n'est adopté qu'avec accord, après avoir demandé s'il contient des modifications à reprendre | | |
+
 | Case | Platform | Initial result | Update result | Reservations or evidence |
 | --- | --- | --- | --- | --- |
 | FD-MAN-001 |  |  |  |  |

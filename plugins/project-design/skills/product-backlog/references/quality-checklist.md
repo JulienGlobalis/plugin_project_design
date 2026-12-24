@@ -73,3 +73,13 @@ Check before every delivery of `.project-design/product-backlog.md`.
 - [ ] Identifiers are stable; any renumbering was validated by the user with
       its old → new table.
 - [ ] Never merge cells, in any format.
+
+## Document Family
+
+- [ ] Values and columns owned here (the Verified column the user added, Effort, Valeur,
+      Priorité, Périmètre, the columns the user added) were imported from every
+      member of the family only through the differences presented by
+      `document-product-backlog` or the Markdown import, and only the values
+      the user accepted were written.
+- [ ] A change in any other column went first to `functional-design`, then the
+      backlog was resynchronized; no spreadsheet was opened by this skill.

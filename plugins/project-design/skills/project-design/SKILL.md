@@ -26,7 +26,7 @@ Act as a project director (PMO) guiding the project manager.
 
 ## Status
 
-IMPLEMENTED — STATEFUL GUIDED ENTRY VERSION 0.10 (PROJECT TREE, SOURCE INTAKE AND 1.0.0 MIGRATION, FUNCTIONAL SCOPE ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN, CORE ORIENTATION AND ROLE, PORTABLE STATE, PROJECT MEMORY READ); COMPLETE ORCHESTRATION NOT IMPLEMENTED
+IMPLEMENTED — STATEFUL GUIDED ENTRY VERSION 0.11 (DOCUMENT FORMATS CHOSEN WITHOUT A TEMPLATE QUESTION, DIFFERENCES CARRIED BACK BY THE OWNING SKILLS, PROJECT TREE, SOURCE INTAKE AND 1.0.0 MIGRATION, FUNCTIONAL SCOPE ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN, CORE ORIENTATION AND ROLE, PORTABLE STATE, PROJECT MEMORY READ); COMPLETE ORCHESTRATION NOT IMPLEMENTED
 
 Use the bundled state machine to enforce the implemented guided chain. Do not
 replace its transitions with conversational memory or an informal checklist.
@@ -364,29 +364,27 @@ Canvas chapters, the mandatory working file `.project-design/project-canvas.md`
 and its Markdown document `documents/project-canvas/project-canvas.md`, and
 the optional document choices.
 
-Record Markdown-only delivery with:
+Ask the formats of the Canvas once, in the same block as the other questions:
+`none, Word, Google Docs or both`, and announce:
+« Le Markdown est toujours produit. Présentation neutre pour l'instant : tu pourras plus tard fournir ton propre modèle. »
+(in the user's language otherwise). The presentation is neutral, so never ask for a template. Record the choice with
+`set-delivery --formats`, which writes it in the registry of the deliverable;
+it is never asked again once recorded (see the shared
+[Document Family and Carrying Back Changes](../../shared/document-model/README.md#document-family-and-carrying-back-changes)).
 
 ```text
 python3 scripts/workflow.py set-delivery \
   --project-root <project-root> \
-  --additional-format none
+  --formats none|docx|google-docs|docx,google-docs
 ```
 
-For Word or Google Docs, use `docx` or `google-docs` and require one template
-mode:
+In a project not migrated (1.0.0 layout) only one format can be chosen, as
+before. A state saved before 2.1.0 keeps its stored template, which
+`document-project-canvas` still applies.
 
-- `default` — built-in professional structure, no reference;
-- `local` — requires `--template-reference <path>`;
-- `drive` — requires `--template-reference <url>`.
-
-Example:
-
-```text
-python3 scripts/workflow.py set-delivery \
-  --project-root <project-root> \
-  --additional-format docx \
-  --template-mode default
-```
+After a business skill carries back accepted differences from a document
+edited by hand, it writes only what it owns into its working file; relay its
+summary and propose the report to any other deliverable it signals.
 
 ### 4. Use the Source Workspace
 
@@ -591,14 +589,19 @@ it follows every later update of the Canvas as well.
 ### 8. Produce and Record the Optional Document
 
 When the phase is `awaiting_document`, invoke `document-project-canvas` using
-the recorded format and template choice. After native verification, record:
+the formats recorded by `set-delivery --formats` (and the stored template of a
+state saved before 2.1.0). After native verification, record each delivered
+format as a member of the family with
+`document_state.py record --deliverable project-canvas --member <docx|google-docs>`
+(a project not migrated records no member), then record the delivery with
+`workflow.py complete-document`:
 
 - Word with `complete-document --document-file <verified-docx-path>`, the
   file being under `documents/project-canvas/`;
 - Google Docs with `complete-document --document-url <verified-native-url>`.
 
-The state becomes `complete` only when the required native delivery reference
-passes validation.
+The state becomes `complete` only when every chosen format has its
+verified delivery record.
 
 For Word, the script checks basic OOXML package structure. This does not
 replace native rendering and semantic verification by `document-project-canvas`.

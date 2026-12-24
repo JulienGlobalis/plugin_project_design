@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-24 (version 2.0.0 : sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, dix skills tous implémentés ; 1.0.0 : retrait de la conception technique, Canvas au niveau EPIC et backlog en deux tableaux)
+Dernière mise à jour : 2026-12-24 (version 2.1.0 : formats des documents par livrable, famille de documents tenue à jour ensemble, report des modifications faites dans un Word, un Excel ou un document Google, `document-functional-design` en Word et Google Docs ; version 2.0.0 : sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, dix skills tous implémentés ; 1.0.0 : retrait de la conception technique, Canvas au niveau EPIC et backlog en deux tableaux)
 
 ## Utilisation de ce fichier
 
@@ -41,9 +41,9 @@ projet.
 `project-design` est un plugin Markdown-first et methodology-first destiné à
 structurer la conception de projets applicatifs et logiciels.
 
-Compétences (version 2.0.0 ; les numéros de méthodologie à jour figurent dans chaque `SKILL.md`) :
+Compétences (version 2.1.0 ; les numéros de méthodologie à jour figurent dans chaque `SKILL.md`) :
 
-- `project-design` : entrée guidée (version 0.10), machine d'état implémentée
+- `project-design` : entrée guidée (version 0.11), machine d'état implémentée
   pour présenter les skills, obtenir le consentement, initialiser
   l'arborescence en trois dossiers, ranger les documents initiaux dans
   `sources/init`, imposer les transitions, reprendre entre conversations,
@@ -54,24 +54,25 @@ Compétences (version 2.0.0 ; les numéros de méthodologie à jour figurent dan
   comité projet dans `sources/meeting/aaaammjj_<type>` et propose leur
   indexation, sans analyser la réunion ; recette manuelle en attente ;
 - `project-framing` : étape 1, cadrage et Project Canvas, méthodologie version
-  0.20 (format du Canvas aligné le 10 novembre 2026, cartouche le 28 novembre,
-  périmètre au niveau EPIC le 23 décembre) ;
-- `functional-design` : méthodologie métier version 0.17 implémentée pour
+  0.21 (format du Canvas aligné le 10 novembre 2026, cartouche le 28 novembre,
+  périmètre au niveau EPIC le 23 décembre, formats et report des modifications
+  le 24 décembre) ;
+- `functional-design` : méthodologie métier version 0.18 implémentée pour
   créer, revoir et faire évoluer un Functional Design vivant à partir d'un
   Canvas validé ; rejeu des quatre fixtures et test manuel en attente ;
-- `product-backlog` : méthodologie 0.4 (0.1 implémentée le 18 décembre 2026),
+- `product-backlog` : méthodologie 0.5 (0.1 implémentée le 18 décembre 2026),
   reprise du backlog amorcé par `functional-design`, structuration en EPIC et
   User Stories, estimation ; recette manuelle en attente ;
-- `document-project-canvas` : méthodologie documentaire version 0.10
+- `document-project-canvas` : méthodologie documentaire version 0.11
   implémentée pour restituer un Project Canvas validé en Markdown natif,
   Microsoft Word ou Google Docs ; premier rejeu manuel réalisé, corrections
   appliquées et rejeu correctif ciblé en attente ;
-- `document-functional-design` : méthodologie 0.3 (0.1 implémentée le 22
-  décembre 2026), Markdown seulement : copie de tout l'artefact sous son cartouche ;
-  recette manuelle en attente ;
-- `document-product-backlog` : méthodologie 0.4 (0.1 implémentée le 18
-  décembre 2026), vues détaillée, par EPIC et client en Markdown, Excel, Google Sheets
-  (sur demande), Word ou Google Docs ; recette manuelle en attente ;
+- `document-functional-design` : méthodologie 0.4 (0.1 implémentée le 22
+  décembre 2026), Markdown, Word et Google Docs : copie de tout l'artefact sous
+  son cartouche ; recette manuelle en attente ;
+- `document-product-backlog` : méthodologie 0.5 (0.1 implémentée le 18
+  décembre 2026), vues détaillée, par EPIC et client en Markdown, Excel ou
+  Google Sheets (Word ou Google Docs sur demande) ; recette manuelle en attente ;
 - `chatbot` : méthodologie 0.8 (0.1 implémentée le 15 novembre 2026), session de
   questions-réponses en lecture seule sur la mémoire du projet (`sources/`,
   `documents/` et `.project-design/`) ; recette manuelle en attente ;
@@ -108,22 +109,18 @@ L'architecture cible distingue trois catégories :
    propriétaires. Aucun ne peut inventer de contenu, résoudre une
    question ou modifier une Decision.
 
-Formats actuellement pris en charge par `document-project-canvas` :
+Depuis la version 2.1.0, les formats se choisissent par livrable, au début de
+l'étape qui le crée ; le Markdown est toujours produit.
 
-- Markdown natif par défaut ;
-- Microsoft Word ;
-- Google Docs.
+Formats pris en charge par `document-project-canvas` : Markdown natif (toujours),
+Microsoft Word et Google Docs.
 
-Formats pris en charge par `document-product-backlog` : Markdown natif,
-Microsoft Excel, Google Sheets (sur demande seulement), Microsoft Word et
-Google Docs.
+Formats pris en charge par `document-functional-design` : Markdown natif
+(toujours), Microsoft Word et Google Docs.
 
-Format pris en charge par `document-functional-design` : Markdown natif
-seulement.
-
-Formats encore prévisionnels et non disponibles :
-
-- `document-functional-design` : Microsoft Word et Google Docs.
+Formats pris en charge par `document-product-backlog` : Markdown natif
+(toujours), Microsoft Excel et Google Sheets ; Microsoft Word et Google Docs
+restent possibles sur demande, sans être proposés.
 
 Le skill
 `document-project-canvas` contient uniquement sa méthodologie et ses références
@@ -314,6 +311,17 @@ concurrent.
   précédentes (`_project-design/`, `_sources/`, `_project-design/documents/`),
   qui restent lisibles comme historique et ne valent plus que pour un projet
   1.0.0 non migré.
+- Depuis la version 2.1.0, le choix des formats se fait par livrable, une
+  fois, au début de l'étape qui le crée, et s'enregistre dans
+  `.project-design/documents.json` ; le Markdown est toujours produit, la
+  présentation est neutre (pas de question de modèle). Tous les documents d'un
+  livrable (sa famille) sont tenus à jour ensemble, un seul par format, sans
+  copie figée (le PDF sert à figer). Une modification faite dans un document
+  est repérée (empreinte puis instantané), montrée, puis reportée dans le
+  fichier de travail par le skill métier propriétaire avec l'accord de
+  l'utilisateur, jamais d'un document à l'autre ; un refus laisse ce document
+  tel quel. Le Shared Document Model passe en version 0.2 pour définir cette
+  famille.
 
 ## Historique des itérations
 
@@ -1234,8 +1242,9 @@ méthodologie des skills futurs.
 - Définir les formats et contrats de modèles réellement pris en charge par les
   trois skills documentaires encore futurs avant d'annoncer ces formats comme
   disponibles.
-- Décidé le 24 décembre 2026, à lancer après la fin de la 2.0.0 et en deux
-  chantiers successifs : (1) 2.1.0, formats par livrable (Markdown toujours ;
+- Décidé le 24 décembre 2026, en deux chantiers successifs, le premier livré
+  (voir la section du 24 décembre 2026, 2.1.0) et le second, 2.2.0, resté à faire :
+  (1) 2.1.0, livré, formats par livrable (Markdown toujours ;
   Word et/ou Google Docs pour le Canvas et la conception fonctionnelle, Excel
   et/ou Google Sheets pour le backlog ; présentation neutre ; question au
   début de chaque étape), repérage des modifications dans tout document
@@ -2446,6 +2455,160 @@ message ; dans Codex, après avoir fait confiance au hook avec `/hooks`, la mêm
 chose, ce qui confirme aussi que `${CLAUDE_PLUGIN_ROOT}` y est développé.
 
 Livraison : commit, tag `v2.0.0` et push sur `origin` demandés par l'utilisateur
+à la fin de ce chantier ; le journal Git fait foi.
+
+## Évolution du 24 décembre 2026 — formats des documents et report des modifications, 2.1.0
+
+Design `development/documentation/specs/2026-12-24-document-formats-propagation-design.md`,
+plan `development/documentation/plans/2026-12-24-document-formats-propagation-plan.md`.
+
+Décisions du design :
+
+- formats par livrable, demandés une seule fois au début de l'étape qui le
+  crée, avec les questions déjà posées : Canvas et conception fonctionnelle en
+  Markdown (toujours) plus Word, Google Docs, les deux ou aucun ; backlog en
+  Markdown plus Excel, Google Sheets, les deux ou aucun (Word et Google Docs
+  possibles pour le backlog sur demande, jamais proposés). La question de
+  modèle (local, Drive, par défaut) disparaît : « Le Markdown est toujours
+  produit. Présentation neutre pour l'instant : tu pourras plus tard fournir ton
+  propre modèle. » ; un ancien choix avec modèle est conservé ;
+- présentation neutre : page de couverture, page « Sources et versions », puis le
+  contenu dans l'ordre du Markdown, sans couleur hors des mots marqués d'un
+  tableau de différences ; un tableur garde l'onglet « Cartouche », un onglet par
+  vue, la ligne d'en-tête figée et filtrable, aucune cellule fusionnée ;
+- `document-functional-design` produit Word et Google Docs, vérifiés par script
+  (chaque paragraphe et chaque cellule du Markdown se retrouvent dans le Word,
+  dans le même ordre) ou relus par le connecteur ;
+- famille de documents : le Markdown et chaque format choisi, régénérés
+  ensemble après chaque étape validée ; la version client du backlog n'en fait
+  pas partie ; Google Docs et Google Sheets mis à jour sur place, Excel sur place
+  quand c'est possible, Word régénéré après l'avertissement « ta mise en forme
+  sera perdue, on continue ? » ; un seul document par format, renommé à une
+  nouvelle version (le lien Google reste), sans copie figée ; pour figer, le
+  PDF, hors du plugin ;
+- repérage : empreinte par membre (hook à chaque message pour les fichiers
+  locaux, skills au lancement pour Google), puis comparaison du contenu à un
+  instantané du contenu généré ; une différence de mise en forme seule n'est pas
+  reportée ;
+- report : le skill documentaire montre les écarts (`Élément | Dans <document> |
+  Dans le fichier de travail`), l'utilisateur accepte ou refuse chacun, le skill
+  métier propriétaire écrit les écarts acceptés dans le fichier de travail, puis
+  toute la famille est régénérée. Un écart refusé laisse le document tel quel ;
+  deux membres modifiés différemment sont montrés côte à côte ; un autre
+  livrable concerné est signalé avec une proposition de report ; un Canvas figé
+  n'est jamais modifié sans demande expresse ;
+- projets antérieurs : un Word, un Excel ou un document Google produit avant la
+  2.1.0 n'est adopté dans la famille qu'avec l'accord de l'utilisateur ; la
+  question des formats d'une conception fonctionnelle ou d'un backlog existants
+  est posée une fois au prochain lancement de leur skill ;
+- le Shared Document Model passe en version 0.2 (section « Document Family and
+  Carrying Back Changes »), évolution d'une fondation stable décidée
+  explicitement par l'utilisateur.
+
+Décisions prises pendant la réalisation, visibles de l'utilisateur ou du mainteneur :
+
+- les formats du Canvas sont enregistrés dans `documents.json` ; l'état du
+  parcours guidé garde ses anciens champs de livraison pour un ancien projet.
+  Effet : un projet de la 2.0.0 qui avait choisi Word garde son choix et son
+  modèle, et le parcours reste en attente du document tant qu'un format choisi
+  n'a pas le sien ;
+- Word et Google Docs peuvent être choisis ensemble (la 2.0.0 n'en acceptait
+  qu'un en plus) ; le parcours guidé est terminé quand chaque format choisi a
+  son document ;
+- un projet de disposition 1.0.0 non migré garde le comportement 1.0.0 : un seul
+  format en plus, Word et Google Docs ensemble sont refusés, avec
+  la demande de migrer d'abord le projet ;
+- un modèle fourni par l'utilisateur après la 2.1.0 n'est pas appliqué : le
+  skill dit que les modèles viennent plus tard et applique la présentation
+  neutre ; seul un modèle enregistré avant par un parcours guidé reste appliqué ;
+- si l'utilisateur demande directement à un skill `document-*` un format qui
+  n'est pas enregistré, le skill l'ajoute à la famille après une ligne qui le
+  dit (« il sera désormais tenu à jour avec les autres ») ;
+- le premier Word ou Google Docs du parcours guidé est produit à la phase
+  d'attente du document et enregistré par `complete-document` ; une fois le
+  parcours terminé, chaque mise à jour validée régénère toute la famille sans
+  changer l'état ; un format ajouté plus tard n'est enregistré que dans le
+  registre ;
+- un refus ne bloque que le document concerné, jamais le reste de la famille, et
+  compte comme traité : les autres membres sont régénérés ; retirer un format ne
+  supprime jamais un fichier ni un document Google, il cesse seulement d'être
+  mis à jour ;
+- un Word ou un Excel est nommé d'après le cartouche (`<Titre> – <Sous-titre> –
+  v<M.m>`) ; un `project-canvas.docx` existant garde son nom jusqu'à la prochaine
+  nouvelle version, qui le renomme ; le document Markdown n'est jamais renommé ;
+- un commentaire ajouté dans un Word, ou une modification suivie, est montré
+  comme une différence au lieu d'être perdu en silence à la régénération ;
+- un Effort saisi dans un des onglets du classeur, ou dans deux onglets (par
+  exemple « Vue par EPIC » à côté de l'onglet EPIC), est montré avec toutes ses
+  valeurs : aucune n'est écrasée sans choix ;
+- colonnes du backlog propres à `product-backlog` : Vérifié, Effort, Valeur,
+  Priorité, Périmètre et toute colonne ajoutée par l'utilisateur ; toutes les
+  autres (identifiant, application, module, EPIC, description, user story,
+  critère d'acceptation, informations complémentaires, source) remontent
+  d'abord à `functional-design`. Un écart de Périmètre va à `product-backlog` même
+  quand le backlog n'est encore que amorcé ; `product-backlog` n'ouvre jamais un
+  tableur, il reprend les écarts que le skill documentaire a extraits ; une
+  valeur saisie dans un tableur arrête la régénération de ce tableur jusqu'à la
+  décision de l'utilisateur ;
+- le Canvas et le backlog n'ont pas de journal des changements : un écart reporté
+  est tracé par la référence de source de l'élément et une ligne du message de
+  livraison ; la conception fonctionnelle écrit une ligne de son historique ;
+- le hook signale aussi un Markdown modifié à la main (la 2.0.0 ne le faisait
+  pas) ; il n'ouvre jamais un Word ou un Excel. Un Word ou un Excel produit
+  avant la 2.1.0 et pas encore adopté : le skill métier propriétaire le signale à
+  son lancement, jamais le hook ; un fichier de verrou Office (`~$…`) ou un PDF
+  exporté à côté n'est jamais proposé à l'adoption ;
+- un fichier illisible (un `.doc` renommé en `.docx`, un fichier à moitié
+  synchronisé), absent ou renommé par l'utilisateur est signalé pour ce seul
+  document, sans arrêter la vérification des autres ; un registre erroné ou
+  falsifié ne peut pas faire lire ni déplacer un fichier hors du projet ;
+- un registre écrit par la 2.0.0 sur le poste d'un collègue garde ses empreintes :
+  mêmes réponses « périmé » et « modifié » avant et après la mise à jour, réécrit
+  au nouveau schéma seulement à la prochaine écriture ;
+- la procédure complète de la famille est écrite dans chacun des trois skills
+  métier et chacun des trois skills documentaires (chaque `SKILL.md` reste
+  utilisable seul), les règles communes se trouvant dans le Shared Document
+  Model ; un test de contrat fige les phrases clés ;
+- les deux messages de la spec sont écrits avec « tu » ; les autres messages
+  français gardent « vous » jusqu'à la 2.2.0, qui passe tous les messages au
+  « tu ».
+
+Versions : `project-design` 0.11, `project-framing` 0.21, `functional-design`
+0.18, `product-backlog` 0.5, `document-project-canvas` 0.11,
+`document-functional-design` 0.4, `document-product-backlog` 0.5, Shared Document
+Model 0.2 ; inchangés : `meeting` 0.1, `chatbot` 0.8, `project-memory` 0.3,
+contrat de cartouche 0.6 ; plugin `2.1.0` (manifestes Claude `2.1.0` et Codex
+`2.1.0+codex.20261224062119`).
+
+Contrôles : 604 tests passent (Python 3.14 ; avec le Python 3.9 d'Apple, trois
+tests PDF sont sautés faute de `pypdf`), validateurs Claude et Codex, dix
+skills valides, liens vérifiés. Revue finale indépendante faite : un défaut
+critique (contenu du backlog hors des lignes à identifiant jamais comparé),
+trois importants et quinze mineurs corrigés en une série, relecture ciblée sans
+nouveau défaut important. Six corrections ont suivi, issues de cette relecture
+et du rejeu : qui tient le backlog se lit dans son fichier de travail ; un
+document Google refusé est de nouveau comparé quand sa révision change ; la
+reprise d'un ancien Word ou Excel se compare à un rendu du même format ; des
+valeurs saisies refusées deux fois ne bloquent que le Markdown du backlog ; les
+colonnes Fonctionnalité, Description succincte et Profil du backlog amorcé
+reviennent à `functional-design` ; précision sur les documents à adopter du
+Canvas. Rejeu ciblé sur les fixtures (projet fictif « Démo ») : formats des
+trois livrables, modification dans un Word puis dans un Excel, report,
+régénération, refus et Canvas figé ; 17 PASS, 2 avec réserves et 1 échec dû à
+un Excel du rejeu sans onglet « Paramètres », que le script tolère désormais ;
+sorties brutes hors Git sous `.local/test-runs/2026-12-24-document-formats/`.
+Limites connues : le lecteur Word ignore les notes de bas de page et les zones
+de texte ; une vingtaine de points mineurs restent notés pour plus tard (liste
+des écarts relayés par le hook, forme du registre, tableau de différences
+modifié dans un document, ordre des onglets, double question du Canvas figé).
+
+Recettes manuelles à jouer : `project-framing.md`, `functional-design.md`,
+`product-backlog.md`, `document-functional-design.md` et
+`document-product-backlog.md` (question des formats, modification dans un Word
+reportée, modification dans un Excel, refus, deux membres modifiés
+différemment, Canvas figé, adoption d'un ancien Word ou Excel).
+
+Livraison : commit, tag `v2.1.0` et push sur `origin` demandés par l'utilisateur
 à la fin de ce chantier ; le journal Git fait foi.
 
 ## Prompt de reprise

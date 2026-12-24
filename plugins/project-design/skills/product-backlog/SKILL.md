@@ -26,7 +26,7 @@ Act as a product owner.
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.4 — DOCUMENT HANDOFF IN MARKDOWN, IMPORT OF VALUES TYPED IN THE DOCUMENT, EPIC TABLE AND USER STORIES TABLE WITH A
+IMPLEMENTED METHODOLOGY VERSION 0.5 — IMPORT OF VALUES AND COLUMNS OWNED HERE TYPED IN ANY MEMBER OF THE DOCUMENT FAMILY, OTHER COLUMNS CARRIED BACK THROUGH `functional-design`, DOCUMENT HANDOFF IN MARKDOWN, IMPORT OF VALUES TYPED IN THE DOCUMENT, EPIC TABLE AND USER STORIES TABLE WITH A
 PÉRIMÈTRE COLUMN, USER STORIES US-<NUM> TAKEN FROM THE FUNCTIONAL DESIGN,
 TAKEOVER OF THE SEEDED BACKLOG, TOTALS OF THE USER'S VALUES, SINGLE-WRITER
 SYNCHRONIZATION, VERSION DIFFERENCE TABLE KEPT OUT OF THE BACKLOG; MANUAL
@@ -221,12 +221,27 @@ no estimate are proposed in a cell.
 
 ## Import of Values Typed in a Document
 
-The user types Effort, Valeur, and Priorité, and Verified when they added that
-column, in the document `documents/product-backlog/product-backlog.md`, or in
-a spreadsheet restitution when they asked for one. In the Markdown document,
-a value typed in any other column they added is a hand edit: it goes through
-the carried-back document edit (see [Document Handoff](#document-handoff)),
-not through this import. Import those values only on the user's request. For
+Follow the shared
+[Document Family and Carrying Back Changes](../../shared/document-model/README.md#document-family-and-carrying-back-changes).
+The import covers every member of the family (Markdown, Excel, Google Sheets)
+and every column this skill owns: the Verified column the user added, Effort,
+Valeur, Priorité, `Périmètre`, and the columns the user added. This skill never opens
+a spreadsheet and never reads or writes a Word, Excel, or Google file: for an
+Excel or Google Sheets member, and for Périmètre or an added column in any
+member, the values come from the differences owned by `product-backlog` that
+`document-product-backlog` extracts and presents as
+`Élément | Dans <document> | Dans le fichier de travail`. The import of the
+values typed in the Markdown document, below, keeps working as it is. A change
+in any other column (user story, acceptance criterion, EPIC, source…) goes
+first to functional-design, then this skill resynchronizes the backlog (see
+[Synchronization With functional-design](#synchronization-with-functional-design));
+a request to change a user story still goes to `functional-design`, and
+`backlog_check.py --functional-design` still checks the result. Write only the
+values the user accepts. A refused value stays as the working file has it; the
+document skill records the refusal and does not regenerate over a difference
+the user has not decided. When an accepted value touches an element present
+in another deliverable, signal it and propose the report through the owning
+skill. Import values only on the user's request. For
 the Markdown document:
 
 1. run `python3 -I <plugin>/skills/project-design/scripts/document_state.py check --deliverable product-backlog --project-root <root>`;
@@ -253,14 +268,17 @@ the Markdown document:
    and records the document although `values_pending` still lists those
    cells. Without agreement, say that the document stays as it is and is not
    regenerated until those values are imported or overwritten with the
-   user's agreement;
+   user's agreement; the Markdown document is then treated as refused (with
+   the user's agreement, `document-product-backlog` records the refusal) and
+   the other members are still regenerated;
 5. otherwise hand over to `document-product-backlog` (see
    [Document Handoff](#document-handoff)).
 
-For a spreadsheet restitution, read it, list the differences between its
-Effort, Valeur, and Priorité cells, and those of any column the user added,
-and the artefact, identifier by identifier, and write only the values the user
-accepts, checking as above. Never change another column from a spreadsheet.
+For an Excel or Google Sheets member, and for Périmètre or a column the user
+added in any member, list the differences that `document-product-backlog`
+presented (owned by `product-backlog`), identifier by identifier, and write
+only the values the user accepts, checking as above. Never change another
+column from a document or a spreadsheet: it goes first to functional-design.
 
 ## Document Handoff
 
@@ -269,14 +287,42 @@ At the end of each validated delivery of `.project-design/product-backlog.md`
 the document, see step 4 of the import), hand over to
 `document-product-backlog` in Markdown, without asking: the detailed view lands
 in `documents/product-backlog/`. Announce the handoff in one line of the
-delivery message. Excel, Google Sheets, Word, and Google Docs stay on request
-only. In a 1.0.0 project that has not migrated, there is no automatic handoff.
+delivery message. The other members of the family (Excel, Google Sheets; Word
+and Google Docs on request) follow the formats `functional-design` recorded
+with `document_state.py set-formats --deliverable product-backlog`, which are
+never asked again once recorded; when `document_state.py check --deliverable
+product-backlog` gives `formats` as `null`, ask them once with the announcement
+« Le Markdown est toujours produit. Présentation neutre pour l'instant : tu
+pourras plus tard fournir ton propre modèle. » and record them. In a 1.0.0 project that has not migrated, there is no automatic handoff.
+In a 1.0.0 project that has not migrated, skip the formats question (`document_state.py`
+refuses there): documents are produced only on request, as in 1.0.0, and one line
+says that the formats come with the migration.
 
-**Carried-back document edit.** When `document-product-backlog` stops on a document edited by hand
-and the user agrees to carry the edit into the working file, apply it as an
-accepted change, identifiers kept, its source being the user's edit with its
-date (« modification de l'utilisateur dans le document, validée le
-JJ/MM/AAAA »). Effort, Valeur, and Priorité (and Verified when the user added it) typed or cleared in the document keep going through the import of typed values; this paragraph covers the other edited cells. The backlog keeps no change log by design: the trace is the source reference of the changed row plus one line in the delivery message.
+**Documents produced before 2.1.0.** At launch, read `unadopted` from
+`document_state.py check --deliverable product-backlog` once this skill manages
+the backlog: when it is not empty (a Word or Excel file of
+`documents/product-backlog/` that no member records), signal those files once
+per conversation and propose their adoption into the family, which
+`document-product-backlog` performs (it asks whether the file holds changes to
+take back, compares, and records). The hook never reports them.
+
+**Carried-back document edit.** Carrying back differences follows the shared document family rules. When `document-product-backlog` stops on a
+document edited by hand and the user agrees to carry the edit into the working
+file, apply an owned value as an accepted change through the import of typed values above,
+identifiers kept, its source being the user's edit with its date
+(« modification de l'utilisateur dans le document, validée le
+JJ/MM/AAAA »). The backlog keeps no change log by design: the trace is the
+source reference of the changed row plus one line in the delivery message
+naming the type, `Correction` or `Clarification`. Any other edited cell goes
+first to functional-design. A difference outside the ID-keyed rows is shown
+with its section and passage: once this skill manages the backlog, an accepted
+change of the header, « Paramètres », or prose (a table or tab without an ID
+column included) is written in the working file and traced like the other
+carried-back differences (the source reference where the element has one, and
+one line in the delivery message). A row without an ID, or a table with an ID
+column present on one side only, goes to `functional-design`: a row without an
+ID is a request for a new user story or EPIC, handled there with its usual
+rules, and it never gets an ID by itself.
 
 ## Header and Versions
 

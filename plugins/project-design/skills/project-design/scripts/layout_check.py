@@ -38,6 +38,7 @@ MAX_ITEMS = 5
 MAX_ITEM = 80
 MAX_NOTE = 2000
 STATE_NAME = "project-design-state.json"
+GOOGLE_MEMBERS = ("google-docs", "google-sheets")
 # Control, format, surrogate and line or paragraph separator characters of a file name.
 UNSAFE_CATEGORIES = {"Cc", "Cf", "Cs", "Zl", "Zp"}
 
@@ -86,10 +87,20 @@ LINES = {
         "documents sit outside their deliverable folder",
         "propose `document_state.py move`",
     ),
+    "missing-documents": (
+        "recorded documents are missing: deleted or renamed by the user",
+        "ask the user whether each was deleted or renamed, then propose the deliverable's document skill",
+    ),
     "stale-documents": (
         "documents are older than their working file",
         "propose the matching `document-*` skill, and nothing while the user is still on a step "
         "they have not validated",
+    ),
+    "edited-documents": (
+        "documents were edited by hand since their generation",
+        "propose the deliverable's document skill to show the changes and the owning business skill "
+        "to carry them back; an item marked refused was already declined: mention it once per "
+        "conversation",
     ),
     "backlog-values-pending": (
         "values typed or cleared in the backlog document are not yet in the backlog",
@@ -161,15 +172,30 @@ def document_gaps(root: Path) -> list[dict]:
     misplaced = document_state.misplaced_documents(root)
     if misplaced:
         gaps.append({"code": "misplaced-documents", "items": [item["path"] for item in misplaced]})
-    stale, pending = [], []
+    missing, stale, edited, pending = [], [], [], []
     for deliverable in project_paths.DELIVERABLES:
         status = document_state.document_status(root, deliverable)
-        if status["registered"] and status["stale"]:
-            stale.append(status["document"])
+        members = status.get("members", {})
+        for name in sorted(members, key=lambda name: name != "markdown"):  # Markdown first
+            member = members[name]
+            # Google members have no local content to compare; hashes only, no package is opened.
+            if name in GOOGLE_MEMBERS or not member["active"] or member.get("error"):
+                continue
+            if member["exists"] is False:  # deleted or renamed: never late, never edited
+                missing.append(member["location"])
+                continue
+            if member["stale"]:
+                stale.append(member["location"])
+            if member["edited"]:
+                edited.append(member["location"] + (" (refused)" if member["refused"] else ""))
         pending += [f"{value['id']} {value['column']}" + ("" if value["document"] else " (cleared)")
                     for value in status["values_pending"]]
+    if missing:
+        gaps.append({"code": "missing-documents", "items": missing})
     if stale:
         gaps.append({"code": "stale-documents", "items": stale})
+    if edited:
+        gaps.append({"code": "edited-documents", "items": edited})
     if pending:
         gaps.append({"code": "backlog-values-pending", "items": pending})
     return gaps
@@ -188,7 +214,10 @@ def collect_gaps(root: Path) -> list[dict]:
         gaps.append({"code": "mixed-layout", "items": old_folders(root)})
     if not external_sources(root):
         gaps += source_gaps(root)
-    gaps += document_gaps(root)
+    try:
+        gaps += document_gaps(root)
+    except (WorkspaceError, OSError):
+        pass  # an unreadable document registry: the other reports are kept
     return gaps
 
 

@@ -37,7 +37,8 @@ Open the artefact with the document header of the shared
   version.
 
 Propose the title and the subtitle in the creation question block (with the
-freeze decision, the backlog scales, and the drafting mode) and have the user
+freeze decision, the backlog scales, the drafting mode, and the formats of
+the two deliverables) and have the user
 confirm them. The « Documents de référence » table is the only list of
 sources: never add a separate table of abbreviated sources (such as
 « Sources abrégées »). The « Versions successives » table lists delivered

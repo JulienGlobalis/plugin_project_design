@@ -22,6 +22,12 @@
 - [ ] At creation, the drafting mode (complete document or step by step) was
       asked with the freeze decision and the backlog scales, and is recorded
       in the artefact controls.
+- [ ] At creation, the formats of the Functional Design (Word, Google Docs)
+      and of the Product Backlog (Excel, Google Sheets) were asked once in the
+      same block, recorded with `document_state.py set-formats`, and never
+      asked again; a difference carried back from a document edited by hand
+      was written only with the user's agreement, identifiers stay stable, and
+      its change-history row has the type `Correction` or `Clarification`.
 
 ## Document Header
 

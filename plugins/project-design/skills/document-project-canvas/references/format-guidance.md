@@ -25,8 +25,9 @@ Markdown is the default when the user does not request another format.
 
 ## Microsoft Word
 
-The Word file is `documents/project-canvas/project-canvas.docx`, next to the
-Markdown document.
+The Word file sits in `documents/project-canvas/`, next to the Markdown
+document, named after the header contract, `<Titre> – <Sous-titre>[ – v<M.m>].docx`.
+An existing `project-canvas.docx` keeps its name until the next new version renames it.
 
 - Produce a real `.docx` file with semantic title, heading, paragraph, list,
   and table styles.
@@ -35,10 +36,14 @@ Markdown document.
   versions », holds the « Documents de référence » and « Versions
   successives » tables; the preamble starts on page 3. Use page breaks, not
   blank paragraphs, between them.
-- Use a supplied compatible Word template when requested; preserve its page
+- Verify the file with `document_content.py verify-docx --markdown <md> --docx <docx>`
+  (every paragraph and cell of the Markdown, in the same order). A4 pages.
+- When the Word file was edited since its generation, warn before regenerating
+  it: « ta mise en forme sera perdue, on continue ? ».
+- Use the template recorded before 2.1.0 in a guided state when there is one; preserve its page
   size, margins, headers, footers, approved styles, and branding unless the
   user requests a change.
-- Without a template, use a restrained professional layout with readable
+- Without a template, use the neutral presentation: a restrained professional layout with readable
   typography, consistent spacing, accessible contrast, and page numbers when
   the document spans multiple pages.
 - Convert each `<br>` of a cell into a line break inside the same cell. Keep
@@ -62,7 +67,8 @@ been inspected.
 
 ## Google Docs
 
-- Produce or update a native Google Docs document, not an uploaded plain-text
+- Update an existing Google Docs in place (same file, same link, same sharing); otherwise
+  produce a native Google Docs document, not an uploaded plain-text
   substitute.
 - Use native title, heading, paragraph, list, and table structures.
 - Apply the same cover page and « Sources et versions » page as for Word,
@@ -72,7 +78,7 @@ been inspected.
 - In a version difference table, render each word marked in bold in its
   Markdown version as red text (`#C00000`) not in bold, and nothing else in
   red; this red marking is required by the document header contract.
-- Apply a supplied compatible Google Docs template when requested, preserving
+- Apply the Google Docs template recorded before 2.1.0 in a guided state when there is one, preserving
   its supported layout and branding without carrying stale project facts.
 - Without a template, use the same restrained hierarchy as the native
   Markdown structure.
@@ -86,7 +92,9 @@ content has been verified.
 
 ## Template Compatibility
 
-A template is compatible only when it can represent the cover page, the
+Only a template recorded before 2.1.0 in a guided state is applied; a template the
+user supplies now is not applied (templates will come later). That template is
+compatible only when it can represent the cover page, the
 « Sources et versions » page with its two tables, the Canvas opening, all
 numbered sections and subsections, every mandatory table with all its columns,
 including Source and any column the user added, the source references, and the open questions

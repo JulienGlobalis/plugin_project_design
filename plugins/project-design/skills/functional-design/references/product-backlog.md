@@ -18,7 +18,8 @@ Outside MVP, or withdrawn are recorded here and in Functional Design inventory
 ## Estimation Scales
 
 Before creating the backlog, ask the user to choose the three scales in one
-question block, presented with the Canvas freeze question. Recommend nothing
+question block, presented with the Canvas freeze question and the formats question of the
+two deliverables (Excel, Google Sheets for the backlog). Recommend nothing
 beyond the defaults stated here; never infer a scale from silence.
 
 | Column | Options | Column label (FR / EN) | Allowed values |

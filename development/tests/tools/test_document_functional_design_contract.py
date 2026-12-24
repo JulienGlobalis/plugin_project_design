@@ -29,9 +29,9 @@ class DocumentFunctionalDesignContractTests(unittest.TestCase):
         self.assertTrue(self.skill.startswith("---\nname: document-functional-design\n"))
         frontmatter = self.skill.split("---", 2)[1].lower()
         self.assertNotIn("placeholder", frontmatter)
-        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.3", self.skill)
-        self.assertIn("NATIVE MARKDOWN ONLY", self.skill)
-        self.assertIn("this version produces native Markdown only", self.everything)
+        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.4", self.skill)
+        self.assertIn("MICROSOFT WORD AND GOOGLE DOCS", self.skill)
+        self.assertNotIn("this version produces native Markdown only", self.everything)
         for heading in ("### 1. Verify the Artefact Boundary", "### 2. Build the Document by Copy",
                         "### 3. Verify Content and Presentation", "### 4. Deliver",
                         "## Project Memory", "## Boundaries", "## References"):

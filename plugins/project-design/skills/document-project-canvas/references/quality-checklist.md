@@ -72,13 +72,14 @@ Verify every applicable item before delivery.
   sub-bullets.
 - Missing information is visible without decorative filler.
 - The language and project-specific terminology are preserved correctly.
-- A supplied template has not introduced stale content or removed a required
+- A template recorded before 2.1.0 has not introduced stale content or removed a required
   role or column.
 
 ## Format Verification
 
 - Markdown syntax, headings, tables, column counts, links, and fences are
   valid when used.
+- The whole family was checked before writing (`document_state.py diff`) and each member recorded.
 - Word output is a real `.docx` and every rendered page has been inspected.
 - Google Docs output is native and has been read back after writing.
 - The delivered link or file is the verified output.

@@ -27,7 +27,7 @@ Act as a framing consultant on the client side (AMOA).
 
 ## Status
 
-IMPLEMENTED - methodology version 0.20. DOCUMENT HANDOFF IN MARKDOWN AFTER EACH VALIDATED STEP. CANVAS SCOPE AT EPIC LEVEL (NOT A BACKLOG, THREE TABLES, NO VERIFIED COLUMN); READINESS FOR FUNCTIONAL DESIGN AND BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN; VERSION DIFFERENCE TABLE PROPOSED AT EACH NEW VERSION, NEVER IN THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED - methodology version 0.21. DOCUMENT FORMATS ASKED ONCE WITHOUT A TEMPLATE QUESTION; DIFFERENCES CARRIED BACK FROM THE DOCUMENT FAMILY. DOCUMENT HANDOFF IN MARKDOWN AFTER EACH VALIDATED STEP. CANVAS SCOPE AT EPIC LEVEL (NOT A BACKLOG, THREE TABLES, NO VERIFIED COLUMN); READINESS FOR FUNCTIONAL DESIGN AND BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN; VERSION DIFFERENCE TABLE PROPOSED AT EACH NEW VERSION, NEVER IN THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
 MANUAL RE-TEST REQUIRED.
 
@@ -55,7 +55,7 @@ At the start, run the shared
 rule here.
 State briefly that `project-framing` is being used, which sources or Project
 View are available, that one Project Canvas business artefact will be produced,
-and that no document template is required. Save the durable Markdown artefact
+and that no document template is required (the presentation is neutral). Save the durable Markdown artefact
 to `.project-design/project-canvas.md` at the target project root unless an
 explicit compatible project-qualified or versioned filename is needed.
 
@@ -178,12 +178,22 @@ built:
 Then resolve the interaction in this order, unless `project-design` already
 captured an answer:
 
-1. Ask whether the user also wants a final Word or native Google Docs document
-   in addition to the mandatory Markdown Canvas.
-2. If yes, ask whether to use a supplied local template, a Google Drive
-   template link, or the default professional structure. Record the choice for
-   `document-project-canvas`; do not apply it during framing.
-3. Ask the user to provide either a project description directly in the
+1. Ask the formats of the Canvas once: `none, Word, Google Docs or both`, in
+   addition to the mandatory Markdown, and announce: « Le Markdown est toujours
+   produit. Présentation neutre pour l'instant : tu pourras plus tard fournir ton
+   propre modèle. » (in the user's language otherwise); never ask for a
+   template. On the guided route the choice already comes from
+   `workflow.py set-delivery --formats`. Called directly, run
+   `document_state.py check --deliverable project-canvas --project-root <root>`:
+   only when `formats` is `null`, ask, then record the answer with
+   `document_state.py set-formats --deliverable project-canvas --formats
+   none|docx|google-docs|docx,google-docs --project-root <root>`; the formats
+   are never asked again once recorded. A deliverable that already has a
+   stored template (a state saved before 2.1.0) keeps it.
+   In a 1.0.0 project that has not migrated, skip the formats question (`document_state.py`
+   refuses there): documents are produced only on request, as in 1.0.0, and one line
+   says that the formats come with the migration.
+2. Ask the user to provide either a project description directly in the
    conversation or one or more source documents. Accept both together. In the
    guided flow, `sources/` already exists and belongs to the user: invite
    the user to drop or copy documents in `sources/init/` (or `sources/meeting/`
@@ -192,7 +202,7 @@ captured an answer:
    never move one out of it; keep Drive-native sources as links. (A 1.0.0
    project that has not migrated keeps `_sources/`.) Keeping
    originals in place is an optional opt-out, not a question.
-4. In the same message, ask: "Is a technical foundation imposed or already
+3. In the same message, ask: "Is a technical foundation imposed or already
    chosen? Must it prepare future evolutions, for example other channels or
    other applications?" (FR: « Un socle technique est-il imposé ou déjà
    choisi ? Doit-il préparer des évolutions futures, par exemple d'autres
@@ -686,17 +696,44 @@ After the Canvas is approved or updated and the working file
 `document-project-canvas` in Markdown, without asking: the document lands in
 `documents/project-canvas/`. Announce the handoff in one line of the delivery
 message. Do not delay or merge the Markdown Canvas into its documentary
-representation. When the user requested Word or Google Docs, hand over the
-recorded format/template choice as well; these formats stay on request only.
+representation. When the user chose Word or Google Docs, hand over the
+recorded formats as well, with the stored template of a state saved before
+2.1.0.
 In a 1.0.0 project that has not migrated, there is no automatic handoff: the
 document is produced only on request, as in 1.0.0.
 
-**Carried-back document edit.** When `document-project-canvas` stops on a document edited by hand
-and the user agrees to carry the edit into the working file, apply it as an
-accepted change, identifiers kept, its source being the user's edit with its
-date (« modification de l'utilisateur dans le document, validée le
-JJ/MM/AAAA »). The Canvas keeps no change log by design: the trace is the source reference of the changed statement or row plus one line in the delivery message. A frozen Canvas follows the frozen-Canvas rule: the user's agreement to carry the edit counts as an accepted proposal.
+**Documents produced before 2.1.0.** At launch, read `unadopted` from
+`document_state.py check --deliverable project-canvas`, only in a project with
+the current layout (in a project not migrated from 1.0.0, `check` refuses):
+when it is not empty (a Word file or a Google Docs link of `documents/project-canvas/` that no member records),
+signal those files once per conversation and propose their adoption into the
+family, which `document-project-canvas` performs (it asks whether the file
+holds changes to take back, compares, and records). The hook never reports
+them.
 
+**Carried-back document edit.** Carrying back differences follows the shared
+[Document Family and Carrying Back Changes](../../shared/document-model/README.md#document-family-and-carrying-back-changes).
+`project-framing` never reads or writes a Word or Google file: it receives the
+differences that `document-project-canvas` extracted from a document edited by
+hand and presented as `Élément | Dans <document> | Dans le fichier de travail`,
+and writes only the differences the user accepted into the working file
+`.project-design/project-canvas.md`, identifiers kept. Each accepted difference
+is an accepted change whose source is the user's edit with its date
+(« modification de l'utilisateur dans le document, validée le JJ/MM/AAAA »).
+The Canvas keeps no change log by design: the trace is the source reference of
+the changed statement or row, plus one line of the delivery message naming the
+type, `Correction` or `Clarification`. A frozen Canvas follows the frozen-Canvas
+rule: A frozen Canvas changes only on the user's express request, and
+accepting a difference is not by itself an express request to change a frozen Canvas,
+alone or in one block with others. For each difference that touches a frozen
+Canvas, remind the user that the Canvas is frozen and ask whether they
+expressly want the frozen Canvas changed by it; only an explicit yes for that
+difference applies it, traced as usual. Any other answer: refuse the difference and say so,
+so that `document-project-canvas` records the refusal
+(`document_state.py refuse`). When an accepted difference touches an element present in another
+deliverable (an EPIC of the Canvas that the Functional Design or the backlog
+also carries), signal it and propose the report through the owning skill
+(`functional-design` or `product-backlog`), which applies its own rules.
 
 ## Internal Traceability and Separate Audit Output
 

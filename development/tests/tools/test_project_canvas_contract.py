@@ -157,7 +157,7 @@ class ProjectCanvasContractTests(unittest.TestCase):
         skill = " ".join(self.framing_skill.split())
         self.assertIn("feature-level Canvas", skill)
         self.assertIn("only on the user's request", skill)
-        self.assertIn("methodology version 0.20", self.framing_skill)
+        self.assertIn("methodology version 0.21", self.framing_skill)
 
     def test_outside_mvp_has_two_paragraphs_and_options_in_real_modules(self) -> None:
         outside = self.subsection("5.3")
@@ -359,7 +359,7 @@ class ProjectCanvasContractTests(unittest.TestCase):
         self.assertNotIn("Vérifié", structure)
         self.assertNotIn("Fonctionnalité | Description succincte", structure)
         self.assertIn("feature-level Canvas", " ".join(self.document_skill.split()))
-        self.assertIn("METHODOLOGY VERSION 0.10", self.document_skill)
+        self.assertIn("METHODOLOGY VERSION 0.11", self.document_skill)
         self.assertNotIn("seven-column", self.document_checklist + self.document_structure)
 
     def test_orchestrator_has_no_mandatory_source_strategy_step(self) -> None:
@@ -417,7 +417,7 @@ class ProjectCanvasContractTests(unittest.TestCase):
         skill = " ".join(self.framing_skill.split())
         for phrase in (
             "hand over to `document-project-canvas` in Markdown, without asking",
-            "methodology version 0.20",
+            "methodology version 0.21",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill)

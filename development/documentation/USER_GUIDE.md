@@ -3,7 +3,7 @@
 Ce guide résume les actions prises en charge par le plugin, les questions qu'il
 pose, les informations à lui fournir et les livrables obtenus.
 
-Dernière vérification : 24 décembre 2026 (version 2.0.0).
+Dernière vérification : 24 décembre 2026 (version 2.1.0).
 
 ## Capacités disponibles
 
@@ -13,12 +13,12 @@ Dernière vérification : 24 décembre 2026 (version 2.0.0).
 | `project-framing` | Disponible | Clarifie le besoin et construit le Project Canvas | `.project-design/project-canvas.md` |
 | `functional-design` | Disponible directement | Crée, vérifie ou fait évoluer la conception fonctionnelle | `.project-design/functional-design.md`, `.project-design/product-backlog.md` |
 | `meeting` | Disponible directement | Secrétaire de réunion : range les documents d'un atelier ou d'un comité projet dans `sources/meeting/` et propose leur indexation ; n'analyse jamais la réunion | `sources/meeting/aaaammjj_workshop` ou `aaaammjj_committee` |
-| `document-project-canvas` | Disponible | Met en forme un Canvas validé sans changer son contenu | `documents/project-canvas/` : Markdown, Word ou Google Docs |
+| `document-project-canvas` | Disponible | Met en forme un Canvas validé sans changer son contenu et tient à jour tous ses documents | `documents/project-canvas/` : Markdown, Word ou Google Docs |
 | `chatbot` | Disponible directement | Répond à vos questions sur le projet à partir de ses sources, de ses livrables et de sa mémoire partagée | Aucun fichier : réponses dans la conversation |
 | `project-memory` | Disponible directement | Tient la mémoire de projet partagée par Git : contexte, décisions, journal ; prise en main d'un projet | `.project-design/memory/`, `.project-design/plugin.lock` |
 | `product-backlog` | Disponible directement | Reprend le backlog amorcé, le structure en EPIC et user stories et propose une estimation | `.project-design/product-backlog.md` |
-| `document-functional-design` | Disponible directement | Produit les spécifications fonctionnelles : copie de toute la conception fonctionnelle sous son cartouche | `documents/functional-design/` : Markdown |
-| `document-product-backlog` | Disponible directement | Produit les vues du backlog (détaillée, par EPIC, version client) | `documents/product-backlog/` : Markdown, Google Sheets, Excel, Word ou Google Docs |
+| `document-functional-design` | Disponible directement | Produit les spécifications fonctionnelles : copie de toute la conception fonctionnelle sous son cartouche | `documents/functional-design/` : Markdown, Word ou Google Docs |
+| `document-product-backlog` | Disponible directement | Produit les vues du backlog (détaillée, par EPIC, version client) | `documents/product-backlog/` : Markdown, Excel ou Google Sheets (Word ou Google Docs sur demande) |
 
 La conception technique reste hors du plugin : le Canvas en cadre seulement
 les contraintes dans sa section 6 (stack cible, contraintes techniques,
@@ -42,11 +42,11 @@ de créer ou réutiliser le dossier .project-design/.
 | --- | --- | --- | --- |
 | 1. Autorisation | Accord pour utiliser le plugin et créer l'arborescence (`.project-design/`, `sources/`, `documents/`) ; puis les documents initiaux | Confirmation explicite ; chemins ou pièces jointes des documents initiaux | Arborescence, fichier d'état, documents initiaux copiés dans `sources/init` |
 | 2. Étape | Quelle étape lancer ; `project-framing` est proposé par défaut | Choix de `project-framing` | Étape enregistrée |
-| 3. Livrables | Canvas seul, Word ou Google Docs ; modèle par défaut, local ou Drive | Format et modèle éventuel | Choix documentaire enregistré |
+| 3. Livrables | Formats du Canvas en plus du Markdown : aucun, Word, Google Docs ou les deux ; pas de question de modèle | Format | Choix enregistré dans `.project-design/documents.json` |
 | 4. Projet | Description, documents déposés dans `sources/` ou liens, et socle technique imposé ou choisi | Brief, notes, règles, décisions, manuels ou liens utiles | Sources indexées et converties en Markdown, intrants prêts pour l'analyse |
 | 5. Cadrage | Questions de décision réellement nécessaires | Réponses complètes, partielles ou reports explicites | Canvas progressivement complété |
 | 6. Validation | Approbation du Canvas ou demande d'une nouvelle itération, puis « Faut-il créer une nouvelle version ? » | Accord ou corrections ; décision de version | Canvas validé, version éventuelle inscrite dans son en-tête |
-| 7. Document | Rien de plus si le format et le modèle sont déjà enregistrés | Éventuelles contraintes de présentation déjà annoncées | Document natif vérifié |
+| 7. Document | Rien de plus : les formats sont déjà enregistrés | Rien | Tous les documents du Canvas à jour et vérifiés |
 
 Les choix explicites déjà fournis sont réutilisés sans vous les redemander.
 Si vous n'avez pas encore choisi, le plugin recommande un démarrage par le
@@ -165,22 +165,108 @@ copie les fichiers joints ou attend que vous les y déposiez et que vous disiez
 projet et vous propose de les déplacer. Il propose ensuite leur indexation. Il
 n'analyse jamais la réunion : pour l'interroger, utilisez `chatbot`.
 
+### Formats des documents
+
+Chaque livrable a toujours son document Markdown dans
+`documents/<livrable>/`. Au début de l'étape qui crée un livrable, le plugin
+vous demande en plus quels formats produire, une seule fois, avec les autres
+questions déjà posées à ce moment :
+
+| Livrable | Toujours produit | Proposés en plus (aucun, l'un ou les deux) |
+| --- | --- | --- |
+| Project Canvas | Markdown | Word ou Google Docs |
+| Conception fonctionnelle | Markdown | Word ou Google Docs |
+| Product Backlog | Markdown | Excel ou Google Sheets |
+
+Pour le Canvas, la question est posée au début du cadrage ; pour la conception
+fonctionnelle et le backlog, au début de `functional-design`, avec le gel du
+Canvas, les échelles et le mode de rédaction. Elle n'est jamais redemandée
+une fois enregistrée ; vous pouvez ajouter ou retirer un format plus tard sur
+demande. Retirer un format ne supprime jamais le fichier ou le document Google
+déjà produit : il cesse seulement d'être mis à jour. Word et Google Docs
+restent possibles pour le backlog sur demande, sans être proposés.
+
+Le plugin annonce : « Le Markdown est toujours produit. Présentation neutre
+pour l'instant : tu pourras plus tard fournir ton propre modèle. » La
+présentation neutre est une page de couverture (titre, sous-titre, version,
+date), une page « Sources et versions » avec les deux tableaux de l'en-tête,
+puis le contenu dans l'ordre du Markdown, sans couleur ; un tableur garde un
+onglet « Cartouche » puis un onglet par vue, ligne d'en-tête figée et
+filtrable, sans cellule fusionnée.
+
 ### Documents tenus à jour, modifications à la main
 
 Après chaque étape validée (y compris, pour la conception fonctionnelle, chaque
 étape rédigée), le skill métier passe la main à son skill `document-*`, qui met
-à jour le document Markdown dans `documents/<livrable>/`, sans vous poser de
-question. Word, Excel, Google Docs et Google Sheets restent sur demande, dans
-le même sous-dossier.
+à jour tous les documents du livrable, le Markdown et chaque format choisi,
+sans vous poser de question. Ces documents forment la famille du livrable. La
+version client du backlog n'en fait pas partie : c'est une livraison, produite
+sur demande, jamais régénérée automatiquement.
 
-Les empreintes de chaque génération sont notées dans
-`.project-design/documents.json`. Si vous modifiez un document à la main, le
-plugin le détecte, vous montre ce qui diffère et, avec votre accord, reporte la
-modification dans l'artefact par le skill métier : dans la conception
-fonctionnelle, une ligne de l'historique des modifications ; dans le Canvas et
-le backlog, la référence de source de l'élément modifié et une ligne du
-message de livraison. Un document modifié à la main n'est jamais écrasé. Un
-document plus ancien que son fichier de travail est signalé comme périmé.
+- Google Docs et Google Sheets sont toujours mis à jour sur place (même
+  fichier, même lien, même partage).
+- Excel est mis à jour sur place quand c'est possible (la mise en forme que
+  vous avez ajoutée est conservée) ; sinon le fichier est régénéré, avec
+  l'avertissement ci-dessous.
+- Word est régénéré. S'il a été modifié depuis sa génération, même pour la
+  seule mise en forme, le plugin prévient avant : « ta mise en forme sera
+  perdue, on continue ? ». Si vous refusez, le Word reste tel quel et il est
+  signalé en retard jusqu'à ce que vous décidiez.
+
+Il y a un seul document par format, toujours à jour : aucune copie figée n'est
+créée à une nouvelle version. Pour figer un état, exportez un PDF vous-même,
+hors du plugin. À une nouvelle version, seul le nom suit l'en-tête commun
+(`<Titre> – <Sous-titre> – v<M.m>`) : le fichier Word ou Excel est renommé (son
+nouveau chemin est enregistré) et le document Google est renommé, avec le même
+lien.
+
+Les empreintes de chaque génération, et un instantané du contenu produit, sont
+notés dans `.project-design/documents.json` et `.project-design/snapshots/`.
+Si vous modifiez un document Markdown, Word, Excel ou Google à la main, le
+plugin le remarque (le hook à chaque message pour les fichiers locaux, les
+skills au lancement pour Google), compare le contenu à l'instantané (une
+différence de mise en forme seule n'est pas reportée) et vous montre les
+différences, élément par élément :
+
+```text
+Élément | Dans <document> | Dans le fichier de travail
+```
+
+Pour le backlog, l'élément est l'identifiant et la colonne ; pour un document
+rédigé, la section et le passage. Vous acceptez ou refusez chaque différence
+(un accord en bloc est possible). Les différences acceptées sont écrites dans
+le fichier de travail par le skill métier propriétaire, jamais directement
+d'un document à l'autre : dans la conception fonctionnelle, une ligne de
+l'historique des modifications (type `Correction` ou `Clarification`) ; dans le
+Canvas et le backlog, la référence de source de l'élément et une ligne du
+message de livraison. Une colonne du backlog remonte à son propriétaire : vos
+colonnes Effort, Valeur, Priorité, Périmètre et celles que vous avez ajoutées
+vont à `product-backlog` ; les autres (user story, critère d'acceptation, EPIC,
+source…) vont d'abord à `functional-design`. Ensuite toute la famille est
+régénérée. Si l'élément figure aussi dans un autre livrable, le plugin vous le
+signale et propose le report par le skill de ce livrable. Un Canvas figé n'est
+jamais modifié sans votre demande expresse : sinon la différence est refusée
+et le plugin le dit.
+
+Vous refusez une différence : le document garde votre modification, n'est pas
+régénéré et reste signalé comme modifié à la main, sans bloquer les autres
+documents de la famille. Vous pouvez plus tard accepter la différence, ou
+demander d'annuler votre modification, ce qui régénère le document avec votre
+accord. Si deux documents du livrable ont été modifiés différemment, les deux
+versions sont montrées côte à côte pour chaque élément ; vous choisissez, rien
+n'est écrasé sans votre choix. Un document plus ancien que son fichier de
+travail est signalé comme périmé. Si un Excel contient des valeurs saisies par
+vous (Effort, par exemple), il n'est pas régénéré tant que vous n'avez pas
+décidé.
+
+Un Word, un Excel ou un document Google produit avant la 2.1.0 n'a ni
+empreinte ni instantané : il n'est jamais régénéré d'office. Au premier
+lancement du skill propriétaire, le plugin le signale et propose de l'adopter
+dans la famille ; avant l'adoption, il demande si le fichier contient des
+modifications à reprendre et, si oui, les compare au fichier de travail comme
+ci-dessus. Sans votre accord, le fichier reste tel quel. Pour la conception
+fonctionnelle et le backlog créés avant la 2.1.0, la question des formats est
+posée une fois, au prochain lancement du skill propriétaire.
 
 ### Un hook vérifie l'arborescence
 
@@ -188,8 +274,12 @@ Un hook `UserPromptSubmit` (`hooks/hooks.json`, script `layout_check.py`)
 vérifie l'arborescence à chaque message que vous envoyez, en lecture seule et
 en moins d'une seconde. Il ne dit rien quand tout est en ordre ; sinon il
 ajoute une courte note pour l'assistant : migration à faire, documents à
-ranger ou à indexer, document plus ancien que son fichier de travail, valeurs
-du backlog saisies ou effacées dans le document.
+ranger ou à indexer, document plus ancien que son fichier de travail, document
+modifié à la main (Markdown, Word ou Excel ; il n'ouvre jamais un Word ou un
+Excel, il compare les empreintes), valeurs du backlog saisies ou effacées dans
+le document. Un Word ou un Excel produit avant la 2.1.0 et pas encore adopté :
+le skill métier propriétaire le signale à son lancement ; le hook n'en dit
+rien.
 
 - **Claude Code** charge le hook de lui-même.
 - **Codex** n'active un hook de plugin qu'après votre accord : ouvrez `/hooks`
@@ -467,23 +557,26 @@ Règles communes aux skills `document-*` :
 - le document Markdown, `documents/<livrable>/<artefact>.md`, est
   toujours écrit en premier ; il définit le contenu et sert de référence à
   tout autre format ;
-- un autre format vient d'un format implémenté par le skill (les autres
-  arriveront dans de futures versions), d'un format que vous fournissez (par
-  exemple un fichier modèle) ou d'un autre skill de mise en forme que vous
-  nommez ; ce dernier ne change que la présentation et son résultat est
-  comparé au Markdown ;
+- un autre format est celui que vous avez choisi au début de l'étape (Word ou
+  Google Docs, Excel ou Google Sheets) ; la présentation est neutre, sans
+  question de modèle, votre propre modèle viendra dans une version
+  ultérieure ;
 - le document contient par défaut toutes les informations de l'artefact ;
   vous choisir les rubriques à garder viendra plus tard, et vous pouvez
   ensuite modifier le document à votre guise : une nouvelle restitution le
   remplace, l'ancien restant dans l'historique Git.
 
-Le Markdown est tenu à jour automatiquement après chaque étape validée ; les
-autres formats se demandent. Après approbation du Canvas,
-`document-project-canvas` peut produire :
+Le Markdown et les formats choisis sont tenus à jour automatiquement après
+chaque étape validée. Après approbation du Canvas, `document-project-canvas`
+produit :
 
 - `documents/project-canvas/project-canvas.md` ;
-- `documents/project-canvas/project-canvas.docx` ;
+- `documents/project-canvas/Project Canvas – <projet> – v1.0.docx` (un ancien
+  `project-canvas.docx` garde son nom jusqu'à la prochaine nouvelle version, qui
+  le renomme) ;
 - un lien vers un Google Docs natif vérifié.
+
+Chacun n'est produit que si vous l'avez choisi.
 
 Le skill conserve strictement le contenu du Canvas. Il reprend son en-tête
 sans le modifier : titre, sous-titre, version et date en page de couverture,
@@ -491,6 +584,15 @@ puis, en page 2 sous le titre « Sources et versions », les tableaux
 « Documents de référence » et « Versions successives ». Il n'invente ni
 résumé, ni autre sous-titre, ni métadonnée, ni version, ni approbation et ne
 fusionne pas un audit séparé sans demande explicite.
+
+`document-functional-design` produit de la même façon la conception
+fonctionnelle en Word ou Google Docs, avec la présentation neutre : titres H2
+et H3 conservés comme titres, tableaux en tableaux, listes en listes, tout est
+repris (contrôles, historique, « Points en attente », parties « À rédiger »,
+fiches « (retirée) »). Le plugin vérifie que chaque paragraphe et chaque cellule
+du Markdown se retrouvent dans le Word, dans le même ordre ; un Google Docs est
+relu par son connecteur. Les pages sont en A4, en paysage pour un tableau de
+plus de huit colonnes.
 
 Le parcours refuse un faux fichier Word simplement renommé en `.docx` ou un
 paquet Word illisible. Ce contrôle de structure complète la vérification
@@ -710,20 +812,25 @@ en un seul bloc les valeurs que vous avez refusées et celles saisies sur des
 lignes que le backlog n'a plus, et vous demande si le document peut reprendre
 la valeur du backlog (une ligne disparue quitte alors le document). Sans votre
 accord, le document reste tel quel et n'est plus régénéré tant que ces
-valeurs ne sont pas importées ou remplacées avec votre accord.
+valeurs ne sont pas importées ou remplacées avec votre accord ; les autres
+documents du backlog (Excel, Google Sheets) restent, eux, tenus à jour.
 
 Pour les autres formats, lancez `document-product-backlog` : vue détaillée, vue par
 EPIC et version client (sans identifiant interne, source interne ni
-proposition non validée), en Markdown, Google Sheets, Excel, Word ou Google
-Docs. Le document Markdown est toujours écrit en premier et reprend aussi le
-tableau « Paramètres » du backlog (fichiers internes). Un tableur n'est
-produit que sur demande : onglet « Cartouche » en
+proposition non validée), en Markdown, Excel ou Google Sheets (Word ou Google
+Docs sur demande). Le document Markdown est toujours écrit en premier et
+reprend aussi le tableau « Paramètres » du backlog (fichiers internes). Le
+tableur choisi au début de `functional-design` est tenu à jour avec le
+Markdown ; la vue détaillée (onglets EPIC et User Stories) en fait partie,
+tandis que la version client est une livraison sur demande, hors de la
+famille. Un tableur contient : onglet « Cartouche » en
 premier, un onglet par vue avec la ligne 1 figée et filtrable, aucune cellule
 fusionnée, totaux par formule, nom de fichier `<Titre> – <Sous-titre> –
-v<M.m>`. Une feuille Google Sheets existante est mise à jour sur place. Si
-vous avez saisi des efforts ou des valeurs dans le tableur, le skill s'arrête
-et vous renvoie vers `product-backlog`, qui liste les différences et ne
-reprend que celles que vous acceptez.
+v<M.m>`. Une feuille Google Sheets existante est mise à jour sur place, un
+Excel sur place quand c'est possible. Si vous avez saisi des efforts ou des
+valeurs dans le tableur, le skill ne le régénère pas : il vous montre les
+différences, `product-backlog` ne reprend que celles que vous acceptez, et une
+valeur refusée reste dans le tableur tant que vous n'avez pas décidé.
 
 ## Interroger la mémoire du projet
 
@@ -885,7 +992,7 @@ Le skill demande votre accord si `.project-design/` n'existe pas encore.
 Utilise document-project-canvas pour transformer le Canvas validé
 .project-design/project-canvas.md en document Word. Utilise la structure par
 défaut, conserve strictement le contenu et vérifie le fichier natif avant de le
-livrer dans documents/project-canvas/project-canvas.docx.
+livrer dans documents/project-canvas/, nommé d'après son en-tête.
 ```
 
 ### Créer ou faire évoluer la conception fonctionnelle
@@ -938,7 +1045,8 @@ mon-projet/
 │   ├── project-canvas.md
 │   ├── functional-design.md          # si le skill direct est demandé
 │   ├── product-backlog.md            # amorcé par functional-design, puis géré par product-backlog
-│   ├── documents.json                # empreintes des documents générés
+│   ├── documents.json                # formats choisis, empreintes des documents générés
+│   ├── snapshots/                    # instantané du contenu de chaque document généré
 │   ├── plugin.lock                   # version minimale du plugin
 │   ├── sources/                      # géré par sync-sources, ne pas modifier
 │   │   ├── index.json
@@ -951,12 +1059,13 @@ mon-projet/
 ├── documents/                        # générés par les skills document-*
 │   ├── project-canvas/
 │   │   ├── project-canvas.md
-│   │   └── project-canvas.docx       # seulement si Word est demandé
+│   │   └── Project Canvas – <projet> – v1.0.docx   # seulement si Word est choisi
 │   ├── functional-design/
-│   │   └── functional-design.md
+│   │   ├── functional-design.md
+│   │   └── Conception fonctionnelle – <projet> – v1.0.docx   # seulement si Word est choisi
 │   └── product-backlog/
 │       ├── product-backlog.md        # vous y saisissez Effort, Valeur et Priorité
-│       └── Product Backlog – <projet> – v1.0.xlsx   # seulement si Excel est demandé
+│       └── Product Backlog – <projet> – v1.0.xlsx   # seulement si Excel est choisi
 ├── CLAUDE.md                         # bloc délimité qui charge la mémoire
 ├── AGENTS.md                         # bloc délimité pour Codex
 └── sources/                          # à vous

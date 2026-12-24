@@ -82,10 +82,16 @@ Business skills keep their working files in `.project-design/`, for example
 step-by-step drafting of the functional design, they hand over to their
 document skill, which updates the Markdown document in
 `documents/<deliverable>/`, for example
-`documents/project-canvas/project-canvas.md`, without asking; the other
-formats stay on request, in the same folder. A document edited by hand is
-never overwritten without the user's agreement: the fingerprints of each
-generation are recorded in `.project-design/documents.json`. This is a storage
+`documents/project-canvas/project-canvas.md`, without asking. The formats
+besides the Markdown (Word or Google Docs for the Canvas and the Functional
+Design, Excel or Google Sheets for the backlog) are chosen once per
+deliverable at the start of the step that creates it, and the whole family of
+documents of a deliverable is kept up to date together. A document edited by
+hand is never overwritten without the user's agreement: the fingerprints and a
+snapshot of each generation are recorded in `.project-design/documents.json`
+and `.project-design/snapshots/`, an edit in any member is shown as a
+difference and carried back into the working file by the owning business skill
+with the user's agreement (see the Shared Document Model). This is a storage
 convention only and does not change artefact ownership or merge business and
 document responsibilities. `project-design` asks for explicit confirmation
 before its idempotent initialization creates the tree; refusal creates
@@ -110,8 +116,10 @@ remains an optional opt-out.
 A `UserPromptSubmit` hook, `hooks/hooks.json`, checks the tree at every user
 message without writing anything and adds a short note for the assistant only
 when something is out of order: a migration to do, documents to file or
-index, a document older than its working file, or backlog values typed in the
-backlog document. Codex enables plugin hooks only after the user approves
+index, a document older than its working file, a document edited by hand
+(Markdown, Word, or Excel), or backlog values typed in the backlog document. A
+Word or Excel file produced before 2.1.0 and not adopted is signalled by the
+owning business skill when it starts, never by the hook. Codex enables plugin hooks only after the user approves
 them with `/hooks`; after each plugin update, open `/hooks` and trust the hook
 again if Codex asks. Every skill also runs the same check, `layout_check.py`,
 when it starts.
@@ -209,27 +217,42 @@ and `project-memory` are implemented. The first framing/document manual
 replay identified corrections and its focused re-test remains pending.
 Functional-design fixture and manual replay are pending, as are the manual
 replays of the two backlog skills, of `document-functional-design`
-(native Markdown only), of `meeting`, and of the project tree (start,
+(Markdown, Word, and Google Docs), of `meeting`, of the document family and the
+carrying back of edits, and of the project tree (start,
 migration, reorganization of `sources/`). Complete orchestration is also
 pending. Technical design stays outside the plugin: the Canvas only frames
 its constraints in section 6 (target stack, constraints, infrastructure, data
 migration).
 
-Current Project Canvas document formats are native Markdown, Microsoft Word,
-and Google Docs. The methodology uses a default professional structure or a
-compatible supplied template and verifies the native result without changing
-Canvas knowledge.
+Formats are chosen per deliverable at the start of each step, and the
+Markdown is always produced: the Project Canvas and the Functional Design in
+native Markdown, plus Word or Google Docs, none, one, or both; the Product
+Backlog in native Markdown, plus Excel or Google Sheets (Word and Google Docs
+remain possible on request, never proposed). The presentation is neutral: a
+cover page, a « Sources et versions » page with the two header tables, then
+the content in the order of the Markdown; a spreadsheet keeps a « Cartouche »
+tab and one tab per view. Templates come in a later version; a template
+recorded by an older guided state (before 2.1.0) is still applied to the
+Project Canvas. The backlog has
+the detailed view (the EPIC and User Stories tables), the view by EPIC for
+costing, and a client version: a view in the family's workbook is a member of
+the family, while the client version is a delivery on request, outside the
+family.
+There is one document per format and no frozen copy at a new version: Word and
+Excel files are renamed at a new version, Google documents keep their link,
+and the user exports a PDF to freeze a state.
 
-Current Product Backlog document formats are native Markdown, Google Sheets,
-Microsoft Excel, Microsoft Word, and Google Docs, for three views: detailed,
-by EPIC for costing, and client version. A spreadsheet is produced only on
-request; `backlog_check.py` verifies the Markdown artefact and the `.xlsx` or
-`.docx` files.
-
-The Functional Design document is produced in native Markdown only, as a
-copy of the whole artefact under its document header. Microsoft Word and
-Google Docs for the Functional Design are forecast scope, not currently
-available capabilities.
+Every document of a deliverable is regenerated together after each validated
+step. Google Docs and Google Sheets are updated in place; Excel is updated in
+place when possible; a Word that was modified is regenerated only after the
+warning « ta mise en forme sera perdue, on continue ? ». An edit made in any
+document is shown by element (`Élément | Dans <document> | Dans le fichier de
+travail`) and carried back into the working file by the owning business skill
+with the user's agreement; a refusal keeps that document as it is and blocks
+only that member. A frozen Canvas changes only on the user's express request.
+A Word or Excel file produced before 2.1.0 is adopted only with the user's
+agreement. `backlog_check.py` verifies the Markdown artefact and the `.xlsx` or
+`.docx` files, and `document_content.py` verifies a Word against its Markdown.
 
 ## Shared Foundations
 

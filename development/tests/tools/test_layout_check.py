@@ -153,6 +153,11 @@ class LayoutCheckTests(LayoutCheckCase):
             self.put("documents/project-canvas.docx", "x", root)
             return "documents/project-canvas.docx"
 
+        def missing(root: Path) -> str:
+            self.word_family(root)
+            (root / self.WORD).unlink()
+            return self.WORD
+
         def stale(root: Path) -> str:
             self.in_order(root)
             self.put(".project-design/project-canvas.md", CANVAS + "\nNouveau.\n", root)
@@ -167,12 +172,17 @@ class LayoutCheckTests(LayoutCheckCase):
             self.put("documents/product-backlog/product-backlog.md", typed, root)
             return "US-002 Effort"
 
+        def edited(root: Path) -> str:
+            self.word_family(root)
+            fixtures.docx_with(root / self.WORD, [*self.BLOCKS, "Ajout à la main."])
+            return self.WORD
+
         cases = [
             ("migration", migration), ("mixed-layout", mixed),
             ("sources-reorganization", reorganization), ("sources-folders-missing", folders_missing),
             ("outside-folders", outside), ("unindexed", unindexed), ("meeting-names", meeting),
-            ("misplaced-documents", misplaced), ("stale-documents", stale),
-            ("backlog-values-pending", pending),
+            ("misplaced-documents", misplaced), ("missing-documents", missing), ("stale-documents", stale),
+            ("edited-documents", edited), ("backlog-values-pending", pending),
         ]
         for index, (code, build) in enumerate(cases):
             with self.subTest(code=code):
@@ -316,6 +326,15 @@ class LayoutCheckTests(LayoutCheckCase):
             result = self.run_cli("--hook", stdin="", cwd=self.root)
             self.assertIn("misplaced-documents", result.stdout)
 
+    def test_hook_keeps_its_other_reports_when_the_registry_has_a_wrong_shape(self) -> None:
+        self.in_order()
+        self.put("sources/other/nouveau.txt", "x")
+        self.put(".project-design/documents.json",
+                 json.dumps({"schema_version": 2, "documents": {"project-canvas": {"members": []}}}))
+        result = self.run_cli("--hook", stdin=json.dumps({"cwd": str(self.root)}))
+        self.assertEqual((result.returncode, result.stderr), (0, ""))
+        self.assertIn("[unindexed]", result.stdout)
+
     def test_hook_is_silent_when_a_sibling_module_fails_to_import(self) -> None:
         copy = self.base / "scripts-copy"
         shutil.copytree(SCRIPTS, copy, ignore=shutil.ignore_patterns("__pycache__"))
@@ -347,6 +366,93 @@ class LayoutCheckTests(LayoutCheckCase):
         self.assertEqual(tree_digest(self.root), before)
         self.assertEqual(sorted(path.relative_to(self.root).as_posix() for path in self.root.rglob("*")),
                          paths_before)
+
+    WORD = "documents/project-canvas/Démo.docx"
+    EXCEL = "documents/product-backlog/Démo.xlsx"
+    BLOCKS = [("h1", "Project Canvas — Démo"), "Un portail de demandes."]
+    ROWS = [["ID", "EPIC", "User Story"], ["US-001", "EPIC-001", "Lister"]]
+
+    def word_family(self, root: Path | None = None) -> Path:
+        root = self.in_order(root)
+        document_state.set_formats(root, "project-canvas", ["docx"])
+        fixtures.docx_with(root / self.WORD, self.BLOCKS)
+        document_state.record(root, "project-canvas", "docx", self.WORD)
+        return root
+
+    def excel_family(self) -> Path:
+        root = self.in_order()
+        self.put(".project-design/product-backlog.md", BACKLOG)
+        self.put("documents/product-backlog/product-backlog.md", BACKLOG)
+        document_state.record(root, "product-backlog")
+        document_state.set_formats(root, "product-backlog", ["xlsx"])
+        fixtures.xlsx_with(root / self.EXCEL, {"User Stories": self.ROWS})
+        document_state.record(root, "product-backlog", "xlsx", self.EXCEL)
+        return root
+
+    def items(self, code: str) -> list[str]:
+        gap = next((gap for gap in layout_check.collect_gaps(self.root) if gap["code"] == code), None)
+        return gap["items"] if gap else []
+
+    def test_hook_reports_an_edited_word_document(self) -> None:
+        self.word_family()
+        self.assertEqual(self.codes(), [])
+        fixtures.docx_with(self.root / self.WORD, [*self.BLOCKS, "Ajout à la main."])
+        self.assertEqual(self.items("edited-documents"), [self.WORD])
+        self.assertNotIn("stale-documents", self.codes())
+        note = layout_check.render_note(layout_check.collect_gaps(self.root))
+        self.assertIn("documents were edited by hand since their generation", note)
+
+    def test_hook_reports_an_edited_excel_document(self) -> None:
+        self.excel_family()
+        self.assertEqual(self.codes(), [])
+        fixtures.xlsx_with(self.root / self.EXCEL, {"User Stories": [*self.ROWS, ["US-002", "EPIC-001", "Créer"]]})
+        self.assertEqual(self.items("edited-documents"), [self.EXCEL])
+
+    def test_hook_marks_a_refused_edit(self) -> None:
+        self.word_family()
+        fixtures.docx_with(self.root / self.WORD, [*self.BLOCKS, "Ajout à la main."])
+        document_state.refuse(self.root, "project-canvas", "docx", confirmed=True)
+        self.assertEqual(self.items("edited-documents"), [f"{self.WORD} (refused)"])
+
+    def test_hook_reports_a_late_word_document(self) -> None:
+        self.word_family()
+        self.put(".project-design/project-canvas.md", CANVAS + "\nNouveau.\n")
+        self.assertEqual(self.items("stale-documents"),
+                         ["documents/project-canvas/project-canvas.md", self.WORD])
+        self.assertEqual(self.items("edited-documents"), [])
+
+    def test_hook_reports_a_missing_word_document_on_its_own_line(self) -> None:
+        self.word_family()
+        self.put(".project-design/project-canvas.md", CANVAS + "\nNouveau.\n")
+        (self.root / self.WORD).rename(self.root / "documents/project-canvas/Démo renommé.docx")
+        self.assertEqual(self.items("missing-documents"), [self.WORD])
+        self.assertEqual(self.items("stale-documents"), ["documents/project-canvas/project-canvas.md"])
+        self.assertEqual(self.items("edited-documents"), [])
+        note = layout_check.render_note(layout_check.collect_gaps(self.root))
+        self.assertIn("deleted or renamed", note)
+
+    def test_hook_ignores_inactive_members(self) -> None:
+        self.word_family()
+        fixtures.docx_with(self.root / self.WORD, [*self.BLOCKS, "Ajout à la main."])
+        self.put(".project-design/project-canvas.md", CANVAS + "\nNouveau.\n")
+        document_state.set_formats(self.root, "project-canvas", [])
+        self.assertEqual(self.items("edited-documents"), [])
+        self.assertEqual(self.items("stale-documents"), ["documents/project-canvas/project-canvas.md"])
+
+    def test_hook_stays_silent_when_every_member_is_up_to_date(self) -> None:
+        self.word_family()
+        self.excel_family()
+        document_state.set_formats(self.root, "project-canvas", ["docx"])
+        result = self.run_cli("--hook", stdin=json.dumps({"cwd": str(self.root)}))
+        self.assertEqual((result.returncode, result.stdout), (0, ""))
+
+    def test_hook_does_not_open_office_packages(self) -> None:
+        self.word_family()
+        (self.root / self.WORD).write_bytes(os.urandom(300))
+        result = self.run_cli("--hook", stdin=json.dumps({"cwd": str(self.root)}))
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("edited-documents", result.stdout)
+        self.assertIn(self.WORD, result.stdout)
 
     def test_hook_is_fast(self) -> None:
         self.in_order()

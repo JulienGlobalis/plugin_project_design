@@ -9,6 +9,82 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-24
+
+### Added
+
+- Formats chosen per deliverable, asked once at the start of the step that
+  creates it and never asked again once recorded in
+  `.project-design/documents.json`: the Project Canvas and the Functional
+  Design in Markdown (always produced) plus none, Word, Google Docs, or both;
+  the Product Backlog in Markdown plus none, Excel, Google Sheets, or both
+  (Word and Google Docs stay possible for the backlog on request, never
+  proposed). The plugin announces « Le Markdown est toujours produit.
+  Présentation neutre pour l'instant : tu pourras plus tard fournir ton propre
+  modèle. »
+- `document-functional-design` 0.4 produces the Functional Design in Word and
+  Google Docs in the neutral presentation (cover page, « Sources et versions »
+  page, content in the order of the Markdown, A4, landscape for a table of more
+  than eight columns), verified by `document_content.py verify-docx` or read
+  back through the connector.
+- The family of documents of a deliverable (the Markdown and every chosen
+  format; for the backlog, the detailed view, not the client version) is
+  regenerated as a whole after each validated step. Google Docs and Google
+  Sheets are updated in place, Excel in place when possible, Word is
+  regenerated after the warning « ta mise en forme sera perdue, on continue ? »
+  when it was modified. There is one document per format and no frozen copy at
+  a new version: the Word or Excel file is renamed
+  (`<Titre> – <Sous-titre> – v<M.m>`, recorded by `document_state.py rename`),
+  the Google document keeps its link, and the user exports a PDF to freeze a
+  state.
+- Detection of an edit made in any document: fingerprints and a snapshot of
+  the content generated (`.project-design/snapshots/<deliverable>/<member>.md`)
+  per member, `documents.json` schema 2 (a schema 1 registry is read as the
+  Markdown member), `document_state.py` commands `diff`, `refuse`, `rename`
+  and `set-formats`, and the new `document_content.py` (`verify-docx`,
+  `diff-files`). The `UserPromptSubmit` hook now also reports a Markdown, Word,
+  or Excel document edited by hand, without ever opening a Word or Excel file;
+  Google documents are compared through their connector when a skill starts. A
+  Word or Excel file produced before 2.1.0 and not adopted is signalled by the
+  owning business skill when it starts, never by the hook.
+- Carrying back an edit: the document skill shows the differences as
+  `Élément | Dans <document> | Dans le fichier de travail`; the user accepts or
+  refuses each one; the owning business skill (`project-framing`,
+  `functional-design`, or `product-backlog` by column) writes the accepted
+  ones in the working file, then the whole family is regenerated. A refused
+  difference keeps the edit in its document, which is not regenerated and stays
+  reported as edited by hand without blocking the other members (a refused
+  Google document is compared again once its revision changes); two members
+  changed differently are shown side by side; a frozen Canvas changes only on
+  the user's express request; an element present in another deliverable is
+  reported with a proposal to carry it there. Backlog columns owned by
+  `product-backlog`: Vérifié, Effort, Valeur, Priorité, Périmètre and any
+  column the user added.
+- Adoption of a Word, Excel, or Google document produced before 2.1.0, only
+  with the user's agreement; the formats question for an existing Functional
+  Design or backlog is asked once at the next launch of its skill.
+- Shared Document Model 0.2: the section Document Family and Carrying Back
+  Changes (« Famille de documents et report des modifications »).
+
+### Changed
+
+- Guided entry 0.11, `project-framing` 0.21, `functional-design` 0.18,
+  `product-backlog` 0.5, `document-project-canvas` 0.11,
+  `document-functional-design` 0.4, `document-product-backlog` 0.5; unchanged:
+  `meeting` 0.1, `chatbot` 0.8, `project-memory` 0.3, header contract 0.6.
+- `workflow.py set-delivery` takes `--formats` (Word and Google Docs together
+  are allowed) in place of the single additional format and the template
+  options; `complete-document` records a Word file and a Google Docs link in
+  one or two calls, and the guided phase becomes `complete` once every chosen
+  format has its document. The state schema does not change; the Canvas
+  formats are read from the registry, then from the stored 2.0.0 delivery.
+- No template question is asked any more: a template supplied after 2.1.0 is
+  not applied (templates come in a later version), while a template recorded
+  by an older guided state is still applied to the Project Canvas.
+- A backlog value typed in an Excel or Google Sheets member is a difference
+  owned by `product-backlog`; it stops the regeneration of that spreadsheet
+  until the user decides, so it is never overwritten.
+
 ## [2.0.0] - 2026-12-24
 
 ### Added
@@ -902,7 +978,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v2.0.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v2.1.0...main
+[2.1.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.1.0
 [2.0.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.0.0
 [1.0.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v1.0.0
 [0.15.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.15.0
