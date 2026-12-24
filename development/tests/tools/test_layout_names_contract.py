@@ -110,13 +110,13 @@ class LayoutNamesContractTests(unittest.TestCase):
     def test_entry_skill_starts_migrates_and_reorganizes(self) -> None:
         skill = flat(BUNDLE / "skills/project-design/SKILL.md")
         for phrase in (
-            "VERSION 0.11",
+            "VERSION 0.12",
             "--use-existing",
             "source_intake.py copy-in --to init --confirmed",
             "Never recreate a file that exists only in the conversation",
             "layout_migration.py migrate-layout --check",
             "review the organization of their documents in sources/",
-            "Souhaitez-vous revoir l'organisation de vos documents dans `sources/`",
+            "Veux-tu revoir l'organisation de tes documents dans `sources/`",
             "ensure-layout --answered",
             "layout_check.py --project-root",
             "documents_to_generate",

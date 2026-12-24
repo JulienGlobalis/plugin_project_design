@@ -26,7 +26,7 @@ Act as the project's meeting secretary.
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.1; MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.2; MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -39,7 +39,7 @@ without effect on its state.
 
 The skill does not analyse the meeting: no summary, no decision recorded, no
 answer to the project questions, no update of an artefact. When the user
-wants a decision recorded, name `project-memory`; to question the documents,
+wants a decision recorded outside the journal entry of the filing, name `project-memory`; to question the documents,
 name `chatbot`.
 
 ## Start
@@ -58,8 +58,7 @@ each prints one JSON object (`status` `ok` or `error`).
 1. 1.0.0 project not migrated: a legacy `_project-design/` or `_sources/` present without `.project-design/`. The 1.0.0 behaviour applies, in which `meeting` does not exist. Stop, and propose the migration through `project-design`, which runs
    `layout_migration.py migrate-layout --check` then `--confirmed` and
    explains it. Propose it once per conversation. Create and move nothing.
-2. No `.project-design/` and no legacy folder: stop and propose `project-design`, saying that `meeting` needs a
-   project prepared by it. Create nothing.
+2. No `.project-design/` and no legacy folder: run, read-only, `python3 -I <plugin>/skills/project-design/scripts/project_status.py welcome --project-root <project-root>` and follow its `action`: `"welcome"` → the shared welcome comes first, because it is the consent: show the shared [welcome](../project-design/references/welcome.md) and, on « Oui », run its [Initialize on Yes](../project-design/references/welcome.md#initialize-on-yes) (tree, memory, report, non-empty situations, skills presentation); a « Non » creates nothing (the welcome says how to come back); `"resume"` → the project already exists in an enclosing folder: no welcome, continue with this skill's normal start; `"migrate"` → keep the 1.0.0 handling (migration proposed through `project-design`); `"refuse"` → say the folder is not a valid target and stop. The answer holds `project_root`, the folder the plugin really works in: when it differs from the folder passed (a session opened inside a project, for example in `sources/init`), use it as `<project-root>` from then on and say so in one line. After the « Oui » and the shared initialization, the skill gives its short brief and continues with its own filing questions (the skill does not analyse the meeting). Show no second welcome when `project-design` has already obtained the consent in the current flow (no second welcome).
 3. `python3 -I <plugin>/skills/project-design/scripts/layout_check.py --project-root <project-root>`
    (read-only) for the start check, when the hook of the plugin has not
    already reported a gap. One or two of `sources/`, `init/`, `meeting/`,
@@ -113,6 +112,23 @@ Ask one question at a time, in the user's language.
    documents stay unindexed, and that the next session will propose it again
    in one line. Close with the delivery message below.
 
+## Project Memory
+
+Apply the [project memory rules](../../shared/quality-rules/README.md#project-memory).
+The validated step of this skill is the meeting is filed: the filing is done
+(documents copied or moved, indexing accepted or declined). The skill writes only its journal entry,
+without a question, through `project_memory.py apply` (request: the meeting
+filed, type and date; result: the documents filed; files: the folder
+`sources/meeting/aaaammjj_<type>`), then says « Noté dans le journal » in one
+line. It lists a decision only when the user states one in the conversation
+(under « À noter » in the indexing question, with its decider and source, the
+same « oui » validating it), never one drawn from the meeting documents:
+the skill never analyses the meeting. Memory not initialized: follow the
+shared rules (welcome `## Existing Project Without Memory`); after a refusal
+write nothing. End the delivery with the « Prochaine étape conseillée » line
+of the [Next Step rule](../../shared/quality-rules/README.md#next-step) (from
+`project_status.py status`), never at each message.
+
 ## Boundaries
 
 - The skill does not analyse the meeting: it never reads a document to
@@ -123,8 +139,9 @@ Ask one question at a time, in the user's language.
   user gave (original kept), and moves with the user's agreement. It never
   modifies, overwrites, or deletes a document, and never moves one out of
   `sources/`.
-- Never write in `documents/`, `.project-design/` artefacts, the memory, or
-  the workflow state, and never touch `~/.claude/` or `~/.codex/`.
+- Never write in `documents/`, `.project-design/` artefacts, or the workflow
+  state; the memory is written only as the Project Memory section says, and
+  never touch `~/.claude/` or `~/.codex/`.
 - A file name the user typed is used as given; the folder name always comes
   from the script, never from the user's text.
 
@@ -133,7 +150,7 @@ Ask one question at a time, in the user's language.
 | Situation | Behaviour |
 | --- | --- |
 | Project 1.0.0 not migrated | Stop; propose the migration through `project-design` (`migrate-layout`), once per conversation; the 1.0.0 behaviour applies, without `meeting` |
-| No `.project-design/` and no legacy folder | Stop; propose `project-design`; create nothing |
+| No `.project-design/` and no legacy folder | Show the shared welcome (`project_status.py welcome`); create nothing before « Oui » or after « Non »; on « Oui » initialize, then continue |
 | One or more of `init/`, `meeting/`, `other/` missing | Create them with `ensure-layout`, then continue |
 | `sources/` holds files but none of `init/`, `meeting/`, `other/` (`ensure-layout` returns `legacy`) | Stop before creating the meeting folder; propose the reorganization question of `project-design` |
 | Type other than `workshop` or `committee` | Ask again |
@@ -147,4 +164,5 @@ the documents filed (copied or moved, with their names), the Markdown copies
 produced and the conversion failures reported by `sync-sources` (or « non
 indexés » when the user declined), and one line on what the user can do next
 (ask `chatbot`, or run `project-framing` or `functional-design` which will
-read the documents). No summary of the meeting.
+read the documents), then the journal line and the « Prochaine étape
+conseillée » line of the Project Memory section. No summary of the meeting.

@@ -91,6 +91,8 @@ class NativeMemoryGuardTests(unittest.TestCase):
             ("project_memory.py", "onboard"),
             ("project_memory.py", "scan-legacy"),
             ("workflow.py", "status"),
+            ("project_status.py", "welcome"),
+            ("project_status.py", "status"),
             ("source_workspace.py", "sync-sources"),
         ]
         for script, *arguments in commands:

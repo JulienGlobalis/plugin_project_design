@@ -28,7 +28,7 @@ Act as a business analyst.
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.18 (DOCUMENT FORMATS ASKED IN THE CREATION QUESTION BLOCK AND DIFFERENCES CARRIED BACK FROM THE DOCUMENT FAMILY, DOCUMENT HANDOFF IN MARKDOWN AFTER EACH VALIDATED STEP, FEATURES AS USER STORIES US-<NUM> EXTRACTED PER CANVAS EPIC, EPICS CREATED OR AMENDED ON THE USER'S AGREEMENT, NO VERIFIED COLUMN, USER-STORY FICHE WITHOUT INTERFACES AND FIELDS, NEXT SECTION-3 CHUNK ASKED WITH DEPENDENCIES, READINESS FOR BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN, VERSION DIFFERENCE TABLES PROPOSED AT EACH NEW VERSION AND KEPT OUT OF THE ARTEFACTS, BACKLOG TAKEOVER BY PRODUCT-BACKLOG, REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS, CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.19 (PROJECT MEMORY KEPT AT VALIDATED STEPS, NEXT STEP LINE, DOCUMENT FORMATS ASKED IN THE CREATION QUESTION BLOCK AND DIFFERENCES CARRIED BACK FROM THE DOCUMENT FAMILY, DOCUMENT HANDOFF IN MARKDOWN AFTER EACH VALIDATED STEP, FEATURES AS USER STORIES US-<NUM> EXTRACTED PER CANVAS EPIC, EPICS CREATED OR AMENDED ON THE USER'S AGREEMENT, NO VERIFIED COLUMN, USER-STORY FICHE WITHOUT INTERFACES AND FIELDS, NEXT SECTION-3 CHUNK ASKED WITH DEPENDENCIES, READINESS FOR BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN, VERSION DIFFERENCE TABLES PROPOSED AT EACH NEW VERSION AND KEPT OUT OF THE ARTEFACTS, BACKLOG TAKEOVER BY PRODUCT-BACKLOG, REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS, CORE ORIENTATION AND ROLE, PROJECT MEMORY READ, READ-ONLY SOURCES, DOCUMENT HEADER); FIXTURE AND MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -61,9 +61,7 @@ rule here. State briefly:
 - that no document template is required because final-document restitution
   belongs to `document-functional-design` and the presentation is neutral.
 
-When invoked directly and the target has no initialized `.project-design/`
-workspace, obtain explicit consent before creating it. An existing workspace
-does not authorize silent overwrite. When revising an existing Functional
+When the target has no `.project-design/` (and no 1.0.0 `_project-design/`), run, read-only, `python3 -I <plugin>/skills/project-design/scripts/project_status.py welcome --project-root <project-root>` and follow its `action`: `"welcome"` → the shared welcome comes first, because it is the consent: show the shared [welcome](../project-design/references/welcome.md) and, on « Oui », run its [Initialize on Yes](../project-design/references/welcome.md#initialize-on-yes) (tree, memory, report, non-empty situations, skills presentation); a « Non » creates nothing (the welcome says how to come back); `"resume"` → the project already exists in an enclosing folder: no welcome, continue with this skill's normal start; `"migrate"` → keep the 1.0.0 handling (migration proposed through `project-design`); `"refuse"` → say the folder is not a valid target and stop. The answer holds `project_root`, the folder the plugin really works in: when it differs from the folder passed (a session opened inside a project, for example in `sources/init`), use it as `<project-root>` from then on and say so in one line. After the « Oui » and the shared initialization, when no validated Canvas exists yet, say so in one sentence and give the recommended next step from `python3 -I <plugin>/skills/project-design/scripts/project_status.py status --project-root <project-root>` (`project-framing` on a blank project) instead of drafting. Show no second welcome when `project-design` has already obtained the consent in the current flow (no second welcome). An existing workspace does not authorize silent overwrite. When revising an existing Functional
 Design, preserve unaffected content and record the change rather than
 rebuilding the artefact from scratch.
 
@@ -257,7 +255,7 @@ that step needs, and report in the message the sources not read yet.
 
 Record the mode and the resumption point in the artefact controls, and
 update it after each point of the cycle: the current step and where it stands
-in the cycle, the chunk chosen for section 3 (whole section, by module, or by
+in the cycle (when the last part is drafted and reviewed, « Étape en cours : aucune »), the chunk chosen for section 3 (whole section, by module, or by
 feature), the processes, modules, or features already drafted and reviewed,
 and the next ones, using the exact module names of inventory 2.1. When the
 list is long, name the shorter side, for example « tous les modules de 2.1
@@ -619,11 +617,7 @@ Apply the [project memory rules](../../shared/quality-rules/README.md#project-me
 and check `.project-design/memory/decisions.md` before relying on a decision.
 When a fact of the memory differs from the sources, the artefacts, or the
 native memory, the project memory prevails: report the gap to the user instead
-of settling it silently. A decision recorded in a feature sheet or a scope move (MVP to Out of MVP, withdrawal) is proposed as a `DEC-nnn` entry with that artefact section as its source. Never write the memory yourself: at the end of
-the task, propose in the delivery message a journal entry and, for each
-authoritative choice made, a decision entry with its decider and source, then
-suggest the `project-memory` log-session mode to record them after the user's
-validation.
+of settling it silently. A decision recorded in a feature sheet or a scope move (MVP to Out of MVP, withdrawal) is proposed as a `DEC-nnn` entry with that artefact section as its source. Keep the memory at validated steps with the shared procedure ([project memory rules](../../shared/quality-rules/README.md#project-memory): list under « À noter » in the agreement message, the same « oui » validates, then `project_memory.py apply`, then one line « Noté dans le journal »). The validated steps of this skill are each step agreement and the full drafting agreement, and the delivery of the Functional Design (the delivery message carries « À noter » and the user's validating reply is the « oui »: the decisions of a feature sheet or a scope move are listed in the delivery message with the artefact section as their source; without a « À noter » the user has seen, write the journal entry only). Outside these steps nothing is written; a decision heard in conversation is listed at the next validated step. End each validated step or delivery with the « Prochaine étape conseillée » line of the [Next Step rule](../../shared/quality-rules/README.md#next-step) (from `project_status.py status`), never at each message.
 
 ## Boundaries and Handoffs
 

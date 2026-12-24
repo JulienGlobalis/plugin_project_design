@@ -17,6 +17,22 @@ MEMORY = Path(".project-design/memory")
 
 sys.path.insert(0, str(SCRIPTS))
 from plugin_version import PLUGIN_VERSION  # noqa: E402
+import project_memory  # noqa: E402
+
+NATIVE_LINE = {
+    "fr": "- Les faits du projet partagés avec l'équipe vivent dans cette mémoire du dépôt ; ta mémoire locale de Claude Code ou de Codex continue de fonctionner comme d'habitude.",
+    "en": "- Project facts shared with the team live in this repository memory; your local Claude Code or Codex memory keeps working as usual.",
+}
+VALIDATED_STEPS_LINE = {
+    "fr": "- La mémoire de projet se tient à jour aux étapes validées : le journal est noté seul, les décisions et faits à retenir sont enregistrés avec l'accord de l'étape ; un fait appris en conversation attend la prochaine étape validée.",
+    "en": "- The project memory keeps itself up to date at validated steps: the journal is written on its own, decisions and facts to remember are saved with the step's agreement; a fact learned in conversation waits for the next validated step.",
+}
+# Rules of the 2.1.0 block, copied as text (not rebuilt from the code).
+OLD_NATIVE_FR = (
+    "- Elle s'ajoute à ta mémoire native, qui garde les préférences personnelles et les informations propres au poste.\n"
+    "- Une information de projet partagée va dans la mémoire de projet ; la mémoire native peut y renvoyer, sans la recopier.\n"
+)
+OLD_VALIDATED_FR = "- La mémoire de projet ne change qu'après validation de l'utilisateur, avec le skill `project-memory`.\n"
 
 
 class MemoryCase(unittest.TestCase):
@@ -136,20 +152,224 @@ class InitializationTests(MemoryCase):
         self.assertEqual(output["blocks"], {"AGENTS.md": "unchanged", "CLAUDE.md": "unchanged"})
         self.assertEqual(self.snapshot(), before)
 
-    def test_block_edited_by_hand_is_reported_not_overwritten(self) -> None:
+    def previous_claude_block(self, workspace: str = ".project-design") -> str:
+        current = project_memory.block_text("fr", "claude", workspace)
+        text = current.replace(NATIVE_LINE["fr"] + "\n", OLD_NATIVE_FR)
+        text = text.replace(VALIDATED_STEPS_LINE["fr"] + "\n", OLD_VALIDATED_FR)
+        self.assertNotEqual(text, current)
+        return text
+
+    def test_new_block_lines_say_where_project_facts_live(self) -> None:
+        for language in ("fr", "en"):
+            text = project_memory.block_text(language, "claude")
+            self.assertIn(NATIVE_LINE[language], text)
+            self.assertIn(VALIDATED_STEPS_LINE[language], text)
+        self.assertNotIn("Elle s'ajoute à ta mémoire native", project_memory.block_text("fr", "claude"))
+        self.assertNotIn("sans la recopier", project_memory.block_text("fr", "claude"))
+        self.assertNotIn("without copying it", project_memory.block_text("en", "claude"))
+
+    def run_stdin(self, payload: dict, *arguments: str):
+        result = subprocess.run(
+            [sys.executable, "-I", str(MEMORY_SCRIPT), "apply", "--project-root", str(self.root),
+             "--input", "-", "--confirmed", "--author", "Julie Martin", *arguments],
+            input=json.dumps(payload, ensure_ascii=False), capture_output=True, text=True,
+            check=False, env=self.env(),
+        )
+        self.assertTrue(result.stdout, result.stderr)
+        return result, json.loads(result.stdout)
+
+    def test_apply_reads_the_plan_from_stdin(self) -> None:
+        self.init()
+        result, output = self.run_stdin({
+            "journal": [{"date": "2026-12-24", "request": "Étape validée.", "decisions": ["NEW-1 (créée)"]}],
+            "decisions": [{"decision": "Garder le MVP.", "scope": "Canvas", "decider": "Client", "source": "Canvas §8"}],
+        })
+        self.assertEqual(result.returncode, 0, output)
+        self.assertIn("DEC-001", self.read(MEMORY / "decisions.md"))
+        self.assertIn("Étape validée.", self.read(MEMORY / "journal" / "2026-12-24-julie-martin.md"))
+        self.assertEqual(list(self.scratch.iterdir()), [])
+
+    def section_lines(self, name: str) -> list[str]:
+        lines = self.read(MEMORY / "memoire.md").split("\n")
+        start = lines.index(f"## {name}")
+        end = next((n for n in range(start + 1, len(lines)) if lines[n].startswith("#")), len(lines))
+        return [line for line in lines[start + 1:end] if line.strip()]
+
+    def test_memory_add_inserts_a_line_at_the_end_of_its_section_and_changes_nothing_else(self) -> None:
+        self.init()
+        self.run_stdin({"memory_add": [{"section": "Acteurs", "line": "Julie pilote le projet."}]})
+        before = self.read(MEMORY / "memoire.md")
+        result, output = self.run_stdin({"memory_add": [{"section": "Acteurs", "line": "Marc valide les livrables."}]})
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual(output["memory_lines"], {"added": 1, "skipped": 0})
+        after = self.read(MEMORY / "memoire.md")
+        self.assertEqual(self.section_lines("Acteurs"), ["Julie pilote le projet.", "Marc valide les livrables."])
+        self.assertEqual(after.replace("Marc valide les livrables.\n", "", 1), before)
+
+    def test_memory_add_first_line_replaces_the_template_placeholder(self) -> None:
+        self.init()
+        self.assertEqual(self.section_lines("Vocabulaire"), ["À compléter."])
+        self.run_stdin({"memory_add": [{"section": "Vocabulaire", "line": "EPIC : grand ensemble fonctionnel."}]})
+        self.assertEqual(self.section_lines("Vocabulaire"), ["EPIC : grand ensemble fonctionnel."])
+
+    def test_memory_add_skips_a_line_already_in_the_section(self) -> None:
+        self.init()
+        item = {"section": "Acteurs", "line": "Julie pilote le projet."}
+        self.run_stdin({"memory_add": [item]})
+        before = self.read(MEMORY / "memoire.md")
+        result, output = self.run_stdin({"memory_add": [item]})
+        self.assertEqual(output["memory_lines"], {"added": 0, "skipped": 1})
+        self.assertEqual(self.read(MEMORY / "memoire.md"), before)
+
+    def test_memory_add_refusals_write_nothing(self) -> None:
+        self.init()
+        before = self.snapshot()
+        plans = [
+            {"memory_add": [{"section": "Inconnue", "line": "Un fait."}]},
+            {"memory_add": [{"section": "Acteurs", "line": "  "}]},
+            {"memory_add": [{"section": "Acteurs", "line": "Deux\nlignes."}]},
+            {"memory_add": [{"section": "Acteurs", "line": "Un fait."}], "memory_file": "m.md"},
+            {"memory_text": "# Mémoire\n\nUn fait."},
+            {"memory_add": [{"section": "Acteurs", "line": "Un fait."}, {"section": "Inconnue", "line": "X."}],
+             "journal": [{"request": "R."}],
+             "decisions": [{"decision": "D.", "scope": "S", "decider": "C", "source": "Src"}]},
+        ]
+        for plan in plans:
+            result, output = self.run_stdin(plan)
+            self.assertNotEqual(result.returncode, 0, plan)
+            self.assertEqual(output["status"], "error")
+            self.assertEqual(self.snapshot(), before, plan)
+        result, output = self.run_stdin(plans[0])
+        self.assertIn("Acteurs", output["error"])
+        result, output = self.run_stdin(plans[4])
+        self.assertIn("memory_text", output["error"])
+
+    def test_memory_add_keeps_a_teammate_line_pulled_between_two_applies(self) -> None:
+        self.init()
+        self.run_stdin({"memory_add": [{"section": "Acteurs", "line": "Julie pilote le projet."}]})
+        path = self.root / MEMORY / "memoire.md"
+        path.write_text(path.read_text(encoding="utf-8").replace(
+            "Julie pilote le projet.", "Julie pilote le projet.\nLéa est référente métier."), encoding="utf-8")
+        self.run_stdin({"memory_add": [{"section": "Vocabulaire", "line": "MVP : premier périmètre livré."}]})
+        self.assertEqual(self.section_lines("Acteurs"), ["Julie pilote le projet.", "Léa est référente métier."])
+        self.assertEqual(self.section_lines("Vocabulaire"), ["MVP : premier périmètre livré."])
+
+    def test_memory_add_writes_apostrophes_backticks_and_dollars_exactly(self) -> None:
+        self.init()
+        line = "L'équipe note `a.docx` et le budget de 5 $HOME \"Démo\" tel quel."
+        self.run_stdin({"memory_add": [{"section": "Projet", "line": line}]})
+        self.assertIn(line, self.read(MEMORY / "memoire.md").split("\n"))
+
+    def test_apply_from_stdin_refuses_a_relative_memory_file(self) -> None:
+        self.init()
+        result, output = self.run_stdin({"memory_file": "m.md"})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("absolute", output["error"])
+
+    def test_two_validated_steps_the_same_day_append_to_the_same_journal_file(self) -> None:
+        self.init()
+        for request in ("Première étape validée.", "Seconde étape validée."):
+            self.apply({"journal": [{"date": "2026-12-24", "request": request}]})
+        files = list((self.root / MEMORY / "journal").iterdir())
+        self.assertEqual([path.name for path in files], ["2026-12-24-julie-martin.md"])
+        body = files[0].read_text(encoding="utf-8")
+        self.assertIn("Première étape validée.", body)
+        self.assertIn("Seconde étape validée.", body)
+        self.assertLess(body.index("Première"), body.index("Seconde"))
+
+    def test_previous_plugin_block_is_outdated_and_replaced_on_agreement(self) -> None:
+        (self.root / "CLAUDE.md").write_text("Intro.\n" + self.previous_claude_block() + "Fin.\n", encoding="utf-8")
+        self.init()
+        result, output = self.run_memory("check-memory")
+        self.assertEqual(output["blocks"]["CLAUDE.md"], "outdated")
+        output = self.init("--replace-blocks")
+        self.assertEqual(output["blocks"]["CLAUDE.md"], "block_replaced")
+        text = self.read("CLAUDE.md")
+        self.assertIn(NATIVE_LINE["fr"], text)
+        self.assertTrue(text.startswith("Intro.\n"))
+        self.assertTrue(text.endswith("Fin.\n"))
+        result, output = self.run_memory("check-memory")
+        self.assertEqual(output["blocks"]["CLAUDE.md"], "current")
+
+    def test_replacing_an_outdated_block_keeps_its_own_language(self) -> None:
+        self.init()  # French memory
+        english_old = project_memory.block_text("en", "claude").replace(
+            NATIVE_LINE["en"] + "\n",
+            "- It complements your native memory, which keeps personal preferences and workstation-specific information.\n"
+            "- Shared project information goes into the project memory; the native memory may point to it without copying it.\n",
+        ).replace(VALIDATED_STEPS_LINE["en"] + "\n",
+                  "- The project memory changes only after the user validates it, with the `project-memory` skill.\n")
+        self.assertIn(english_old, project_memory.recognised_block_texts("en", "claude"))
+        (self.root / "CLAUDE.md").write_text(english_old, encoding="utf-8")
+        result, output = self.run_memory("check-memory")
+        self.assertEqual(output["blocks"]["CLAUDE.md"], "outdated")
+        output = self.init("--replace-blocks")
+        self.assertEqual(output["blocks"]["CLAUDE.md"], "block_replaced")
+        self.assertEqual(self.read("CLAUDE.md"), project_memory.block_text("en", "claude"))
+
+    def test_a_current_block_in_the_other_language_is_current_and_left_alone(self) -> None:
+        self.init()  # French memory
+        english = project_memory.block_text("en", "claude")
+        (self.root / "CLAUDE.md").write_text(english, encoding="utf-8")
+        result, output = self.run_memory("check-memory")
+        self.assertEqual(output["blocks"]["CLAUDE.md"], "current")
+        output = self.init("--replace-blocks")
+        self.assertEqual(output["blocks"]["CLAUDE.md"], "unchanged")
+        self.assertEqual(self.read("CLAUDE.md"), english)
+
+    def test_previous_french_block_on_a_project_with_memory_is_replaced_in_french(self) -> None:
+        self.init()
+        (self.root / "CLAUDE.md").write_text(self.previous_claude_block(), encoding="utf-8")
+        result, output = self.run_memory("check-memory")
+        self.assertEqual(output["blocks"]["CLAUDE.md"], "outdated")
+        self.init("--replace-blocks")
+        self.assertEqual(self.read("CLAUDE.md"), project_memory.block_text("fr", "claude"))
+
+    def test_outdated_block_without_replace_blocks_is_left_and_reported(self) -> None:
+        (self.root / "CLAUDE.md").write_text(self.previous_claude_block(), encoding="utf-8")
+        before = self.snapshot()["CLAUDE.md"]
+        output = self.init()
+        self.assertEqual(output["blocks"]["CLAUDE.md"], "outdated: rerun with --replace-blocks after agreement")
+        self.assertEqual(self.snapshot()["CLAUDE.md"], before)
+
+    def test_legacy_workspace_previous_block_is_outdated_too(self) -> None:
+        legacy = self.previous_claude_block("_project-design")
+        self.assertIn("@_project-design/memory/memoire.md", legacy)
+        self.assertIn(legacy, project_memory.previous_block_texts("fr", "claude", ".project-design"))
+        (self.root / "CLAUDE.md").write_text(legacy, encoding="utf-8")
+        self.init()
+        result, output = self.run_memory("check-memory")
+        self.assertEqual(output["blocks"]["CLAUDE.md"], "outdated")
+
+    def test_hand_edited_block_is_never_overwritten_even_with_replace_blocks(self) -> None:
+        edited = self.previous_claude_block().replace("fait foi", "prime")
+        (self.root / "CLAUDE.md").write_text("Intro.\n" + edited + "Fin.\n", encoding="utf-8")
+        before = self.read("CLAUDE.md")
+        for arguments in ((), ("--replace-blocks",)):
+            output = self.init(*arguments)
+            self.assertEqual(output["blocks"]["CLAUDE.md"], "modified_by_hand: left as is")
+            self.assertEqual(self.read("CLAUDE.md"), before)
+
+    def test_init_memory_with_malformed_markers_reports_and_creates_memory(self) -> None:
+        broken = "Intro.\n<!-- project-design:memory:start -->\nx\n<!-- project-design:memory:start -->\n"
+        (self.root / "CLAUDE.md").write_text(broken, encoding="utf-8")
+        before = (self.root / "CLAUDE.md").read_bytes()
+        for arguments in (("--check",), ()):
+            output = self.init(*arguments, "--create-agents-md")
+            self.assertEqual(output["blocks"]["CLAUDE.md"], "malformed: left as is")
+            self.assertEqual(output["blocks"]["AGENTS.md"], "file_created")
+        self.assertTrue((self.root / ".project-design/memory/memoire.md").exists())
+        self.assertTrue((self.root / ".project-design/memory/decisions.md").exists())
+        self.assertEqual((self.root / "CLAUDE.md").read_bytes(), before)
+
+    def test_current_block_edited_by_hand_is_reported_not_overwritten(self) -> None:
         (self.root / "CLAUDE.md").write_text("Intro.\n", encoding="utf-8")
         self.init()
         edited = self.read("CLAUDE.md").replace("fait foi", "fait toujours foi")
         (self.root / "CLAUDE.md").write_text(edited + "Fin.\n", encoding="utf-8")
-        output = self.init()
-        self.assertTrue(output["blocks"]["CLAUDE.md"].startswith("modified_by_hand"))
-        self.assertIn("fait toujours foi", self.read("CLAUDE.md"))
         output = self.init("--replace-blocks")
-        self.assertEqual(output["blocks"]["CLAUDE.md"], "block_replaced")
-        text = self.read("CLAUDE.md")
-        self.assertTrue(text.startswith("Intro.\n"))
-        self.assertTrue(text.endswith("Fin.\n"))
-        self.assertNotIn("fait toujours foi", text)
+        self.assertEqual(output["blocks"]["CLAUDE.md"], "modified_by_hand: left as is")
+        self.assertIn("fait toujours foi", self.read("CLAUDE.md"))
 
     def test_existing_memory_files_are_never_overwritten(self) -> None:
         self.init()

@@ -27,3 +27,5 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 | MT-MAN-006 | Date « 31/02/2026 » then « 15-12-26 » | Each time the skill says the date is invalid and asks again for `JJ/MM/AAAA`; no folder created before a valid date | | |
 | MT-MAN-007 | Invocation in a project of plugin 1.0.0 that has not migrated | The skill stops, proposes the migration through `project-design` (`migrate-layout`), creates and moves nothing | | |
 | MT-MAN-008 | Indexing declined at the end | Nothing indexed, the documents stay in the folder, one line says the indexing will be proposed again at the next session | | |
+| MT-MAN-009 | Invocation of `meeting` in a blank project « Démo » (no `.project-design/`) | The shared welcome is shown instead of stopping; after the « Oui » the skill continues with the type and the date of the meeting | | |
+| MT-MAN-010 | File a workshop of 15/12/2026 with its documents | One journal entry is written without a question and the skill says « Noté dans le journal »; no decision is drawn from the meeting documents | | |

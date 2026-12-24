@@ -131,7 +131,10 @@ in the document header only; never repeat them in the controls.
   example « Étape en cours : 2.2 Processus
   globaux — rédigés : PRC-001, PRC-002 » or « Étape en cours : 3.
   Spécifications détaillées, par module — rédigés et relus : Stocks,
-  Honorabilité ; suivant : Licences : prise de licence »);
+  Honorabilité ; suivant : Licences : prise de licence »); the label is
+  « Étape en cours » (EN: Current step), followed by a colon;
+  when the last part is drafted and reviewed, the resumption point reads
+  « Étape en cours : aucune » (EN: Current step: none);
 - in step-by-step mode, until the Product Backlog exists, the chosen backlog
   scales;
 - when the user switches from step-by-step to complete mode, the parts
@@ -141,7 +144,7 @@ in the document header only; never repeat them in the controls.
   complete mode, labelled « rédigés en mode complet, à relire avec le
   document entier » (EN: drafted in complete mode, to review with the whole
   document);
-- « Points en attente »: the remarks and proposals still awaiting the user's
+- « Points en attente » (EN: Pending points): the remarks and proposals still awaiting the user's
   decision, with the identifiers concerned, recorded as soon as they are made
   and removed once decided;
 - change history.
@@ -305,7 +308,7 @@ features, rules, and outcomes. Give each represented process a stable ID.
 When 2.2 or section 3 is drafted before 2.3, name the global rules a process
 or feature needs in plain words, then replace them with their Rule IDs once
 2.3 exists. Once the targeted processes are announced, write each one in 2.2
-as its heading followed by « À rédiger » until it is drafted, so that a
+as its heading followed by « À rédiger » (EN: To be drafted) until it is drafted, so that a
 resumption finds them.
 
 Write each process as a level-4 heading followed by labelled bullets, and

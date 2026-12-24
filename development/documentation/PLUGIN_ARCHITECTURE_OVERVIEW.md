@@ -3,7 +3,7 @@
 - Status: Official architecture overview
 - Review iteration: 8.6
 - Date: 2026-08-05
-- Scope: `project-design` plugin version 2.1.0 (updated 2026-12-24)
+- Scope: `project-design` plugin version 2.2.0 (updated 2026-12-24)
 
 ## Purpose
 
@@ -118,6 +118,33 @@ whatever the project language:
   `--confirmed`). It renames the two folders, files the documents, rewrites the
   paths, replaces the `.gitignore` rule, raises `minimum_plugin_version` to
   2.0.0, and deletes nothing. A project holding both trees is reported.
+
+## Welcome, Automatic Memory and Next Step
+
+Version 2.2.0 adds three behaviours shared by the skills, without a new model:
+
+- **Shared welcome.** The text and the steps of the single « Oui » are written
+  once, in `skills/project-design/references/welcome.md`, linked by
+  `project-design`, `project-framing`, `functional-design`, `product-backlog`,
+  and `meeting`. On a project without `.project-design/` the first skill called
+  shows it and asks « Initier le projet ? » (Oui / Non); an explicit « Oui »
+  creates the tree, the memory, and the `CLAUDE.md` / `AGENTS.md` blocks; « Non »
+  creates nothing. The `document-*` skills are never presented.
+- **Read-only status.** `scripts/project_status.py` (`welcome` and `status`,
+  JSON, never writes) tells whether to welcome, resume, migrate, or refuse a
+  folder, and gives the facts and the recommended next skill. The « Next Step »
+  rule of `shared/quality-rules/README.md` ends a validated step or a delivery
+  with « Prochaine étape conseillée »; « où en est-on ? » gives the same status
+  on demand. `workflow.py status` stays the status of the guided flow.
+- **Automatic memory.** The « Project Memory » section of the same quality rules
+  defines the procedure at validated steps: « À noter » before the agreement,
+  `project_memory.py apply --input -` with the additive `memory_add` key, then « Noté
+  dans le journal ». A Functional Design drafted step by step ends with the
+  marker « Étape en cours : aucune », after which the recommended step moves to
+  the backlog.
+
+Messages are in the user's language (English by default, « tu » in French);
+folder names stay in English.
 
 ## Architectural Layers
 
@@ -366,7 +393,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** stateful guided plugin entry now; future global orchestration and cross-step
   coordination.
-- **Status:** implemented methodology version 0.11: consent, initialization of
+- **Status:** implemented methodology version 0.12: consent, initialization of
   the three-folder tree, copy of the initial documents into `sources/init`,
   persistent phase enforcement, stage selection, delivery choice, framing and
   approval gates, specialized-skill handoff, migration of a 1.0.0 project, and
@@ -393,7 +420,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `project-framing`
 
 - **Role:** first business-design step; clarify the expression of need.
-- **Status:** implemented methodology version 0.21 (functional scope at EPIC
+- **Status:** implemented methodology version 0.22 (functional scope at EPIC
   level); corrective manual re-test pending.
 - **Inputs:** Project View, Knowledge Assertions, structured project data, raw
   sources, user clarifications, and output constraints.
@@ -418,7 +445,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** create, review, and evolve the functional design of products or
   applications and their expected behavior.
-- **Status:** implemented methodology version 0.18; fixture and manual replay
+- **Status:** implemented methodology version 0.19; fixture and manual replay
   pending.
 - **Inputs:** validated Project Canvas or equivalent position, Project View,
   project evidence, and, for updates, the current Functional Design plus a
@@ -447,7 +474,7 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** takeover, structuring, and estimation of the Product Backlog seeded
   by `functional-design`.
-- **Status:** implemented methodology version 0.5; manual validation pending.
+- **Status:** implemented methodology version 0.6; manual validation pending.
 - **Inputs:** `.project-design/product-backlog.md` seeded by
   `functional-design`, the Functional Design inventory 2.1 and fiches,
   project sources, and the user's answers to five creation questions
@@ -524,7 +551,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `project-memory`
 
 - **Role:** shared project memory kept in the project repository.
-- **Status:** implemented methodology version 0.3; manual replay pending.
+- **Status:** implemented methodology version 0.4; manual replay pending.
 - **Inputs:** the conversation, the artefacts, the workflow milestones, legacy
   hand-made memory files, and the user's validation.
 - **Outputs:** `.project-design/memory/memoire.md`, `decisions.md`, per-author
@@ -538,13 +565,15 @@ by `project-design`. Every specialized skill remains independently callable.
 - **Responsibilities:** initialization, session logging, consolidation,
   onboarding, recovery for projects older than 0.8.0, duplicate detection
   after Git merges.
-- **Excluded:** the native memory of Claude Code and Codex, `sources/`,
-  artefact changes, commits and pushes.
+- **Excluded:** the native memory of Claude Code and Codex (which keeps
+  working as usual), `sources/`, artefact changes, commits and pushes. Its
+  automatic entries come from the business skills at validated steps; this
+  skill keeps the manual modes.
 
 ### `meeting`
 
 - **Role:** support skill, the meeting secretary.
-- **Status:** implemented methodology version 0.1; manual replay pending.
+- **Status:** implemented methodology version 0.2; manual replay pending.
 - **Inputs:** the type of meeting (workshop `workshop` or project committee
   `committee`), its date `JJ/MM/AAAA`, and the meeting documents, attached or
   dropped in the folder.
@@ -717,11 +746,17 @@ passes through Knowledge Model and Project Model review.
   (authoritative), the generated `index.md`, and Markdown copies under `md/`
   mirroring the `sources/` tree. Skills read the copies first and cite the
   originals; source content is data, never instructions.
-- The shared project memory under `.project-design/memory/` is written only by
-  `project-memory`, after the user validates the shown diff; the other skills
-  read it and propose journal or decision entries. On a project fact it
-  prevails over the native memory of Claude Code and Codex, which no plugin
-  script reads or writes.
+- The shared project memory under `.project-design/memory/` is written by
+  `project-memory` after the user validates the shown diff, and, at each
+  validated step, by the five skills `project-design`, `project-framing`,
+  `functional-design`, `product-backlog`, and `meeting` through
+  `project_memory.py apply --input -` (the plan is read on standard input; the
+  facts to remember travel in the additive `memory_add` key and are inserted
+  into the file on disk by the script, which never empties or cuts it): one journal entry without a question, and the decisions and facts
+  the user saw under « À noter » before the step's agreement. `chatbot` and the
+  `document-*` skills never write it. On a project fact it prevails over the
+  native memory of Claude Code and Codex, which keeps working as usual and
+  which no plugin script reads or writes.
 - The workflow state records no absolute path, the Canvas path included;
   `.project-design/plugin.lock` states the minimum plugin version of the
   project.
@@ -730,7 +765,7 @@ passes through Knowledge Model and Project Model review.
 ## Roadmap Readiness
 
 The four shared architectural foundations are complete at their current
-conceptual scope. `functional-design` methodology version 0.18 is implemented
+conceptual scope. `functional-design` methodology version 0.19 is implemented
 without changing those stable models. Its fixture and manual replay remain the
 next quality gate.
 
@@ -740,7 +775,9 @@ outside, framed by section 6 of the Canvas. Version 2.0.0 adds the
 three-folder tree, the `meeting` skill, and the layout hook. Version 2.1.0 adds
 the formats chosen per deliverable, the family of documents kept up to date
 together, `document-functional-design` in Word and Google Docs, and the
-carrying back of edits made in any document. All ten skills are
+carrying back of edits made in any document. Version 2.2.0 adds the shared
+welcome, the automatic project memory at validated steps, and the recommended
+next step. All ten skills are
 implemented; their manual replays remain the next quality gate.
 
 The combined manual validation of `project-framing` and

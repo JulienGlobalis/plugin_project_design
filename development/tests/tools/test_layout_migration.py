@@ -33,7 +33,7 @@ from test_memory_guard import AUDIT_RUNNER  # noqa: E402
 
 # Loading block written by plugin 1.0.0 in CLAUDE.md, copied as text from
 # project_memory.block_text("fr", "claude") at commit 9308ff7 (not rebuilt
-# with legacy_block_text, so that the comparison proves something).
+# from the code, so that the comparison proves something).
 CLAUDE_BLOCK_1_0_0 = (
     "<!-- project-design:memory:start -->\n"
     "## Mémoire de projet (project-design)\n"

@@ -392,7 +392,7 @@ class FunctionalDesignContractTests(unittest.TestCase):
             "hand over to `document-functional-design` in Markdown, without asking",
             "including each validated step",
             "`document-product-backlog` (when it changed the seeded backlog)",
-            "METHODOLOGY VERSION 0.18",
+            "METHODOLOGY VERSION 0.19",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill)
@@ -402,7 +402,7 @@ class FunctionalDesignBacklogTakeoverTests(unittest.TestCase):
     def test_functional_design_stops_writing_a_backlog_taken_over(self) -> None:
         skill = " ".join(SKILL.read_text(encoding="utf-8").split())
         backlog = " ".join(BACKLOG.read_text(encoding="utf-8").split())
-        self.assertIn("METHODOLOGY VERSION 0.18", skill)
+        self.assertIn("METHODOLOGY VERSION 0.19", skill)
         self.assertIn("## After Takeover by product-backlog", BACKLOG.read_text(encoding="utf-8"))
         for text in (skill, backlog):
             self.assertIn("Once `product-backlog` manages the backlog (marker « Géré par `product-backlog` »), "

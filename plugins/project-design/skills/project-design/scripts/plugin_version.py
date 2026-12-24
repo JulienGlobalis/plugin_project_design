@@ -8,7 +8,7 @@ a file of the installed bundle, which may live under `~/.claude/` or
 
 from __future__ import annotations
 
-PLUGIN_VERSION = "2.1.0"
+PLUGIN_VERSION = "2.2.0"
 # Format of the shared project memory in <workspace>/memory/. Raise it
 # only with a migration in project_memory.py.
 MEMORY_FORMAT = 1

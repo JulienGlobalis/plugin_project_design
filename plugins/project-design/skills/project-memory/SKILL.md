@@ -1,6 +1,6 @@
 ---
 name: project-memory
-description: Initialize, update, consolidate, recover, and present the shared project memory that project-design keeps in the project repository under `.project-design/memory/` — project context, vocabulary, common instructions, a decision register (DEC-nnn), and a per-author daily journal — shared through Git between project managers. Use to set up the memory and its CLAUDE.md and AGENTS.md loading blocks, to log a working session (journal entries, decisions, memory additions validated by the user), to consolidate an oversized memory, to onboard a project manager joining the project, or to recover the memory of a project created before plugin 0.8.0 or not yet migrated to the 2.0.0 tree. Never touches the native memory of Claude Code or Codex.
+description: Initialize, update, consolidate, recover, and present the shared project memory that project-design keeps in the project repository under `.project-design/memory/` — project context, vocabulary, common instructions, a decision register (DEC-nnn), and a per-author daily journal — shared through Git between project managers. Use to set up the memory and its CLAUDE.md and AGENTS.md loading blocks, to log a working session (journal entries, decisions, memory additions validated by the user), to consolidate an oversized memory, to onboard a project manager joining the project, or to recover the memory of a project created before plugin 0.8.0 or not yet migrated to the 2.0.0 tree. No plugin script touches the native memory of Claude Code or Codex, which keeps working as usual.
 ---
 
 # Project Memory
@@ -22,11 +22,11 @@ Act as the project's records keeper.
 
 **Posture:** factual and concise; shows the diff and waits for validation.
 
-**Limits:** changes no artefact, source, or workflow state; never touches the native memory.
+**Limits:** changes no artefact, source, or workflow state; no script of the plugin touches the native memory.
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.3 (HIDDEN WORKSPACE `.project-design/`; A 1.0.0 PROJECT NOT MIGRATED KEEPS `_project-design/`; CORE ORIENTATION AND ROLE); MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.4 (AUTOMATIC ENTRIES COME FROM THE BUSINESS SKILLS, NATIVE MEMORY KEEPS WORKING; HIDDEN WORKSPACE `.project-design/`; A 1.0.0 PROJECT NOT MIGRATED KEEPS `_project-design/`; CORE ORIENTATION AND ROLE); MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -64,15 +64,16 @@ for backlog values typed in a document); never fix it here.
 | | Native memory (Claude Code, Codex) | Project memory (this skill) |
 | --- | --- | --- |
 | Location | On the workstation, managed by the agent | In the repository, versioned by Git |
-| Content | Personal preferences, way of working with the user, workstation facts | Project context, business vocabulary, common instructions, decisions, requests and results |
+| Content | Personal preferences, way of working with the user, workstation facts, managed by the agent under its own rules | Project context, business vocabulary, common instructions, decisions, requests and results |
 | Sharing | None | Every workstation that clones the repository |
-| Management | The agent, by its own rules | This skill, after the user's validation |
+| Management | The agent, under its own rules, including while a skill runs | This skill on request; the business skills at validated steps, with the user's validation |
 
-- Never read, write, list, or move the native memory of Claude Code
-  (`~/.claude/`) or Codex (`~/.codex/`), and never disable its mechanisms. The
-  scripts refuse such paths.
-- Do not duplicate: shared project information goes into the project memory;
-  the native memory may point to it without copying it.
+- No plugin script reads, writes, lists, or moves the native memory of Claude
+  Code (`~/.claude/`) or Codex (`~/.codex/`) (the scripts refuse such paths),
+  and no skill copies project content there or disables native memory. The
+  agent keeps using its native memory as it normally does, including while a
+  skill runs.
+- Shared project information goes into the project memory.
 - When a project fact differs between the two memories, the project memory
   prevails: report the gap to the user instead of settling it silently.
 - A personal preference (language, tone, answer format) stays in the native
@@ -107,7 +108,11 @@ report its reason.
 | `scan-legacy` | Find hand-made memory files and what a recovery can reuse |
 
 Write the plan JSON in a temporary folder of the session, never inside
-`sources/`, `documents/`, or `.project-design/`.
+`sources/`, `documents/`, or `.project-design/`. `--input -` (plan on standard
+input) and the plan key `memory_add` (a list of `{section, line}` items added to
+the file on disk, never replacing or cutting it) also exist; `memory_file` (a
+whole new `memoire.md`, shown by `--check` as a diff) stays for the manual
+modes.
 
 ## Modes
 
@@ -125,12 +130,27 @@ Write the plan JSON in a temporary folder of the session, never inside
 4. Run `init-memory --check`, show the diff, then `--confirmed`.
 
 Only the delimited block is added; the rest of both files is never rewritten.
-A second initialization changes nothing. A block edited by hand is reported
-and left as is: replace it with `--replace-blocks` only after the user agrees.
+A second initialization changes nothing. The status `outdated` means a block
+the plugin wrote with an older version: `--replace-blocks` updates it, only
+after the user agrees. A block edited by hand is reported (`modified_by_hand`)
+and never overwritten, even with `--replace-blocks`.
+
+### Outdated loading block
+
+Whenever a mode runs `check-memory` or `init-memory` (onboarding,
+consolidation, recovery, and the « Autres options » entry of `project_status.py
+status`), handle a managed block the same way. A block reported `outdated` was
+written by an earlier plugin version: offer once per conversation to update it,
+and on agreement run `init-memory --replace-blocks` (`--check`, diff, then
+`--confirmed`); the block keeps its language. A block reported
+`modified_by_hand` or `malformed` is reported once and never overwritten.
 
 ### log-session
 
-On the user's request, typically at the end of a working session:
+On the user's request, for what happened outside validated steps (the business
+skills `project-design`, `project-framing`, `functional-design`,
+`product-backlog`, and `meeting` write the journal and the validated decisions
+themselves at validated steps):
 
 1. Draft, from the conversation, the journal entries (request rephrased,
    result, files touched, decisions created or changed), the new decisions or
@@ -228,7 +248,7 @@ format: `check-memory` reports it and this skill proposes the migration.
 ## Boundaries
 
 - Never write without the user's validation of the shown diff.
-- Never read or write `~/.claude/` or `~/.codex/` through the plugin.
+- Never read or write `~/.claude/` or `~/.codex/` through the plugin scripts.
 - Never record an absolute path, a workstation name, or an e-mail address.
 - Never change `sources/`, the artefacts, the documents, or the workflow
   state; propose a decision entry instead of editing an artefact.

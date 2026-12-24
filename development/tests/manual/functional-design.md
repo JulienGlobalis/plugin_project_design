@@ -179,6 +179,16 @@ approval from the fact that a fixture exists.
 | In a project made with plugin 1.0.0 that has not migrated, the skill keeps the 1.0.0 behaviour and proposes the migration once per conversation, without creating `documents/` | Dans un projet fait avec le plugin 1.0.0 non migré, le skill conserve le comportement 1.0.0 et propose la migration une fois par conversation, sans créer `documents/` | | |
 | The separate version-difference file, when accepted, is handed to `document-functional-design` and lands in `documents/functional-design/` | Le fichier séparé des différences, s'il est accepté, est transmis à `document-functional-design` et arrive dans `documents/functional-design/` | | |
 
+## Welcome, Memory and Next Step (2.2.0)
+
+| Criterion | Critères FR | Result | Evidence |
+| --- | --- | --- | --- |
+| Called directly on a blank project of the project « Démo », the skill shows the shared welcome and asks « Initier le projet ? » before creating anything, then presents its role and continues after the « Oui » | Appelé directement sur un projet vierge « Démo », le skill montre l'accueil commun et demande « Initier le projet ? » avant toute création, puis présente son rôle et continue après le « Oui » | | |
+| At a validated step (a step agreement, the full drafting agreement, or the delivery) the agreement message lists the decisions and facts under « À noter »; the same « oui » validates them, one journal entry is written and the skill says « Noté dans le journal » with the `DEC-nnn` created | À une étape validée (accord d'étape, accord de rédaction complète ou livraison), le message d'accord liste les décisions et les faits sous « À noter » ; le même « oui » les valide, une entrée de journal est écrite et le skill dit « Noté dans le journal » avec les `DEC-nnn` créés | | |
+| A decision not shown under « À noter » is not written to the register; only the journal entry is | Une décision non montrée sous « À noter » n'est pas écrite au registre ; seule l'entrée de journal l'est | | |
+| When the last step of a step-by-step drafting is agreed, the controls end with « Étape en cours : aucune » and the « Prochaine étape conseillée » line moves to `product-backlog` | Quand la dernière étape d'une rédaction pas à pas est acceptée, les contrôles se terminent par « Étape en cours : aucune » et la ligne « Prochaine étape conseillée » passe à `product-backlog` | | |
+| A Functional Design finished with 2.1.0, whose controls end with « suivant : aucun » and whose backlog is taken over by `product-backlog`, is read as finished and the recommended next step is `product-backlog` | Une conception fonctionnelle terminée avec la 2.1.0, dont les contrôles finissent par « suivant : aucun » et dont le backlog est repris par `product-backlog`, est lue comme terminée et l'étape conseillée est `product-backlog` | | |
+
 ## Document Formats and Carrying Back Edits (2.1.0)
 
 | Criterion | Critères FR | Result | Evidence |

@@ -768,7 +768,7 @@ def replace_block(text: str, agent: str) -> tuple[str, str, tuple[int, int] | No
     if any(same(project_memory.block_text(language, agent)) for language in languages):
         return "current", text, (start, end)
     for language in languages:
-        if same(project_memory.legacy_block_text(language, agent)):
+        if any(same(known) for known in project_memory.recognised_block_texts(language, agent)):
             new_segment = project_memory.block_text(language, agent)
             if not normalized.endswith("\n"):
                 new_segment = new_segment[:-1]

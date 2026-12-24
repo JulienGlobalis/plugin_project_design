@@ -42,14 +42,14 @@ SKILLS = REPOSITORY_ROOT / "plugins/project-design/skills"
 COMMON = (LINK, "never asked again once recorded")
 BUSINESS = {
     "project-design": (
-        "0.11",
+        "0.12",
         "set-delivery --formats",
         "Le Markdown est toujours produit",
         "none, Word, Google Docs or both",
         "never ask for a template",
     ),
     "project-framing": (
-        "0.21",
+        "0.22",
         "document_state.py set-formats --deliverable project-canvas",
         "none, Word, Google Docs or both",
         "A frozen Canvas changes only on the user's express request",
@@ -59,7 +59,7 @@ BUSINESS = {
         "Clarification",
     ),
     "functional-design": (
-        "0.18",
+        "0.19",
         "formats of the Functional Design (Word, Google Docs)",
         "formats of the Product Backlog (Excel, Google Sheets)",
         "set-formats",
@@ -68,7 +68,7 @@ BUSINESS = {
         "identifiers stay stable",
     ),
     "product-backlog": (
-        "0.5",
+        "0.6",
         "every member of the family (Markdown, Excel, Google Sheets)",
         "Périmètre",
         "columns the user added",
@@ -457,7 +457,7 @@ class DocumentFamilyContractTests(unittest.TestCase):
         changelog = (REPOSITORY_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         context = (REPOSITORY_ROOT / "development/PROJECT_CONTEXT.md").read_text(encoding="utf-8")
         checks = (
-            (guide, "Dernière vérification : 24 décembre 2026 (version 2.1.0)"),
+            (guide, "Dernière vérification : 24 décembre 2026 (version 2.2.0)"),
             (guide, "Le Markdown est toujours produit. Présentation neutre pour l'instant : tu pourras plus tard fournir ton propre modèle."),
             (guide, "Word ou Google Docs"),
             (guide, "Excel ou Google Sheets"),
@@ -482,7 +482,7 @@ class DocumentFamilyContractTests(unittest.TestCase):
             (bundle_readme, "Word or Google Docs"),
             (bundle_readme, "carried back"),
             (overview, "Document Family and Carrying Back Changes"),
-            (overview, "version 2.1.0"),
+            (overview, "version 2.2.0"),
         )
         for text, phrase in checks:
             with self.subTest(phrase=phrase):
@@ -498,7 +498,7 @@ class DocumentFamilyContractTests(unittest.TestCase):
         for manifest in (".claude-plugin", ".codex-plugin"):
             text = (REPOSITORY_ROOT / "plugins/project-design" / manifest / "plugin.json").read_text(encoding="utf-8")
             with self.subTest(manifest=manifest):
-                self.assertIn('"version": "2.1.0', text)
+                self.assertIn('"version": "2.2.0', text)
 
 
     def test_documentation_does_not_restate_the_2_0_0_formats(self) -> None:

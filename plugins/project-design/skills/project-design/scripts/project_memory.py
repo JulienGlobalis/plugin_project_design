@@ -126,10 +126,9 @@ LABELS: dict[str, dict[str, Any]] = {
         ],
         "rules": [
             "- Cette mémoire de projet est partagée par Git entre les chefs de projet : contexte, vocabulaire, consignes communes, décisions (`{workspace}/memory/decisions.md`) et journal (`{workspace}/memory/journal/`).",
-            "- Elle s'ajoute à ta mémoire native, qui garde les préférences personnelles et les informations propres au poste.",
-            "- Une information de projet partagée va dans la mémoire de projet ; la mémoire native peut y renvoyer, sans la recopier.",
+            "- Les faits du projet partagés avec l'équipe vivent dans cette mémoire du dépôt ; ta mémoire locale de Claude Code ou de Codex continue de fonctionner comme d'habitude.",
             "- En cas de contradiction sur un fait du projet, la mémoire de projet fait foi : signale l'écart au lieu de trancher.",
-            "- La mémoire de projet ne change qu'après validation de l'utilisateur, avec le skill `project-memory`.",
+            "- La mémoire de projet se tient à jour aux étapes validées : le journal est noté seul, les décisions et faits à retenir sont enregistrés avec l'accord de l'étape ; un fait appris en conversation attend la prochaine étape validée.",
         ],
     },
     "en": {
@@ -173,13 +172,32 @@ LABELS: dict[str, dict[str, Any]] = {
         ],
         "rules": [
             "- This project memory is shared through Git between project managers: context, vocabulary, common instructions, decisions (`{workspace}/memory/decisions.md`), and journal (`{workspace}/memory/journal/`).",
-            "- It complements your native memory, which keeps personal preferences and workstation-specific information.",
-            "- Shared project information goes into the project memory; the native memory may point to it without copying it.",
+            "- Project facts shared with the team live in this repository memory; your local Claude Code or Codex memory keeps working as usual.",
             "- When a project fact contradicts the native memory, the project memory prevails: report the gap instead of settling it.",
-            "- The project memory changes only after the user validates it, with the `project-memory` skill.",
+            "- The project memory keeps itself up to date at validated steps: the journal is written on its own, decisions and facts to remember are saved with the step's agreement; a fact learned in conversation waits for the next validated step.",
         ],
     },
 }
+
+# Rules lines of the block written by every release from 0.8.0 to 2.1.0, kept so that
+# such a block is recognised as the plugin's own (outdated) and not as hand-edited.
+PREVIOUS_RULES: dict[str, list[str]] = {
+    "fr": [
+        "- Cette mémoire de projet est partagée par Git entre les chefs de projet : contexte, vocabulaire, consignes communes, décisions (`{workspace}/memory/decisions.md`) et journal (`{workspace}/memory/journal/`).",
+        "- Elle s'ajoute à ta mémoire native, qui garde les préférences personnelles et les informations propres au poste.",
+        "- Une information de projet partagée va dans la mémoire de projet ; la mémoire native peut y renvoyer, sans la recopier.",
+        "- En cas de contradiction sur un fait du projet, la mémoire de projet fait foi : signale l'écart au lieu de trancher.",
+        "- La mémoire de projet ne change qu'après validation de l'utilisateur, avec le skill `project-memory`.",
+    ],
+    "en": [
+        "- This project memory is shared through Git between project managers: context, vocabulary, common instructions, decisions (`{workspace}/memory/decisions.md`), and journal (`{workspace}/memory/journal/`).",
+        "- It complements your native memory, which keeps personal preferences and workstation-specific information.",
+        "- Shared project information goes into the project memory; the native memory may point to it without copying it.",
+        "- When a project fact contradicts the native memory, the project memory prevails: report the gap instead of settling it.",
+        "- The project memory changes only after the user validates it, with the `project-memory` skill.",
+    ],
+}
+
 STATUS_LOOKUP = {
     label: key
     for labels in LABELS.values()
@@ -393,19 +411,38 @@ def decisions_template(language: str) -> str:
     ]) + "\n"
 
 
-def block_text(language: str, agent: str, workspace: str = project_paths.WORKSPACE) -> str:
+def render_block(language: str, agent: str, rules: list[str], workspace: str) -> str:
     labels = LABELS[language]
     load = labels["claude_load"] if agent == "claude" else labels["codex_load"]
-    lines = [*load, "", *labels["rules"]]
+    lines = [*load, "", *rules]
     body = [line.format(workspace=workspace) for line in lines]
     return "\n".join(
         [BLOCK_START, labels["block_title"], "", *body, BLOCK_END]
     ) + "\n"
 
 
-def legacy_block_text(language: str, agent: str) -> str:
-    """Loading block of a 1.0.0 project that keeps `_project-design/`."""
-    return block_text(language, agent, project_paths.LEGACY_WORKSPACE)
+def block_text(language: str, agent: str, workspace: str = project_paths.WORKSPACE) -> str:
+    return render_block(language, agent, LABELS[language]["rules"], workspace)
+
+
+def recognised_block_texts(language: str, agent: str) -> list[str]:
+    """Every block the plugin wrote in `language`: previous or current rules, both workspaces."""
+    return [
+        render_block(language, agent, rules, workspace)
+        for rules in (PREVIOUS_RULES[language], LABELS[language]["rules"])
+        for workspace in (project_paths.WORKSPACE, project_paths.LEGACY_WORKSPACE)
+    ]
+
+
+def previous_block_texts(language: str, agent: str, workspace: str = project_paths.WORKSPACE) -> list[str]:
+    """Every block text the plugin recognises as its own, except the current one."""
+    current = block_text(language, agent, workspace)
+    return [
+        text
+        for known in LABELS
+        for text in recognised_block_texts(known, agent)
+        if text != current
+    ]
 
 
 def find_block(text: str) -> tuple[int, int] | None:
@@ -421,6 +458,17 @@ def find_block(text: str) -> tuple[int, int] | None:
     return start, end
 
 
+def classify_block(found: str, agent: str, workspace: str) -> tuple[str, str | None]:
+    """(`current` or `outdated` or `modified`, language of the block when recognised)."""
+    for language in LABELS:
+        if found == block_text(language, agent, workspace):
+            return "current", language
+    for language in LABELS:
+        if found in recognised_block_texts(language, agent):
+            return "outdated", language
+    return "modified", None
+
+
 def block_status(root: Path, agent: str, language: str, paths: MemoryPaths) -> str:
     text = read_text(root, root / INSTRUCTION_FILES[agent])
     if text is None:
@@ -431,7 +479,7 @@ def block_status(root: Path, agent: str, language: str, paths: MemoryPaths) -> s
         return "malformed"
     if located is None:
         return "absent"
-    return "current" if text[located[0]:located[1]] == block_text(language, agent, paths.workspace) else "modified"
+    return classify_block(text[located[0]:located[1]], agent, paths.workspace)[0]
 
 
 # --- Decisions -------------------------------------------------------------
@@ -681,20 +729,31 @@ def init_memory(
             else:
                 blocks[name] = "missing_file: ask the user, then rerun with the create flag"
             continue
-        located = find_block(text)
+        try:
+            located = find_block(text)
+        except ProjectMemoryError:
+            blocks[name] = "malformed: left as is"
+            continue
         if located is None:
             separator = "" if text.endswith("\n\n") or not text else (
                 "\n" if text.endswith("\n") else "\n\n"
             )
             changes.set(name, text + separator + wanted)
             blocks[name] = "block_added"
-        elif text[located[0]:located[1]] == wanted:
-            blocks[name] = "unchanged"
-        elif replace_blocks:
-            changes.set(name, text[: located[0]] + wanted + text[located[1]:])
-            blocks[name] = "block_replaced"
         else:
-            blocks[name] = "modified_by_hand: left as is; rerun with --replace-blocks after agreement"
+            found = text[located[0]:located[1]]
+            kind, block_language = classify_block(found, agent, paths.workspace)
+            if kind == "current":
+                blocks[name] = "unchanged"
+            elif kind == "outdated":
+                if replace_blocks:
+                    own = block_text(block_language or language, agent, paths.workspace)
+                    changes.set(name, text[: located[0]] + own + text[located[1]:])
+                    blocks[name] = "block_replaced"
+                else:
+                    blocks[name] = "outdated: rerun with --replace-blocks after agreement"
+            else:
+                blocks[name] = "modified_by_hand: left as is"
     result = changes.finish(check, confirmed, blocks=blocks, language=language)
     if not check:
         (root / paths.journal).mkdir(parents=True, exist_ok=True)
@@ -714,20 +773,71 @@ def resolve_tokens(value: Any, mapping: dict[str, str]) -> Any:
     return value
 
 
+def add_memory_lines(current: str, items: Any) -> tuple[str, dict[str, int]]:
+    """`current` with each line of `items` added at the end of its `## ` section; nothing else changes."""
+    if not isinstance(items, list):
+        raise ProjectMemoryError("memory_add must be a list of {section, line} objects")
+    lines = current.split("\n")
+    headings = {
+        line[3:].strip(): number for number, line in enumerate(lines) if line.startswith("## ")
+    }
+    placeholders = {labels["todo"] for labels in LABELS.values()}
+    for index, item in enumerate(items, start=1):
+        if not isinstance(item, dict) or set(item) - {"section", "line"}:
+            raise ProjectMemoryError(f"memory_add {index}: an object with section and line only")
+        section, line = item.get("section"), item.get("line")
+        if not isinstance(section, str) or section.strip() not in headings:
+            raise ProjectMemoryError(
+                f"memory_add {index}: unknown section; existing sections: {', '.join(headings) or 'none'}"
+            )
+        if not isinstance(line, str) or not line.strip():
+            raise ProjectMemoryError(f"memory_add {index}: the line is empty")
+        if "\n" in line or "\r" in line:
+            raise ProjectMemoryError(f"memory_add {index}: the line must hold one sentence, no line break")
+    added = skipped = 0
+    for item in items:
+        lines_now = lines
+        start = next(
+            number for number, line in enumerate(lines_now)
+            if line.startswith("## ") and line[3:].strip() == item["section"].strip()
+        )
+        end = next(
+            (number for number in range(start + 1, len(lines_now)) if lines_now[number].startswith("#")),
+            len(lines_now),
+        )
+        body = range(start + 1, end)
+        text = item["line"].strip()
+        if any(lines_now[number].strip() == text for number in body):
+            skipped += 1
+            continue
+        last = max((number for number in body if lines_now[number].strip()), default=None)
+        if last is not None and all(
+            lines_now[number].strip() in placeholders for number in body if lines_now[number].strip()
+        ):
+            lines_now[last] = text
+        elif last is None:
+            lines_now[start + 1:start + 1] = ["", text]
+        else:
+            lines_now.insert(last + 1, text)
+        added += 1
+    return "\n".join(lines), {"added": added, "skipped": skipped}
+
+
 def apply_plan(
-    root: Path, plan_path: Path, author: str | None, check: bool, confirmed: bool
+    root: Path, plan_path: Path | None, author: str | None, check: bool, confirmed: bool
 ) -> dict[str, object]:
+    """Apply a plan read from `plan_path`, or from standard input when it is None."""
     paths = memory_paths(root)
     require_supported_format(root, paths)
     if not memory_initialized(root):
         raise ProjectMemoryError("the project memory is not initialized: run init-memory")
     try:
-        plan = json.loads(read_input(plan_path))
+        plan = json.loads(sys.stdin.read() if plan_path is None else read_input(plan_path))
     except json.JSONDecodeError as error:
         raise ProjectMemoryError(f"the plan is not valid JSON: {error}") from error
     if not isinstance(plan, dict):
         raise ProjectMemoryError("the plan must be a JSON object")
-    unknown = set(plan) - {"decisions", "status_changes", "journal", "memory_file"}
+    unknown = set(plan) - {"decisions", "status_changes", "journal", "memory_file", "memory_add"}
     if unknown:
         raise ProjectMemoryError(f"unknown plan keys: {', '.join(sorted(unknown))}")
     language = detect_language(root, paths)
@@ -765,11 +875,23 @@ def apply_plan(
     if plan.get("decisions") or plan.get("status_changes"):
         changes.set(paths.decisions_file, table.render())
 
-    if plan.get("memory_file"):
+    if plan.get("memory_file") and plan.get("memory_add") is not None:
+        raise ProjectMemoryError("memory_add and memory_file cannot be given together")
+    text = None
+    memory_added = {"added": 0, "skipped": 0}
+    if plan.get("memory_add") is not None:
+        current = read_text(root, root / paths.memory_file) or ""
+        text, memory_added = add_memory_lines(current, plan["memory_add"])
+    elif plan.get("memory_file"):
         source = Path(plan["memory_file"]).expanduser()
         if not source.is_absolute():
+            if plan_path is None:
+                raise ProjectMemoryError(
+                    "with a plan read from stdin, memory_file must be an absolute path (or use memory_add)"
+                )
             source = plan_path.parent / source
         text = read_input(source)
+    if text is not None:
         changes.set(paths.memory_file, text if text.endswith("\n") else text + "\n")
 
     known = set(table.ids())
@@ -804,6 +926,8 @@ def apply_plan(
         changes.set(name, existing + render_entry(entry, labels))
 
     extra: dict[str, object] = {"decisions_created": mapping}
+    if plan.get("memory_add") is not None:
+        extra["memory_lines"] = memory_added
     if unknown_references:
         extra["unknown_decision_references"] = sorted(set(unknown_references))
     memory_text = changes.get(paths.memory_file) or ""
@@ -1122,9 +1246,13 @@ def build_parser() -> argparse.ArgumentParser:
     init_parser.add_argument("--language", choices=tuple(LABELS))
     init_parser.add_argument("--create-claude-md", action="store_true")
     init_parser.add_argument("--create-agents-md", action="store_true")
-    init_parser.add_argument("--replace-blocks", action="store_true")
+    init_parser.add_argument(
+        "--replace-blocks", action="store_true",
+        help="replace a block the plugin wrote with an older version, after the user's agreement; "
+             "a block edited by hand is never replaced",
+    )
     apply_parser = command("apply", writes=True)
-    apply_parser.add_argument("--input", required=True, help="JSON plan validated by the user")
+    apply_parser.add_argument("--input", required=True, help="JSON plan validated by the user; `-` reads it from standard input")
     apply_parser.add_argument("--author", help="defaults to git config user.name")
     renumber_parser = command("renumber-decision", writes=True)
     renumber_parser.add_argument("--id", required=True)
@@ -1150,7 +1278,8 @@ def main() -> int:
             )
         elif args.command == "apply":
             result = apply_plan(
-                root, Path(args.input).expanduser(), args.author, args.check, args.confirmed
+                root, None if args.input == "-" else Path(args.input).expanduser(),
+                args.author, args.check, args.confirmed
             )
         elif args.command == "renumber-decision":
             result = renumber_decision(root, args.id, args.occurrence, args.check, args.confirmed)

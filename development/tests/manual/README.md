@@ -10,6 +10,7 @@ customer data in this directory.
 
 Available test files:
 
+- [Project Design (welcome and initialization)](project-design.md)
 - [Project Framing and Project Canvas Document](project-framing.md)
 - [Functional Design](functional-design.md)
 - [Document Functional Design](document-functional-design.md)

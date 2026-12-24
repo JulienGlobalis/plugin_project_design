@@ -3,7 +3,7 @@
 Ce guide résume les actions prises en charge par le plugin, les questions qu'il
 pose, les informations à lui fournir et les livrables obtenus.
 
-Dernière vérification : 24 décembre 2026 (version 2.1.0).
+Dernière vérification : 24 décembre 2026 (version 2.2.0).
 
 ## Capacités disponibles
 
@@ -25,6 +25,100 @@ les contraintes dans sa section 6 (stack cible, contraintes techniques,
 infrastructure cible, reprise de données). Le rejeu correctif ciblé des dernières adaptations de
 `project-framing` et `document-project-canvas`, ainsi que le rejeu des fixtures
 et le test manuel de `functional-design`, restent à réaliser.
+
+## Accueil, mémoire automatique et étape suivante
+
+### L'accueil sur un projet vierge
+
+Quand le dossier ne contient pas encore `.project-design/`, le premier skill
+appelé (`project-design`, `project-framing`, `functional-design`,
+`product-backlog` ou `meeting`) commence par le même accueil. Il dit en peu de
+mots ce que fait le plugin (cadrer et spécifier un projet applicatif : Project
+Canvas, conception fonctionnelle, backlog, jusqu'aux documents à transmettre),
+ce qu'un « Oui » crée :
+
+- `sources/` avec `init/`, `meeting/` et `other/` : vos documents d'entrée ;
+- `documents/` : les livrables ;
+- `.project-design/` (dossier caché) : la mémoire du projet, les copies
+  Markdown des sources, les fichiers de travail, les décisions et le journal ;
+- un bloc délimité dans `CLAUDE.md` et `AGENTS.md` qui charge cette mémoire (les
+  fichiers sont créés s'ils manquent, leur contenu existant est conservé) ;
+
+puis la garantie « Rien n'est jamais supprimé ni écrasé sans ton accord », et
+enfin la question « Initier le projet ? » avec deux choix, Oui et Non (un
+composant de choix quand la plateforme en propose un, du texte sinon).
+
+- Un « Oui » explicite est exigé : le silence ou une réponse ambiguë ne vaut pas
+  accord.
+- « Non » ne crée rien ; le plugin dit comment revenir plus tard.
+- Un seul « Oui » crée l'arborescence, la mémoire et les blocs, sans seconde
+  question. Si `sources/` ou `documents/` existe déjà et n'est pas vide, la
+  question dédiée (« utiliser ce dossier tel quel ? ») est posée juste après le
+  « Oui » et avant toute création ; un refus ne crée rien.
+- Le plugin refuse un dossier qui n'est pas une cible valable (dossier
+  personnel, racine du système, dossiers de la mémoire native) et ne crée rien.
+- L'accueil nomme le dossier cible (son nom et son chemin). Si vous ouvrez la
+  session dans un sous-dossier d'un projet existant (par exemple `sources/init`),
+  le plugin reprend ce projet, le dit en une ligne et ne crée rien dans le
+  sous-dossier.
+
+Après l'initialisation, le plugin présente les skills dans cet ordre :
+`project-framing`, `functional-design`, `product-backlog` ; à côté, `meeting`,
+`chatbot` et `project-memory`. Les skills `document-*` ne sont pas présentés :
+le plugin les lance lui-même. Un skill appelé directement sur un projet vierge
+montre cet accueil, puis présente brièvement son rôle et continue son travail.
+
+Tous les messages du plugin sont dans votre langue, déduite de vos messages ;
+en anglais quand elle ne peut pas être déduite. En français, le plugin vous
+tutoie. Les noms de dossiers restent en anglais. La mémoire est créée en
+français si vous écrivez en français, en anglais sinon (l'accueil le dit pour
+une autre langue).
+
+### La mémoire se tient toute seule aux étapes validées
+
+À chaque étape validée (clôture d'un lot de questions, approbation du Canvas,
+accord sur une étape ou sur la rédaction complète de la conception fonctionnelle,
+livraison de la conception fonctionnelle ou du backlog, réunion rangée), le
+skill écrit **une** entrée de journal, sans vous poser de question : elle est
+écrite en même temps que l'étape.
+
+Les décisions et les faits à retenir passent par l'accord de l'étape :
+
+- le message qui demande votre accord liste, sous « À noter », les décisions
+  (avec qui décide et la source) et les faits à garder dans `memoire.md` ;
+- votre « oui » valide ces éléments tels que vous les avez corrigés ; il n'y a
+  pas de question supplémentaire ;
+- une décision que vous n'avez pas vue sous « À noter » n'est pas écrite : seule
+  l'entrée de journal l'est, et la décision attend la prochaine étape ;
+- le skill dit ensuite : « Noté dans le journal », avec les `DEC-nnn` créés.
+
+`chatbot` et les skills `document-*` n'écrivent jamais dans la mémoire.
+`project-memory` garde ses modes manuels : clôture de session pour ce qui s'est
+passé hors d'une étape validée, consolidation, prise en main d'un nouveau
+membre, récupération.
+
+Sur un projet déjà commencé sans mémoire, ou dont le bloc de `CLAUDE.md` ou
+`AGENTS.md` vient d'une version précédente du plugin, le plugin fait au plus une
+proposition par conversation (création de la mémoire, mise à jour du bloc) et
+n'écrit rien dans `CLAUDE.md` ou `AGENTS.md` sans votre accord. Un bloc modifié
+à la main est signalé et jamais écrasé.
+
+La mémoire native de Claude Code ou de Codex continue de fonctionner comme
+d'habitude, y compris pendant un skill : les scripts du plugin ne la lisent, ne
+l'écrivent ni ne la déplacent jamais.
+
+### Prochaine étape conseillée et « où en est-on ? »
+
+À la fin d'une étape validée ou d'une livraison (jamais à chaque message), le
+skill termine par une ligne « Prochaine étape conseillée » : le skill à lancer,
+le fait qui le justifie et la phrase à taper, avec au plus deux « Autres
+options ». Exemple : « Prochaine étape conseillée : `functional-design`, parce
+que le Canvas de Démo est approuvé. À taper : « Lance functional-design sur
+Démo. » »
+
+Vous pouvez aussi demander « où en est-on ? » à tout moment pour obtenir l'état
+du projet et la même recommandation. Les deux viennent du script en lecture
+seule `project_status.py`, qui lit le projet et n'écrit jamais rien.
 
 ## Démarrer le parcours guidé
 
@@ -890,10 +984,11 @@ déplace jamais.
 | Emplacement | Sur votre poste, gérée par l'agent | `.project-design/memory/`, versionnée par Git |
 | Contenu | Vos préférences, votre façon de travailler, ce qui est propre à votre poste | Contexte du projet, vocabulaire métier, consignes communes, décisions, demandes et résultats |
 | Partage | Aucun | Tous les postes qui clonent le dépôt |
-| Gestion | L'agent, selon ses propres règles | `project-memory`, après votre validation |
+| Gestion | L'agent, selon ses propres règles | Les skills métier aux étapes validées (journal noté seul ; décisions et faits enregistrés avec l'accord de l'étape, après « À noter ») ; `project-memory` pour les modes manuels |
 
-Une information de projet partagée va dans la mémoire de projet ; la mémoire
-native peut y renvoyer sans la recopier. En cas de contradiction sur un fait du
+Une information de projet partagée va dans la mémoire de projet. Votre mémoire
+locale de Claude Code ou de Codex continue de fonctionner comme d'habitude, à
+côté de la mémoire de projet partagée par Git. En cas de contradiction sur un fait du
 projet, la mémoire de projet fait foi et l'agent vous signale l'écart. Une
 préférence personnelle (langue, ton, format de réponse) reste dans la mémoire
 native, sauf si vous demandez d'en faire une règle commune au projet.
@@ -937,8 +1032,11 @@ Lancez `/project-design:project-memory` dans Claude Code, ou nommez le skill
   projet, les dernières décisions et les derniers journaux, contrôle la
   version du plugin et l'état Git.
 
-Les autres skills lisent la mémoire de projet et vous proposent, en fin de
-tâche, une entrée de journal ou de décision, sans l'écrire eux-mêmes.
+Les autres skills lisent la mémoire de projet. Depuis la version 2.2.0, les
+skills `project-design`, `project-framing`, `functional-design`,
+`product-backlog` et `meeting` la tiennent à jour eux-mêmes aux étapes validées
+(voir « La mémoire se tient toute seule aux étapes validées ») ; ce mode manuel
+sert à clore une session pour ce qui s'est passé en dehors.
 
 ### Projet créé avec une version antérieure
 

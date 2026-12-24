@@ -156,6 +156,37 @@ source.
   technical writer, documentalist, meeting secretary, records keeper), its
   mission, observable competences, posture, and limits.
 
+## Welcome, Automatic Memory and Next Step
+
+- On a folder without `.project-design/`, the first of `project-design`,
+  `project-framing`, `functional-design`, `product-backlog`, and `meeting`
+  shows the shared welcome
+  ([`welcome.md`](skills/project-design/references/welcome.md)): what the
+  plugin does, what a Yes creates (`sources/` with `init/`, `meeting/`, and
+  `other/`; `documents/`; `.project-design/` with the memory; the delimited
+  blocks of `CLAUDE.md` and `AGENTS.md`), the guarantee « Rien n'est jamais
+  supprimé ni écrasé sans ton accord », then "Initialize the project?"
+  (« Initier le projet ? ») with Yes and No. An explicit Yes is required and No
+  creates nothing; a single Yes creates everything, and a non-empty `sources/`
+  or `documents/` keeps its own question right after the Yes. The home folder,
+  the filesystem root, and the native-memory folders are refused. Skills are
+  presented as `project-framing`, `functional-design`, `product-backlog`, then
+  `meeting`, `chatbot`, and `project-memory`; the `document-*` skills are not
+  presented.
+- Messages are in the user's language, English by default, « tu » in French.
+- At each validated step the business skills write one journal entry without a
+  question, and the decisions and facts listed under « À noter » ("To record")
+  before the step's agreement are recorded with it, through
+  `project_memory.py apply --input -`; the skill then says "Noted in the
+  journal" (« Noté dans le journal ») with the `DEC-nnn` created. A decision
+  the user has not seen is not written. `chatbot` and the `document-*` skills
+  never write the memory.
+- At the end of a validated step or a delivery (not at each message) the skill
+  gives a "Recommended next step" (« Prochaine étape conseillée ») line with
+  at most two other options; "where do we stand?" (« où en est-on ? ») gives
+  the status at any time. Both come from the read-only `project_status.py`
+  (`welcome` and `status`, JSON, never writes).
+
 ## Two Memories That Coexist
 
 The plugin adds a **project memory**, stored in the project repository and
@@ -168,7 +199,7 @@ touches it.
 | Location | On the workstation, managed by the agent | `.project-design/memory/`, versioned by Git |
 | Content | Personal preferences, way of working with the user, workstation facts | Project context, business vocabulary, common instructions, decisions, requests and results |
 | Sharing | None | Every workstation that clones the repository |
-| Management | The agent, by its own rules | `project-memory`, after the user's validation |
+| Management | The agent, by its own rules | The business skills at validated steps (journal automatic; decisions and facts with the step's agreement); `project-memory` for the manual modes |
 
 ```text
 .project-design/
@@ -182,9 +213,10 @@ touches it.
 
 - No plugin script reads, writes, lists, or moves `~/.claude/` or
   `~/.codex/`; the scripts refuse such paths.
-- Shared project information goes into the project memory; the native memory
-  may point to it without copying it. A personal preference stays native
-  unless the user makes it a common rule.
+- Shared project information goes into the project memory. The local memory of
+  Claude Code or Codex keeps working as usual, next to the project memory
+  shared through Git, including while a skill runs. A personal preference stays
+  native unless the user makes it a common rule.
 - On a project fact, the project memory prevails: the agent reports a gap
   instead of settling it.
 - `project-memory init-memory` adds one delimited block to `CLAUDE.md`
@@ -201,8 +233,10 @@ touches it.
   `consolidate-memory` proposes a tighter `memoire.md` beyond 200 lines or
   16 KiB; `onboard` summarizes the project for a newcomer with the plugin
   version check and the Git state.
-- The other skills read the project memory and propose journal or decision
-  entries at the end of a task, without writing them.
+- The other skills read the project memory; `project-design`,
+  `project-framing`, `functional-design`, `product-backlog`, and `meeting`
+  also keep it up to date at validated steps (see above). `chatbot` and the
+  `document-*` skills never write it.
 - A project started before 0.8.0 gets a one-time recovery proposal: hand-made
   memory or journal files, decisions already in the artefacts, and links to
   the deliverables are offered for import, item by item; nothing is deleted.

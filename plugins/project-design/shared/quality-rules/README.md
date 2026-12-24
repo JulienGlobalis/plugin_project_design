@@ -92,6 +92,14 @@ choices are available, except for the mandatory `project-design` consent gate
 before workspace initialization. Ask only when consent or a missing required
 input, format, or template choice would materially change or block the result.
 
+## Language and Tone
+
+Every message of the plugin is written in the user's language, deduced from
+their messages; in English when it cannot be deduced (for example a skill call
+without other text). In French, the plugin addresses the user with « tu ».
+Folder names stay in English (`sources/`, `documents/`, `.project-design/`),
+whatever the language of the project.
+
 ## Project Layout
 
 Plugin 2.0.0 shows the user two folders at the root of the target project,
@@ -277,16 +285,17 @@ Git between project managers; the
 complements the native memory of Claude Code and Codex and never replaces it.
 
 - **Two memories.** The native memory of each agent, on the workstation,
-  keeps personal preferences, the way of working with the user, and
-  workstation facts. The project memory keeps project context, business
-  vocabulary, common instructions, decisions (`decisions.md`), and requests
-  with their results (`journal/`). Shared project information goes into the
-  project memory; the native memory may point to it without copying it. A
+  keeps working as it normally does, under its own rules: personal
+  preferences, the way of working with the user, and workstation facts. The
+  project memory keeps project context, business vocabulary, common
+  instructions, decisions (`decisions.md`), and requests with their results
+  (`journal/`). Shared project information goes into the project memory. A
   personal preference stays native unless the user asks to make it a common
   rule.
-- **Native memory untouched.** No skill and no plugin script reads, writes,
-  lists, or moves `~/.claude/` or `~/.codex/`, or disables their mechanisms;
-  the scripts refuse such paths.
+- **Native memory untouched.** No plugin script reads, writes, lists, or moves
+  `~/.claude/` or `~/.codex/` (the scripts refuse such paths), and no skill
+  copies project content there or disables native memory. The agent keeps
+  using its native memory as it normally does, including while a skill runs.
 - **Read it.** Before a task on a project, read
   `.project-design/memory/memoire.md` when it exists and is not already loaded
   (Claude Code imports it through `CLAUDE.md`; Codex is asked to read it by
@@ -294,21 +303,108 @@ complements the native memory of Claude Code and Codex and never replaces it.
   project fact differs between the project memory and the native memory or
   the conversation, the project memory prevails: report the gap instead of
   settling it silently.
-- **Propose, never write.** At the end of a task that changed the project,
-  propose a journal entry and, when an authoritative choice was made, a
-  decision entry (`DEC-nnn`) with its decider and source; suggest the
-  `project-memory` log-session mode to record them. A skill other than
-  `project-memory` never writes the memory itself, and the memory is written
-  only after the user validates the shown diff.
+- **Validated steps keep the memory.** A validated step is an existing
+  agreement point, never a new question: question-batch closure and framing
+  iteration, Canvas approval, each step agreement and the full drafting
+  agreement of the Functional Design, delivery of the Functional Design or of
+  the backlog (the user validates the delivery), a meeting filed
+  by `meeting`. The five skills `project-design`, `project-framing`,
+  `functional-design`, `product-backlog`, and `meeting` write the memory
+  themselves at these steps, through `project_memory.py apply`; each lists
+  only its own validated steps. The procedure:
+  0. One journal entry and one write per validated step, never two (a decision
+     written twice cannot be erased). The skill the user invoked writes the
+     validated step. When the user runs `project-design` (the guided flow,
+     which hands the framing to `project-framing`), `project-design` writes it
+     and `project-framing` writes nothing more for it. When the user called
+     `project-framing` directly, `project-framing` writes it, even though the
+     `project-design` state file exists and its transitions go through
+     `workflow.py`. The same holds for every skill called directly.
+  1. The message that asks for the step's agreement lists, after the skill's
+     usual content and under a short « À noter » (EN "To record") heading in
+     readable text, the decisions (with decider and source) and the facts to
+     remember in `memoire.md` that the step brought. The same « oui »
+     validates them, as the user corrected them, or not at all; add no extra
+     validation question. Decisions and facts are written only when the user
+     has seen them under « À noter ». At a delivery, the delivery message (or,
+     when the user announces the validation first, the skill's next message,
+     before anything is written) shows « À noter », and the user's reply
+     validates it. A validated step whose « À noter » the user has not seen
+     gets its journal entry only; its decisions and facts wait for the next
+     message where the user can see and validate them.
+  2. On the « oui », run the command below with the plan JSON on standard
+     input (no temporary file), through a quoted heredoc so the shell never
+     interprets quotes, backticks or `$` in the plan:
+
+     ```text
+     python3 -I <plugin>/skills/project-design/scripts/project_memory.py apply --project-root <project-root> --input - --confirmed <<'PLAN'
+     {"journal": [...], "decisions": [...], "memory_add": [...]}
+     PLAN
+     ```
+
+     The plan holds the journal entry (`request` = the step in one line,
+     `result`, `files` touched, `decisions` as their `NEW-n` tokens), the
+     validated `decisions` (`decision`, `scope`, `decider`, `source`), and
+     `memory_add` only when facts to remember were validated: a list of
+     `{"section": "<heading of an existing ## section of memoire.md>", "line":
+     "<one sentence>"}`, one item per fact. The script inserts them into the
+     file on disk when it applies the plan, so a teammate's change pulled
+     meanwhile is kept and nothing else in the memory changes. A fact that
+     would change or remove an existing line is not written automatically:
+     propose the `project-memory` update (its diff is shown first). The journal
+     entry is written without a question and without a `--check` display: the
+     items were shown in the agreement message.
+  3. Say in one line what was noted: « Noté dans le journal » plus the
+     `DEC-nnn` identifiers created (EN "Noted in the journal").
+  4. Outside validated steps nothing is written; a decision that appears in
+     conversation is listed at the next validated step.
+  5. Memory not initialized: follow the shared welcome
+     [`## Existing Project Without Memory`](../../skills/project-design/references/welcome.md#existing-project-without-memory)
+     instead; after a refusal or no answer, write nothing for the rest of the
+     conversation.
+  6. When `apply` is refused because `plugin.lock` requires a newer plugin or
+     format, report it, no retry; any other `apply` error: report it, the step
+     stays validated. When `git config user.name` is missing, ask the user once
+     for the name to use and pass `--author <name>`. When `apply` or
+     `check-memory` returns `consolidation_suggested`, propose the
+     `project-memory` consolidation once.
+  `chatbot` and the `document-*` skills never write the memory.
+  `project-memory` keeps its manual modes (log-session on request for what
+  happened outside validated steps, onboarding, consolidation, recovery).
+  `meeting` writes only its journal entry at the filing; it lists a decision
+  only when the user states one in the conversation, never one drawn from the
+  meeting documents.
+- **Outdated block.** An `outdated` managed block in `CLAUDE.md` or
+  `AGENTS.md` (shown by `workflow.py status` warnings, by `project_status.py
+  status` in `facts.memory.blocks` and « Autres options », or by
+  `init-memory`) is offered for update once per conversation. Run
+  `init-memory --replace-blocks --check` first and show its list in the
+  proposal: the blocks it replaces and any block it would add to a file that
+  has none (the agreement covers that whole list); on agreement run
+  `init-memory --replace-blocks --confirmed` (the block keeps its language). A
+  block edited by hand, or with malformed markers, is reported once and never
+  overwritten.
 - **Not deliverables.** The memory files and `plugin.lock` are shared working
   files, not deliverables: the
   [document header](../document-header/README.md) does not apply to them.
-- **Older projects.** When the plugin workspace exists without its `memory/`
-  folder, the project predates plugin 0.8.0: propose the `project-memory`
-  recovery once, without insisting.
 - **Version alert.** When the workflow `status` or `check-memory` reports that
   `.project-design/plugin.lock` requires a newer plugin, tell the user to
   update the plugin before changing the memory.
+
+## Next Step
+
+At the end of a validated step or a delivery only, never at each message, run
+`python3 -I <plugin>/skills/project-design/scripts/project_status.py status --project-root <project-root>`
+(read-only) and end with one line « Prochaine étape conseillée » (EN
+"Recommended next step"): the recommended skill (`next.skill`), the fact that
+justifies it (`because`, in plain words), and the prompt to type, a natural
+sentence naming the skill. Then add at most two « Autres options » (EN "Other
+options") taken from `others`, in the same form. Never name a `document-*`
+skill: an option about documents names the business skill that keeps them up
+to date. In French, address the user
+as « tu ». Example: « Prochaine étape conseillée : `functional-design`, parce
+que le Canvas de Démo est approuvé. À taper : « Lance functional-design sur
+Démo. » ».
 
 ## Source Workspace
 

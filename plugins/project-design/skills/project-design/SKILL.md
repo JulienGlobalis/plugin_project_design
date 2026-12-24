@@ -1,6 +1,6 @@
 ---
 name: project-design
-description: Guide a project manager through application or software framing with recommended next actions, supported decision choices, resumable questions, Canvas approval, and optional document delivery. Use when starting, resuming, or checking the project-design specification workflow, when migrating a project made with plugin 1.0.0 to the new folders, or when organizing the source documents in sources/. The persistent guided route covers framing; functional design is directly callable and complete multi-discipline orchestration remains future work.
+description: Guide a project manager through application or software framing with recommended next actions, supported decision choices, resumable questions, Canvas approval, and optional document delivery. Use when starting with the welcome and the project initialization, resuming, or checking the project-design specification workflow, when the user asks « où en est-on ? » (where do we stand?) to get the project status and the recommended next step, when migrating a project made with plugin 1.0.0 to the new folders, or when organizing the source documents in sources/. The persistent guided route covers framing; functional design is directly callable and complete multi-discipline orchestration remains future work.
 ---
 
 # Project Design
@@ -26,7 +26,7 @@ Act as a project director (PMO) guiding the project manager.
 
 ## Status
 
-IMPLEMENTED — STATEFUL GUIDED ENTRY VERSION 0.11 (DOCUMENT FORMATS CHOSEN WITHOUT A TEMPLATE QUESTION, DIFFERENCES CARRIED BACK BY THE OWNING SKILLS, PROJECT TREE, SOURCE INTAKE AND 1.0.0 MIGRATION, FUNCTIONAL SCOPE ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN, CORE ORIENTATION AND ROLE, PORTABLE STATE, PROJECT MEMORY READ); COMPLETE ORCHESTRATION NOT IMPLEMENTED
+IMPLEMENTED — STATEFUL GUIDED ENTRY VERSION 0.12 (SHARED WELCOME AND MEMORY INITIALIZATION ON A SINGLE EXPLICIT YES, LANGUAGE AND TONE, DOCUMENT FORMATS CHOSEN WITHOUT A TEMPLATE QUESTION, DIFFERENCES CARRIED BACK BY THE OWNING SKILLS, PROJECT TREE, SOURCE INTAKE AND 1.0.0 MIGRATION, FUNCTIONAL SCOPE ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN, CORE ORIENTATION AND ROLE, PORTABLE STATE, PROJECT MEMORY READ); COMPLETE ORCHESTRATION NOT IMPLEMENTED
 
 Use the bundled state machine to enforce the implemented guided chain. Do not
 replace its transitions with conversational memory or an informal checklist.
@@ -76,8 +76,9 @@ python3 scripts/workflow.py status --project-root <project-root>
 Follow only the returned `next_action`. Report every item of the returned
 `warnings` to the user: a missing local Word template, a project that requires
 a newer plugin (`.project-design/plugin.lock`, update the plugin first), or a
-project memory that is not initialized yet (propose the `project-memory`
-recovery once, without insisting). After each user answer or completed
+project memory that is not initialized yet (follow
+[references/welcome.md](references/welcome.md#existing-project-without-memory),
+`## Existing Project Without Memory`). After each user answer or completed
 skill action, run the matching transition command. If a command returns
 `status: error`, stop that transition, report the reason, and remain at the
 current phase. Never edit the state JSON manually and never infer that a phase
@@ -209,7 +210,7 @@ layout check reports `sources-reorganization`, `sources/` holds files but none
 of `init/`, `meeting/`, and `other/`. Unless the user keeps sources at their
 original locations (external source mode), ask once whether they want to
 review the organization of their documents in sources/, in their language, for
-example « Souhaitez-vous revoir l'organisation de vos documents dans
+example « Veux-tu revoir l'organisation de tes documents dans
 `sources/` ? »
 
 - **Yes:** look at `sources/` (`source_intake.py status` and the folder
@@ -261,85 +262,57 @@ Once the three folders exist, the question does not come back.
 
 ## Guided Workflow
 
-### 1. Present the Plugin and Obtain Consent
+### 1. Welcome and Initialize
 
 Apply the shared
-[Invocation Brief and Project Workspace Delivery contract](../../shared/quality-rules/README.md).
-Briefly present:
+[Invocation Brief and Project Workspace Delivery contract](../../shared/quality-rules/README.md)
+and the [language rule](../../shared/quality-rules/README.md#language-and-tone).
 
-- `project-framing` — implemented step 1, producing the Project Canvas;
-- `functional-design` — implemented, independently callable creation, review,
-  and controlled evolution of the Functional Design; the current guided state
-  machine does not route it yet;
-- `document-project-canvas` — implemented Markdown document of a validated
-  Canvas, updated after each validated step, and optional Word or Google
-  Docs restitution;
-- `meeting` — implemented support skill, independently callable meeting
-  secretary: it files the documents of a workshop or a project committee in
-  `sources/meeting/aaaammjj_<type>` and proposes their indexing, without
-  analysing the meeting;
-- `chatbot` — implemented, independently callable read-only question session
-  on the project memory once sources or artefacts exist;
-- `project-memory` — implemented, independently callable shared project
-  memory in `.project-design/memory/` (context, decision register, per-author
-  journal), versioned with the project and complementary to the native memory
-  of Claude Code and Codex;
-- `product-backlog` — implemented, independently callable takeover,
-  structuring (EPICs, user stories), and proposed estimation of the backlog
-  seeded by `functional-design`; the guided state machine does not route it;
-- `document-product-backlog` — implemented Markdown, Google Sheets, Excel,
-  Word, or Google Docs restitution of the backlog views;
-- `document-functional-design` — implemented native Markdown restitution of
-  the Functional Design.
+First run, which writes nothing:
+
+```text
+python3 -I scripts/project_status.py welcome --project-root <project-root>
+```
+
+The answer holds `project_root`, the folder the plugin really works in: when
+it differs from the folder passed (a session opened inside a project, for
+example in `sources/init`), use it as `<project-root>` from then on and say so
+in one line. Follow its `action`:
+
+- `welcome`: follow [references/welcome.md](references/welcome.md) — welcome
+  text, the « Initier le projet ? » question, initialization on « Oui »,
+  non-empty project situations, and skills presentation. Nothing is created
+  before an explicit « Oui »; a « Non » creates nothing;
+- `resume`: the status path (Recovery and Resumption);
+- `migrate`: Migrate a 1.0.0 Project;
+- `refuse`: say the folder is not a valid target (filesystem root, home folder,
+  or native-memory folder) and stop.
 
 The plugin covers framing and functional scope; technical design is done
 outside the plugin, framed only by the technical constraints of the Canvas.
+`sources/` belongs to the user: the plugin writes there only to create the
+three folders, to copy a file the user gives, and to move a document with the
+user's agreement. The `document-*` skills are not presented to the user; the
+plugin launches them itself.
 
-Explain the project tree: `sources/` for the user's input documents, with
-`init/`, `meeting/`, and `other/`; `documents/` for the generated documents,
-one folder per deliverable; and the hidden `.project-design/` for the
-plugin's working files and state file. The three folders are versioned with
-the project, and the plugin never commits. Ask the user to confirm use of the
-plugin for the project specifications if that explicit consent has not
-already been given for this scope. This is a mandatory consent gate, not a
-repeated confirmation. A refusal creates nothing.
-
-After explicit agreement, run:
+When the user asks « où en est-on ? » (EN "where do we stand?"), run:
 
 ```text
-python3 scripts/workflow.py start \
-  --project-root <project-root> \
-  --confirmed
+python3 -I scripts/project_status.py status --project-root <project-root>
 ```
 
-`start` safely creates or reuses `.project-design/` and `documents/`, creates
-`sources/` with its three folders `init/`, `meeting/`, and `other/` (in a
-`sources/` that already held files without them, only once the
-reorganization question below is answered), creates the state file on first
-use, and resumes it unchanged on later calls. It writes nothing else in
-`sources/` and changes no `.gitignore`. Presenting the
-plugin includes stating that `sources/` belongs to the user and that the
-plugin writes there only to create these folders, to copy a file the user
-gives, and to move a document with the user's agreement.
+and answer in the user's language with the facts it returns, the recommended
+next skill with its reason, and at most two other points.
 
-When `sources/` or `documents/` already holds files, for example in a code
-repository, `start` stops with an error and creates nothing: ask the user
-whether to use that folder as it is. On agreement, run `start` again with
-`--use-existing`; on a refusal, stop and explain that the plugin needs these
-folder names, which are not configurable. Once `.project-design/` exists, the
-question does not come back.
-
-`start` also returns `sources_layout`, which is never saved in the state:
-
-- `ok` or `missing`: the three folders are in place (`missing` means that
-  `start` has just created them);
-- `legacy`: `sources/` already held files but none of the three folders; ask
-  the question of Reorganize `sources/`;
-- `null`: a project made with plugin 1.0.0, which keeps the 1.0.0 behaviour;
-  propose the migration (Migrate a 1.0.0 Project).
-
-In the external source mode, ignore `sources_layout`: ask no reorganization
-question.
+The « Oui » runs `workflow.py start --confirmed`, which creates or reuses `.project-design/` and `documents/`, creates `sources/` with its three folders `init/`, `meeting/`, and `other/` (in a `sources/` that already held files without them, only once the reorganization question below is answered), creates the state file on first use, resumes it unchanged on later calls, writes nothing else in `sources/`, and changes no `.gitignore` (with `--use-existing` only
+after the user agreed to use an existing `sources/` or `documents/` as it is,
+and otherwise a refusal stops and creates nothing; the plugin needs these
+folder names, which are not configurable). Once `.project-design/` exists, the
+question does not come back. `start` returns `sources_layout`, never saved in
+the state: `ok` or `missing`, `legacy` (ask the question of Reorganize
+`sources/`), or `null` (a project made with plugin 1.0.0: propose the
+migration). In the external source mode, ignore `sources_layout`: ask no
+reorganization question.
 
 ### 2. Select the Stage
 
@@ -614,11 +587,22 @@ Apply the
 [project memory rules](../../shared/quality-rules/README.md#project-memory):
 read `.project-design/memory/memoire.md` when it exists and is not already
 loaded, and let the project memory prevail over the native memory on project
-facts, reporting any gap. After consent at start, when the project memory does
-not exist yet, offer to initialize it with `project-memory`; a refusal changes
-nothing. At the end of a framing iteration, the Canvas approval, and the
-document delivery, propose a journal entry and the decisions made, and suggest
-the `project-memory` log-session mode; never write the memory yourself.
+facts, reporting any gap. For a resumed project without project memory, follow
+[references/welcome.md](references/welcome.md#existing-project-without-memory).
+Keep the memory at validated steps with the shared procedure of the project
+memory rules (decisions and facts listed under « À noter » in the agreement
+message, the same « oui » validates, then `project_memory.py apply`, then one
+line « Noté dans le journal »). The validated steps run here are the framing
+iterations handed to `project-framing`, the Canvas approval, and the document
+delivery; outside them nothing is written. The skill the user
+invoked writes the validated step: when the user runs `project-design` (the
+guided flow, which hands the framing to `project-framing`), `project-design`
+writes it and `project-framing` writes nothing more for it; when the user called
+`project-framing` directly, `project-framing` writes it, even though the state
+file exists and its transitions go through `workflow.py`. One write per step. End each validated step or delivery
+with the « Prochaine étape conseillée » line of the
+[Next Step rule](../../shared/quality-rules/README.md#next-step) (from
+`project_status.py status`), never at each message.
 
 ### 9. Freeze the Canvas
 
@@ -682,9 +666,9 @@ counters.
   a file.
 - Never advance a phase without a successful script transition.
 - Never initialize before explicit consent or reset an existing state.
-- Never read, write, or move the native memory of Claude Code or Codex
-  (`~/.claude/`, `~/.codex/`), and never write the shared project memory
-  outside `project-memory` and the user's validation.
+- No plugin script reads, writes, lists, or moves the native memory of Claude
+  Code or Codex (`~/.claude/`, `~/.codex/`); the agent keeps using its native
+  memory as it normally does, including while a skill runs.
 - Never invent an unsupported guided transition. `functional-design` remains directly callable outside this
   state machine when its input contract is satisfied.
 - Do not require GitHub Spec Kit or a platform-specific runtime.

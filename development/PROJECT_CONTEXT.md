@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-24 (version 2.1.0 : formats des documents par livrable, famille de documents tenue à jour ensemble, report des modifications faites dans un Word, un Excel ou un document Google, `document-functional-design` en Word et Google Docs ; version 2.0.0 : sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, dix skills tous implémentés ; 1.0.0 : retrait de la conception technique, Canvas au niveau EPIC et backlog en deux tableaux)
+Dernière mise à jour : 2026-12-24 (version 2.2.0 : accueil commun et « Initier le projet ? », mémoire de projet tenue automatiquement aux étapes validées, « Prochaine étape conseillée » et « où en est-on ? », messages en tutoiement ; version 2.1.0 : formats des documents par livrable, famille de documents tenue à jour ensemble, report des modifications faites dans un Word, un Excel ou un document Google, `document-functional-design` en Word et Google Docs ; version 2.0.0 : sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, dix skills tous implémentés ; 1.0.0 : retrait de la conception technique, Canvas au niveau EPIC et backlog en deux tableaux)
 
 ## Utilisation de ce fichier
 
@@ -41,26 +41,26 @@ projet.
 `project-design` est un plugin Markdown-first et methodology-first destiné à
 structurer la conception de projets applicatifs et logiciels.
 
-Compétences (version 2.1.0 ; les numéros de méthodologie à jour figurent dans chaque `SKILL.md`) :
+Compétences (version 2.2.0 ; les numéros de méthodologie à jour figurent dans chaque `SKILL.md`) :
 
-- `project-design` : entrée guidée (version 0.11), machine d'état implémentée
+- `project-design` : entrée guidée (version 0.12), accueil commun et « Initier le projet ? » sur un projet vierge, machine d'état implémentée
   pour présenter les skills, obtenir le consentement, initialiser
   l'arborescence en trois dossiers, ranger les documents initiaux dans
   `sources/init`, imposer les transitions, reprendre entre conversations,
   migrer un projet 1.0.0, proposer de réorganiser `sources/` et transmettre au
   skill spécialisé ; orchestration complète multi-disciplines future ;
-- `meeting` : méthodologie 0.1 implémentée le 24 décembre 2026, skill de
+- `meeting` : méthodologie 0.2 (0.1 implémentée le 24 décembre 2026 ; montre l'accueil sur un projet vierge et écrit son entrée de journal au rangement), skill de
   support (secrétaire de réunion) qui range les documents d'un atelier ou d'un
   comité projet dans `sources/meeting/aaaammjj_<type>` et propose leur
   indexation, sans analyser la réunion ; recette manuelle en attente ;
 - `project-framing` : étape 1, cadrage et Project Canvas, méthodologie version
-  0.21 (format du Canvas aligné le 10 novembre 2026, cartouche le 28 novembre,
+  0.22 (mémoire tenue aux étapes validées, ligne « Prochaine étape conseillée » ; format du Canvas aligné le 10 novembre 2026, cartouche le 28 novembre,
   périmètre au niveau EPIC le 23 décembre, formats et report des modifications
   le 24 décembre) ;
-- `functional-design` : méthodologie métier version 0.18 implémentée pour
+- `functional-design` : méthodologie métier version 0.19 (mémoire tenue aux étapes validées, fin « Étape en cours : aucune ») implémentée pour
   créer, revoir et faire évoluer un Functional Design vivant à partir d'un
   Canvas validé ; rejeu des quatre fixtures et test manuel en attente ;
-- `product-backlog` : méthodologie 0.5 (0.1 implémentée le 18 décembre 2026),
+- `product-backlog` : méthodologie 0.6 (0.1 implémentée le 18 décembre 2026 ; mémoire tenue à la livraison, étape conseillée sur projet vierge),
   reprise du backlog amorcé par `functional-design`, structuration en EPIC et
   User Stories, estimation ; recette manuelle en attente ;
 - `document-project-canvas` : méthodologie documentaire version 0.11
@@ -76,7 +76,7 @@ Compétences (version 2.1.0 ; les numéros de méthodologie à jour figurent dan
 - `chatbot` : méthodologie 0.8 (0.1 implémentée le 15 novembre 2026), session de
   questions-réponses en lecture seule sur la mémoire du projet (`sources/`,
   `documents/` et `.project-design/`) ; recette manuelle en attente ;
-- `project-memory` : méthodologie 0.3 (0.1 implémentée le 16 décembre 2026),
+- `project-memory` : méthodologie 0.4 (0.1 implémentée le 16 décembre 2026 ; entrées automatiques issues des skills métier, modes manuels conservés),
   mémoire de projet partagée par Git dans `.project-design/memory/`
   (mémoire, registre des décisions, journal par auteur), complémentaire de la
   mémoire native de Claude Code et Codex ; recette manuelle en attente.
@@ -322,6 +322,22 @@ concurrent.
   l'utilisateur, jamais d'un document à l'autre ; un refus laisse ce document
   tel quel. Le Shared Document Model passe en version 0.2 pour définir cette
   famille.
+- Depuis la version 2.2.0, un projet sans `.project-design/` reçoit d'abord
+  l'accueil commun, puis la question « Initier le projet ? » (Oui / Non) ; un
+  seul « Oui » explicite crée l'arborescence, la mémoire et les blocs de
+  `CLAUDE.md` et `AGENTS.md`, « Non » ne crée rien.
+- Depuis la version 2.2.0, la mémoire de projet est tenue automatiquement : une
+  entrée de journal écrite sans question et une seule écriture par étape
+  validée ; une décision n'est inscrite au registre qu'après avoir été vue
+  sous « À noter » et validée avec l'accord de l'étape.
+- Depuis la version 2.2.0, l'étape suivante (« Prochaine étape conseillée »)
+  n'est proposée qu'à la fin d'une étape validée ou d'une livraison, jamais à
+  chaque message ; « où en est-on ? » donne l'état à tout moment.
+- La mémoire locale de Claude Code et de Codex continue de fonctionner comme
+  d'habitude ; les scripts du plugin ne touchent toujours rien dans
+  `~/.claude` ni `~/.codex`.
+- Les messages du plugin sont dans la langue de l'utilisateur, en anglais par
+  défaut, au tutoiement en français ; les noms de dossiers restent en anglais.
 
 ## Historique des itérations
 
@@ -1242,8 +1258,8 @@ méthodologie des skills futurs.
 - Définir les formats et contrats de modèles réellement pris en charge par les
   trois skills documentaires encore futurs avant d'annoncer ces formats comme
   disponibles.
-- Décidé le 24 décembre 2026, en deux chantiers successifs, le premier livré
-  (voir la section du 24 décembre 2026, 2.1.0) et le second, 2.2.0, resté à faire :
+- Décidé le 24 décembre 2026, en deux chantiers successifs, tous deux livrés
+  (voir les sections du 24 décembre 2026, 2.1.0 puis 2.2.0) :
   (1) 2.1.0, livré, formats par livrable (Markdown toujours ;
   Word et/ou Google Docs pour le Canvas et la conception fonctionnelle, Excel
   et/ou Google Sheets pour le backlog ; présentation neutre ; question au
@@ -1251,7 +1267,7 @@ méthodologie des skills futurs.
   produit et report par le fichier de travail à toute la famille, un seul
   document par format sans copie figée (le PDF sert à figer) ; spec
   `development/documentation/specs/2026-12-24-document-formats-propagation-design.md` ;
-  (2) 2.2.0, didacticiel d'accueil dans la langue de l'utilisateur (anglais
+  (2) 2.2.0, livré (voir la section 2.2.0), didacticiel d'accueil dans la langue de l'utilisateur (anglais
   par défaut, tutoiement en français), « Initier le projet ? Oui / Non »,
   cinq cas de dossier non vide, présentation des skills (`document-*` non
   présentés), étape suivante en fin d'étape, mémoire automatique (journal
@@ -2610,6 +2626,157 @@ différemment, Canvas figé, adoption d'un ancien Word ou Excel).
 
 Livraison : commit, tag `v2.1.0` et push sur `origin` demandés par l'utilisateur
 à la fin de ce chantier ; le journal Git fait foi.
+
+## Évolution du 24 décembre 2026 — accueil, mémoire automatique et étape suivante, 2.2.0
+
+Design `development/documentation/specs/2026-12-24-onboarding-tutorial-memory-design.md`,
+plan `development/documentation/plans/2026-12-24-onboarding-tutorial-memory-plan.md`.
+
+Décisions du design :
+
+- texte d'accueil suivi de « Initier le projet ? » Oui / Non ; « Non » ne crée
+  rien, « Oui » initialise tout ; un dossier non vide dit quoi faire ;
+- messages dans la langue de l'utilisateur, anglais par défaut, tutoiement en
+  français ;
+- skills présentés dans l'ordre `project-framing`, `functional-design`,
+  `product-backlog`, en parallèle `meeting`, `chatbot`, `project-memory` ; les
+  skills `document-*` ne sont pas présentés ;
+- étape suivante proposée en fin d'étape, pas à chaque message ;
+- mémoire gérée automatiquement dans le dépôt (option B) : journal automatique,
+  décisions validées avec l'étape ;
+- le « Oui » d'accueil couvre la mémoire et les blocs de `CLAUDE.md` et
+  `AGENTS.md`, puisque l'accueil les annonce ; il ne couvre pas l'usage d'un
+  `sources/` ou d'un `documents/` déjà présent, qui garde sa question dédiée ;
+- la recommandation d'étape suivante vient d'un script en lecture seule, pour
+  qu'elle ne change pas d'une conversation à l'autre ;
+- `project-memory` reste présenté pour l'accueil d'un nouveau membre, la
+  consolidation et la reprise ;
+- une « étape validée » est un point d'accord existant ; les décisions s'y
+  ajoutent sans nouvelle question ;
+- un skill appelé directement sur un projet vierge affiche le même accueil et
+  fait la même initialisation ; un projet existant sans mémoire, ou un bloc
+  géré d'une version précédente, reçoit au plus une proposition par
+  conversation, jamais d'écriture dans `CLAUDE.md` ou `AGENTS.md` sans accord ;
+- la mémoire est créée dans la langue des livrables ; l'anglais est annoncé
+  pour une autre langue.
+
+Décisions prises pendant la réalisation, visibles de l'utilisateur ou du
+mainteneur :
+
+1. L'accueil et l'étape suivante conseillée viennent d'un nouveau script en
+   lecture seule, `project_status.py` (`welcome` et `status`), qui n'écrit
+   jamais rien : la recommandation est la même d'une conversation à l'autre et
+   fonctionne avant tout fichier d'état ; `workflow.py status` reste celui du
+   parcours guidé.
+2. Le texte d'accueil et les étapes du « Oui » sont écrits une seule fois, dans
+   `skills/project-design/references/welcome.md` ; les cinq skills concernés y
+   renvoient.
+3. Le seul « Oui » crée l'arborescence, la mémoire et les blocs de `CLAUDE.md`
+   et `AGENTS.md`, sans seconde question ; quand `sources/` ou `documents/`
+   existe déjà et n'est pas vide, la question dédiée de la 2.0.0 est posée
+   juste après le « Oui » et avant toute création ; un refus ne crée rien.
+4. Un skill appelé directement sur un projet vierge montre d'abord l'accueil
+   commun ; après le « Oui », il présente brièvement son rôle et continue son
+   travail. `meeting` ne s'arrête plus sur un projet vierge. Appelé sur un
+   projet vierge, `product-backlog` dit qu'il n'a rien à reprendre et donne
+   l'étape conseillée (le cadrage) ; sur un projet qui a un Canvas sans
+   backlog, il propose toujours `functional-design`.
+5. La mémoire est créée en français pour un utilisateur francophone, en
+   anglais sinon, et l'accueil le dit quand l'utilisateur parle une autre
+   langue.
+6. Un bloc géré écrit par une version précédente du plugin est reconnu (règles
+   de la 0.8.0 à la 2.1.0, en français ou en anglais, avec `.project-design/`
+   ou `_project-design/`) : il est proposé à la mise à jour et remplacé
+   seulement après accord ; un bloc modifié à la main n'est jamais écrasé,
+   même avec `--replace-blocks`, et il est signalé ; la migration d'un projet
+   1.0.0 remplace un bloc reconnu par le bloc actuel.
+7. Des marqueurs de bloc abîmés dans `CLAUDE.md` ou `AGENTS.md` n'empêchent
+   plus l'initialisation : la mémoire est créée et le fichier est signalé,
+   laissé tel quel (avant, `init-memory` s'arrêtait sans rien créer).
+8. Mémoire locale de Claude Code et de Codex (demande de l'utilisateur du 24
+   décembre 2026) : elle continue de fonctionner comme d'habitude, y compris
+   pendant un skill. La deuxième ligne du bloc géré dit « Les faits du projet
+   partagés avec l'équipe vivent dans cette mémoire du dépôt ; ta mémoire
+   locale de Claude Code ou de Codex continue de fonctionner comme
+   d'habitude. » ; la consigne « la mémoire native peut y renvoyer, sans la
+   recopier » est retirée du bloc, des règles partagées, de `project-memory`,
+   du guide et des README. Les scripts du plugin ne lisent, n'écrivent, ne
+   listent ni ne déplacent toujours rien dans `~/.claude` ou `~/.codex`.
+9. La conception fonctionnelle rédigée étape par étape se termine par
+   « Étape en cours : aucune » (EN "Current step: none") : l'étape conseillée
+   passe alors au backlog.
+10. Le Canvas compte comme approuvé quand le parcours guidé l'a noté ou quand
+    son cartouche porte une version livrée : un Canvas fait par appel direct
+    n'est pas redemandé à l'approbation.
+11. L'écriture automatique de la mémoire passe par `project_memory.py apply
+    --input -` (plan lu sur l'entrée standard, par un heredoc entre
+    apostrophes) : aucun fichier temporaire hors du dépôt. Les faits à retenir
+    sont ajoutés ligne par ligne à leur section par la clé `memory_add` : la
+    mémoire ne peut plus être vidée ni coupée ; une modification d'une ligne
+    existante passe par `project-memory`, avec son écart montré. Le script
+    insère les lignes dans le `memoire.md` du disque au moment d'écrire : la
+    modification d'un collègue récupérée entre-temps est conservée.
+12. Les décisions ne sont écrites que si l'utilisateur a vu le bloc « À noter »
+    avant l'accord de l'étape ; sinon seule l'entrée de journal est écrite.
+13. Une seule écriture par étape validée : dans le parcours guidé, c'est
+    `project-design` qui écrit, jamais aussi `project-framing`, pour ne pas
+    inscrire deux fois une décision dans un registre qui ne s'efface jamais.
+14. `project-memory` garde son mode manuel de clôture de session ; les entrées
+    automatiques viennent des skills métier. `chatbot` (0.8) et les skills
+    `document-*` gardent leur version : ils n'écrivent jamais dans la mémoire.
+15. La garantie de l'accueil dit « Rien n'est jamais supprimé ni écrasé sans
+    ton accord » : un Word est bien régénéré, mais seulement après la question
+    « ta mise en forme sera perdue, on continue ? ».
+16. C'est le skill appelé par l'utilisateur qui écrit l'étape validée :
+    `project-design` dans le parcours guidé, `project-framing` quand il est
+    appelé directement, même avec un fichier d'état.
+17. Un bloc géré d'une version précédente est proposé à la mise à jour aussi sur
+    un projet qui a déjà une mémoire, une fois par conversation, et garde sa
+    langue ; la liste des blocs remplacés ou ajoutés (`init-memory
+    --replace-blocks --check`) est montrée avant l'accord ; un bloc modifié à
+    la main n'est jamais écrasé.
+18. Les « Autres options » ne nomment jamais un skill `document-*` : des
+    documents en retard sont proposés par le skill métier qui les tient à jour,
+    et des sources non indexées par `project-design`.
+19. Une conception fonctionnelle terminée avec la 2.0.0 ou la 2.1.0 (« suivant :
+    aucun ») est lue comme terminée.
+20. L'accueil lancé dans un sous-dossier d'un projet existant reprend ce projet
+    au lieu d'en créer un autre dedans, y compris quand un skill est appelé
+    directement, et un dossier refusé (dossier personnel, racine, mémoire
+    native) n'est jamais inspecté.
+
+Versions : `project-design` 0.12, `meeting` 0.2, `project-framing` 0.22,
+`functional-design` 0.19, `product-backlog` 0.6, `project-memory` 0.4 ;
+inchangés : `chatbot` 0.8, `document-project-canvas` 0.11,
+`document-functional-design` 0.4, `document-product-backlog` 0.5, contrat de
+cartouche 0.6 ; plugin `2.2.0` (manifestes Claude `2.2.0` et Codex
+`2.2.0+codex.20261224091727`).
+
+Contrôles : 703 tests passent (Python 3.14 ; avec le Python 3.9 d'Apple, trois
+tests PDF sont sautés faute de `pypdf`), validateurs Claude et Codex, dix
+skills valides, liens vérifiés. Revue finale indépendante faite : trois défauts
+importants (un bloc d'une version précédente jamais proposé sur un projet qui a
+déjà une mémoire, `memory_text` qui pouvait vider ou couper la mémoire, une
+conception fonctionnelle terminée avec la 2.0.0 ou la 2.1.0 lue comme en cours)
+et des points mineurs, corrigés en une seule série ; relecture ciblée des
+corrections sans défaut important. Deux compléments ont suivi : un skill appelé
+directement depuis un sous-dossier reprend le projet qui l'entoure, et la mise
+à jour d'un bloc montre d'abord la liste des blocs remplacés ou ajoutés. Rejeu
+ciblé sur les fixtures (projet fictif « Démo ») : accueil et « Initier le
+projet ? », dossier non vide, mémoire tenue aux étapes validées, étape
+conseillée, « où en est-on ? », bloc d'une version précédente ; 34 PASS, 4 avec
+réserves, 0 échec, puis rejeu des corrections 24 PASS, 0 échec ; sorties brutes
+hors Git sous `.local/test-runs/2026-12-24-onboarding/`, avec la liste des
+points mineurs notés pour plus tard (`deferred-minors.md`).
+
+Recettes manuelles à jouer : `project-design.md` (nouvelle), `project-framing.md`,
+`functional-design.md`, `product-backlog.md`, `meeting.md` et `project-memory.md`
+(accueil, « Initier le projet ? », mémoire tenue automatiquement, étape
+conseillée, bloc d'une version précédente).
+
+Livraison : commit, tag `v2.2.0` et push sur `origin` faits à la fin de ce
+chantier, à titre exceptionnel, comme l'utilisateur l'a demandé ; le journal Git
+fait foi.
 
 ## Prompt de reprise
 

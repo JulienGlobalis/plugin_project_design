@@ -356,14 +356,50 @@ Only after consent, and only what was requested:
 | `.project-design/snapshots/<deliverable>/` | Snapshot of the content generated for each document of the deliverable, to show a hand edit by element; never edited by hand |
 | `sources/` (`init/`, `meeting/`, `other/`) | Your source documents; the plugin only creates the folders, copies a file whose path you gave, and moves a document with your agreement; originals stay authoritative |
 | `.project-design/sources/` (`index.json`, `index.md`, `md/`) | Source index and Markdown copies written by `sync-sources`; read first by the skills, never edited by hand; PDF conversion needs `pypdf` |
-| `.project-design/memory/` (`memoire.md`, `decisions.md`, `journal/`) | Shared project memory, written by `project-memory` only after your validation; one journal file per day and per author |
+| `.project-design/memory/` (`memoire.md`, `decisions.md`, `journal/`) | Shared project memory: the journal is written automatically at each validated step, decisions and facts to remember are recorded with the step's agreement after « À noter », and `project-memory` handles the manual modes; one journal file per day and per author |
 | `.project-design/plugin.lock` | Minimum plugin version required by the project; an older workstation gets an alert |
 | Delimited block in `CLAUDE.md` and `AGENTS.md` | Loads the project memory at startup (Claude Code import, Codex reading instruction); the rest of the files is never rewritten |
 
 The project memory complements the native memory of Claude Code and Codex,
-which stays on your workstation and is never read or changed by the plugin.
-Shared project facts go into the project memory; personal preferences stay in
-the native memory. The plugin never commits or pushes.
+which keeps working as usual, including while a skill runs; the plugin never
+reads, writes, lists, or moves it. Shared project facts go into the project
+memory, personal preferences stay in the native memory. The plugin never
+commits or pushes.
+
+### Welcome, automatic memory and next step
+
+On a folder without `.project-design/`, the first skill called
+(`project-design`, `project-framing`, `functional-design`, `product-backlog`, or
+`meeting`) shows the same welcome: what the plugin does, what a "Yes" creates
+(`sources/` with `init/`, `meeting/`, and `other/`; `documents/`; the hidden
+`.project-design/` with the project memory; a delimited block in `CLAUDE.md` and
+`AGENTS.md`), the guarantee « Rien n'est jamais supprimé ni écrasé sans ton
+accord », then "Initialize the project?" (« Initier le projet ? ») with Yes and
+No. An explicit Yes is required: silence or an ambiguous answer is not
+agreement, and No creates nothing. A single Yes creates the tree, the memory,
+and the blocks; a non-empty `sources/` or `documents/` keeps its own question,
+asked right after the Yes and before any creation. The skills are then
+presented in this order: `project-framing`, `functional-design`,
+`product-backlog`, alongside `meeting`, `chatbot`, and `project-memory`; the
+`document-*` skills are launched by the plugin and not presented. Messages are
+in your language (English by default, « tu » in French).
+
+At each validated step, the skill writes one journal entry without asking; the
+decisions and facts of the step are listed under « À noter » ("To record")
+before the step's agreement and recorded with that agreement, then the skill
+says "Noted in the journal" (« Noté dans le journal ») with the `DEC-nnn`
+created. A decision you have not seen under « À noter » is not written.
+`chatbot` and the `document-*` skills never write the memory; `project-memory`
+keeps its manual modes (session close, consolidation, onboarding, recovery). On
+an existing project without memory, or with a block from an earlier version, at
+most one proposal is made per conversation and nothing is written in `CLAUDE.md`
+or `AGENTS.md` without agreement; a block edited by hand is reported and never
+overwritten.
+
+At the end of a validated step or a delivery (never at each message), the skill
+ends with a "Recommended next step" (« Prochaine étape conseillée ») line and at
+most two other options; "where do we stand?" (« où en est-on ? ») gives the same
+status at any time. Both come from the read-only script `project_status.py`.
 
 ### Project tree, migration and the Codex hook
 
@@ -865,15 +901,52 @@ Uniquement après consentement, et seulement ce qui a été demandé :
 | `.project-design/snapshots/<livrable>/` | Instantané du contenu généré pour chaque document du livrable, pour montrer une modification à la main élément par élément ; jamais modifié à la main |
 | `sources/` (`init/`, `meeting/`, `other/`) | Vos documents sources ; le plugin crée seulement les dossiers, copie un fichier dont vous avez donné le chemin et déplace un document avec votre accord ; les originaux font foi |
 | `.project-design/sources/` (`index.json`, `index.md`, `md/`) | Index des sources et copies Markdown écrits par `sync-sources` ; lus en premier par les skills, jamais modifiés à la main ; la conversion des PDF requiert `pypdf` |
-| `.project-design/memory/` (`memoire.md`, `decisions.md`, `journal/`) | Mémoire de projet partagée, écrite par `project-memory` seulement après votre validation ; un fichier de journal par jour et par auteur |
+| `.project-design/memory/` (`memoire.md`, `decisions.md`, `journal/`) | Mémoire de projet partagée : le journal est écrit automatiquement à chaque étape validée, les décisions et faits à retenir sont enregistrés avec l'accord de l'étape après « À noter », et `project-memory` sert aux modes manuels ; un fichier de journal par jour et par auteur |
 | `.project-design/plugin.lock` | Version minimale du plugin exigée par le projet ; un poste plus ancien reçoit une alerte |
 | Bloc délimité dans `CLAUDE.md` et `AGENTS.md` | Charge la mémoire de projet au démarrage (import pour Claude Code, consigne de lecture pour Codex) ; le reste des fichiers n'est jamais réécrit |
 
 La mémoire de projet s'ajoute à la mémoire native de Claude Code et de Codex,
-qui reste sur votre poste et que le plugin ne lit ni ne modifie jamais. Les
-faits partagés du projet vont dans la mémoire de projet ; les préférences
+qui continue de fonctionner comme d'habitude, y compris pendant un skill ; le
+plugin ne la lit, ne l'écrit, ne la liste ni ne la déplace jamais. Les faits
+partagés du projet vont dans la mémoire de projet ; les préférences
 personnelles restent dans la mémoire native. Le plugin ne commite ni ne pousse
 jamais.
+
+### Accueil, mémoire automatique et étape suivante
+
+Sur un dossier sans `.project-design/`, le premier skill appelé
+(`project-design`, `project-framing`, `functional-design`, `product-backlog` ou
+`meeting`) montre le même accueil : ce que fait le plugin, ce qu'un « Oui » crée
+(`sources/` avec `init/`, `meeting/` et `other/` ; `documents/` ; le dossier
+caché `.project-design/` avec la mémoire du projet ; un bloc délimité dans
+`CLAUDE.md` et `AGENTS.md`), la garantie « Rien n'est jamais supprimé ni écrasé
+sans ton accord », puis « Initier le projet ? » avec Oui et Non. Un « Oui »
+explicite est exigé : le silence ou une réponse ambiguë ne vaut pas accord, et
+« Non » ne crée rien. Un seul « Oui » crée l'arborescence, la mémoire et les
+blocs ; un `sources/` ou un `documents/` déjà présent et non vide garde sa
+question dédiée, posée juste après le « Oui » et avant toute création. Les
+skills sont ensuite présentés dans cet ordre : `project-framing`,
+`functional-design`, `product-backlog`, à côté `meeting`, `chatbot` et
+`project-memory` ; les skills `document-*` sont lancés par le plugin et ne sont
+pas présentés. Les messages sont dans votre langue (anglais par défaut, « tu »
+en français).
+
+À chaque étape validée, le skill écrit une entrée de journal sans poser de
+question ; les décisions et les faits de l'étape sont listés sous « À noter »
+avant l'accord de l'étape et enregistrés avec cet accord, puis le skill dit
+« Noté dans le journal » avec les `DEC-nnn` créés. Une décision que vous n'avez
+pas vue sous « À noter » n'est pas écrite. `chatbot` et les skills `document-*`
+n'écrivent jamais la mémoire ; `project-memory` garde ses modes manuels
+(clôture de session, consolidation, prise en main, récupération). Sur un projet
+existant sans mémoire, ou dont le bloc vient d'une version précédente, le plugin
+fait au plus une proposition par conversation et n'écrit rien dans `CLAUDE.md`
+ou `AGENTS.md` sans accord ; un bloc modifié à la main est signalé et jamais
+écrasé.
+
+À la fin d'une étape validée ou d'une livraison (jamais à chaque message), le
+skill termine par une ligne « Prochaine étape conseillée » et au plus deux
+autres options ; « où en est-on ? » donne le même état à tout moment. Les deux
+viennent du script en lecture seule `project_status.py`.
 
 ### Arborescence, migration et hook Codex
 

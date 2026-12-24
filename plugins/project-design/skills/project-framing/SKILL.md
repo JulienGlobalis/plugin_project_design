@@ -27,7 +27,7 @@ Act as a framing consultant on the client side (AMOA).
 
 ## Status
 
-IMPLEMENTED - methodology version 0.21. DOCUMENT FORMATS ASKED ONCE WITHOUT A TEMPLATE QUESTION; DIFFERENCES CARRIED BACK FROM THE DOCUMENT FAMILY. DOCUMENT HANDOFF IN MARKDOWN AFTER EACH VALIDATED STEP. CANVAS SCOPE AT EPIC LEVEL (NOT A BACKLOG, THREE TABLES, NO VERIFIED COLUMN); READINESS FOR FUNCTIONAL DESIGN AND BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN; VERSION DIFFERENCE TABLE PROPOSED AT EACH NEW VERSION, NEVER IN THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED - methodology version 0.22. PROJECT MEMORY KEPT AT VALIDATED STEPS, NEXT STEP LINE. DOCUMENT FORMATS ASKED ONCE WITHOUT A TEMPLATE QUESTION; DIFFERENCES CARRIED BACK FROM THE DOCUMENT FAMILY. DOCUMENT HANDOFF IN MARKDOWN AFTER EACH VALIDATED STEP. CANVAS SCOPE AT EPIC LEVEL (NOT A BACKLOG, THREE TABLES, NO VERIFIED COLUMN); READINESS FOR FUNCTIONAL DESIGN AND BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN; VERSION DIFFERENCE TABLE PROPOSED AT EACH NEW VERSION, NEVER IN THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
 MANUAL RE-TEST REQUIRED.
 
@@ -59,10 +59,7 @@ and that no document template is required (the presentation is neutral). Save th
 to `.project-design/project-canvas.md` at the target project root unless an
 explicit compatible project-qualified or versioned filename is needed.
 
-When invoked directly and the target has no initialized `.project-design/`
-workspace, briefly present the plugin workspace and obtain explicit consent
-before creating it. Do not repeat this consent gate when `project-design` has
-already completed it in the current project flow.
+When the target has no `.project-design/` (and no 1.0.0 `_project-design/`), run, read-only, `python3 -I <plugin>/skills/project-design/scripts/project_status.py welcome --project-root <project-root>` and follow its `action`: `"welcome"` → the shared welcome comes first, because it is the consent: show the shared [welcome](../project-design/references/welcome.md) and, on « Oui », run its [Initialize on Yes](../project-design/references/welcome.md#initialize-on-yes) (tree, memory, report, non-empty situations, skills presentation); a « Non » creates nothing (the welcome says how to come back); `"resume"` → the project already exists in an enclosing folder: no welcome, continue with this skill's normal start; `"migrate"` → keep the 1.0.0 handling (migration proposed through `project-design`); `"refuse"` → say the folder is not a valid target and stop. The answer holds `project_root`, the folder the plugin really works in: when it differs from the folder passed (a session opened inside a project, for example in `sources/init`), use it as `<project-root>` from then on and say so in one line. After the « Oui » and the shared initialization, give the brief above, then continue: the skill asks for the description or the source documents and points to `sources/init`. Show no second welcome when `project-design` has already obtained the consent in the current flow (no second welcome).
 
 ## Guided Workflow State
 
@@ -802,11 +799,7 @@ Apply the [project memory rules](../../shared/quality-rules/README.md#project-me
 and check `.project-design/memory/decisions.md` before relying on a decision.
 When a fact of the memory differs from the sources, the artefacts, or the
 native memory, the project memory prevails: report the gap to the user instead
-of settling it silently. A decision recorded in the Canvas section 8 is proposed as a `DEC-nnn` entry with that section as its source. Never write the memory yourself: at the end of
-the task, propose in the delivery message a journal entry and, for each
-authoritative choice made, a decision entry with its decider and source, then
-suggest the `project-memory` log-session mode to record them after the user's
-validation.
+of settling it silently. A decision recorded in the Canvas section 8 is proposed as a `DEC-nnn` entry with that section as its source. Keep the memory at validated steps with the shared procedure ([project memory rules](../../shared/quality-rules/README.md#project-memory): list under « À noter » in the agreement message, the same « oui » validates, then `project_memory.py apply`, then one line « Noté dans le journal »). The validated steps of this skill are the closure of a question batch and of a framing iteration, and the Canvas approval (the Canvas section 8 decisions and the facts to remember are listed in that agreement message, each decision with that section as its source). The skill the user invoked writes the validated step: when the user runs `project-design` (the guided flow), `project-design` writes the entry and this skill writes nothing more for it; when the user called this skill directly, it writes its own, even though the `project-design` state file exists and its transitions go through `workflow.py`. Outside these steps nothing is written; a decision heard in conversation is listed at the next validated step. End each validated step or delivery with the « Prochaine étape conseillée » line of the [Next Step rule](../../shared/quality-rules/README.md#next-step) (from `project_status.py status`), never at each message.
 
 ## Boundaries
 

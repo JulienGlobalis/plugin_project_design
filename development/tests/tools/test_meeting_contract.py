@@ -19,7 +19,7 @@ class MeetingContractTests(unittest.TestCase):
     def test_meeting_asks_type_and_date_then_files_the_documents(self) -> None:
         text = flat()
         for phrase in (
-            "METHODOLOGY VERSION 0.1",
+            "METHODOLOGY VERSION 0.2",
             "Atelier (`workshop`)",
             "Comité projet (`committee`)",
             "JJ/MM/AAAA",
@@ -49,18 +49,21 @@ class MeetingContractTests(unittest.TestCase):
     def test_meeting_does_not_analyse_the_meeting(self) -> None:
         self.assertIn("does not analyse", flat())
 
-    def test_meeting_needs_a_project_design_project(self) -> None:
+    def test_meeting_shows_the_shared_welcome_on_a_blank_project(self) -> None:
         text = flat()
         legacy = text.index("1.0.0 project not migrated: a legacy `_project-design/` or `_sources/` present without `.project-design/`")
-        missing = text.index("No `.project-design/` and no legacy folder")
+        blank = text.index("project_status.py welcome")
         layout = text.index("`ensure-layout`")
-        self.assertLess(legacy, missing)
-        self.assertLess(missing, layout)
+        self.assertLess(legacy, blank)
+        self.assertLess(blank, layout)
         for phrase in ("migrate-layout", "propose the migration through `project-design`",
-                       "stop and propose `project-design`"):
+                       "../project-design/references/welcome.md"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
-
+        self.assertNotIn("stop and propose `project-design`", text)
+        refusals = text[text.index("## Refusals"):]
+        self.assertNotIn("| No `.project-design/` and no legacy folder | Stop", refusals)
+        self.assertIn("| No `.project-design/` and no legacy folder | Show the shared welcome", refusals)
 
 if __name__ == "__main__":
     unittest.main()

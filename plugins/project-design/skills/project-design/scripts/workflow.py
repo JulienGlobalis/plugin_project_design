@@ -204,14 +204,31 @@ def state_warnings(root: Path, state: dict[str, Any]) -> list[str]:
             )
         elif not local_path(root, reference).is_file():
             warnings.append(f"the local Word template is missing: {reference}")
-    from project_memory import lock_warnings, memory_initialized
+    from project_memory import check_memory, lock_warnings, memory_initialized
 
     warnings.extend(lock_warnings(root))
     if not memory_initialized(root):
         warnings.append(
-            "the shared project memory is not initialized: propose the "
-            "project-memory recovery (init-memory, then scan-legacy) once"
+            "the shared project memory is not initialized: follow « Existing Project Without "
+            "Memory » of the shared welcome (references/welcome.md), one proposal per conversation"
         )
+    else:
+        try:
+            blocks = check_memory(root).get("blocks") or {}
+        except Exception:  # noqa: BLE001 - a warning check never makes the status fail
+            blocks = {}
+        for name, status in sorted(blocks.items()):
+            if status == "outdated":
+                warnings.append(
+                    f"the managed block of {name} was written by an earlier plugin version: offer once "
+                    "per conversation to update it (show the list of init-memory --replace-blocks --check, "
+                    "then --confirmed after agreement)"
+                )
+            elif status in ("modified", "malformed"):
+                warnings.append(
+                    f"the managed block of {name} was edited by hand (or its markers are malformed): "
+                    "report it once, never overwrite it"
+                )
     return warnings
 
 

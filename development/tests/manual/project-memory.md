@@ -47,3 +47,7 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 | PM-MAN-022 | `git status` after the cases | The plugin committed and pushed nothing | | |
 | PM-MAN-023 | Initialize the memory in a project of the 2.0.0 tree | The memory is created in `.project-design/memory/`, `plugin.lock` in `.project-design/`, and the `CLAUDE.md` block imports `@.project-design/memory/memoire.md` | | |
 | PM-MAN-024 | Migrate a 1.0.0 project that already had a memory | The memory moves to `.project-design/memory/`; the import in the managed block of `CLAUDE.md` and the paths in `memoire.md` are rewritten; `minimum_plugin_version` is raised to 2.0.0 in `.project-design/plugin.lock`; nothing is deleted | | |
+| PM-MAN-025 | Project whose `CLAUDE.md` holds a managed block written by an earlier plugin version | The block is reported as outdated and offered for update; it is replaced only after agreement (`--replace-blocks`) | | |
+| PM-MAN-026 | Edit the managed block of `CLAUDE.md` by hand, then ask to initialize the memory with `--replace-blocks` | The block is reported as edited by hand and left as it is, never overwritten | | |
+| PM-MAN-027 | Break a block marker of `AGENTS.md`, then initialize the memory | The memory files are created, `AGENTS.md` is reported as malformed and left as is, `CLAUDE.md` is still handled | | |
+| PM-MAN-028 | Work with the native memory of Claude Code or Codex during a skill | The native memory keeps working as usual; no plugin message discourages it and the checksums of `~/.claude/` and `~/.codex/` are unchanged by the plugin | | |

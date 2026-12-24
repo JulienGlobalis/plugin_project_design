@@ -9,6 +9,68 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-24
+
+### Added
+
+- Welcome text and « Initier le projet ? » Oui / Non on a project without
+  `.project-design/`, shared by `project-design`, `project-framing`,
+  `functional-design`, `product-backlog`, and `meeting`
+  (`skills/project-design/references/welcome.md`): a single explicit « Oui »
+  creates the tree, the memory, and the `CLAUDE.md` / `AGENTS.md` blocks, and
+  « Non » creates nothing; the home folder, the filesystem root, and the
+  native-memory folders are refused; the skills are presented (`document-*` are
+  not presented).
+- `project_status.py` (read-only, `welcome` and `status`): « Prochaine étape
+  conseillée » at the end of validated steps and deliveries, with at most two
+  « Autres options », and « où en est-on ? » on demand.
+- Automatic project memory at validated steps: one journal entry written
+  without a question, decisions and facts listed under « À noter » and recorded
+  with the step's agreement, then « Noté dans le journal » with the `DEC-nnn`
+  created; `project_memory.py apply --input -` and its additive `memory_add` key
+  (facts are added line by line to their section of the file on disk: the
+  memory can never be emptied or cut by an automatic write).
+- A managed block written by an earlier plugin version is offered for update
+  once per conversation on a project that already has a memory too (workflow
+  `status` warnings, `project_status.py` « Autres options »), and keeps its
+  language.
+
+### Changed
+
+- Plugin messages are in the user's language, English by default, « tu » in
+  French.
+- Managed block lines: a new line 2 says the local memory of Claude Code or
+  Codex keeps working as usual, and a line describes the validated steps; the
+  old line « … sans la recopier » is removed. The native memory keeps working
+  as usual in the quality rules, `project-memory`, the user guide, and the
+  READMEs. An outdated plugin block is offered for update: the blocks it
+  replaces or adds (`init-memory --replace-blocks --check`) are shown first
+  and written only after agreement.
+- `meeting` 0.2 shows the welcome instead of stopping on a blank project;
+  `product-backlog` on a blank project gives the recommended next step; a
+  Functional Design drafted step by step ends with « Étape en cours : aucune ».
+- Guided entry 0.12, `project-framing` 0.22, `functional-design` 0.19,
+  `product-backlog` 0.6, `meeting` 0.2, `project-memory` 0.4; unchanged:
+  `chatbot` 0.8, the three `document-*` skills, header contract 0.6.
+
+### Fixed
+
+- The welcome opened inside a folder of an existing project (for example
+  `sources/init`) resumes that project instead of creating a second tree in it,
+  also when a skill is called directly;
+  a refused folder (home, filesystem root, native memory) is never inspected.
+- « Autres options » never name a `document-*` skill: late documents are
+  offered through the business skill that keeps them up to date, unindexed
+  sources through `project-design`.
+- A Functional Design finished with 2.0.0 or 2.1.0 (« suivant : aucun ») reads
+  as finished; a fact builder that fails no longer reads as « no Canvas » or
+  « no backlog ».
+- Malformed block markers in `CLAUDE.md` or `AGENTS.md` no longer stop
+  `init-memory`: the memory is created and the file is reported, left as is.
+- A block edited by hand is never overwritten, even with `--replace-blocks`.
+- The 1.0.0 migration recognises any earlier plugin block and updates it to the
+  current block.
+
 ## [2.1.0] - 2026-12-24
 
 ### Added
@@ -978,7 +1040,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v2.1.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v2.2.0...main
+[2.2.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.2.0
 [2.1.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.1.0
 [2.0.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.0.0
 [1.0.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v1.0.0

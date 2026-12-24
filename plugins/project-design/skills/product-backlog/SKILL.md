@@ -26,7 +26,7 @@ Act as a product owner.
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.5 — IMPORT OF VALUES AND COLUMNS OWNED HERE TYPED IN ANY MEMBER OF THE DOCUMENT FAMILY, OTHER COLUMNS CARRIED BACK THROUGH `functional-design`, DOCUMENT HANDOFF IN MARKDOWN, IMPORT OF VALUES TYPED IN THE DOCUMENT, EPIC TABLE AND USER STORIES TABLE WITH A
+IMPLEMENTED METHODOLOGY VERSION 0.6 — PROJECT MEMORY KEPT AT DELIVERY, NEXT STEP LINE, IMPORT OF VALUES AND COLUMNS OWNED HERE TYPED IN ANY MEMBER OF THE DOCUMENT FAMILY, OTHER COLUMNS CARRIED BACK THROUGH `functional-design`, DOCUMENT HANDOFF IN MARKDOWN, IMPORT OF VALUES TYPED IN THE DOCUMENT, EPIC TABLE AND USER STORIES TABLE WITH A
 PÉRIMÈTRE COLUMN, USER STORIES US-<NUM> TAKEN FROM THE FUNCTIONAL DESIGN,
 TAKEOVER OF THE SEEDED BACKLOG, TOTALS OF THE USER'S VALUES, SINGLE-WRITER
 SYNCHRONIZATION, VERSION DIFFERENCE TABLE KEPT OUT OF THE BACKLOG; MANUAL
@@ -53,6 +53,10 @@ sources), the artefact it updates (`.project-design/product-backlog.md`), and
 that no template is expected from this business skill. Then read
 `.project-design/functional-design.md` and the current backlog before asking
 anything.
+
+## Blank Project
+
+When the target has no `.project-design/` (and no 1.0.0 `_project-design/`), run, read-only, `python3 -I <plugin>/skills/project-design/scripts/project_status.py welcome --project-root <project-root>` and follow its `action`: `"welcome"` → the shared welcome comes first, because it is the consent: show the shared [welcome](../project-design/references/welcome.md) and, on « Oui », run its [Initialize on Yes](../project-design/references/welcome.md#initialize-on-yes) (tree, memory, report, non-empty situations, skills presentation); a « Non » creates nothing (the welcome says how to come back); `"resume"` → the project already exists in an enclosing folder: no welcome, continue with this skill's normal start; `"migrate"` → keep the 1.0.0 handling (migration proposed through `project-design`); `"refuse"` → say the folder is not a valid target and stop. The answer holds `project_root`, the folder the plugin really works in: when it differs from the folder passed (a session opened inside a project, for example in `sources/init`), use it as `<project-root>` from then on and say so in one line. After the « Oui » and the shared initialization, no backlog exists yet: say so in one sentence and give the recommended next step from `python3 -I <plugin>/skills/project-design/scripts/project_status.py status --project-root <project-root>` (`project-framing` on a blank project) instead of creating anything. Show no second welcome when `project-design` has already obtained the consent in the current flow (no second welcome).
 
 ## Inputs
 
@@ -369,11 +373,7 @@ Apply the [project memory rules](../../shared/quality-rules/README.md#project-me
 and check `.project-design/memory/decisions.md` before relying on a decision.
 When a fact of the memory differs from the sources, the artefacts, or the
 native memory, the project memory prevails: report the gap to the user instead
-of settling it silently. Never write the memory yourself: at the end of the
-task, propose in the delivery message a journal entry and, for each
-authoritative choice made (columns, scope, arbitration), a decision entry
-with its decider and source, then suggest the `project-memory` log-session
-mode to record them after the user's validation.
+of settling it silently. Keep the memory at validated steps with the shared procedure ([project memory rules](../../shared/quality-rules/README.md#project-memory): list under « À noter » in the agreement message, the same « oui » validates, then `project_memory.py apply`, then one line « Noté dans le journal »). The validated step of this skill is the delivery of the backlog (the delivery message carries « À noter » and the user's validating reply is the « oui »: the authoritative choices on columns, scope, and arbitration are listed in the delivery message with their decider and source; without a « À noter » the user has seen, write the journal entry only). Outside it nothing is written; a decision heard in conversation is listed at the next validated step. End each validated step or delivery with the « Prochaine étape conseillée » line of the [Next Step rule](../../shared/quality-rules/README.md#next-step) (from `project_status.py status`), never at each message.
 
 ## Boundaries
 
