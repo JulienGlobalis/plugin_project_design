@@ -47,7 +47,7 @@ class CoreOrientationContract(unittest.TestCase):
 
     def test_every_skill_opens_with_the_orientation_then_its_role(self) -> None:
         skills = sorted(path.parent.name for path in SKILLS.glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 9)
+        self.assertEqual(len(skills), 10)
         for name in skills:
             with self.subTest(skill=name):
                 text = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")

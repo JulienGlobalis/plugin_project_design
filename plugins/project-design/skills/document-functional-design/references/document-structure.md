@@ -6,8 +6,7 @@ document reproduces it whole.
 
 ## Native Markdown Layout
 
-The document `_project-design/documents/functional-design.md` is the
-artefact `_project-design/functional-design.md`, copied as a file, with one
+The document `documents/functional-design/functional-design.md` is the artefact `.project-design/functional-design.md`, copied as a file, with one
 line added:
 
 1. the H1 and the header table (Titre, Sous-titre, Version, Date de la
@@ -49,9 +48,7 @@ for the next steps stays in the delivery message of `functional-design`.
 
 ## Version Difference Table
 
-The document never builds a version difference table. It renders only a
-table supplied by the user (the one `functional-design` proposed and the user
-accepted), after the business content, with its columns, cells, and bold marks
+The document never builds a version difference table. It writes only a table handed over by the business skill (the one `functional-design` proposed and the user accepted) or supplied by the user, after the business content (or in a separate file of `documents/functional-design/` when the user asked for one), with its columns, cells, and bold marks
 unchanged. A difference table found inside the artefact is not rendered from
 there: return to `functional-design`, which reports it and proposes moving it
 to a separate file.

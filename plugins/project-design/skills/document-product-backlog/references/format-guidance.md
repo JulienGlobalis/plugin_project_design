@@ -2,9 +2,13 @@
 
 ## Native Markdown
 
-Save to `_project-design/documents/product-backlog.md`: the H1 and header
-table, the « Sources et versions » heading with its two tables, then one H2
-per view with its table. No HTML, no colour: marked words of a difference
+Save to `documents/product-backlog/product-backlog.md`: the H1 and header
+table, the « Sources et versions » heading with its two tables, then the
+views. The detailed view keeps the ## EPIC and ## User Stories headings and
+the column labels of the working file, with no « Vue détaillée » wrapper
+heading, so that values typed in the user columns can be read back by
+`document_state.py`; the other views get one H2 each, after them (for example `## Vue par EPIC`), so that no table is read as part of the `## User Stories` section. No HTML, no colour:
+marked words of a difference
 table are in bold.
 
 ## Google Sheets and Microsoft Excel
@@ -37,7 +41,7 @@ they differ. Read the spreadsheet back after writing.
 
 **Microsoft Excel:** use the platform's native spreadsheet tooling (for
 example a spreadsheet skill or library available in the session); save under
-`_project-design/documents/`. Before regenerating an existing file, compare
+`documents/product-backlog/`. Before regenerating an existing file, compare
 its user cells the same way.
 
 In Google Sheets, write colours as exact fractions of 255: red `#C00000` is
@@ -61,8 +65,8 @@ structural checks only.
 
 ## Verification Commands
 
-- `python3 -I <plugin>/skills/project-design/scripts/backlog_check.py xlsx <file.xlsx> --backlog _project-design/product-backlog.md [--client]`
-- `python3 -I <plugin>/skills/project-design/scripts/backlog_check.py docx <file.docx> --backlog _project-design/product-backlog.md [--client]`
+- `python3 -I <plugin>/skills/project-design/scripts/backlog_check.py xlsx <file.xlsx> --backlog .project-design/product-backlog.md [--client]`
+- `python3 -I <plugin>/skills/project-design/scripts/backlog_check.py docx <file.docx> --backlog .project-design/product-backlog.md [--client]`
 
 For Google Sheets and Google Docs, perform the same checks by reading the
 file back through its connector: tab order, frozen row, filter, absence of

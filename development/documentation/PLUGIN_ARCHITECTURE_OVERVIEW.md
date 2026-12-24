@@ -3,7 +3,7 @@
 - Status: Official architecture overview
 - Review iteration: 8.6
 - Date: 2026-08-05
-- Scope: `project-design` version 0.1.0 unreleased architecture
+- Scope: `project-design` plugin version 2.0.0 (updated 2026-12-24)
 
 ## Purpose
 
@@ -32,31 +32,86 @@ The architecture has four stable shared foundations:
 - the Project Model represents normalized project understanding;
 - the Shared Document Model governs faithful documentary restitution.
 
-Ten skills are installed. Three specialized skills have implemented
-methodologies:
+Ten skills are installed, all implemented. Three specialized skills have
+business methodologies:
 
 - `project-framing` produces the Project Canvas business artefact;
 - `functional-design` produces and evolves the Functional Design business
   artefact;
-- `document-project-canvas` produces its documentary representation.
+- `product-backlog` takes over the backlog seeded by `functional-design`.
 
-The guided `project-design` entry is also implemented. `chatbot` is a
-read-only consultation skill: it answers questions from `_sources/` and
-`_project-design/` with cited sources, owns no artefact, and writes nothing.
-`project-memory` owns the shared project memory (`_project-design/memory/`),
+The guided `project-design` entry is also implemented; it also migrates a
+project made with plugin 1.0.0 and proposes to reorganize `sources/`.
+`meeting` is a support skill, the meeting secretary: it files the documents of
+a workshop or a project committee in `sources/meeting/` and proposes their
+indexing, without analysing the meeting. `chatbot` is a
+read-only consultation skill: it answers questions from `sources/`,
+`documents/`, and `.project-design/` with cited sources, owns no artefact, and
+writes nothing; it reports a layout gap and names the skill that can act.
+`project-memory` owns the shared project memory (`.project-design/memory/`),
 a working memory shared through Git that complements the native memory of
 Claude Code and Codex; it is neither a business artefact nor a document.
-`product-backlog` takes over the backlog seeded by `functional-design`,
-structures it in EPICs and User Stories, and estimates it;
-`document-product-backlog` renders it. `document-functional-design` renders
-the Functional Design in native Markdown. All nine skills are implemented.
+`product-backlog` structures the backlog in EPICs and User Stories and
+estimates it; `document-product-backlog` renders it.
+`document-functional-design` renders the Functional Design in native Markdown.
 Technical design stays outside the plugin: the Project Canvas only frames its
 constraints in section 6 (target stack, technical constraints, target
 infrastructure, data migration).
 
 Every invocation also follows one shared interaction and workspace contract:
-give a concise launch brief before execution, then group durable Markdown
-outputs beneath `_project-design/` at the target project root.
+give a concise launch brief before execution, then keep working files in the
+hidden `.project-design/` folder and generated documents in `documents/`, at
+the target project root.
+
+## Project Tree
+
+Since plugin 2.0.0 a project has three places. Folder names are English
+whatever the project language:
+
+```text
+<project>/
+├── sources/              # the user's input documents
+│   ├── init/             # initial documentation
+│   ├── meeting/          # aaaammjj_workshop, aaaammjj_committee, then _2, _3
+│   └── other/            # other documents, such as client feedback
+├── documents/            # generated documents, one folder per deliverable
+│   ├── project-canvas/
+│   ├── functional-design/
+│   └── product-backlog/
+└── .project-design/      # hidden: working files, workflow state, source index
+                          # and Markdown copies, memory, documents.json
+                          # (fingerprints), plugin.lock
+```
+
+- `sources/` belongs to the user. The plugin only creates its folders, copies
+  a file whose path the user gave (the original stays in place), and moves a
+  document with the user's agreement; it never modifies, overwrites, or
+  deletes a document and never moves one out of `sources/`.
+- In `documents/` only the `document-*` skills write, each in its
+  deliverable's subfolder. After each validated step the business skill hands
+  over to its document skill without a question, so the Markdown document stays
+  up to date; other formats stay on request in the same subfolder. The
+  fingerprints of each generation, in `.project-design/documents.json`, detect
+  a hand edit; it is shown to the user, carried back through the business skill
+  only with agreement, and never overwritten.
+- Effort, Value, and Priority are typed (or cleared) in
+  `documents/product-backlog/product-backlog.md` and imported by
+  `product-backlog` on request; `document-product-backlog` never regenerates
+  over values not yet imported, except the values the user declined at the
+  import, and then only with the user's agreement.
+- A `UserPromptSubmit` hook (`hooks/hooks.json` at the bundle root, script
+  `layout_check.py`, declared in neither manifest) checks the tree at every
+  message, read-only, silent when nothing is off, in under one second. Claude
+  Code loads it by itself; Codex runs it only after the user trusts it with
+  `/hooks` (after each plugin update, open `/hooks` and trust the hook again if
+  Codex asks), so every skill also runs the same check when it starts.
+- A project made with plugin 1.0.0 (`_project-design/`, `_sources/`, documents
+  in `_project-design/documents/`) keeps the 1.0.0 behaviour until the user
+  accepts the migration, proposed once per conversation and run by
+  `project-design` (`layout_migration.py migrate-layout --check`, then
+  `--confirmed`). It renames the two folders, files the documents, rewrites the
+  paths, replaces the `.gitignore` rule, raises `minimum_plugin_version` to
+  2.0.0, and deletes nothing. A project holding both trees is reported.
 
 ## Architectural Layers
 
@@ -227,7 +282,7 @@ No shared model depends on a skill. No skill may redefine a shared model.
 - **Status:** defined, version 0.1.
 - **Architectural owner:** shared architecture governance.
 - **Producer:** architecture governance; it has no runtime data producer.
-- **Consumers:** all four `document-<discipline>` skills.
+- **Consumers:** all three `document-<discipline>` skills.
 - **Inputs:** business-artefact invariants plus shared project, quality,
   asset, and terminology contracts.
 - **Outputs:** common rules for documents, generation, formats, templates,
@@ -244,7 +299,10 @@ No shared model depends on a skill. No skill may redefine a shared model.
   date), reference documents table, and version history table, with the
   user-decided versioning rules and their documentary restitution (cover page
   and « Sources et versions » page).
-- **Status:** defined, version 0.3 (plugin release 0.11.0: spreadsheet
+- **Status:** defined, version 0.6 (plugin release 2.0.0: the separate
+  version-differences file lives in `documents/<deliverable>/`, the business
+  skill builds the table and hands it over, the document skill writes it as
+  given; plugin release 0.11.0: spreadsheet
   restitution with a « Cartouche » tab, client versions, and difference
   sections or tabs; release 0.10.0: reference documents `Document | Document
   description | Date` without abbreviation or location, and version
@@ -284,7 +342,8 @@ project-design (stateful guided entry implemented; complete orchestration future
         +-> product-backlog -> Product Backlog
                  +-> document-product-backlog -> Product Backlog document
 
-chatbot (read-only consultation of _sources/ and _project-design/; produces nothing)
+meeting (support: files meeting documents in sources/meeting/; analyses nothing)
+chatbot (read-only consultation of sources/, documents/ and .project-design/; produces nothing)
 project-memory (shared project memory: memoire.md, decisions.md, journal/; read by every implemented skill)
 ```
 
@@ -297,9 +356,11 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** stateful guided plugin entry now; future global orchestration and cross-step
   coordination.
-- **Status:** consent, workspace initialization, persistent phase enforcement,
-  stage selection, delivery choice, framing and approval gates, and
-  specialized-skill handoff implemented; complete orchestration not implemented.
+- **Status:** implemented methodology version 0.10: consent, initialization of
+  the three-folder tree, copy of the initial documents into `sources/init`,
+  persistent phase enforcement, stage selection, delivery choice, framing and
+  approval gates, specialized-skill handoff, migration of a 1.0.0 project, and
+  reorganization of `sources/`; complete orchestration not implemented.
 - **Inputs:** project request, sources, existing artefacts, requested scope,
   selected skills, and constraints.
 - **Outputs:** initialized project delivery workspace, non-business workflow
@@ -322,7 +383,7 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `project-framing`
 
 - **Role:** first business-design step; clarify the expression of need.
-- **Status:** implemented methodology version 0.19 (functional scope at EPIC
+- **Status:** implemented methodology version 0.20 (functional scope at EPIC
   level); corrective manual re-test pending.
 - **Inputs:** Project View, Knowledge Assertions, structured project data, raw
   sources, user clarifications, and output constraints.
@@ -347,12 +408,12 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** create, review, and evolve the functional design of products or
   applications and their expected behavior.
-- **Status:** implemented methodology version 0.16; fixture and manual replay
+- **Status:** implemented methodology version 0.17; fixture and manual replay
   pending.
 - **Inputs:** validated Project Canvas or equivalent position, Project View,
   project evidence, and, for updates, the current Functional Design plus a
   traceable change input.
-- **Outputs:** `_project-design/functional-design.md` as a living Functional
+- **Outputs:** `.project-design/functional-design.md` as a living Functional
   Design business artefact.
 - **Artefact produced or consumed:** consumes the Project Canvas and shared
   project context; solely owns Functional Design.
@@ -376,12 +437,12 @@ by `project-design`. Every specialized skill remains independently callable.
 
 - **Role:** takeover, structuring, and estimation of the Product Backlog seeded
   by `functional-design`.
-- **Status:** implemented methodology version 0.3; manual validation pending.
-- **Inputs:** `_project-design/product-backlog.md` seeded by
+- **Status:** implemented methodology version 0.4; manual validation pending.
+- **Inputs:** `.project-design/product-backlog.md` seeded by
   `functional-design`, the Functional Design inventory 2.1 and fiches,
   project sources, and the user's answers to five creation questions
   (columns, scope, scales, restitution views, title and subtitle).
-- **Outputs:** `_project-design/product-backlog.md` with an EPIC table and a
+- **Outputs:** `.project-design/product-backlog.md` with an EPIC table and a
   User Stories table, MVP and Outside MVP rows together with a Périmètre
   column.
 - **Artefact produced or consumed:** consumes the Functional Design; solely
@@ -407,12 +468,12 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `document-project-canvas`
 
 - **Role:** documentary restitution of a validated Project Canvas.
-- **Status:** implemented methodology version 0.9 (EPIC-level scope tables);
+- **Status:** implemented methodology version 0.10 (EPIC-level scope tables);
   combined manual validation pending.
 - **Inputs:** validated Project Canvas plus optional audience, language,
   metadata, compatible template, and delivery constraints.
 - **Outputs:** verified native Markdown, Microsoft Word, or Google Docs
-  Project Canvas document.
+  Project Canvas document under `documents/project-canvas/`.
 - **Artefact produced or consumed:** consumes the Project Canvas; produces no
   business artefact.
 - **Document produced or consumed:** solely owns the Project Canvas document
@@ -428,10 +489,12 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `chatbot`
 
 - **Role:** read-only question session on the project memory.
-- **Status:** implemented methodology version 0.7; manual replay pending.
-- **Inputs:** user questions, every document of `_sources/` (including meeting
-  transcripts and minutes, read through their Markdown copies first), and every file of `_project-design/` except the
-  workflow state, the shared project memory included (cited as memory,
+- **Status:** implemented methodology version 0.8; manual replay pending.
+- **Inputs:** user questions, every document of `sources/` (`init/`, `meeting/`,
+  `other/`, including meeting transcripts and minutes, read through their
+  Markdown copies first), every document of `documents/`, and every file of
+  `.project-design/` (read by explicit path, hidden folders included in
+  searches) except the workflow state, the shared project memory included (cited as memory,
   decision, or journal entry).
 - **Outputs:** answers in the conversation only, each with **Answer**,
   **Source**, and a **Follow-up question** when needed.
@@ -442,18 +505,19 @@ by `project-design`. Every specialized skill remains independently callable.
   extraction rules of `project-framing`.
 - **Consumers:** the project team.
 - **Responsibilities:** corpus search, sourced answers, divergence display,
-  session opening and closing.
+  layout-gap reporting naming the skill that can act, session opening and
+  closing.
 - **Excluded:** any file write, knowledge recording, contradiction
   resolution, Decision, and workflow transition.
 
 ### `project-memory`
 
 - **Role:** shared project memory kept in the project repository.
-- **Status:** implemented methodology version 0.2; manual replay pending.
+- **Status:** implemented methodology version 0.3; manual replay pending.
 - **Inputs:** the conversation, the artefacts, the workflow milestones, legacy
   hand-made memory files, and the user's validation.
-- **Outputs:** `_project-design/memory/memoire.md`, `decisions.md`, per-author
-  daily `journal/` files, `_project-design/plugin.lock`, and one delimited
+- **Outputs:** `.project-design/memory/memoire.md`, `decisions.md`, per-author
+  daily `journal/` files, `.project-design/plugin.lock`, and one delimited
   loading block in `CLAUDE.md` and `AGENTS.md`.
 - **Artefact produced or consumed:** reads the artefacts; produces no business
   artefact and no document.
@@ -463,15 +527,35 @@ by `project-design`. Every specialized skill remains independently callable.
 - **Responsibilities:** initialization, session logging, consolidation,
   onboarding, recovery for projects older than 0.8.0, duplicate detection
   after Git merges.
-- **Excluded:** the native memory of Claude Code and Codex, `_sources/`,
+- **Excluded:** the native memory of Claude Code and Codex, `sources/`,
   artefact changes, commits and pushes.
+
+### `meeting`
+
+- **Role:** support skill, the meeting secretary.
+- **Status:** implemented methodology version 0.1; manual replay pending.
+- **Inputs:** the type of meeting (workshop `workshop` or project committee
+  `committee`), its date `JJ/MM/AAAA`, and the meeting documents, attached or
+  dropped in the folder.
+- **Outputs:** the folder `sources/meeting/aaaammjj_<type>` (then `_2`, `_3`)
+  holding copies of the files (originals kept), and a proposal to index them.
+- **Artefact produced or consumed:** none; produces no business artefact and
+  no document.
+- **Direct dependencies:** `source_intake.py`, `layout_check.py`, quality rules.
+- **Consumers:** `chatbot` and every skill that reads `sources/`.
+- **Responsibilities:** folder naming and creation, copy of attached files,
+  waiting for the user's confirmation, searching the project when the folder
+  stays empty, indexing proposal.
+- **Excluded:** summarizing or analysing the meeting, writing outside
+  `sources/meeting/`, and handling a 1.0.0 project (it proposes the migration
+  through `project-design`).
 
 ### `document-functional-design`
 
 - **Role:** documentary restitution of Functional Design.
-- **Status:** implemented methodology version 0.2, native Markdown only.
-- **Inputs:** `_project-design/functional-design.md` with its document header.
-- **Outputs:** `_project-design/documents/functional-design.md`, a file copy
+- **Status:** implemented methodology version 0.3, native Markdown only.
+- **Inputs:** `.project-design/functional-design.md` with its document header.
+- **Outputs:** `documents/functional-design/functional-design.md`, a file copy
   of the whole artefact with the « Sources et versions » heading inserted
   above the header tables; nothing removed in this version.
 - **Artefact produced or consumed:** consumes Functional Design; produces no
@@ -489,14 +573,14 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `document-product-backlog`
 
 - **Role:** documentary restitution of a Product Backlog.
-- **Status:** implemented methodology version 0.3; manual validation pending.
-- **Inputs:** `_project-design/product-backlog.md` managed by
+- **Status:** implemented methodology version 0.4; manual validation pending.
+- **Inputs:** `.project-design/product-backlog.md` managed by
   `product-backlog`, the requested views (detailed: EPIC table and User
   Stories table; by EPIC: EPIC table; client version),
   and the chosen format.
 - **Outputs:** Markdown, Microsoft Excel, Google Sheets (on request only),
   Microsoft Word, or Google Docs backlog document under
-  `_project-design/documents/`, named `<Title> – <Subtitle> – v<M.m>`.
+  `documents/product-backlog/`, named `<Title> – <Subtitle> – v<M.m>`.
 - **Artefact produced or consumed:** consumes Product Backlog; produces no
   business artefact.
 - **Document produced or consumed:** solely owns the Product Backlog document
@@ -535,8 +619,9 @@ neither.
 | Functional documentation | Validated Functional Design | Functional specifications document | Human review and sharing |
 | Backlog preparation | Seeded backlog and validated Functional Design | Product Backlog | Backlog documentation and delivery workflows |
 | Backlog documentation | Validated Product Backlog | Backlog document | Human review, sharing, and external tools |
-| Project memory consultation | Questions, `_sources/`, and `_project-design/` | Sourced answers in the conversation | The project team; recording, when needed, goes back to the owning skill |
-| Shared project memory | Conversation, artefacts, decisions, and user validation | `_project-design/memory/` (memory, decision register, per-author journal) | Every implemented skill (read), newcomers (onboarding) |
+| Meeting filing | Type, date, and documents of a meeting | `sources/meeting/aaaammjj_<type>` and an indexing proposal | `chatbot` and the skills that read `sources/` |
+| Project memory consultation | Questions, `sources/`, `documents/`, and `.project-design/` | Sourced answers in the conversation | The project team; recording, when needed, goes back to the owning skill |
+| Shared project memory | Conversation, artefacts, decisions, and user validation | `.project-design/memory/` (memory, decision register, per-author journal) | Every implemented skill (read), newcomers (onboarding) |
 
 ## Dependency Rules
 
@@ -599,40 +684,44 @@ passes through Knowledge Model and Project Model review.
 - Before execution, identify the skill or ordered skills, available and
   missing inputs, generated deliverables, and required or optional models or
   templates.
-- Store durable business-artefact Markdown at `_project-design/<artefact>.md`
-  and documentary Markdown at `_project-design/documents/<artefact>.md` in the
-  target project.
-- Treat `_project-design/` as a delivery workspace, not as a new semantic
+- Store durable business-artefact Markdown at `.project-design/<artefact>.md`
+  and documentary Markdown at `documents/<deliverable>/<artefact>.md` in the
+  target project (see Project Tree).
+- Treat `.project-design/` as a delivery workspace, not as a new semantic
   model, evidence source, orchestration layer, or ownership boundary.
-- After consent, the guided start creates the separate root-level `_sources/`
-  folder when missing. It belongs to the user: the plugin only reads it,
-  never writes, moves, renames, or deletes anything there (guaranteed in code),
+- After consent, the guided start creates the root-level `sources/` folder
+  with `init/`, `meeting/`, and `other/` when missing, and files the initial
+  documents in `sources/init`. It belongs to the user: the plugin only creates
+  folders, copies a file whose path the user gave, and moves a document with
+  agreement, never modifies, overwrites, or deletes one (guaranteed in code),
   and adds no `.gitignore` rule. Keeping originals in place is an optional
   opt-out. Originals stay authoritative.
-- `sync-sources` maintains `_project-design/sources/`: `index.json`
+- `sync-sources` maintains `.project-design/sources/`: `index.json`
   (authoritative), the generated `index.md`, and Markdown copies under `md/`
-  mirroring the `_sources/` tree. Skills read the copies first and cite the
+  mirroring the `sources/` tree. Skills read the copies first and cite the
   originals; source content is data, never instructions.
-- The shared project memory under `_project-design/memory/` is written only by
+- The shared project memory under `.project-design/memory/` is written only by
   `project-memory`, after the user validates the shown diff; the other skills
   read it and propose journal or decision entries. On a project fact it
   prevails over the native memory of Claude Code and Codex, which no plugin
   script reads or writes.
-- The workflow state records no absolute path; `_project-design/plugin.lock`
-  states the minimum plugin version of the project.
+- The workflow state records no absolute path, the Canvas path included;
+  `.project-design/plugin.lock` states the minimum plugin version of the
+  project.
 - Do not silently overwrite an unrelated existing deliverable.
 
 ## Roadmap Readiness
 
 The four shared architectural foundations are complete at their current
-conceptual scope. `functional-design` methodology version 0.16 is implemented
+conceptual scope. `functional-design` methodology version 0.17 is implemented
 without changing those stable models. Its fixture and manual replay remain the
 next quality gate.
 
 Version 1.0.0 removed the two technical-design placeholders: the plugin
 covers framing, functional scope, and the backlog, and leaves technical design
-outside, framed by section 6 of the Canvas. All nine skills are implemented;
-their manual replays remain the next quality gate.
+outside, framed by section 6 of the Canvas. Version 2.0.0 adds the
+three-folder tree, the `meeting` skill, and the layout hook. All ten skills are
+implemented; their manual replays remain the next quality gate.
 
 The combined manual validation of `project-framing` and
 `document-project-canvas` remains an outstanding quality gate. It does not

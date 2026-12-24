@@ -30,6 +30,14 @@ This flow is one-way. A document skill transforms an existing business
 artefact into a documentary representation. It does not create or revise the
 business artefact.
 
+After each validated step, including the step-by-step drafting of the
+functional design, the business skill hands the artefact over to its document
+skill, which updates the Markdown document without asking; the document then
+shows the parts still marked « À rédiger », like the working file. The other
+formats stay on request. The business skill still knows no format: it only
+hands over. In a project not migrated, the 1.0.0 behaviour applies: documents
+are produced only on request and no fingerprint is kept.
+
 ## Business Artefact
 
 ### Definition
@@ -152,9 +160,13 @@ the limitation and may offer a validated Markdown representation.
 Every document skill applies these two rules, whatever the format requested.
 
 **Markdown first.** The document skill always writes the Markdown document
-first, as `_project-design/documents/<artefact>.md`. It defines the content
-of the document and is the reference for any other format. Another format is
-produced from it in one of three ways only:
+first, as `documents/<deliverable>/<deliverable>.md`, in the folder of its
+deliverable, where every other format of the same document is written too;
+only the document skills write in `documents/`. In a project not migrated
+yet, the 1.0.0 path `_project-design/documents/<deliverable>.md` still
+applies. The Markdown document defines the content of the document and is the
+reference for any other format. Another format is produced from it in one of
+three ways only:
 
 1. a format the document skill itself declares as implemented; the other
    formats wait for a future version of the skill;
@@ -173,9 +185,14 @@ the artefact: nothing is left out, summarized, or merged by default. Asking
 the user which parts to keep is a future evolution. Only a view the user
 requests explicitly, such as a client version, leaves out what that view is
 defined to leave out. The document is a starting point: the user may then
-edit it as they wish. The artefact remains the source of truth, and a later
-rendering replaces the document, its previous state staying in the Git
-history.
+edit it as they wish. The artefact remains the source of truth. Before a
+later rendering replaces the document, the document skill compares it with
+the fingerprints recorded at the previous rendering in
+`.project-design/documents.json`: a document edited by hand is never
+overwritten without the user's agreement, and the edit can be carried into
+the artefact by its business skill; values typed in the backlog document are
+first brought back by `product-backlog`. A replaced document keeps its
+previous state in the Git history.
 
 ## Templates
 
@@ -232,6 +249,9 @@ Every `document-<discipline>` skill:
   business skill;
 - produces one document representing that artefact, written first in
   Markdown and complete by default;
+- writes only in the folder of its deliverable, `documents/<deliverable>/`,
+  and never overwrites a document edited by hand without the user's
+  agreement;
 - declares its supported formats and format-specific verification;
 - applies only documentary structure, presentation, compatible templates,
   format generation, and document-level quality control;

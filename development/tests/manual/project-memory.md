@@ -8,7 +8,7 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 
 ## Common Procedure
 
-1. Prepare a disposable Git repository with `_project-design/` (validated
+1. Prepare a disposable Git repository with `.project-design/` (validated
    Canvas) and, for the recovery cases, a hand-made memory file imported by
    `CLAUDE.md` (`@docs/memoire.md`) and a single `JOURNAL.md` with dated
    headings.
@@ -45,3 +45,5 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 | PM-MAN-020 | Clone the project to another folder or workstation, then resume the guided workflow | No error; no absolute path in the state | | |
 | PM-MAN-021 | Checksums of `~/.claude/` and `~/.codex/` after the cases | Unchanged by the plugin | | |
 | PM-MAN-022 | `git status` after the cases | The plugin committed and pushed nothing | | |
+| PM-MAN-023 | Initialize the memory in a project of the 2.0.0 tree | The memory is created in `.project-design/memory/`, `plugin.lock` in `.project-design/`, and the `CLAUDE.md` block imports `@.project-design/memory/memoire.md` | | |
+| PM-MAN-024 | Migrate a 1.0.0 project that already had a memory | The memory moves to `.project-design/memory/`; the import in the managed block of `CLAUDE.md` and the paths in `memoire.md` are rewritten; `minimum_plugin_version` is raised to 2.0.0 in `.project-design/plugin.lock`; nothing is deleted | | |

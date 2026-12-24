@@ -10,6 +10,7 @@ skills/
 ├── project-design
 ├── project-memory
 ├── chatbot
+├── meeting
 ├── project-framing
 ├── functional-design
 ├── product-backlog
@@ -19,25 +20,33 @@ skills/
 ```
 
 `project-design` implements the guided entry into the plugin: it presents the
-skills, obtains explicit consent, initializes `_project-design/`, proposes
-step 1 `project-framing` by default, captures document preferences and the
-source-storage strategy, persists each required transition, and hands work to
-an implemented specialized skill.
-Complete cross-step orchestration remains future work.
+skills, obtains explicit consent, initializes the project tree
+(`.project-design/`, `sources/`, `documents/`), proposes step 1
+`project-framing` by default, captures document preferences, files the
+initial documents in `sources/init/`, persists each required transition, and
+hands work to an implemented specialized skill. It also migrates a project
+made with plugin 1.0.0 to this tree and proposes to reorganize an existing
+`sources/` folder. Complete cross-step orchestration remains future work.
 
 `project-memory` keeps the shared project memory described below.
 
-`chatbot` runs a read-only question session on the project memory: it reads
-`_sources/` and `_project-design/` (the shared project memory included) and
-answers each question with the answer,
-its sources, and a follow-up question when the answer is unclear. It produces
-no artefact and changes no file.
+`meeting` acts as the meeting secretary: it asks for the type (workshop or
+project committee) and the date of a meeting, files its documents in
+`sources/meeting/aaaammjj_workshop` or `sources/meeting/aaaammjj_committee`,
+and proposes their indexing. It does not analyse the meeting.
 
-The four specialized business skills produce format-neutral business
-artefacts and own project knowledge. The four `document-` skills
-consume their corresponding validated artefacts and apply document structure,
+`chatbot` runs a read-only question session on the project memory: it reads
+`sources/`, `documents/`, and `.project-design/` (the shared project memory
+included) and answers each question with the answer, its sources, and a
+follow-up question when the answer is unclear. It produces no artefact and
+changes no file.
+
+The three specialized business skills (`project-framing`,
+`functional-design`, `product-backlog`) produce format-neutral business
+artefacts and own project knowledge. The three `document-` skills consume
+their corresponding validated artefacts and apply document structure,
 formatting, an optional template, and an output format without changing
-business knowledge when their methodology is implemented.
+business knowledge.
 
 The mandatory naming convention is:
 
@@ -52,31 +61,71 @@ Every skill starts with a concise launch brief naming the selected skill,
 available and missing inputs, expected deliverables, and any required or
 optional user-supplied model or template.
 
-Durable Markdown outputs are grouped under `_project-design/` at the root of
-the target project. Business artefacts use stable top-level names such as
-`_project-design/project-canvas.md`; documentary Markdown outputs use
-`_project-design/documents/`. This is a storage convention only and does not
-change artefact ownership or merge business and document responsibilities.
-`project-design` asks for explicit confirmation before its idempotent
-initialization script creates this workspace and `documents/`; refusal creates
-nothing. Its state machine stores the current phase and non-business choices in
-`_project-design/project-design-state.json`, rejects skipped transitions, and
-allows a new conversation to resume from the recorded next action.
+The project tree shows two folders at the root of the target project and
+keeps the plugin's machinery in a hidden one:
 
-The same consented start also creates the empty `_sources/` folder when it
-is missing. `_sources/` belongs to the user, who drops or copies documents
-anywhere in it, organized freely in subdirectories; the plugin only reads it
-and never adds a `.gitignore` rule, so the originals can be versioned.
-`sync-sources` indexes every file in `_project-design/sources/index.json`
-(with a generated `index.md`) and keeps Markdown copies of PDF, Word,
-PowerPoint, Excel, and CSV sources under `_project-design/sources/md/`; the
-skills read these copies first and cite the originals. PDF conversion uses the
-optional `pypdf` package. Drive-native documents remain links, and keeping
-originals in place remains an optional opt-out.
+```text
+<project>/
+├── sources/              # input documents, owned by the user
+│   ├── init/             # initial documentation
+│   ├── meeting/          # one folder per meeting, aaaammjj_workshop or aaaammjj_committee
+│   └── other/            # other documents, such as client feedback
+├── documents/            # generated documents, one folder per deliverable
+│   ├── project-canvas/
+│   ├── functional-design/
+│   └── product-backlog/
+└── .project-design/      # working files, workflow state, source index, memory
+```
+
+Business skills keep their working files in `.project-design/`, for example
+`.project-design/project-canvas.md`. After each validated step, including the
+step-by-step drafting of the functional design, they hand over to their
+document skill, which updates the Markdown document in
+`documents/<deliverable>/`, for example
+`documents/project-canvas/project-canvas.md`, without asking; the other
+formats stay on request, in the same folder. A document edited by hand is
+never overwritten without the user's agreement: the fingerprints of each
+generation are recorded in `.project-design/documents.json`. This is a storage
+convention only and does not change artefact ownership or merge business and
+document responsibilities. `project-design` asks for explicit confirmation
+before its idempotent initialization creates the tree; refusal creates
+nothing, and an existing non-empty `sources/` or `documents/` is used only
+after the user agrees. Its state machine stores the current phase and
+non-business choices in `.project-design/project-design-state.json`, rejects
+skipped transitions, and allows a new conversation to resume from the
+recorded next action.
+
+`sources/` belongs to the user. The plugin writes there only through
+`source_intake.py`: it creates the folders, copies a file whose path the user
+gave (the original stays in place), and moves a document with the user's
+agreement; it never modifies, overwrites, or deletes a source and adds no
+`.gitignore` rule, so the originals can be versioned. `sync-sources` indexes
+every file in `.project-design/sources/index.json` (with a generated
+`index.md`) and keeps Markdown copies of PDF, Word, PowerPoint, Excel, and CSV
+sources under `.project-design/sources/md/`; the skills read these copies
+first and cite the originals. PDF conversion uses the optional `pypdf`
+package. Drive-native documents remain links, and keeping originals in place
+remains an optional opt-out.
+
+A `UserPromptSubmit` hook, `hooks/hooks.json`, checks the tree at every user
+message without writing anything and adds a short note for the assistant only
+when something is out of order: a migration to do, documents to file or
+index, a document older than its working file, or backlog values typed in the
+backlog document. Codex enables plugin hooks only after the user approves
+them with `/hooks`; after each plugin update, open `/hooks` and trust the hook
+again if Codex asks. Every skill also runs the same check, `layout_check.py`,
+when it starts.
+
+A project made with plugin 1.0.0 keeps the 1.0.0 names `_project-design/` and
+`_sources/`, and the 1.0.0 behaviour, until the user accepts the migration,
+which `project-design` proposes once per conversation: it renames the folders,
+files the former documents in `documents/<deliverable>/`, updates the paths,
+and deletes nothing. It raises the minimum plugin version of the project to
+2.0.0, so colleagues update their plugin before they pull the migration.
 
 The workflow state records no absolute path: a clone of the project on another
 workstation resumes it, and `--project-root` defaults to the nearest folder
-holding `_project-design/`, else the Git root.
+holding `.project-design/`, else the Git root.
 
 ## Core Orientation and Roles
 
@@ -96,8 +145,8 @@ source.
   It stays a proposal until the user or the client validates it.
 - Every skill opens with a short « Role » section: the profession it embodies
   (project director, framing consultant, business analyst, product owner,
-  technical writer, documentalist, records keeper), its mission, observable
-  competences, posture, and limits.
+  technical writer, documentalist, meeting secretary, records keeper), its
+  mission, observable competences, posture, and limits.
 
 ## Two Memories That Coexist
 
@@ -108,13 +157,13 @@ touches it.
 
 | | Native memory (Claude Code, Codex) | Project memory (plugin) |
 | --- | --- | --- |
-| Location | On the workstation, managed by the agent | `_project-design/memory/`, versioned by Git |
+| Location | On the workstation, managed by the agent | `.project-design/memory/`, versioned by Git |
 | Content | Personal preferences, way of working with the user, workstation facts | Project context, business vocabulary, common instructions, decisions, requests and results |
 | Sharing | None | Every workstation that clones the repository |
 | Management | The agent, by its own rules | `project-memory`, after the user's validation |
 
 ```text
-_project-design/
+.project-design/
 ├── plugin.lock          # minimum plugin version and memory format
 └── memory/
     ├── memoire.md       # context, vocabulary, common instructions, state
@@ -131,7 +180,7 @@ _project-design/
 - On a project fact, the project memory prevails: the agent reports a gap
   instead of settling it.
 - `project-memory init-memory` adds one delimited block to `CLAUDE.md`
-  (Claude Code import `@_project-design/memory/memoire.md`) and to `AGENTS.md`
+  (Claude Code import `@.project-design/memory/memoire.md`) and to `AGENTS.md`
   (Codex, which has no import, is asked to read the file at the start of each
   session); nothing else in those files is rewritten, and they are created
   only after the user agrees.
@@ -155,13 +204,16 @@ _project-design/
 The guided `project-design` entry, the `project-framing` and
 `functional-design` and `product-backlog` business methodologies, the
 `document-project-canvas`, `document-functional-design`, and
-`document-product-backlog` documentary methodologies, `chatbot`, and `project-memory` are implemented. The first framing/document manual
+`document-product-backlog` documentary methodologies, `meeting`, `chatbot`,
+and `project-memory` are implemented. The first framing/document manual
 replay identified corrections and its focused re-test remains pending.
 Functional-design fixture and manual replay are pending, as are the manual
-replays of the two backlog skills and of `document-functional-design`
-(native Markdown only). Complete orchestration is also pending. Technical
-design stays outside the plugin: the Canvas only frames its constraints in
-section 6 (target stack, constraints, infrastructure, data migration).
+replays of the two backlog skills, of `document-functional-design`
+(native Markdown only), of `meeting`, and of the project tree (start,
+migration, reorganization of `sources/`). Complete orchestration is also
+pending. Technical design stays outside the plugin: the Canvas only frames
+its constraints in section 6 (target stack, constraints, infrastructure, data
+migration).
 
 Current Project Canvas document formats are native Markdown, Microsoft Word,
 and Google Docs. The methodology uses a default professional structure or a

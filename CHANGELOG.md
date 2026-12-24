@@ -9,6 +9,94 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-24
+
+### Added
+
+- A project tree in three places, with English folder names whatever the
+  project language: the hidden `.project-design/` (working files, workflow
+  state, source index and Markdown copies, memory, `documents.json`
+  fingerprint registry, `plugin.lock`), `sources/` (the user's input
+  documents, in `init/`, `meeting/`, and `other/`), and `documents/` (the
+  generated documents, in `documents/project-canvas/`,
+  `documents/functional-design/`, and `documents/product-backlog/`).
+- The `meeting` skill 0.1, a support skill acting as the meeting secretary:
+  it asks for the type (workshop `workshop` or project committee `committee`)
+  and the date (`JJ/MM/AAAA`), creates `sources/meeting/aaaammjj_<type>` (then
+  `_2`, `_3`), copies the attached files or waits for « c'est bon », looks for
+  the files in the project when the folder stays empty, and proposes their
+  indexing. It never analyses the meeting. The plugin now holds ten skills,
+  all implemented, and a manual recipe for `meeting`.
+- A `UserPromptSubmit` hook, `hooks/hooks.json` at the bundle root with the
+  script `layout_check.py`, that checks the layout at every message, read-only,
+  silent when nothing is off, in under one second. It is declared in neither
+  manifest: Claude Code loads it by itself and Codex discovers it. In Codex the
+  user must trust the plugin hook with `/hooks`; after each plugin update, open
+  `/hooks` and trust the hook again if Codex asks. Every skill also runs the
+  same check when it starts.
+- A migration of a project made with plugin 1.0.0 (`_project-design/`,
+  `_sources/`, documents in `_project-design/documents/`), proposed by the hook
+  or any skill and run by `project-design` (`layout_migration.py
+  migrate-layout --check`, then `--confirmed`). It renames the two folders,
+  moves the documents into `documents/<deliverable>/`, rewrites the paths in
+  the working files, `memory/memoire.md`, the state, and the managed blocks of
+  `CLAUDE.md` and `AGENTS.md` (import `@.project-design/memory/memoire.md`),
+  replaces the `.gitignore` rule `/_sources/` by `/sources/`, raises
+  `minimum_plugin_version` to `2.0.0` in `.project-design/plugin.lock`, asks
+  colleagues to update the plugin before they pull, and deletes nothing. A
+  refused migration keeps the 1.0.0 behaviour (no `init`, `meeting`, `other`,
+  no `meeting` skill, no automatic documents, no fingerprints); only the
+  proposal comes back, once per conversation. A project holding both trees is
+  reported with a proposal to bring back what is missing.
+- At the start, `project-design` asks for the initial documents and copies them
+  into `sources/init` (originals kept); an existing non-empty `sources/` or
+  `documents/` is used only after the user agrees. After the migration, and for
+  an existing `sources/`, it asks whether to reorganize `sources/` into the
+  three folders. New documents found in `sources/` are proposed for filing and
+  indexing; a declined indexing is proposed again, in one line, in the next
+  conversation.
+- Markdown documents kept up to date automatically: after each validated step
+  the business skill hands over to its document skill without a question;
+  Word, Excel, Google Docs, and Google Sheets stay on request, in the same
+  subfolder. Hand edits in `documents/` are detected through fingerprints
+  (`.project-design/documents.json`, CRLF line endings read as LF), shown to
+  the user, and carried back with agreement through the business skill, never
+  overwritten.
+
+### Changed
+
+- Guided entry 0.10, `meeting` 0.1, `project-framing` 0.20,
+  `functional-design` 0.17, `product-backlog` 0.4,
+  `document-project-canvas` 0.10, `document-functional-design` 0.3,
+  `document-product-backlog` 0.4, `chatbot` 0.8, `project-memory` 0.3.
+- Effort, Value, and Priority are typed (or cleared) in
+  `documents/product-backlog/product-backlog.md`; `product-backlog` imports
+  them on request and `document-product-backlog` never regenerates over values
+  not yet imported, except the values the user declined at the import, and
+  then only with the user's agreement.
+- `sources/` is visible and holds the user's input documents: the plugin only
+  creates folders, copies a file whose path the user gave (original kept), and
+  moves with the user's agreement; it never modifies, overwrites, or deletes a
+  document and never moves one out of `sources/`. In `documents/` only the
+  `document-*` skills write, each in its deliverable's subfolder.
+- Document header contract 0.6: the separate version-differences file lives in
+  `documents/<deliverable>/`; the business skill builds the table and hands it
+  over, the document skill writes it as given.
+- `chatbot` 0.8 reads the three folders (`.project-design/` by explicit path,
+  hidden folders included in searches), reports a layout gap, and names the
+  skill that can act. `project-memory` 0.3 keeps the memory in
+  `.project-design/memory/`.
+- The plugin manifests, the root README (English and French), the user guide,
+  the architecture overview, and the manual recipes describe the new tree, the
+  hook, the migration, and `meeting`; the layout-names contract test now covers
+  them and checks that the user guide explains the Codex `/hooks` trust.
+
+### Fixed
+
+- The guided-workflow state stored the Canvas path `framing.canvas_path` as an
+  absolute workstation path. It is now relative, and the migration rewrites old
+  absolute values.
+
 ## [1.0.0] - 2026-12-23
 
 ### Removed
@@ -814,7 +902,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v1.0.0...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v2.0.0...main
+[2.0.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.0.0
 [1.0.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v1.0.0
 [0.15.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.15.0
 [0.14.1]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v0.14.1

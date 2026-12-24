@@ -43,9 +43,9 @@ class SyncCase(unittest.TestCase):
     def setUp(self) -> None:
         self.directory = tempfile.TemporaryDirectory()
         self.root = Path(self.directory.name).resolve()
-        self.sources = self.root / "_sources"
+        self.sources = self.root / "sources"
         self.sources.mkdir()
-        self.managed = self.root / "_project-design" / "sources"
+        self.managed = self.root / ".project-design" / "sources"
 
     def tearDown(self) -> None:
         self.directory.cleanup()
@@ -81,24 +81,24 @@ class SourceSyncTests(SyncCase):
         self.write("photo.png", b"\x89PNG")
         output = self.sync()
         self.assertEqual(output["summary"]["new"], 3)
-        entry = self.entry("_sources/retours client/canvas/20261130 é.docx")
+        entry = self.entry("sources/retours client/canvas/20261130 é.docx")
         self.assertRegex(entry["id"], r"^SRC-\d{3}$")
         self.assertEqual(entry["status"], "active")
         self.assertEqual(entry["kind"], "docx")
         self.assertEqual(
             entry["markdown"]["path"],
-            "_project-design/sources/md/retours client/canvas/20261130 é.docx.md",
+            ".project-design/sources/md/retours client/canvas/20261130 é.docx.md",
         )
         self.assertEqual(entry["markdown"]["state"], "up_to_date")
         self.assertRegex(entry["first_indexed_at"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
-        self.assertEqual(self.entry("_sources/notes.md")["markdown"],
-                         {"path": "_sources/notes.md", "state": "not_applicable", "error": None})
-        self.assertEqual(self.entry("_sources/photo.png")["markdown"]["path"], None)
+        self.assertEqual(self.entry("sources/notes.md")["markdown"],
+                         {"path": "sources/notes.md", "state": "not_applicable", "error": None})
+        self.assertEqual(self.entry("sources/photo.png")["markdown"]["path"], None)
         text = (self.managed / "index.json").read_text(encoding="utf-8")
         self.assertNotIn(str(self.root), text)
         self.assertNotIn(str(self.root), (self.managed / "index.md").read_text(encoding="utf-8"))
         copy = (self.root / entry["markdown"]["path"]).read_text(encoding="utf-8")
-        self.assertTrue(copy.startswith('---\nsource_path: "_sources/retours client/canvas/20261130 é.docx"'))
+        self.assertTrue(copy.startswith('---\nsource_path: "sources/retours client/canvas/20261130 é.docx"'))
         self.assertIn(f'source_id: "{entry["id"]}"', copy)
         self.assertIn(f'source_sha256: "{entry["sha256"]}"', copy)
 
@@ -107,10 +107,10 @@ class SourceSyncTests(SyncCase):
         fixtures.xlsx(self.sources / "dossier/b.xlsx")
         self.write("cassé.docx", b"not a zip")
         self.sync()
-        before = tree_digest(self.root / "_project-design")
+        before = tree_digest(self.root / ".project-design")
         mtimes = {path: path.stat().st_mtime_ns for path in self.managed.rglob("*") if path.is_file()}
         output = self.sync()
-        self.assertEqual(tree_digest(self.root / "_project-design"), before)
+        self.assertEqual(tree_digest(self.root / ".project-design"), before)
         self.assertEqual(
             {path: path.stat().st_mtime_ns for path in self.managed.rglob("*") if path.is_file()}, mtimes
         )
@@ -120,11 +120,11 @@ class SourceSyncTests(SyncCase):
     def test_modified_source_is_reconverted_under_the_same_id(self) -> None:
         path = self.write("data.csv", b"a;b\n1;2\n")
         self.sync()
-        first = self.entry("_sources/data.csv")
+        first = self.entry("sources/data.csv")
         path.write_bytes(b"a;b\n3;4\n")
         output = self.sync()
-        self.assertEqual(output["changes"]["modified"], ["_sources/data.csv"])
-        second = self.entry("_sources/data.csv")
+        self.assertEqual(output["changes"]["modified"], ["sources/data.csv"])
+        second = self.entry("sources/data.csv")
         self.assertEqual(second["id"], first["id"])
         self.assertNotEqual(second["sha256"], first["sha256"])
         copy = (self.root / second["markdown"]["path"]).read_text(encoding="utf-8")
@@ -134,7 +134,7 @@ class SourceSyncTests(SyncCase):
     def test_moved_source_keeps_id_history_and_copy_without_reconversion(self) -> None:
         path = fixtures.docx(self.sources / "brouillons" / "cctp.docx")
         self.sync()
-        first = self.entry("_sources/brouillons/cctp.docx")
+        first = self.entry("sources/brouillons/cctp.docx")
         old_copy = self.root / first["markdown"]["path"]
         converted_at = old_copy.read_text(encoding="utf-8").split("converted_at: ")[1].split("\n")[0]
         target = self.sources / "consultation" / "pièces écrites" / "cctp v2.docx"
@@ -142,27 +142,27 @@ class SourceSyncTests(SyncCase):
         path.rename(target)
         output = self.sync()
         self.assertEqual(output["changes"]["moved"], [{
-            "from": "_sources/brouillons/cctp.docx",
-            "to": "_sources/consultation/pièces écrites/cctp v2.docx",
+            "from": "sources/brouillons/cctp.docx",
+            "to": "sources/consultation/pièces écrites/cctp v2.docx",
         }])
-        moved = self.entry("_sources/consultation/pièces écrites/cctp v2.docx")
+        moved = self.entry("sources/consultation/pièces écrites/cctp v2.docx")
         self.assertEqual(moved["id"], first["id"])
-        self.assertEqual(moved["previous_paths"], ["_sources/brouillons/cctp.docx"])
+        self.assertEqual(moved["previous_paths"], ["sources/brouillons/cctp.docx"])
         self.assertFalse(old_copy.exists())
         self.assertFalse((self.managed / "md" / "brouillons").exists())
         copy = (self.root / moved["markdown"]["path"]).read_text(encoding="utf-8")
-        self.assertIn('source_path: "_sources/consultation/pièces écrites/cctp v2.docx"', copy)
+        self.assertIn('source_path: "sources/consultation/pièces écrites/cctp v2.docx"', copy)
         self.assertIn(f"converted_at: {converted_at}", copy)
 
     def test_deleted_source_stays_traceable_and_comes_back_with_its_id(self) -> None:
         path = self.write("annexe.csv", b"x,y\n1,2\n")
         self.sync()
-        first = self.entry("_sources/annexe.csv")
+        first = self.entry("sources/annexe.csv")
         content = path.read_bytes()
         path.unlink()
         output = self.sync()
-        self.assertEqual(output["changes"]["deleted"], ["_sources/annexe.csv"])
-        deleted = self.entry("_sources/annexe.csv")
+        self.assertEqual(output["changes"]["deleted"], ["sources/annexe.csv"])
+        deleted = self.entry("sources/annexe.csv")
         self.assertEqual(deleted["status"], "deleted")
         self.assertIsNotNone(deleted["deleted_at"])
         self.assertIsNone(deleted["markdown"]["path"])
@@ -170,44 +170,44 @@ class SourceSyncTests(SyncCase):
         self.assertIn("supprimé le", (self.managed / "index.md").read_text(encoding="utf-8"))
         self.write("retour/annexe.csv", content)
         output = self.sync()
-        self.assertEqual(output["changes"]["restored"], ["_sources/retour/annexe.csv"])
-        restored = self.entry("_sources/retour/annexe.csv")
+        self.assertEqual(output["changes"]["restored"], ["sources/retour/annexe.csv"])
+        restored = self.entry("sources/retour/annexe.csv")
         self.assertEqual(restored["id"], first["id"])
         self.assertEqual(restored["status"], "active")
         self.assertIsNone(restored["deleted_at"])
-        self.assertIn("_sources/annexe.csv", restored["previous_paths"])
+        self.assertIn("sources/annexe.csv", restored["previous_paths"])
 
     def test_duplicates_are_flagged_and_each_path_has_its_copy(self) -> None:
         self.write("a/plan.csv", b"k,v\n1,2\n")
         self.write("b/plan.csv", b"k,v\n1,2\n")
         output = self.sync()
-        first, second = self.entry("_sources/a/plan.csv"), self.entry("_sources/b/plan.csv")
+        first, second = self.entry("sources/a/plan.csv"), self.entry("sources/b/plan.csv")
         self.assertIsNone(first["duplicate_of"])
         self.assertEqual(second["duplicate_of"], first["id"])
-        self.assertEqual(output["changes"]["duplicates"], [{"path": "_sources/b/plan.csv", "duplicate_of": first["id"]}])
+        self.assertEqual(output["changes"]["duplicates"], [{"path": "sources/b/plan.csv", "duplicate_of": first["id"]}])
         copy = (self.root / second["markdown"]["path"]).read_text(encoding="utf-8")
-        self.assertIn('source_path: "_sources/b/plan.csv"', copy)
+        self.assertIn('source_path: "sources/b/plan.csv"', copy)
 
     def test_technical_and_hidden_files_are_ignored(self) -> None:
         for name in (".DS_Store", "~$cctp.docx", ".cache/x.txt", "~WRL0001.tmp", "Thumbs.db"):
             self.write(name, b"x")
         self.write("vrai.txt", b"x")
         self.sync()
-        self.assertEqual([item["path"] for item in self.index()["sources"]], ["_sources/vrai.txt"])
+        self.assertEqual([item["path"] for item in self.index()["sources"]], ["sources/vrai.txt"])
 
     def test_check_mode_writes_nothing_and_reports_differences(self) -> None:
         self.write("a.csv", b"a\n1\n")
         output = self.sync("--check")
         self.assertFalse(output["in_sync"])
-        self.assertEqual(output["changes"]["new"], ["_sources/a.csv"])
-        self.assertFalse((self.root / "_project-design").exists())
+        self.assertEqual(output["changes"]["new"], ["sources/a.csv"])
+        self.assertFalse((self.root / ".project-design").exists())
         self.sync()
         self.assertTrue(self.sync("--check")["in_sync"])
-        copy = self.root / self.entry("_sources/a.csv")["markdown"]["path"]
+        copy = self.root / self.entry("sources/a.csv")["markdown"]["path"]
         copy.unlink()
         output = self.sync("--check")
         self.assertFalse(output["in_sync"])
-        self.assertEqual(output["copies_to_regenerate"], ["_sources/a.csv"])
+        self.assertEqual(output["copies_to_regenerate"], ["sources/a.csv"])
 
     def test_missing_sources_folder_is_refused(self) -> None:
         shutil.rmtree(self.sources)
@@ -216,29 +216,29 @@ class SourceSyncTests(SyncCase):
             capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.returncode, 2)
-        self.assertIn("_sources/ is missing", json.loads(result.stdout)["error"])
+        self.assertIn("sources/ is missing", json.loads(result.stdout)["error"])
 
     def test_failed_conversion_is_recorded_without_stopping_the_sync(self) -> None:
         self.write("cassé.docx", b"not a zip")
         self.write("ok.csv", b"a\n1\n")
         output = self.sync()
         self.assertEqual(output["summary"]["failed"], 1)
-        failed = self.entry("_sources/cassé.docx")["markdown"]
+        failed = self.entry("sources/cassé.docx")["markdown"]
         self.assertEqual(failed["state"], "failed")
         self.assertIn("invalid Office file", failed["error"])
-        self.assertEqual(self.entry("_sources/ok.csv")["markdown"]["state"], "up_to_date")
+        self.assertEqual(self.entry("sources/ok.csv")["markdown"]["state"], "up_to_date")
 
     def test_legacy_files_and_gitignore_rule_are_reported_not_changed(self) -> None:
-        (self.root / ".gitignore").write_text("/_sources/\n", encoding="utf-8")
-        (self.root / "CLAUDE.md").write_text("Index : _sources/source-index.md\n", encoding="utf-8")
+        (self.root / ".gitignore").write_text("/sources/\n", encoding="utf-8")
+        (self.root / "CLAUDE.md").write_text("Index : sources/source-index.md\n", encoding="utf-8")
         legacy = self.sources / "source-index.md"
         legacy.write_text("# Source Index\n", encoding="utf-8")
         warnings = " ".join(self.sync()["warnings"])
-        self.assertIn(".gitignore excludes _sources/", warnings)
-        self.assertIn("legacy file _sources/source-index.md", warnings)
+        self.assertIn(".gitignore excludes sources/", warnings)
+        self.assertIn("legacy file sources/source-index.md", warnings)
         self.assertIn("CLAUDE.md still mentions", warnings)
         self.assertEqual(legacy.read_text(encoding="utf-8"), "# Source Index\n")
-        self.assertEqual((self.root / ".gitignore").read_text(encoding="utf-8"), "/_sources/\n")
+        self.assertEqual((self.root / ".gitignore").read_text(encoding="utf-8"), "/sources/\n")
 
     # -- read-only guarantee ------------------------------------------------
 
@@ -249,10 +249,44 @@ class SourceSyncTests(SyncCase):
             source_sync.guarded_write_text(self.root, self.sources / "sous" / "dossier" / "x.md", "x")
         self.assertEqual(list(self.sources.iterdir()), [])
 
+    def test_legacy_project_keeps_syncing_with_the_old_names(self) -> None:
+        legacy = Path(tempfile.mkdtemp(dir=self.directory.name))
+        (legacy / "_project-design").mkdir()
+        (legacy / "_sources").mkdir()
+        (legacy / "_sources" / "a.txt").write_text("a", encoding="utf-8")
+        output = source_sync.sync_sources(legacy)
+        self.assertEqual(output["index"], "_project-design/sources/index.json")
+        index = json.loads((legacy / "_project-design" / "sources" / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual([item["path"] for item in index["sources"]], ["_sources/a.txt"])
+        self.assertFalse((legacy / ".project-design").exists())
+        self.assertFalse((legacy / "sources").exists())
+
+    def test_writer_refuses_both_source_folder_names(self) -> None:
+        current = Path(tempfile.mkdtemp(dir=self.directory.name))
+        (current / ".project-design").mkdir()
+        legacy = Path(tempfile.mkdtemp(dir=self.directory.name))
+        (legacy / "_project-design").mkdir()
+        for root in (current, legacy):
+            for folder in ("sources", "_sources"):
+                with self.subTest(root=root.name, folder=folder):
+                    with self.assertRaises(source_sync.SourceWriteError):
+                        source_sync.ManagedWriter(root).write_text(root / folder / "x.md", "x")
+
+    def test_meeting_subfolders_keep_their_path(self) -> None:
+        fixtures.docx(self.sources / "meeting" / "20261223_workshop" / "cr.docx")
+        self.sync()
+        path = "sources/meeting/20261223_workshop/cr.docx"
+        entry = self.entry(path)
+        self.assertEqual(
+            entry["markdown"]["path"],
+            ".project-design/sources/md/meeting/20261223_workshop/cr.docx.md",
+        )
+        self.assertTrue((self.managed / "md" / "meeting" / "20261223_workshop" / "cr.docx.md").is_file())
+
     def test_managed_folder_redirected_into_sources_is_refused(self) -> None:
-        (self.root / "_project-design").mkdir()
+        (self.root / ".project-design").mkdir()
         (self.sources / "piege").mkdir()
-        (self.root / "_project-design" / "sources").symlink_to(self.sources / "piege", target_is_directory=True)
+        (self.root / ".project-design" / "sources").symlink_to(self.sources / "piege", target_is_directory=True)
         self.write("a.csv", b"a\n1\n")
         result = subprocess.run(
             [sys.executable, "-I", str(CLI), "sync-sources", "--project-root", str(self.root)],
@@ -314,11 +348,11 @@ class SourceSyncTests(SyncCase):
         self.assertEqual(output["migration"]["obsolete_paths"], 1)
         sources = self.index()["sources"]
         self.assertEqual(len(sources), 2)
-        current = self.entry("_sources/consultation/cctp.csv")
+        current = self.entry("sources/consultation/cctp.csv")
         self.assertEqual(current["first_indexed_at"], "2026-10-21T08:00:00Z")
-        self.assertEqual(current["previous_paths"], ["_sources/cctp.csv"])
+        self.assertEqual(current["previous_paths"], ["sources/cctp.csv"])
         self.assertEqual(current["markdown"]["state"], "up_to_date")
-        old = self.entry("_sources/vieux.pdf")
+        old = self.entry("sources/vieux.pdf")
         self.assertEqual(old["status"], "deleted")
         self.assertEqual(len(self.index()["links"]), 1)
         self.assertNotIn("/Users/x", (self.managed / "index.json").read_text(encoding="utf-8"))
@@ -402,8 +436,8 @@ class PdfSyncTests(SyncCase):
     def test_scanned_pdf_is_indexed_as_ocr_needed(self) -> None:
         fixtures.pdf(self.sources / "scan.pdf", [""], scanned=True)
         output = self.sync()
-        self.assertEqual(output["changes"]["ocr_needed"], ["_sources/scan.pdf"])
-        entry = self.entry("_sources/scan.pdf")
+        self.assertEqual(output["changes"]["ocr_needed"], ["sources/scan.pdf"])
+        entry = self.entry("sources/scan.pdf")
         self.assertEqual(entry["markdown"], {"path": None, "state": "ocr_needed", "error": None})
         self.assertFalse((self.managed / "md" / "scan.pdf.md").exists())
 

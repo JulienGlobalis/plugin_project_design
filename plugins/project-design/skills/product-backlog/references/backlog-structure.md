@@ -1,6 +1,6 @@
 # Product Backlog Structure
 
-The artefact `_project-design/product-backlog.md` after its takeover by
+The artefact `.project-design/product-backlog.md` after its takeover by
 `product-backlog`. Write headings, labels, and parameters in the language of
 the Functional Design; the French labels below are the defaults.
 
@@ -58,7 +58,7 @@ Omit a parameter row that has no value yet, except Gestion, Repère de
 synchronisation, Périmètre, Colonnes, and Échelles. Write the « Valeurs à
 reporter » section only while it has rows. The backlog never holds a version
 difference table: an accepted one goes in the delivery message or in a
-separate file under `_project-design/documents/`.
+separate file under `documents/product-backlog/`.
 
 ## Columns
 

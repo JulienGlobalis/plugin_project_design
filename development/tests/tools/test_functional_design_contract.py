@@ -106,7 +106,7 @@ class FunctionalDesignContractTests(unittest.TestCase):
     def test_backlog_file_is_seeded_from_canvas_and_synchronized(self) -> None:
         backlog = BACKLOG.read_text(encoding="utf-8")
         self.assertIn("references/product-backlog.md", self.skill)
-        self.assertIn("_project-design/product-backlog.md", self.skill)
+        self.assertIn(".project-design/product-backlog.md", self.skill)
         self.assertIn(
             "| ID | Application | Module | EPIC | Fonctionnalité | Description succincte "
             "| Profil | Source | Effort (<échelle>) | Valeur (<échelle>) | Priorité (<échelle>) |",
@@ -386,18 +386,37 @@ class FunctionalDesignContractTests(unittest.TestCase):
         self.assertIn("When the withdrawal contradicts the Canvas", backlog)
         self.assertIn("propose removing that reference from the Canvas", backlog)
 
+    def test_functional_design_hands_over_after_each_validated_step(self) -> None:
+        skill = " ".join(self.skill.split())
+        for phrase in (
+            "hand over to `document-functional-design` in Markdown, without asking",
+            "including each validated step",
+            "`document-product-backlog` (when it changed the seeded backlog)",
+            "METHODOLOGY VERSION 0.17",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill)
+
 
 class FunctionalDesignBacklogTakeoverTests(unittest.TestCase):
     def test_functional_design_stops_writing_a_backlog_taken_over(self) -> None:
         skill = " ".join(SKILL.read_text(encoding="utf-8").split())
         backlog = " ".join(BACKLOG.read_text(encoding="utf-8").split())
-        self.assertIn("METHODOLOGY VERSION 0.16", skill)
+        self.assertIn("METHODOLOGY VERSION 0.17", skill)
         self.assertIn("## After Takeover by product-backlog", BACKLOG.read_text(encoding="utf-8"))
         for text in (skill, backlog):
             self.assertIn("Once `product-backlog` manages the backlog (marker « Géré par `product-backlog` »), "
-                          "never write `_project-design/product-backlog.md`", text)
+                          "never write `.project-design/product-backlog.md`", text)
         self.assertIn("propose a renumbering with an old → new table and apply it only after the user validates it",
                       backlog)
+
+
+class FunctionalDesignCarriedBackEditTests(unittest.TestCase):
+    def test_skill_receives_a_carried_back_document_edit(self) -> None:
+        text = " ".join(Path(REPOSITORY_ROOT / "plugins/project-design/skills/functional-design/SKILL.md").read_text(encoding="utf-8").split())
+        for phrase in ("Carried-back document edit", "accepted change", "identifiers kept",
+                       "modification de l'utilisateur dans le document, validée le JJ/MM/AAAA", "one change-history row"):
+            self.assertIn(phrase, text)
 
 
 if __name__ == "__main__":

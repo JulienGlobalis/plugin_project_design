@@ -62,13 +62,90 @@ class WorkflowTests(unittest.TestCase):
         return self.run_cli("complete-iteration", *arguments)[1]
 
     def state_file(self) -> Path:
-        return self.root / "_project-design" / "project-design-state.json"
+        return self.root / ".project-design" / "project-design-state.json"
 
     def test_start_requires_confirmation_and_creates_nothing(self) -> None:
         result, output = self.run_cli("start")
         self.assertEqual(result.returncode, 2)
         self.assertEqual(output["status"], "error")
-        self.assertFalse((self.root / "_project-design").exists())
+        self.assertFalse((self.root / ".project-design").exists())
+
+    def test_start_creates_the_three_source_folders(self) -> None:
+        output = self.start()
+        self.assertTrue(self.state_file().is_file())
+        self.assertTrue((self.root / "documents").is_dir())
+        for name in ("init", "meeting", "other"):
+            self.assertTrue((self.root / "sources" / name).is_dir())
+        self.assertEqual(output["sources_layout"], "missing")
+        self.assertNotIn("sources_layout", output["state"])
+
+    def test_start_refuses_non_empty_folders_without_agreement(self) -> None:
+        for relative in ("sources/readme.txt", "documents/x.md"):
+            with self.subTest(relative=relative):
+                self.setUp()
+                target = self.root / relative
+                target.parent.mkdir()
+                target.write_text("x", encoding="utf-8")
+                result, output = self.run_cli("start", "--confirmed")
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(relative.split("/")[0] + "/", output["error"])
+                self.assertIn("--use-existing", output["error"])
+                self.assertFalse((self.root / ".project-design").exists())
+                self.assertFalse((self.root / "sources" / "init").exists())
+                self.tearDown()
+
+    def test_agreed_unorganized_sources_wait_for_the_question(self) -> None:
+        (self.root / "sources").mkdir()
+        (self.root / "sources" / "cctp.pdf").write_text("x", encoding="utf-8")
+        result, output = self.run_cli("start", "--confirmed", "--use-existing")
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual(output["sources_layout"], "legacy")
+        self.assertFalse((self.root / "sources" / "init").exists())
+
+    def test_start_in_a_legacy_project_without_state_keeps_the_old_names(self) -> None:
+        (self.root / "_project-design" / "memory").mkdir(parents=True)
+        output = self.start()
+        self.assertTrue((self.root / "_project-design" / "project-design-state.json").is_file())
+        self.assertTrue((self.root / "_sources").is_dir())
+        self.assertIsNone(output["sources_layout"])
+        for name in (".project-design", "sources", "documents"):
+            self.assertFalse((self.root / name).exists())
+
+    def test_awaiting_sources_asks_for_the_initial_documents(self) -> None:
+        self.start()
+        self.run_cli("select-stage", "--stage", "project-framing")
+        _, output = self.run_cli("set-delivery", "--additional-format", "none")
+        text = output["next_action"]
+        for expected in (
+            "sources/init",
+            "source_intake.py copy-in --to init --confirmed",
+            "Never recreate a file that exists only in the conversation",
+            "sync-sources",
+        ):
+            self.assertIn(expected, text)
+        legacy = self.root.parent / (self.root.name + "-legacy")
+        legacy.mkdir()
+        try:
+            (legacy / "_project-design").mkdir()
+            run = lambda *a: json.loads(subprocess.run(
+                [sys.executable, str(SCRIPT), *a, "--project-root", str(legacy)],
+                check=False, capture_output=True, text=True).stdout)
+            run("start", "--confirmed")
+            run("select-stage", "--stage", "project-framing")
+            old = run("set-delivery", "--additional-format", "none")["next_action"]
+            self.assertNotIn("source_intake.py", old)
+            self.assertIn("never write, move, rename, or delete anything in it", old)
+        finally:
+            shutil.rmtree(legacy)
+
+    def test_canvas_approval_stores_a_relative_path(self) -> None:
+        self.advance_to_iterations()
+        self.complete_answered_iteration(1, ready=True)
+        (self.root / ".project-design" / "project-canvas.md").write_text("# C\n", encoding="utf-8")
+        _, output = self.run_cli("approve-canvas", "--confirmed")
+        self.assertEqual(
+            output["state"]["framing"]["canvas_path"], ".project-design/project-canvas.md"
+        )
 
     def test_start_creates_v5_state_and_is_resumable(self) -> None:
         first = self.start()
@@ -77,13 +154,48 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(second["state"]["created_at"], first["state"]["created_at"])
         self.assertTrue(self.state_file().is_file())
 
+    def test_legacy_project_is_resumed_with_the_old_names(self) -> None:
+        (self.root / "_project-design").mkdir()
+        self.advance_to_iterations()
+        legacy_state = self.root / "_project-design" / "project-design-state.json"
+        self.assertTrue(legacy_state.is_file())
+        for command in (("status",), ("start", "--confirmed")):
+            result, output = self.run_cli(*command)
+            self.assertEqual(result.returncode, 0, output)
+            self.assertEqual(output["phase"], "framing_iterations")
+            self.assertEqual(output["state"]["source_workspace"]["path"], "_sources")
+            self.assertEqual(
+                output["state"]["delivery"]["markdown_path"], "_project-design/project-canvas.md"
+            )
+        self.assertFalse((self.root / ".project-design").exists())
+        self.assertFalse((self.root / "sources").exists())
+        self.assertFalse((self.root / "documents").exists())
+
+    def test_word_delivery_lives_in_the_canvas_document_folder(self) -> None:
+        self.advance_to_iterations("docx")
+        self.complete_answered_iteration(1, ready=True)
+        (self.root / ".project-design" / "project-canvas.md").write_text("# C\n", encoding="utf-8")
+        self.run_cli("approve-canvas", "--confirmed")
+        wrong = self.root / "documents" / "c.docx"
+        self.write_docx(wrong)
+        result, _ = self.run_cli("complete-document", "--document-file", str(wrong))
+        self.assertEqual(result.returncode, 2)
+        good = self.root / "documents" / "project-canvas" / "c.docx"
+        self.write_docx(good)
+        result, output = self.run_cli("complete-document", "--document-file", str(good))
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual(output["state"]["document"]["file"], "documents/project-canvas/c.docx")
+
     def test_start_creates_centralized_source_workspace(self) -> None:
         output = self.start()
         self.assertEqual(
             output["state"]["source_workspace"],
-            {"mode": "centralized", "path": "_sources", "gitignored": False},
+            {"mode": "centralized", "path": "sources", "gitignored": False},
         )
-        self.assertEqual(list((self.root / "_sources").iterdir()), [])
+        self.assertEqual(
+            sorted(entry.name for entry in (self.root / "sources").iterdir()),
+            ["init", "meeting", "other"],
+        )
         self.assertFalse((self.root / ".gitignore").exists())
 
     def write_v3_state(self, phase: str, mode: str | None) -> None:
@@ -91,19 +203,19 @@ class WorkflowTests(unittest.TestCase):
         state["schema_version"] = 3
         state["phase"] = phase
         state["source_workspace"] = {
-            "mode": mode, "path": "_sources" if mode == "centralized" else None,
+            "mode": mode, "path": "sources" if mode == "centralized" else None,
             "gitignored": mode == "centralized",
         }
         self.state_file().write_text(json.dumps(state), encoding="utf-8")
 
     def test_v3_source_strategy_phase_migrates_to_centralized_source_collection(self) -> None:
         self.write_v3_state("awaiting_source_strategy", None)
-        shutil.rmtree(self.root / "_sources")
+        shutil.rmtree(self.root / "sources")
         _, output = self.run_cli("status")
         self.assertEqual(output["state"]["schema_version"], 5)
         self.assertEqual(output["phase"], "awaiting_sources")
         self.assertEqual(output["state"]["source_workspace"]["mode"], "centralized")
-        self.assertTrue((self.root / "_sources").is_dir())
+        self.assertTrue((self.root / "sources").is_dir())
         events = [item["event"] for item in output["state"]["history"]]
         self.assertEqual(events.count("workflow_state_migrated_to_v4"), 1)
 
@@ -113,15 +225,15 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(output["phase"], "framing_iterations")
         self.assertEqual(
             output["state"]["source_workspace"],
-            {"mode": "centralized", "path": "_sources", "gitignored": False},
+            {"mode": "centralized", "path": "sources", "gitignored": False},
         )
 
     def test_v3_external_state_without_sources_stays_external(self) -> None:
         self.write_v3_state("framing_iterations", "external")
-        shutil.rmtree(self.root / "_sources")
+        shutil.rmtree(self.root / "sources")
         _, output = self.run_cli("status")
         self.assertEqual(output["state"]["source_workspace"]["mode"], "external")
-        self.assertFalse((self.root / "_sources").exists())
+        self.assertFalse((self.root / "sources").exists())
 
     def test_v1_state_migrates_through_every_schema_without_losing_history(self) -> None:
         initial = self.start()["state"]
@@ -172,22 +284,22 @@ class WorkflowTests(unittest.TestCase):
     def test_v4_state_from_another_workstation_migrates_to_portable_v5(self) -> None:
         self.advance_to_iterations("docx")
         self.complete_answered_iteration(1, ready=True)
-        (self.root / "_project-design" / "project-canvas.md").write_text("# C\n", encoding="utf-8")
+        (self.root / ".project-design" / "project-canvas.md").write_text("# C\n", encoding="utf-8")
         self.run_cli("approve-canvas", "--confirmed")
-        document = self.root / "_project-design" / "documents" / "project-canvas.docx"
+        document = self.root / "documents" / "project-canvas" / "project-canvas.docx"
         self.write_docx(document)
         state = self.run_cli("complete-document", "--document-file", str(document))[1]["state"]
-        self.assertEqual(state["document"]["file"], "_project-design/documents/project-canvas.docx")
+        self.assertEqual(state["document"]["file"], "documents/project-canvas/project-canvas.docx")
         state["schema_version"] = 4
         state["project_root"] = "/Users/someone-else/projet"
-        state["document"]["file"] = "/Users/someone-else/projet/_project-design/documents/project-canvas.docx"
+        state["document"]["file"] = "/Users/someone-else/projet/documents/project-canvas/project-canvas.docx"
         self.state_file().write_text(json.dumps(state), encoding="utf-8")
         result, output = self.run_cli("status")
         self.assertEqual(result.returncode, 0, output)
         migrated = output["state"]
         self.assertEqual(migrated["schema_version"], 5)
         self.assertNotIn("project_root", migrated)
-        self.assertEqual(migrated["document"]["file"], "_project-design/documents/project-canvas.docx")
+        self.assertEqual(migrated["document"]["file"], "documents/project-canvas/project-canvas.docx")
         self.assertNotIn("someone-else", self.state_file().read_text(encoding="utf-8"))
 
     def test_local_template_inside_the_project_is_stored_relative(self) -> None:
@@ -222,7 +334,7 @@ class WorkflowTests(unittest.TestCase):
             "canvas_approved": False,
         }
         self.state_file().write_text(json.dumps(initial), encoding="utf-8")
-        shutil.rmtree(self.root / "_sources")
+        shutil.rmtree(self.root / "sources")
         _, first = self.run_cli("status")
         _, second = self.run_cli("status")
         self.assertEqual(first["phase"], "framing_recovery")
@@ -311,8 +423,8 @@ class WorkflowTests(unittest.TestCase):
         self.run_cli("select-stage", "--stage", "project-framing")
         _, delivery = self.run_cli("set-delivery", "--additional-format", "none")
         self.assertEqual(delivery["phase"], "awaiting_sources")
-        self.assertIn("anywhere in _sources/", delivery["next_action"])
-        self.assertIn("subdirectories", delivery["next_action"])
+        self.assertIn("sources/init", delivery["next_action"])
+        self.assertIn("set-source-strategy --mode external", delivery["next_action"])
         result, output = self.run_cli("confirm-inputs", "--description-provided")
         self.assertEqual(result.returncode, 0)
         self.assertEqual(output["phase"], "framing_iterations")
@@ -325,7 +437,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(output["phase"], "awaiting_sources")
         self.assertEqual(output["state"]["source_workspace"]["mode"], "external")
-        self.assertTrue((self.root / "_sources").is_dir())
+        self.assertTrue((self.root / "sources").is_dir())
         _, resumed = self.run_cli("start", "--confirmed")
         self.assertEqual(resumed["state"]["source_workspace"]["mode"], "external")
 
@@ -445,11 +557,34 @@ class WorkflowTests(unittest.TestCase):
     def test_markdown_only_flow_completes_after_canvas_approval(self) -> None:
         self.advance_to_iterations()
         self.complete_answered_iteration(4, ready=True)
-        canvas = self.root / "_project-design" / "project-canvas.md"
+        canvas = self.root / ".project-design" / "project-canvas.md"
         canvas.write_text("# Project Canvas\n", encoding="utf-8")
         result, output = self.run_cli("approve-canvas", "--confirmed")
         self.assertEqual(result.returncode, 0)
         self.assertEqual(output["phase"], "complete")
+
+    def test_complete_names_the_markdown_canvas_document(self) -> None:
+        self.advance_to_iterations()
+        self.complete_answered_iteration(1, ready=True)
+        (self.root / ".project-design" / "project-canvas.md").write_text("# C\n", encoding="utf-8")
+        _, output = self.run_cli("approve-canvas", "--confirmed")
+        self.assertEqual(output["phase"], "complete")
+        for expected in (
+            "documents/project-canvas/project-canvas.md",
+            "document-project-canvas",
+            "in this phase too, without changing the state",
+        ):
+            self.assertIn(expected, output["next_action"])
+
+    def test_complete_in_a_legacy_project_gives_the_document_on_request(self) -> None:
+        (self.root / "_project-design").mkdir()
+        self.advance_to_iterations()
+        self.complete_answered_iteration(1, ready=True)
+        (self.root / "_project-design" / "project-canvas.md").write_text("# C\n", encoding="utf-8")
+        _, output = self.run_cli("approve-canvas", "--confirmed")
+        self.assertEqual(output["phase"], "complete")
+        self.assertIn("only on the user's request", output["next_action"])
+        self.assertNotIn("documents/project-canvas/", output["next_action"])
 
     def test_canvas_freeze_requires_approval_and_explicit_decision(self) -> None:
         self.advance_to_iterations()
@@ -457,7 +592,7 @@ class WorkflowTests(unittest.TestCase):
         early, output = self.run_cli("set-canvas-freeze", "--decision", "frozen", "--confirmed")
         self.assertEqual(early.returncode, 2)
         self.assertIn("approved", output["error"])
-        (self.root / "_project-design" / "project-canvas.md").write_text(
+        (self.root / ".project-design" / "project-canvas.md").write_text(
             "# Project Canvas\n", encoding="utf-8"
         )
         _, approved = self.run_cli("approve-canvas", "--confirmed")
@@ -484,13 +619,13 @@ class WorkflowTests(unittest.TestCase):
     def test_word_flow_requires_and_records_a_docx(self) -> None:
         self.advance_to_iterations("docx")
         self.complete_answered_iteration(1, ready=True)
-        (self.root / "_project-design" / "project-canvas.md").write_text(
+        (self.root / ".project-design" / "project-canvas.md").write_text(
             "# Project Canvas\n", encoding="utf-8"
         )
         self.run_cli("approve-canvas", "--confirmed")
         result, _ = self.run_cli("complete-document")
         self.assertEqual(result.returncode, 2)
-        document = self.root / "_project-design" / "documents" / "project-canvas.docx"
+        document = self.root / "documents" / "project-canvas" / "project-canvas.docx"
         self.write_docx(document)
         result, output = self.run_cli("complete-document", "--document-file", str(document))
         self.assertEqual(result.returncode, 0)
@@ -498,6 +633,7 @@ class WorkflowTests(unittest.TestCase):
 
     @staticmethod
     def write_docx(path: Path, *, strict: bool = False, body: bool = True) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
         namespace = (
             "http://purl.oclc.org/ooxml/wordprocessingml/main" if strict
             else "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -518,11 +654,12 @@ class WorkflowTests(unittest.TestCase):
     def test_invalid_word_packages_preserve_pending_delivery(self) -> None:
         self.advance_to_iterations("docx")
         self.complete_answered_iteration(1, ready=True)
-        (self.root / "_project-design" / "project-canvas.md").write_text(
+        (self.root / ".project-design" / "project-canvas.md").write_text(
             "# Project Canvas\n", encoding="utf-8"
         )
         self.run_cli("approve-canvas", "--confirmed")
-        document = self.root / "_project-design" / "documents" / "project-canvas.docx"
+        document = self.root / "documents" / "project-canvas" / "project-canvas.docx"
+        document.parent.mkdir(parents=True, exist_ok=True)
         before = self.state_file().read_bytes()
         for kind in ("empty", "renamed-text", "unrelated-zip", "malformed-xml", "no-body", "wrong-content-type"):
             with self.subTest(kind=kind):

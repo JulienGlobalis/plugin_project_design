@@ -28,7 +28,7 @@ class SourceWorkspaceTests(unittest.TestCase):
             result, output = self.run_cli(root, "init")
             self.assertEqual(result.returncode, 2)
             self.assertIn("confirmation", output["error"])
-            self.assertFalse((root / "_sources").exists())
+            self.assertFalse((root / "sources").exists())
 
     def test_initialization_creates_only_the_empty_user_folder(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -36,17 +36,17 @@ class SourceWorkspaceTests(unittest.TestCase):
             result, output = self.run_cli(root, "init", "--confirmed")
             self.assertEqual(result.returncode, 0)
             self.assertEqual(output["result"], "created")
-            self.assertEqual(list((root / "_sources").iterdir()), [])
+            self.assertEqual(list((root / "sources").iterdir()), [])
             self.assertFalse((root / ".gitignore").exists())
 
     def test_initialization_is_idempotent_and_never_touches_existing_content(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "_sources").mkdir()
-            (root / "_sources" / "cctp.pdf").write_bytes(b"cctp")
+            (root / "sources").mkdir()
+            (root / "sources" / "cctp.pdf").write_bytes(b"cctp")
             _, output = self.run_cli(root, "init", "--confirmed")
             self.assertEqual(output["result"], "existing")
-            self.assertEqual([path.name for path in (root / "_sources").iterdir()], ["cctp.pdf"])
+            self.assertEqual([path.name for path in (root / "sources").iterdir()], ["cctp.pdf"])
 
     def test_local_copy_command_no_longer_exists(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -61,17 +61,17 @@ class SourceWorkspaceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.run_cli(root, "init", "--confirmed")
-            (root / "_sources" / "brief.md").write_text("brief", encoding="utf-8")
+            (root / "sources" / "brief.md").write_text("brief", encoding="utf-8")
             result, output = self.run_cli(root, "index-documents")
             self.assertEqual(result.returncode, 0)
-            self.assertEqual(output["changes"]["new"], ["_sources/brief.md"])
-            self.assertTrue((root / "_project-design" / "sources" / "index.json").is_file())
-            self.assertEqual([path.name for path in (root / "_sources").iterdir()], ["brief.md"])
+            self.assertEqual(output["changes"]["new"], ["sources/brief.md"])
+            self.assertTrue((root / ".project-design" / "sources" / "index.json").is_file())
+            self.assertEqual([path.name for path in (root / "sources").iterdir()], ["brief.md"])
 
     def test_source_workspace_symlink_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
             root = Path(directory)
-            (root / "_sources").symlink_to(outside, target_is_directory=True)
+            (root / "sources").symlink_to(outside, target_is_directory=True)
             result, output = self.run_cli(root, "init", "--confirmed")
             self.assertEqual(result.returncode, 2)
             self.assertIn("symbolic link", output["error"])

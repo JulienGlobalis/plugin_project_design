@@ -1,7 +1,7 @@
 {
   "name": "project-design",
-  "version": "1.0.0+codex.20261223220906",
-  "description": "Guided project framing, living functional design, Product Backlog structuring and estimation, read-only source intake, a shared project memory, Markdown-first document restitution, and a read-only project memory chatbot with enforced artefact boundaries.",
+  "version": "2.0.0+codex.20261224034800",
+  "description": "Guided project framing, living functional design, Product Backlog structuring and estimation, a meeting secretary, a project tree in three places (hidden .project-design/ working files, sources/, documents/), read-only source intake, a shared project memory, Markdown-first document restitution kept up to date, and a read-only project memory chatbot with enforced artefact boundaries.",
   "author": {
     "name": "Project Design Contributors"
   },
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Project Design",
     "shortDescription": "Structure application and software project design.",
-    "longDescription": "Project Design provides persisted guided Project Canvas framing, controlled living Functional Design creation and evolution, Canvas scope at EPIC level, user stories (US-<num>) in the Functional Design, Product Backlog takeover in two tables (EPICs and user stories, MVP and Outside MVP together) with totals of the user's values, read-only source indexing with Markdown copies, Markdown-first restitution of the Canvas (also Microsoft Word or Google Docs), the Functional Design, and the backlog (also Excel, Google Sheets, Word, or Google Docs), a shared project memory versioned with the project (context, decision register, per-author journal), and a read-only chatbot that answers project questions with sources. Technical design stays outside the plugin, framed by the Canvas technical constraints; complete cross-step orchestration remains future work.",
+    "longDescription": "Project Design provides persisted guided Project Canvas framing, controlled living Functional Design creation and evolution, Canvas scope at EPIC level, user stories (US-<num>) in the Functional Design, Product Backlog takeover in two tables (EPICs and user stories, MVP and Outside MVP together) with totals of the user's values, a project tree in three places (hidden `.project-design/` working files, `sources/` with `init/`, `meeting/`, and `other/`, and `documents/<deliverable>/`), a `meeting` skill that files the documents of workshops and project committees in `sources/meeting/aaaammjj_<type>` without analysing them, read-only source indexing with Markdown copies, Markdown restitution kept up to date after each validated step (hand edits detected through fingerprints and never overwritten), a layout check hook with a migration of projects made with plugin 1.0.0, Markdown-first restitution of the Canvas (also Microsoft Word or Google Docs), the Functional Design, and the backlog (also Excel, Google Sheets, Word, or Google Docs), a shared project memory versioned with the project (context, decision register, per-author journal), and a read-only chatbot that answers project questions with sources. Technical design stays outside the plugin, framed by the Canvas technical constraints; complete cross-step orchestration remains future work.",
     "developerName": "Project Design Contributors",
     "category": "Productivity",
     "capabilities": [],

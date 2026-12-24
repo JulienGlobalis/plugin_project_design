@@ -5,7 +5,7 @@ The converters only read the source file: no network access, no macro or
 active content is executed. Office files are read as XML with the standard
 library; PDF files need the optional `pypdf` package. Each converter returns
 the Markdown body of the copy; the caller adds the YAML header and writes the
-copy outside `_sources/`.
+copy outside the user's source folder.
 """
 
 from __future__ import annotations

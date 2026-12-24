@@ -1,6 +1,6 @@
 # Functional Design Artefact Structure
 
-Use this structure for `_project-design/functional-design.md`. Preserve the
+Use this structure for `.project-design/functional-design.md`. Preserve the
 business meaning and stable identifiers when adapting labels or omitting a
 meaningless hierarchy level.
 
@@ -52,7 +52,7 @@ from the delivered version itself (document, commit, or tag), otherwise asked
 of the user: sections, user stories (US), processes (PRC), rules (RG), and
 messages (MSG) added, removed, or changed, each item named by its identifier.
 It is written only when the user accepts, in the delivery message or, when the
-user asks, in a separate file under `_project-design/documents/`; never in the
+user asks, in a separate file under `documents/functional-design/`; never in the
 Functional Design itself.
 
 ## Identifier Formats
@@ -123,7 +123,7 @@ in the document header only; never repeat them in the controls.
 - applicable Project Canvas or Project View baseline, stating whether the
   Canvas is frozen and since when (for example « Canvas de référence : figé le
   <date> »); its version appears in the « Documents de référence » table;
-- the linked Product Backlog file `_project-design/product-backlog.md`;
+- the linked Product Backlog file `.project-design/product-backlog.md`;
 - the drafting mode (« Document complet » or « Étape par étape ») and the
   resumption point, in step-by-step mode and whenever drafting stops before
   the end: the current step, and the parts already drafted within it (for

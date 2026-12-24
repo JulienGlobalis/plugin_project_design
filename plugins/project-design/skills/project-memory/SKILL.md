@@ -1,6 +1,6 @@
 ---
 name: project-memory
-description: Initialize, update, consolidate, recover, and present the shared project memory that project-design keeps in the project repository under `_project-design/memory/` — project context, vocabulary, common instructions, a decision register (DEC-nnn), and a per-author daily journal — shared through Git between project managers. Use to set up the memory and its CLAUDE.md and AGENTS.md loading blocks, to log a working session (journal entries, decisions, memory additions validated by the user), to consolidate an oversized memory, to onboard a project manager joining the project, or to recover the memory of a project created before plugin 0.8.0. Never touches the native memory of Claude Code or Codex.
+description: Initialize, update, consolidate, recover, and present the shared project memory that project-design keeps in the project repository under `.project-design/memory/` — project context, vocabulary, common instructions, a decision register (DEC-nnn), and a per-author daily journal — shared through Git between project managers. Use to set up the memory and its CLAUDE.md and AGENTS.md loading blocks, to log a working session (journal entries, decisions, memory additions validated by the user), to consolidate an oversized memory, to onboard a project manager joining the project, or to recover the memory of a project created before plugin 0.8.0 or not yet migrated to the 2.0.0 tree. Never touches the native memory of Claude Code or Codex.
 ---
 
 # Project Memory
@@ -26,7 +26,7 @@ Act as the project's records keeper.
 
 ## Status
 
-IMPLEMENTED — METHODOLOGY VERSION 0.2 (CORE ORIENTATION AND ROLE); MANUAL REPLAY PENDING
+IMPLEMENTED — METHODOLOGY VERSION 0.3 (HIDDEN WORKSPACE `.project-design/`; A 1.0.0 PROJECT NOT MIGRATED KEEPS `_project-design/`; CORE ORIENTATION AND ROLE); MANUAL REPLAY PENDING
 
 ## Purpose
 
@@ -34,19 +34,30 @@ Keep, in the project repository, the memory that every project manager needs
 and that Git shares between workstations:
 
 ```text
-_project-design/memory/
+.project-design/memory/
 ├── memoire.md        context, vocabulary, common instructions, project state
 ├── decisions.md      decision register, DEC-nnn, never erased
 └── journal/
     └── AAAA-MM-JJ-<author>.md   one file per day and per author
-_project-design/plugin.lock      minimum plugin version and memory format
 ```
+
+The `.project-design/plugin.lock` file holds the minimum plugin version and the
+memory format. A 1.0.0 project not migrated keeps `_project-design/memory/`;
+the migration done by `project-design` moves it and rewrites the `CLAUDE.md`
+import to `@.project-design/memory/memoire.md`.
+
 
 Own only this memory. Do not own framing, functional design, backlog, source
 intake, documents, or the guided workflow state, and change none of them.
 
 Apply the [project memory rules](../../shared/quality-rules/README.md#project-memory)
 and read [Memory Formats](references/memory-formats.md) before writing a plan.
+At start, run the shared [Project layout](../../shared/quality-rules/README.md#project-layout)
+check (`layout_check.py --project-root <project-root>`) once per conversation,
+read-only: report a gap in one or two sentences and name the skill that can
+act (`project-design` for the migration and `sources/`, `meeting` for meeting
+folder names, the matching `document-*` skill for documents, `product-backlog`
+for backlog values typed in a document); never fix it here.
 
 ## Two Memories That Coexist
 
@@ -78,7 +89,7 @@ python3 -I <plugin>/skills/project-design/scripts/project_memory.py <command> \
   --project-root <project-root>
 ```
 
-`--project-root` defaults to the nearest folder holding `_project-design/`,
+`--project-root` defaults to the nearest folder holding `.project-design/` (a 1.0.0 project not migrated: `_project-design/`),
 else the Git root. Every writing command accepts `--check`, which returns the
 diff and writes nothing; it writes only with `--confirmed`. Always run
 `--check` first, show the diff to the user, and add `--confirmed` only after
@@ -96,7 +107,7 @@ report its reason.
 | `scan-legacy` | Find hand-made memory files and what a recovery can reuse |
 
 Write the plan JSON in a temporary folder of the session, never inside
-`_sources/` or `_project-design/`.
+`sources/`, `documents/`, or `.project-design/`.
 
 ## Modes
 
@@ -162,14 +173,14 @@ For a project manager who joins the project:
 
 ### Recovery after a plugin update
 
-A project started with a plugin older than 0.8.0 has `_project-design/` but no
-`_project-design/memory/`; the workflow `status` and `check-memory` report it.
+A project started with a plugin older than 0.8.0 has its workspace (`.project-design/`, or the 1.0.0
+folder `_project-design/` when not migrated) but no `memory/` folder in it; the workflow `status` and `check-memory` report it.
 Propose the recovery once, without insisting:
 
 1. Run `scan-legacy`. It lists hand-made memory and journal files (files
    imported with `@` by `CLAUDE.md` or `AGENTS.md`, and files named like a
    memory, journal, decision, or context file), the existing artefacts, the
-   workflow milestones, and the Git history of `_project-design/`. Imports that
+   workflow milestones, and the Git history of the workspace. Imports that
    point outside the project (for example `@~/.claude/...`) are listed and
    never read.
 2. Initialize the memory (mode init-memory).
@@ -219,7 +230,7 @@ format: `check-memory` reports it and this skill proposes the migration.
 - Never write without the user's validation of the shown diff.
 - Never read or write `~/.claude/` or `~/.codex/` through the plugin.
 - Never record an absolute path, a workstation name, or an e-mail address.
-- Never change `_sources/`, the artefacts, the documents, or the workflow
+- Never change `sources/`, the artefacts, the documents, or the workflow
   state; propose a decision entry instead of editing an artefact.
 - Never present an option, assumption, or proposal as a decision.
 

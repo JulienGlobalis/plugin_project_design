@@ -67,8 +67,8 @@ aucun skill ne l'écrit. »
 ## Source
 
 One bullet per source actually used, never a source that was not read.
-Cite the original source path even when its Markdown copy under
-`_project-design/sources/md/` was read. A
+Cite the original source path (in `sources/`) even when its Markdown copy under
+`.project-design/sources/md/` was read. A
 source document reached through an artefact is cited only after reading it,
 an image-only page included; otherwise cite only the artefact:
 
@@ -77,7 +77,7 @@ an image-only page included; otherwise cite only the artefact:
 | Document | Full document name, then § and page in parentheses: `Cahier des clauses techniques particulières (§4.2 p.12)`; for a spreadsheet: sheet and rows or columns: `Bordereau des prix unitaires (feuille Lot 1, l. 14-20)` |
 | Meeting transcript | Meeting name or purpose and date, then minute `hh:mm:ss` when the transcript is timestamped: `Réunion de lancement du 12/11/2026 (00:14:32)`; otherwise the line number of the transcript file: `Réunion de lancement du 12/11/2026 (l. 248)` |
 | Meeting minutes | Minutes name and date, then § or line number: `Compte rendu COPIL du 05/11/2026 (§3)` |
-| Meeting known only through an artefact | The artefact location, then the meeting it names: `project-canvas.md (§9, question 2 — échange du 02/11/2026)`; never cite a meeting record that is not in `_sources/` |
+| Meeting known only through an artefact | The artefact location, then the meeting it names: `project-canvas.md (§9, question 2 — échange du 02/11/2026)`; never cite a meeting record that is not in `sources/` |
 | Generated artefact | File and section, and the question number when relevant: `project-canvas.md (§5.2, question 4)`, `functional-design.md (US-012)`, `product-backlog.md (US-012)` |
 | Project memory | `Mémoire de projet (§ Vocabulaire)` (EN: `Project memory (§ Vocabulary)`) |
 | Decision | Identifier with its status when it is not active: `Décision DEC-004`, `Décision DEC-001 (remplacée par DEC-004)` |

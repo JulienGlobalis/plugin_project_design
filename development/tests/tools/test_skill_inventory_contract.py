@@ -1,4 +1,4 @@
-"""The plugin holds nine implemented skills and no technical-design discipline."""
+"""The plugin holds ten implemented skills and no technical-design discipline."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ SKILLS = PLUGIN / "skills"
 EXPECTED = {
     "project-design", "project-framing", "functional-design", "product-backlog",
     "document-project-canvas", "document-functional-design", "document-product-backlog",
-    "chatbot", "project-memory",
+    "chatbot", "project-memory", "meeting",
 }
 CURRENT_DOCS = (
     REPOSITORY_ROOT / "README.md",
@@ -27,7 +27,7 @@ def flat(path: Path) -> str:
 
 class SkillInventoryTests(unittest.TestCase):
 
-    def test_exactly_the_nine_skills_are_installed(self) -> None:
+    def test_exactly_the_ten_skills_are_installed(self) -> None:
         installed = {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
         self.assertEqual(installed, EXPECTED)
         self.assertFalse((SKILLS / "technical-design").exists())

@@ -25,6 +25,9 @@ Markdown is the default when the user does not request another format.
 
 ## Microsoft Word
 
+The Word file is `documents/project-canvas/project-canvas.docx`, next to the
+Markdown document.
+
 - Produce a real `.docx` file with semantic title, heading, paragraph, list,
   and table styles.
 - Page 1 is a cover page holding the title, the subtitle, the version, and

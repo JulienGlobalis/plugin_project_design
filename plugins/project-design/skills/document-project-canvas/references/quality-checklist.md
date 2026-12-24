@@ -13,7 +13,7 @@ Verify every applicable item before delivery.
 
 ## Content Preservation
 
-- The Markdown document `_project-design/documents/project-canvas.md` was written
+- The Markdown document `documents/project-canvas/project-canvas.md` was written
   first and holds every piece of information of the artefact; any other
   format was produced from it.
 - The cover page shows the title, subtitle, version, and version date of the
@@ -21,6 +21,9 @@ Verify every applicable item before delivery.
 - Page 2, titled « Sources et versions », holds the « Documents de
   référence » and « Versions successives » tables with every row and cell of
   the Canvas; no version or date was created or changed.
+- The check of `document_state.py` was run before writing (`edited`, `registered`);
+  no hand edit was overwritten without the user's agreement, and the
+  fingerprints were recorded afterwards.
 - The Canvas H1, preamble, and ten-part list are reproduced verbatim.
 - Section and subsection numbering is unchanged.
 - Every material Canvas statement appears once or through an explicit
@@ -37,7 +40,8 @@ Verify every applicable item before delivery.
 - The « Documents de référence » table keeps its `Document | Description du
   document | Date` columns and cells; no path, link, or abbreviation was
   added.
-- A version difference table appears only when supplied by the user, never
+- A version difference table appears only when handed over by the business
+  skill or supplied by the user, never
   built by the document and never taken from the Canvas; it comes last, after
   the business content, in a section « Différences V<N-1> – V<N> », and keeps
   its `Élément | V<N-1> | V<N>` columns and cells; only the words marked in

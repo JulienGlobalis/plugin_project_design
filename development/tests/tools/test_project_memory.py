@@ -13,7 +13,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = REPOSITORY_ROOT / "plugins/project-design/skills/project-design/scripts"
 MEMORY_SCRIPT = SCRIPTS / "project_memory.py"
 WORKFLOW_SCRIPT = SCRIPTS / "workflow.py"
-MEMORY = Path("_project-design/memory")
+MEMORY = Path(".project-design/memory")
 
 sys.path.insert(0, str(SCRIPTS))
 from plugin_version import PLUGIN_VERSION  # noqa: E402
@@ -83,6 +83,22 @@ class InitializationTests(MemoryCase):
         self.assertIn("memoire.md", output["diff"])
         self.assertEqual(list(self.root.iterdir()), [])
 
+    def test_memory_block_imports_the_workspace_memory(self) -> None:
+        self.init("--create-claude-md")
+        self.assertIn("@.project-design/memory/memoire.md", self.read("CLAUDE.md"))
+        legacy = Path(self.temporary.name) / "legacy"
+        legacy.mkdir()
+        (legacy / "_project-design").mkdir()
+        result = subprocess.run(
+            [sys.executable, "-I", str(MEMORY_SCRIPT), "init-memory", "--confirmed",
+             "--create-claude-md", "--project-root", str(legacy)],
+            capture_output=True, text=True, check=False, env=self.env(),
+        )
+        self.assertEqual(result.returncode, 0, result.stdout)
+        text = (legacy / "CLAUDE.md").read_text(encoding="utf-8")
+        self.assertIn("@_project-design/memory/memoire.md", text)
+        self.assertTrue((legacy / "_project-design" / "memory" / "memoire.md").is_file())
+
     def test_project_without_instruction_files_needs_explicit_creation(self) -> None:
         output = self.init()
         self.assertTrue(output["blocks"]["CLAUDE.md"].startswith("missing_file"))
@@ -91,13 +107,13 @@ class InitializationTests(MemoryCase):
         for name in ("memoire.md", "decisions.md"):
             self.assertTrue((self.root / MEMORY / name).is_file())
         self.assertTrue((self.root / MEMORY / "journal").is_dir())
-        lock = json.loads(self.read("_project-design/plugin.lock"))
+        lock = json.loads(self.read(".project-design/plugin.lock"))
         self.assertEqual(lock, {"memory_format": 1, "minimum_plugin_version": PLUGIN_VERSION})
 
         output = self.init("--create-claude-md", "--create-agents-md")
         self.assertEqual(output["blocks"], {"AGENTS.md": "file_created", "CLAUDE.md": "file_created"})
-        self.assertIn("@_project-design/memory/memoire.md", self.read("CLAUDE.md"))
-        self.assertIn("lis `_project-design/memory/memoire.md`", self.read("AGENTS.md"))
+        self.assertIn("@.project-design/memory/memoire.md", self.read("CLAUDE.md"))
+        self.assertIn("lis `.project-design/memory/memoire.md`", self.read("AGENTS.md"))
         before = self.snapshot()
         output = self.init("--create-claude-md", "--create-agents-md")
         self.assertEqual(output["diff"], "")
@@ -266,12 +282,12 @@ class JournalTests(MemoryCase):
         self.assertIn("e-mail", output["error"])
 
     def test_entries_are_appended_at_the_end_only(self) -> None:
-        self.apply({"journal": [{"date": "2026-12-16", "time": "09:00", "request": "Première demande.", "result": ["Fait A.", "Fait B."], "files": ["_project-design/project-canvas.md"]}]})
+        self.apply({"journal": [{"date": "2026-12-16", "time": "09:00", "request": "Première demande.", "result": ["Fait A.", "Fait B."], "files": [".project-design/project-canvas.md"]}]})
         path = self.root / MEMORY / "journal" / "2026-12-16-julie-martin.md"
         first = path.read_text(encoding="utf-8")
         self.assertTrue(first.startswith("# Journal du 2026-12-16 — julie-martin\n"))
         self.assertIn("- Résultat :\n  - Fait A.\n  - Fait B.\n", first)
-        self.assertIn("- Fichiers : `_project-design/project-canvas.md`", first)
+        self.assertIn("- Fichiers : `.project-design/project-canvas.md`", first)
         self.apply({"journal": [{"date": "2026-12-16", "time": "08:00", "request": "Seconde demande."}]})
         second = path.read_text(encoding="utf-8")
         self.assertTrue(second.startswith(first))
@@ -322,7 +338,7 @@ class LockTests(MemoryCase):
         return json.loads(result.stdout)
 
     def write_lock(self, lock: dict) -> None:
-        (self.root / "_project-design" / "plugin.lock").write_text(json.dumps(lock), encoding="utf-8")
+        (self.root / ".project-design" / "plugin.lock").write_text(json.dumps(lock), encoding="utf-8")
 
     def test_workflow_status_reports_missing_memory_then_outdated_plugin(self) -> None:
         output = self.run_workflow("start", "--confirmed")
@@ -345,7 +361,7 @@ class LockTests(MemoryCase):
         self.write_lock({"memory_format": 1, "minimum_plugin_version": "0.7.0"})
         result, _ = self.run_memory("pin-plugin-version", "--confirmed")
         self.assertEqual(result.returncode, 0)
-        self.assertEqual(json.loads(self.read("_project-design/plugin.lock"))["minimum_plugin_version"], PLUGIN_VERSION)
+        self.assertEqual(json.loads(self.read(".project-design/plugin.lock"))["minimum_plugin_version"], PLUGIN_VERSION)
         result, output = self.run_memory("pin-plugin-version", "--confirmed")
         self.assertEqual(result.returncode, 2)
         self.assertIn("never lowered", output["error"])
@@ -366,8 +382,8 @@ class RecoveryTests(MemoryCase):
         (self.root / "CLAUDE.md").write_text(
             "# Projet\n\n@docs/memoire-projet.md\n@~/.claude/notes-perso.md\n", encoding="utf-8"
         )
-        (self.root / "_project-design").mkdir()
-        (self.root / "_project-design" / "project-canvas.md").write_text("# Canvas\n", encoding="utf-8")
+        (self.root / ".project-design").mkdir()
+        (self.root / ".project-design" / "project-canvas.md").write_text("# Canvas\n", encoding="utf-8")
 
     def test_scan_finds_imported_memory_and_single_journal(self) -> None:
         self.legacy_project()
@@ -378,7 +394,7 @@ class RecoveryTests(MemoryCase):
         self.assertEqual(files["JOURNAL.md"]["kind"], "journal")
         self.assertEqual(files["JOURNAL.md"]["dated_headings"], 2)
         self.assertEqual(output["external_imports_not_read"][0]["import"], "@~/.claude/notes-perso.md")
-        self.assertEqual(output["project_artefacts"], ["_project-design/project-canvas.md"])
+        self.assertEqual(output["project_artefacts"], [".project-design/project-canvas.md"])
 
     def test_recovery_imports_selected_content_and_deletes_nothing(self) -> None:
         self.legacy_project()
@@ -414,9 +430,9 @@ class OnboardingTests(MemoryCase):
         self.assertEqual(result.returncode, 0, output)
         self.assertEqual([item["id"] for item in output["recent_decisions"]], ["DEC-010", "DEC-011", "DEC-012"])
         self.assertEqual({item["date"] for item in output["recent_journal"]}, {"2026-12-02", "2026-12-03"})
-        self.assertEqual(output["memory_file"], "_project-design/memory/memoire.md")
+        self.assertEqual(output["memory_file"], ".project-design/memory/memoire.md")
         self.assertTrue(output["git"]["available"])
-        self.assertIn("_project-design/memory/", " ".join(output["git"]["memory_changes"]) + "_project-design/memory/")
+        self.assertIn(".project-design/memory/", " ".join(output["git"]["memory_changes"]) + ".project-design/memory/")
         self.assertEqual(output["plugin_version"], PLUGIN_VERSION)
 
 

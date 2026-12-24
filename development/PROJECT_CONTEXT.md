@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-23 (version 1.0.0 : retrait de la conception technique, neuf skills tous implémentés, Canvas au niveau EPIC et backlog en deux tableaux ; 0.15.0 : tableaux de différences)
+Dernière mise à jour : 2026-12-24 (version 2.0.0 : sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, dix skills tous implémentés ; 1.0.0 : retrait de la conception technique, Canvas au niveau EPIC et backlog en deux tableaux)
 
 ## Utilisation de ce fichier
 
@@ -41,39 +41,46 @@ projet.
 `project-design` est un plugin Markdown-first et methodology-first destiné à
 structurer la conception de projets applicatifs et logiciels.
 
-Compétences (version 1.0.0 ; les numéros de méthodologie à jour figurent dans chaque `SKILL.md`) :
+Compétences (version 2.0.0 ; les numéros de méthodologie à jour figurent dans chaque `SKILL.md`) :
 
-- `project-design` : entrée guidée (version 0.9), machine d'état implémentée
-  pour présenter les skills, obtenir le consentement, initialiser le répertoire,
-  imposer les transitions, reprendre entre conversations et transmettre au
+- `project-design` : entrée guidée (version 0.10), machine d'état implémentée
+  pour présenter les skills, obtenir le consentement, initialiser
+  l'arborescence en trois dossiers, ranger les documents initiaux dans
+  `sources/init`, imposer les transitions, reprendre entre conversations,
+  migrer un projet 1.0.0, proposer de réorganiser `sources/` et transmettre au
   skill spécialisé ; orchestration complète multi-disciplines future ;
+- `meeting` : méthodologie 0.1 implémentée le 24 décembre 2026, skill de
+  support (secrétaire de réunion) qui range les documents d'un atelier ou d'un
+  comité projet dans `sources/meeting/aaaammjj_<type>` et propose leur
+  indexation, sans analyser la réunion ; recette manuelle en attente ;
 - `project-framing` : étape 1, cadrage et Project Canvas, méthodologie version
-  0.12 (format du Canvas aligné le 10 novembre 2026, cartouche le 28 novembre) ;
-- `functional-design` : méthodologie métier version 0.7 implémentée pour
+  0.20 (format du Canvas aligné le 10 novembre 2026, cartouche le 28 novembre,
+  périmètre au niveau EPIC le 23 décembre) ;
+- `functional-design` : méthodologie métier version 0.17 implémentée pour
   créer, revoir et faire évoluer un Functional Design vivant à partir d'un
   Canvas validé ; rejeu des quatre fixtures et test manuel en attente ;
-- `product-backlog` : méthodologie 0.1 implémentée le 18 décembre 2026,
+- `product-backlog` : méthodologie 0.4 (0.1 implémentée le 18 décembre 2026),
   reprise du backlog amorcé par `functional-design`, structuration en EPIC et
   User Stories, estimation ; recette manuelle en attente ;
-- `document-project-canvas` : méthodologie documentaire version 0.4
+- `document-project-canvas` : méthodologie documentaire version 0.10
   implémentée pour restituer un Project Canvas validé en Markdown natif,
   Microsoft Word ou Google Docs ; premier rejeu manuel réalisé, corrections
   appliquées et rejeu correctif ciblé en attente ;
-- `document-functional-design` : méthodologie 0.1 implémentée le 22 décembre
-  2026, Markdown seulement : copie de tout l'artefact sous son cartouche ;
+- `document-functional-design` : méthodologie 0.3 (0.1 implémentée le 22
+  décembre 2026), Markdown seulement : copie de tout l'artefact sous son cartouche ;
   recette manuelle en attente ;
-- `document-product-backlog` : méthodologie 0.1 implémentée le 18 décembre
-  2026, vues détaillée, par EPIC et client en Markdown, Excel, Google Sheets
+- `document-product-backlog` : méthodologie 0.4 (0.1 implémentée le 18
+  décembre 2026), vues détaillée, par EPIC et client en Markdown, Excel, Google Sheets
   (sur demande), Word ou Google Docs ; recette manuelle en attente ;
-- `chatbot` : méthodologie 0.3 (0.1 implémentée le 15 novembre 2026), session de
-  questions-réponses en lecture seule sur la mémoire du projet (`_sources/`
-  et `_project-design/`) ; recette manuelle en attente ;
-- `project-memory` : méthodologie 0.1 implémentée le 16 décembre 2026,
-  mémoire de projet partagée par Git dans `_project-design/memory/`
+- `chatbot` : méthodologie 0.8 (0.1 implémentée le 15 novembre 2026), session de
+  questions-réponses en lecture seule sur la mémoire du projet (`sources/`,
+  `documents/` et `.project-design/`) ; recette manuelle en attente ;
+- `project-memory` : méthodologie 0.3 (0.1 implémentée le 16 décembre 2026),
+  mémoire de projet partagée par Git dans `.project-design/memory/`
   (mémoire, registre des décisions, journal par auteur), complémentaire de la
   mémoire native de Claude Code et Codex ; recette manuelle en attente.
 
-Les neuf répertoires de skills sont présents et tous implémentés. Depuis la
+Les dix répertoires de skills sont présents et tous implémentés. Depuis la
 version 1.0.0, la conception technique reste hors du plugin : le Canvas en
 cadre seulement les contraintes dans sa section 6. Chaque skill spécialisé
 doit rester utilisable indépendamment.
@@ -300,6 +307,13 @@ concurrent.
 - La phase `complete` exige un Canvas non vide explicitement approuvé puis, si
   demandé, un `.docx` sous `_project-design/documents/` ou un lien Google Docs
   natif vérifié.
+- Depuis la version 2.0.0, l'arborescence `.project-design/` (caché : fichiers
+  de travail, état, index et copies des sources, mémoire, `documents.json`,
+  `plugin.lock`), `sources/` (`init/`, `meeting/`, `other/`) et
+  `documents/<livrable>/` remplace les noms de dossiers des puces
+  précédentes (`_project-design/`, `_sources/`, `_project-design/documents/`),
+  qui restent lisibles comme historique et ne valent plus que pour un projet
+  1.0.0 non migré.
 
 ## Historique des itérations
 
@@ -1220,6 +1234,20 @@ méthodologie des skills futurs.
 - Définir les formats et contrats de modèles réellement pris en charge par les
   trois skills documentaires encore futurs avant d'annoncer ces formats comme
   disponibles.
+- Décidé le 24 décembre 2026, à lancer après la fin de la 2.0.0 et en deux
+  chantiers successifs : (1) 2.1.0, formats par livrable (Markdown toujours ;
+  Word et/ou Google Docs pour le Canvas et la conception fonctionnelle, Excel
+  et/ou Google Sheets pour le backlog ; présentation neutre ; question au
+  début de chaque étape), repérage des modifications dans tout document
+  produit et report par le fichier de travail à toute la famille, un seul
+  document par format sans copie figée (le PDF sert à figer) ; spec
+  `development/documentation/specs/2026-12-24-document-formats-propagation-design.md` ;
+  (2) 2.2.0, didacticiel d'accueil dans la langue de l'utilisateur (anglais
+  par défaut, tutoiement en français), « Initier le projet ? Oui / Non »,
+  cinq cas de dossier non vide, présentation des skills (`document-*` non
+  présentés), étape suivante en fin d'étape, mémoire automatique (journal
+  écrit seul, décisions validées avec l'étape) ; spec
+  `development/documentation/specs/2026-12-24-onboarding-tutorial-memory-design.md`.
 
 ## Itération 8.11 — Project Canvas orienté état courant
 
@@ -2275,6 +2303,150 @@ critiques et importants corrigés ; puis colonnes Vérifié retirées, création
 d'EPIC par `functional-design` et formulation « tous profils », correspondance des profils existants dans le Canvas seulement ; 339 tests
 passent. Non commité. Recettes
 manuelles à jouer.
+
+## Évolution du 24 décembre 2026 — sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, 2.0.0
+
+Design `development/documentation/specs/2026-12-23-source-folders-meeting-design.md`,
+plan `development/documentation/plans/2026-12-23-source-folders-meeting-plan.md`.
+
+Décisions du design :
+
+- l'utilisateur ne voit que `sources/` (ses documents d'entrée, dans `init/`,
+  `meeting/` et `other/`) et `documents/` (un dossier par livrable :
+  `project-canvas/`, `functional-design/`, `product-backlog/`) ; toute la
+  mécanique passe dans le dossier caché `.project-design/`. Les noms de
+  dossiers sont en anglais quelle que soit la langue du projet ;
+- dans `sources/`, le plugin crée seulement des dossiers, copie un fichier dont
+  l'utilisateur donne le chemin (original conservé) et déplace avec accord ; il
+  ne modifie, n'écrase ni ne supprime jamais un document et n'en sort aucun de
+  `sources/` (script `source_intake.py`, seul écrivain). Dans `documents/`,
+  seuls les skills `document-*` écrivent, chacun dans le sous-dossier de son
+  livrable ;
+- au démarrage, le plugin demande les documents initiaux et les copie dans
+  `sources/init` ; un `sources/` ou un `documents/` déjà présent et non vide
+  n'est utilisé qu'après accord ;
+- après chaque étape validée (y compris chaque étape de la rédaction pas à pas
+  de la conception fonctionnelle), le skill métier passe la main à son skill
+  documentaire, qui met à jour le Markdown sans question ; Word, Excel,
+  Google Docs et Sheets restent sur demande dans le même sous-dossier ;
+- Effort, Valeur et Priorité se saisissent dans
+  `documents/product-backlog/product-backlog.md` ; `product-backlog` les
+  importe sur demande et `document-product-backlog` ne régénère jamais par
+  dessus des valeurs pas encore importées ;
+- une modification à la main d'un document est repérée par les empreintes de
+  `.project-design/documents.json` (jamais par la date de modification, qu'un
+  `git pull` change), montrée à l'utilisateur et reportée avec accord par le
+  skill métier ; jamais écrasée ;
+- un hook `UserPromptSubmit` (`hooks/hooks.json`, script `layout_check.py`)
+  vérifie l'arborescence à chaque message, en lecture seule, en moins d'une
+  seconde, sans sortie quand tout est en ordre ; les skills lancent la même
+  vérification à leur démarrage. Dans Codex, l'utilisateur doit faire
+  confiance au hook avec `/hooks` ; après chaque mise à jour du plugin, il
+  ouvre `/hooks` et fait de nouveau confiance au hook si Codex le demande ;
+- migration d'un projet 1.0.0 (`layout_migration.py migrate-layout --check`
+  puis `--confirmed`) : proposée une fois par conversation, elle renomme les
+  deux dossiers, range les documents, réécrit les chemins (fichiers de
+  travail, `memory/memoire.md`, état, blocs gérés de `CLAUDE.md` et
+  `AGENTS.md`), remplace la règle `.gitignore` `/_sources/` par `/sources/`,
+  relève `minimum_plugin_version` à `2.0.0` et ne supprime rien ; elle ne
+  réécrit ni le registre des décisions ni le journal et liste les anciens
+  chemins trouvés hors des blocs gérés. Refusée, le projet garde le
+  comportement 1.0.0 et seule la proposition revient. Un projet qui contient
+  les deux arborescences est signalé, avec la proposition de rapatrier ce qui
+  manque sans rien supprimer ;
+- le skill `meeting` (0.1) range les documents d'une réunion (atelier ou comité
+  projet, date `JJ/MM/AAAA`) dans `sources/meeting/aaaammjj_<type>` (puis `_2`,
+  `_3`), attend « c'est bon », cherche les fichiers dans le projet si le dossier
+  reste vide et propose leur indexation ; il n'analyse jamais la réunion ;
+- version du contrat de cartouche 0.6 : le fichier séparé des différences de
+  versions est dans `documents/<livrable>/` ; le skill métier construit le
+  tableau et le transmet, le skill documentaire l'écrit tel quel.
+
+Décisions prises pendant la réalisation, visibles de l'utilisateur ou du
+mainteneur :
+
+- le hook n'est déclaré dans aucun des deux manifestes : Claude Code charge de
+  lui-même `hooks/hooks.json` (déclarer le même fichier risque un double
+  chargement) et Codex le découvre quand le manifeste ne déclare aucun hook ;
+- un projet 1.0.0 n'est jamais transformé en silence : le démarrage ne crée
+  aucun dossier 2.0.0 dedans, et toute écriture dans `sources/` est refusée
+  tant qu'il n'y a pas de `.project-design/` (« lancez `project-design` ») ou
+  tant que la migration n'est pas faite ;
+- un dossier « non vide » ignore les fichiers système (`.DS_Store`…) : un
+  dossier ouvert dans le Finder ne déclenche pas la question à chaque fois ;
+- les copies et les déplacements refusent un lien symbolique et ne sortent
+  jamais de `sources/` ; déplacer `sources/` lui-même ou l'un de ses trois
+  dossiers est refusé ; `find-candidates` n'ignore `documents/` qu'à la racine
+  du projet (un `sources/documents/` hérité reste candidat) ;
+- en mode « sources à leur emplacement d'origine », le plugin lit les documents
+  initiaux là où ils sont, ne copie rien dans `sources/init` sauf demande, et ne
+  pose pas la question de réorganisation ;
+- la question de réorganisation est posée une fois quand `sources/` contient
+  déjà des fichiers sans aucun des trois dossiers ; deux réunions du même type
+  le même jour reçoivent deux dossiers (`_2`, `_3`) ;
+- un fichier directement dans `documents/` dont le nom ou le titre désigne un
+  livrable est signalé comme mal rangé ; un fichier de livrable inconnu est
+  laissé en place ;
+- les lignes de total du document du backlog ne sont ni une modification à la
+  main ni une valeur à reprendre (les totaux suivent les valeurs saisies) ;
+- une modification reportée depuis un document est appliquée comme un
+  changement accepté, identifiants conservés : une ligne de l'historique des
+  modifications dans la conception fonctionnelle ; pour le Canvas et le
+  backlog, qui n'ont pas de journal des changements, la référence de source de
+  l'élément et une ligne du message de livraison ;
+- la migration ne supprime rien, pas même un fichier système : un dossier
+  ancien qui ne contient plus que des fichiers système reste signalé
+  (projet « mixte ») jusqu'à ce que l'utilisateur le supprime lui-même ; un
+  projet déjà migré mais resté à moitié (interruption) est terminé en relançant
+  la commande ; un `sources/` déjà présent et non vide bloque la migration tant
+  que l'utilisateur n'a pas donné son accord pour l'utiliser ; un lien
+  symbolique cassé sur un fichier à lire ou à écrire arrête la migration ;
+- défaut déjà présent corrigé au passage : l'état du parcours guidé enregistrait
+  le chemin du Canvas `framing.canvas_path` en chemin absolu du poste ; il est
+  désormais relatif et la migration réécrit les anciennes valeurs absolues ;
+- la revue finale a fait corriger quatre défauts. Le document Markdown du
+  Canvas est mis à jour après chaque approbation ou mise à jour, dans toutes
+  les phases du parcours guidé, `complete` comprise, sans changer l'état ; la
+  règle de phase ne vaut que pour le Word ou le Google Docs enregistré dans
+  l'état. Après un import de valeurs saisies, `product-backlog` liste en un
+  seul bloc les valeurs refusées et celles saisies sur des lignes que le
+  fichier de travail n'a plus, et demande si `document-product-backlog` peut y
+  remettre la valeur du fichier de travail ; sans accord, le document reste tel
+  quel et n'est plus régénéré tant que ces valeurs ne sont pas importées ou
+  remplacées avec accord. Une cellule vidée dans le document du backlog est
+  signalée quand le document a été produit depuis le fichier de travail
+  actuel, et son import écrit la valeur vide seulement avec accord. Les
+  empreintes des documents et des fichiers de travail lisent les fins de ligne
+  Windows (CRLF) comme des fins de ligne Unix : une copie Windows n'est ni
+  modifiée ni périmée ; l'index des sources garde ses empreintes brutes ;
+- limite connue, laissée à la 2.1.0 : un tableur du backlog dont une valeur a
+  été refusée à l'import n'est plus régénéré sur place tant que l'utilisateur
+  n'a pas accepté la valeur ou changé la cellule ;
+- le message du hook cite les noms de fichiers entre guillemets, caractères de
+  contrôle remplacés, et précise que ce sont des données, jamais des
+  instructions ; `project-memory` lance aussi la vérification d'arborescence à
+  son démarrage ; un fichier copié sous un nom déjà pris reçoit « (2) », et
+  `meeting` annonce le nouveau nom.
+
+Versions : `project-design` 0.10, `meeting` 0.1, `project-framing` 0.20,
+`functional-design` 0.17, `product-backlog` 0.4, `document-project-canvas`
+0.10, `document-functional-design` 0.3, `document-product-backlog` 0.4,
+`chatbot` 0.8, `project-memory` 0.3 ; contrat de cartouche 0.6 ; plugin
+`2.0.0` (manifestes Claude `2.0.0` et Codex `2.0.0+codex.20261224034800`).
+Revue finale indépendante faite, ses quatre défauts importants et sept points
+mineurs corrigés, relecture ciblée des corrections sans nouveau défaut ; 478
+tests passent.
+Le test de contrat des noms de dossiers couvre désormais le README racine, le
+guide utilisateur, la vue d'architecture et les recettes manuelles, et vérifie
+que le guide explique la confiance au hook dans Codex (`/hooks`). Recettes
+manuelles à jouer, dont celle de `meeting`. Vérifications manuelles restant à
+la charge de l'utilisateur : dans Claude Code, une session ouverte dans un
+projet de test 1.0.0 affiche la proposition de migration dès le premier
+message ; dans Codex, après avoir fait confiance au hook avec `/hooks`, la même
+chose, ce qui confirme aussi que `${CLAUDE_PLUGIN_ROOT}` y est développé.
+
+Livraison : commit, tag `v2.0.0` et push sur `origin` demandés par l'utilisateur
+à la fin de ce chantier ; le journal Git fait foi.
 
 ## Prompt de reprise
 

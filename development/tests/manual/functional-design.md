@@ -23,8 +23,8 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
    Verify that « Documents de référence » has the columns `Document |
    Description du document | Date`, without path, link, or abbreviation, and
    that every Source cell names its document by its full name.
-4. Generate `_project-design/functional-design.md` and
-   `_project-design/product-backlog.md` and evaluate them with the repository
+4. Generate `.project-design/functional-design.md` and
+   `.project-design/product-backlog.md` and evaluate them with the repository
    and functional-design checklists. Verify that the backlog holds one row
    per user story `US-<num>` extracted from the sources of each Canvas 5.2
    and 5.3 EPIC, with its EPIC copied from the Canvas row and no Vérifié
@@ -168,6 +168,16 @@ approval from the fact that a fixture exists.
 | Drafting section 3 by module or by feature, after each review the skill asks which module or feature comes next, reports a seen or suspected dependency with what it implies, and never chooses the order alone | En rédigeant la section 3 par module ou par fonctionnalité, après chaque relecture le skill demande quel module ou quelle fonctionnalité traiter ensuite, signale une dépendance vue ou soupçonnée avec ce qu'elle implique et ne choisit jamais seul l'ordre | | |
 | An artefact in `FNC-<num>` is converted to `US-<num>` (same number) only after the user validates the old → new table, recorded in one `Replacement` row; until then it keeps its old identifiers | Un artefact en `FNC-<num>` n'est converti en `US-<num>` (même numéro) qu'après validation de la table ancien → nouveau, notée dans une ligne « Remplacement » ; d'ici là il garde ses anciens identifiants | | |
 | A feature-level Canvas, written before `project-framing` 0.19, still seeds one user story per 5.2 or 5.3 row, with an empty EPIC | Un Canvas au niveau fonctionnalité, antérieur à `project-framing` 0.19, amorce toujours une user story par ligne de 5.2 ou 5.3, avec une EPIC vide | | |
+
+## Documents and Folders (2.0.0)
+
+| Criterion | Critères FR | Result | Evidence |
+| --- | --- | --- | --- |
+| After each validated step, including each step of a step-by-step drafting, the skill hands over to `document-functional-design`, which updates `documents/functional-design/functional-design.md` without a question | Après chaque étape validée, y compris chaque étape d'une rédaction pas à pas, le skill passe la main à `document-functional-design`, qui met à jour `documents/functional-design/functional-design.md` sans question | | |
+| The working files stay in `.project-design/` (`functional-design.md`, `product-backlog.md`) and the skill never writes in `documents/` or in `sources/` | Les fichiers de travail restent dans `.project-design/` et le skill n'écrit jamais dans `documents/` ni dans `sources/` | | |
+| A hand edit in the document is detected, shown, and carried back only with agreement, as an accepted change with its identifiers kept and one change-history row; the document is never overwritten | Une modification à la main du document est détectée, montrée et reportée seulement avec accord, comme un changement accepté aux identifiants conservés, avec une ligne d'historique ; le document n'est jamais écrasé | | |
+| In a project made with plugin 1.0.0 that has not migrated, the skill keeps the 1.0.0 behaviour and proposes the migration once per conversation, without creating `documents/` | Dans un projet fait avec le plugin 1.0.0 non migré, le skill conserve le comportement 1.0.0 et propose la migration une fois par conversation, sans créer `documents/` | | |
+| The separate version-difference file, when accepted, is handed to `document-functional-design` and lands in `documents/functional-design/` | Le fichier séparé des différences, s'il est accepté, est transmis à `document-functional-design` et arrive dans `documents/functional-design/` | | |
 
 | Case | Platform | Initial result | Update result | Reservations or evidence |
 | --- | --- | --- | --- | --- |

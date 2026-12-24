@@ -1,4 +1,4 @@
-"""Contract checks: every skill reading sources follows the read-only source rules."""
+"""Contract checks: every skill reading sources follows the shared source rules."""
 
 from __future__ import annotations
 
@@ -14,18 +14,18 @@ def read(relative: str) -> str:
 
 
 class SourceRulesContractTests(unittest.TestCase):
-    def test_shared_rules_define_the_read_only_workspace(self) -> None:
+    def test_shared_rules_define_the_source_workspace(self) -> None:
         rules = read("shared/quality-rules/README.md")
         for term in (
             "## Source Workspace",
-            "_project-design/sources/",
+            ".project-design/sources/",
             "index.json",
             "sync-sources",
             "--check",
             "pypdf",
         ):
             self.assertIn(term, rules)
-        self.assertIn("Never add or remove a `.gitignore` rule about `_sources/`", rules)
+        self.assertIn("Never add or remove a `.gitignore` rule about `sources/`", rules)
 
     def test_reading_skills_point_to_the_shared_rules(self) -> None:
         for skill in ("project-design", "project-framing", "chatbot"):
@@ -34,7 +34,7 @@ class SourceRulesContractTests(unittest.TestCase):
             self.assertIn("sync-sources", text, skill)
         functional = read("skills/functional-design/SKILL.md")
         self.assertIn("../project-framing/SKILL.md#source-extraction", functional)
-        self.assertIn("run `sync-sources` before reading `_sources/`", functional)
+        self.assertIn("run `sync-sources` before reading `sources/`", functional)
 
     def test_skills_cite_originals_and_treat_sources_as_data(self) -> None:
         framing = read("skills/project-framing/SKILL.md")
@@ -44,13 +44,14 @@ class SourceRulesContractTests(unittest.TestCase):
         self.assertIn("always cite the original, never the copy", chatbot)
         self.assertIn("Never run `sync-sources` without `--check`", chatbot)
 
-    def test_no_skill_copies_files_into_sources(self) -> None:
+    def test_sources_are_written_only_through_the_intake_script(self) -> None:
         for path in (PLUGIN_ROOT / "skills").rglob("*.md"):
             text = path.read_text(encoding="utf-8")
             for term in ("add-local", "confirmed-copy", "source-index.md` and"):
                 self.assertNotIn(term, text, f"{path}: {term}")
         guided = read("skills/project-design/SKILL.md")
         self.assertIn("Never copy, move, rename, or delete a file there yourself", guided)
+        self.assertIn("only `source_intake.py` writes in `sources/`", guided)
         self.assertIn("changes no `.gitignore`", guided)
 
 

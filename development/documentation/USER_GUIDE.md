@@ -3,21 +3,22 @@
 Ce guide résume les actions prises en charge par le plugin, les questions qu'il
 pose, les informations à lui fournir et les livrables obtenus.
 
-Dernière vérification : 15 novembre 2026.
+Dernière vérification : 24 décembre 2026 (version 2.0.0).
 
 ## Capacités disponibles
 
 | Skill | Statut | Action | Extrant |
 | --- | --- | --- | --- |
-| `project-design` | Disponible | Guide le parcours et mémorise son avancement | État du parcours et livrables des skills appelés |
-| `project-framing` | Disponible | Clarifie le besoin et construit le Project Canvas | `_project-design/project-canvas.md` |
-| `functional-design` | Disponible directement | Crée, vérifie ou fait évoluer la conception fonctionnelle | `_project-design/functional-design.md`, `_project-design/product-backlog.md` |
-| `document-project-canvas` | Disponible | Met en forme un Canvas validé sans changer son contenu | Markdown, Word ou Google Docs |
+| `project-design` | Disponible | Guide le parcours, mémorise son avancement, range les documents initiaux dans `sources/init`, migre un projet 1.0.0 et propose de réorganiser `sources/` | État du parcours et livrables des skills appelés |
+| `project-framing` | Disponible | Clarifie le besoin et construit le Project Canvas | `.project-design/project-canvas.md` |
+| `functional-design` | Disponible directement | Crée, vérifie ou fait évoluer la conception fonctionnelle | `.project-design/functional-design.md`, `.project-design/product-backlog.md` |
+| `meeting` | Disponible directement | Secrétaire de réunion : range les documents d'un atelier ou d'un comité projet dans `sources/meeting/` et propose leur indexation ; n'analyse jamais la réunion | `sources/meeting/aaaammjj_workshop` ou `aaaammjj_committee` |
+| `document-project-canvas` | Disponible | Met en forme un Canvas validé sans changer son contenu | `documents/project-canvas/` : Markdown, Word ou Google Docs |
 | `chatbot` | Disponible directement | Répond à vos questions sur le projet à partir de ses sources, de ses livrables et de sa mémoire partagée | Aucun fichier : réponses dans la conversation |
-| `project-memory` | Disponible directement | Tient la mémoire de projet partagée par Git : contexte, décisions, journal ; prise en main d'un projet | `_project-design/memory/`, `_project-design/plugin.lock` |
-| `product-backlog` | Disponible directement | Reprend le backlog amorcé, le structure en EPIC et user stories et propose une estimation | `_project-design/product-backlog.md` |
-| `document-functional-design` | Disponible directement | Produit les spécifications fonctionnelles : copie de toute la conception fonctionnelle sous son cartouche | Markdown |
-| `document-product-backlog` | Disponible directement | Produit les vues du backlog (détaillée, par EPIC, version client) | Markdown, Google Sheets, Excel, Word ou Google Docs |
+| `project-memory` | Disponible directement | Tient la mémoire de projet partagée par Git : contexte, décisions, journal ; prise en main d'un projet | `.project-design/memory/`, `.project-design/plugin.lock` |
+| `product-backlog` | Disponible directement | Reprend le backlog amorcé, le structure en EPIC et user stories et propose une estimation | `.project-design/product-backlog.md` |
+| `document-functional-design` | Disponible directement | Produit les spécifications fonctionnelles : copie de toute la conception fonctionnelle sous son cartouche | `documents/functional-design/` : Markdown |
+| `document-product-backlog` | Disponible directement | Produit les vues du backlog (détaillée, par EPIC, version client) | `documents/product-backlog/` : Markdown, Google Sheets, Excel, Word ou Google Docs |
 
 La conception technique reste hors du plugin : le Canvas en cadre seulement
 les contraintes dans sa section 6 (stack cible, contraintes techniques,
@@ -32,17 +33,17 @@ Prompt conseillé :
 ```text
 Utilise project-design pour cadrer mon projet situé dans
 /chemin/vers/mon-projet. Guide-moi étape par étape et demande mon accord avant
-de créer ou réutiliser le dossier _project-design/.
+de créer ou réutiliser le dossier .project-design/.
 ```
 
 ## Étapes du parcours
 
 | Étape | Ce que le plugin demande | Ce que vous fournissez | Résultat |
 | --- | --- | --- | --- |
-| 1. Autorisation | Accord pour utiliser le plugin et créer ou réutiliser `_project-design/` et `_sources/` | Confirmation explicite | Espaces de travail et de sources, fichier d'état |
+| 1. Autorisation | Accord pour utiliser le plugin et créer l'arborescence (`.project-design/`, `sources/`, `documents/`) ; puis les documents initiaux | Confirmation explicite ; chemins ou pièces jointes des documents initiaux | Arborescence, fichier d'état, documents initiaux copiés dans `sources/init` |
 | 2. Étape | Quelle étape lancer ; `project-framing` est proposé par défaut | Choix de `project-framing` | Étape enregistrée |
 | 3. Livrables | Canvas seul, Word ou Google Docs ; modèle par défaut, local ou Drive | Format et modèle éventuel | Choix documentaire enregistré |
-| 4. Projet | Description, documents déposés dans `_sources/` (organisation libre) ou liens, et socle technique imposé ou choisi | Brief, notes, règles, décisions, manuels ou liens utiles | Sources indexées et converties en Markdown, intrants prêts pour l'analyse |
+| 4. Projet | Description, documents déposés dans `sources/` ou liens, et socle technique imposé ou choisi | Brief, notes, règles, décisions, manuels ou liens utiles | Sources indexées et converties en Markdown, intrants prêts pour l'analyse |
 | 5. Cadrage | Questions de décision réellement nécessaires | Réponses complètes, partielles ou reports explicites | Canvas progressivement complété |
 | 6. Validation | Approbation du Canvas ou demande d'une nouvelle itération, puis « Faut-il créer une nouvelle version ? » | Accord ou corrections ; décision de version | Canvas validé, version éventuelle inscrite dans son en-tête |
 | 7. Document | Rien de plus si le format et le modèle sont déjà enregistrés | Éventuelles contraintes de présentation déjà annoncées | Document natif vérifié |
@@ -50,7 +51,7 @@ de créer ou réutiliser le dossier _project-design/.
 Les choix explicites déjà fournis sont réutilisés sans vous les redemander.
 Si vous n'avez pas encore choisi, le plugin recommande un démarrage par le
 cadrage et un Canvas Markdown seul, puis vous invite à déposer vos sources dans
-`_sources/`, organisé comme vous le souhaitez. Il
+`sources/`. Il
 enregistre les transitions dans l'ordre et attend les accords nécessaires.
 
 ### Un appui pour décider
@@ -118,6 +119,111 @@ Le périmètre validé couvre uniquement la France. L'authentification utilisera
 le SSO existant. Je reporte la décision sur la durée d'archivage.
 ```
 
+## Arborescence du projet
+
+Depuis la version 2.0.0, un projet comporte trois emplacements. Leurs noms
+restent en anglais quelle que soit la langue du projet.
+
+```text
+mon-projet/
+├── sources/              # vos documents d'entrée
+│   ├── init/             # documentation initiale
+│   ├── meeting/          # un dossier par réunion : aaaammjj_workshop, aaaammjj_committee
+│   └── other/            # autres documents, par exemple retours du client
+├── documents/            # documents générés, un dossier par livrable
+│   ├── project-canvas/
+│   ├── functional-design/
+│   └── product-backlog/
+└── .project-design/      # caché : fichiers de travail, état, index des sources, mémoire
+```
+
+Au démarrage, après votre accord, le plugin vous demande les documents
+initiaux et les copie dans `sources/init` (vos originaux restent où ils sont),
+puis crée les trois dossiers. Un `sources/` ou un `documents/` déjà présent et
+non vide n'est utilisé qu'après votre accord.
+
+Si `sources/` contenait déjà des documents avant le démarrage, le plugin vous
+pose une seule fois la question : « Souhaitez-vous revoir l'organisation de vos
+documents dans `sources/` ? ». Si vous acceptez, il propose, dans un tableau,
+de ranger chaque document dans `init/`, `meeting/` ou `other/` ; rien n'est
+déplacé sans votre accord.
+
+Quand un document nouveau apparaît ailleurs dans `sources/`, le plugin
+propose de le ranger dans le bon dossier et de l'indexer. Si vous refusez
+l'indexation, elle vous est reproposée, en une ligne, à la conversation
+suivante.
+
+### Les réunions
+
+Lancez `meeting` (`/project-design:meeting` dans Claude Code, ou nommez le
+skill dans Codex) pour ranger les documents d'un atelier ou d'un comité projet.
+Il demande le type de réunion (« Atelier » ou « Comité projet ») et sa date
+(`JJ/MM/AAAA`), crée `sources/meeting/aaaammjj_workshop` ou
+`aaaammjj_committee` (puis `_2`, `_3` pour une autre réunion du même jour),
+copie les fichiers joints ou attend que vous les y déposiez et que vous disiez
+« c'est bon ». Si le dossier reste vide, il cherche les fichiers dans le
+projet et vous propose de les déplacer. Il propose ensuite leur indexation. Il
+n'analyse jamais la réunion : pour l'interroger, utilisez `chatbot`.
+
+### Documents tenus à jour, modifications à la main
+
+Après chaque étape validée (y compris, pour la conception fonctionnelle, chaque
+étape rédigée), le skill métier passe la main à son skill `document-*`, qui met
+à jour le document Markdown dans `documents/<livrable>/`, sans vous poser de
+question. Word, Excel, Google Docs et Google Sheets restent sur demande, dans
+le même sous-dossier.
+
+Les empreintes de chaque génération sont notées dans
+`.project-design/documents.json`. Si vous modifiez un document à la main, le
+plugin le détecte, vous montre ce qui diffère et, avec votre accord, reporte la
+modification dans l'artefact par le skill métier : dans la conception
+fonctionnelle, une ligne de l'historique des modifications ; dans le Canvas et
+le backlog, la référence de source de l'élément modifié et une ligne du
+message de livraison. Un document modifié à la main n'est jamais écrasé. Un
+document plus ancien que son fichier de travail est signalé comme périmé.
+
+### Un hook vérifie l'arborescence
+
+Un hook `UserPromptSubmit` (`hooks/hooks.json`, script `layout_check.py`)
+vérifie l'arborescence à chaque message que vous envoyez, en lecture seule et
+en moins d'une seconde. Il ne dit rien quand tout est en ordre ; sinon il
+ajoute une courte note pour l'assistant : migration à faire, documents à
+ranger ou à indexer, document plus ancien que son fichier de travail, valeurs
+du backlog saisies ou effacées dans le document.
+
+- **Claude Code** charge le hook de lui-même.
+- **Codex** n'active un hook de plugin qu'après votre accord : ouvrez `/hooks`
+  et faites confiance au hook du plugin. Ensuite, après chaque mise à jour du
+  plugin, ouvrez `/hooks` et faites de nouveau confiance au hook si Codex le
+  demande. Tant que ce n'est pas fait, chaque skill lance la même vérification
+  à son démarrage.
+
+### Migrer un projet fait avec la version 1.0.0
+
+Un projet de la version 1.0.0 garde ses dossiers `_project-design/` et
+`_sources/` (migration à faire ; documents dans `_project-design/documents/`)
+et le comportement 1.0.0 : ni `init`, `meeting` et `other`, ni skill `meeting`, ni documents
+automatiques, ni empreintes. La migration vous est proposée, une fois par
+conversation, par le hook ou par n'importe quel skill ; `project-design` la
+réalise après un contrôle (`layout_migration.py migrate-layout --check`) que
+vous validez, puis `--confirmed`. Elle :
+
+- renomme les deux dossiers (`.project-design/` et `sources/`) ;
+- range les documents dans `documents/<livrable>/` ;
+- réécrit les chemins dans les fichiers de travail, `memory/memoire.md`,
+  l'état du parcours et les blocs gérés de `CLAUDE.md` et `AGENTS.md` (import
+  `@.project-design/memory/memoire.md`) ;
+- remplace la règle `.gitignore` 1.0.0 `/_sources/` par `/sources/` ;
+- relève `minimum_plugin_version` à `2.0.0` dans `.project-design/plugin.lock` ;
+- ne supprime rien, et liste les anciens chemins trouvés hors des blocs gérés.
+
+Demandez à vos collègues de mettre le plugin à jour avant de récupérer le
+projet migré. Après la migration, le plugin vous demande si vous souhaitez
+réorganiser `sources/` dans les trois dossiers. Une migration refusée conserve
+le comportement 1.0.0 ; seule la proposition revient, une fois par
+conversation. Un projet qui contient à la fois les deux arborescences est
+signalé, avec la proposition de rapatrier ce qui manque, sans rien supprimer.
+
 ## Intrants acceptés
 
 Vous pouvez fournir une simple description et/ou des sources :
@@ -133,22 +239,25 @@ Vous pouvez fournir une simple description et/ou des sources :
 Le plugin ne vous demande pas de construire vous-même un Knowledge Model ou un
 Project Model.
 
-`_sources/` vous appartient. Le démarrage le crée vide s'il n'existe pas ;
-ensuite, le plugin ne fait que le lire : il n'y écrit, ne déplace, ne renomme
-et ne supprime jamais rien, et n'ajoute aucune règle `.gitignore`, afin que vous
-puissiez versionner les originaux. Déposez ou copiez vous-même vos documents où
-vous le souhaitez dans `_sources/`, y compris dans des sous-répertoires de votre
-choix, ou fournissez des liens. Les documents Google natifs restent des liens.
+`sources/` vous appartient. Le démarrage crée ses trois dossiers (`init/`,
+`meeting/`, `other/`) ; ensuite, le plugin y crée seulement des dossiers (par
+exemple celui d'une réunion), copie un fichier dont vous lui avez donné le
+chemin (l'original reste en place) et déplace un document avec votre accord.
+Il ne modifie, n'écrase ni ne supprime jamais un document, n'en sort aucun de
+`sources/` et n'ajoute aucune règle `.gitignore`, afin que vous puissiez
+versionner les originaux. Déposez ou copiez vous-même vos documents dans
+`sources/`, ou fournissez des liens. Les documents Google natifs restent des
+liens.
 Vous pouvez, si vous le demandez, conserver vos sources à leur emplacement
 d'origine.
 
 Avant de lire les sources, le plugin lance la synchronisation `sync-sources`.
-Elle tient l'index dans `_project-design/sources/` (`index.json`, qui fait
+Elle tient l'index dans `.project-design/sources/` (`index.json`, qui fait
 foi, et `index.md`, généré pour la lecture) avec, pour chaque fichier, un
 identifiant stable (`SRC-001`), son chemin et ses anciens chemins, son
 empreinte SHA-256, son type et sa taille. Elle détecte les fichiers nouveaux,
 modifiés, déplacés ou renommés, supprimés et en double, et vous en donne un
-résumé. Elle range sous `_project-design/sources/md/` une copie Markdown de
+résumé. Elle range sous `.project-design/sources/md/` une copie Markdown de
 chaque PDF (pages repérées, annotations), Word (commentaires et modifications
 suivies), PowerPoint (notes de l'orateur), Excel et CSV (un tableau par
 onglet). Les fichiers Markdown et texte sont lus directement, les images sont
@@ -159,10 +268,10 @@ utilise le paquet Python `pypdf`, à installer avec
 toujours l'original. Ce dossier est versionné avec le projet : après un conflit
 Git sur l'index, relancez simplement la synchronisation.
 
-Dans un projet qui utilisait l'ancien index `_sources/source-index.md`, la
-première synchronisation en reprend les entrées. Elle ne supprime pas
-l'ancien fichier : retirez vous-même `_sources/source-index.md` et
-`_sources/links.md`, ainsi que la règle `/_sources/` du `.gitignore` si vous
+Dans un projet qui utilisait un ancien index `sources/source-index.md` (anciennes
+versions du plugin), la première synchronisation en reprend les entrées. Elle ne supprime pas
+l'ancien fichier : retirez vous-même `sources/source-index.md` et
+`sources/links.md`, ainsi que la règle `/sources/` du `.gitignore` si vous
 souhaitez versionner les originaux, et mettez à jour les mentions éventuelles
 dans votre README, `CLAUDE.md`, `AGENTS.md` ou `.gitattributes`.
 
@@ -191,7 +300,7 @@ leur contenu métier :
   document | Date`) : une source par ligne, avec son nom complet, une
   description courte rédigée à partir du document lu et sa date. Il ne
   contient ni chemin ni lien : le lien vers le fichier est conservé dans
-  l'index des sources (`_project-design/sources/index.json`), pas dans le
+  l'index des sources (`.project-design/sources/index.json`), pas dans le
   livrable. Il remplace les listes de sources en prose ; les renvois précis
   du corps (colonne Source, « (document, §x p.y) ») restent en place ;
 - un tableau « Versions successives » : une ligne par version validée et
@@ -227,7 +336,7 @@ converti que sur votre demande expresse.
 ou du Product Backlog, si une version a déjà été transmise, le plugin vous
 propose un tableau des différences. Il ne l'écrit que si vous acceptez, dans
 le message de livraison ou, si vous le demandez, dans un fichier séparé sous
-`_project-design/documents/` ; jamais dans l'artefact lui-même. Pour un Canvas
+`documents/<livrable>/` ; jamais dans l'artefact lui-même. Pour un Canvas
 figé, il ne le propose que sur votre demande expresse. Le tableau compare
 uniquement la version courante et la version transmise dont elle est partie,
 avec des colonnes nommées par version (`Élément | V1.0 | V2.0`), jamais
@@ -253,7 +362,7 @@ cellule fusionnée, et le titre et la version dans le nom du fichier.
 
 ## Extrant du cadrage
 
-`project-framing` crée `_project-design/project-canvas.md`. Le document
+`project-framing` crée `.project-design/project-canvas.md`. Le document
 s'ouvre sur l'[en-tête commun](#en-tête-commun--titre-sources-et-versions)
 (titre « Project Canvas — <projet> »), puis un court préambule (carte
 d'identité du projet, contexte de rédaction, objectif, sans liste de sources)
@@ -343,7 +452,7 @@ conception fonctionnelle et la préparation du backlog est indiquée dans le mes
 
 Le Canvas décrit la position courante du projet. Un audit demandé
 explicitement reste séparé dans
-`_project-design/project-canvas-audit.md`.
+`.project-design/project-canvas-audit.md`.
 
 Avant votre approbation, le plugin fournit le lien du Canvas enregistré,
 résume les changements et rappelle les blocages et la capacité à poursuivre.
@@ -355,7 +464,7 @@ La fin du cadrage ne signifie pas que toute la conception du projet est terminé
 
 Règles communes aux skills `document-*` :
 
-- le document Markdown, `_project-design/documents/<artefact>.md`, est
+- le document Markdown, `documents/<livrable>/<artefact>.md`, est
   toujours écrit en premier ; il définit le contenu et sert de référence à
   tout autre format ;
 - un autre format vient d'un format implémenté par le skill (les autres
@@ -368,10 +477,12 @@ Règles communes aux skills `document-*` :
   ensuite modifier le document à votre guise : une nouvelle restitution le
   remplace, l'ancien restant dans l'historique Git.
 
-Après approbation du Canvas, `document-project-canvas` peut produire :
+Le Markdown est tenu à jour automatiquement après chaque étape validée ; les
+autres formats se demandent. Après approbation du Canvas,
+`document-project-canvas` peut produire :
 
-- `_project-design/documents/project-canvas.md` ;
-- `_project-design/documents/project-canvas.docx` ;
+- `documents/project-canvas/project-canvas.md` ;
+- `documents/project-canvas/project-canvas.docx` ;
 - un lien vers un Google Docs natif vérifié.
 
 Le skill conserve strictement le contenu du Canvas. Il reprend son en-tête
@@ -451,7 +562,7 @@ Il demande aussi comment rédiger :
 
 Le skill crée ou met à jour deux fichiers :
 
-- `_project-design/product-backlog.md` : deux parties, « MVP » et « Hors
+- `.project-design/product-backlog.md` : deux parties, « MVP » et « Hors
   MVP », avec à la création une ligne par user story extraite des EPIC des
   tableaux 5.2 et 5.3 du Canvas, son identifiant `US-<num>` et les colonnes
   `ID | Application | Module | EPIC | Fonctionnalité | Description succincte |
@@ -477,7 +588,7 @@ Le skill crée ou met à jour deux fichiers :
   Dès que `product-backlog` l'a repris (mention « Géré par `product-backlog`
   depuis le … »), `functional-design` n'y écrit plus : il met à jour la
   partie 2.1 et son historique, puis vous propose de lancer `product-backlog` ;
-- `_project-design/functional-design.md`, document vivant :
+- `.project-design/functional-design.md`, document vivant :
 
 - utilisateurs et droits ;
 - 2.1 : tableau des modules, avec dans chaque ligne toutes les user
@@ -515,8 +626,9 @@ Docs. Une conception fonctionnelle plus ancienne, en `FNC-<num>`, n'est
 convertie en `US-<num>` (même numéro) qu'après validation de la table
 ancien → nouveau que le skill vous propose.
 
-Pour le document, lancez `document-functional-design` : il produit
-`_project-design/documents/functional-design.md`, copie exacte de la
+Le document est tenu à jour par `document-functional-design`, après chaque
+étape validée : il produit
+`documents/functional-design/functional-design.md`, copie exacte de la
 conception fonctionnelle avec le titre « Sources et versions » au-dessus des
 tableaux du cartouche. Rien n'est retiré pour l'instant (contrôles,
 historique, points en attente, parties « À rédiger », fonctionnalités
@@ -585,7 +697,22 @@ plus redemandées. Ensuite :
   renommée ou modifiée par la conception fonctionnelle est reportée dans le
   backlog, après votre confirmation, avec son numéro `EPIC-nnn`.
 
-Pour les documents, lancez `document-product-backlog` : vue détaillée, vue par
+Les valeurs Effort, Valeur et Priorité (et Vérifié si vous avez ajouté cette
+colonne) se saisissent directement dans
+`documents/product-backlog/product-backlog.md` : `product-backlog` les
+importe sur demande, après vous avoir montré les différences ; une valeur que
+vous effacez dans le document est signalée de la même façon. Une valeur
+saisie dans une autre colonne que vous avez ajoutée est une modification à la
+main du document, reportée dans le backlog avec votre accord.
+`document-product-backlog` ne régénère jamais le document par-dessus des
+valeurs pas encore importées. À la fin d'un import, `product-backlog` liste
+en un seul bloc les valeurs que vous avez refusées et celles saisies sur des
+lignes que le backlog n'a plus, et vous demande si le document peut reprendre
+la valeur du backlog (une ligne disparue quitte alors le document). Sans votre
+accord, le document reste tel quel et n'est plus régénéré tant que ces
+valeurs ne sont pas importées ou remplacées avec votre accord.
+
+Pour les autres formats, lancez `document-product-backlog` : vue détaillée, vue par
 EPIC et version client (sans identifiant interne, source interne ni
 proposition non validée), en Markdown, Google Sheets, Excel, Word ou Google
 Docs. Le document Markdown est toujours écrit en premier et reprend aussi le
@@ -603,9 +730,10 @@ reprend que celles que vous acceptez.
 Le dépôt du projet en est la mémoire. Lancez `/project-design:chatbot` dans
 Claude Code, ou nommez le skill `chatbot` dans Codex. Il demande « Quelle est
 ta question sur le projet ? », puis répond à chaque question en lisant tous les
-documents de `_sources/` (y compris transcriptions et comptes rendus de
-réunion), d'abord par leurs copies Markdown, tous les livrables de
-`_project-design/` et la mémoire de projet partagée (mémoire, décisions,
+documents de `sources/` (`init/`, `meeting/`, `other/`, y compris transcriptions
+et comptes rendus de réunion), d'abord par leurs copies Markdown, tous les
+documents de `documents/`, tous les livrables de `.project-design/` (lu par
+chemin explicite, dossiers cachés inclus dans les recherches) et la mémoire de projet partagée (mémoire, décisions,
 journal), qu'il cite comme telle : « Mémoire de projet (§ Vocabulaire) »,
 « Décision DEC-004 », « Journal du 16/12/2026 (julie-martin, 14:32) ». Une
 décision remplacée n'est jamais donnée comme position courante. Il vérifie seulement que l'index est à jour, sans le
@@ -634,11 +762,14 @@ aucun fichier. Si vous répondez « non » à une demande de modification, le
 skill rappelle d'abord, en une ligne, qu'il n'écrit rien et quel skill le
 ferait (ou, pour les colonnes Effort, Valeur et Priorité et celles que vous
 ajoutez, que vous les remplissez vous-même), puis donne ce qu'il peut lire (par exemple la
-valeur actuelle). Pour qu'une réunion puisse être citée, déposez sa transcription
-ou son compte rendu dans `_sources/`. Si `_sources/` est exclu de Git, la
-mémoire complète n'existe que sur le poste qui détient les sources. Si une
+valeur actuelle). Pour qu'une réunion puisse être citée, rangez sa transcription
+ou son compte rendu dans `sources/meeting/` avec `meeting`. Si `sources/` est
+exclu de Git, la mémoire complète n'existe que sur le poste qui détient les
+sources. Si une
 décision est prise pendant la session, le skill vous suggère, à la fin, de
-l'enregistrer avec `project-memory`.
+l'enregistrer avec `project-memory`. Si l'arborescence n'est pas conforme
+(projet 1.0.0 non migré, dossier manquant, documents non indexés), il le
+signale en une ligne et nomme le skill qui peut y remédier.
 
 ## Mémoire de projet partagée
 
@@ -649,7 +780,7 @@ déplace jamais.
 
 | | Mémoire native (Claude Code, Codex) | Mémoire de projet (plugin) |
 | --- | --- | --- |
-| Emplacement | Sur votre poste, gérée par l'agent | `_project-design/memory/`, versionnée par Git |
+| Emplacement | Sur votre poste, gérée par l'agent | `.project-design/memory/`, versionnée par Git |
 | Contenu | Vos préférences, votre façon de travailler, ce qui est propre à votre poste | Contexte du projet, vocabulaire métier, consignes communes, décisions, demandes et résultats |
 | Partage | Aucun | Tous les postes qui clonent le dépôt |
 | Gestion | L'agent, selon ses propres règles | `project-memory`, après votre validation |
@@ -674,7 +805,7 @@ native, sauf si vous demandez d'en faire une règle commune au projet.
   l'auteur étant tiré de `git config user.name` (jamais d'une adresse
   e-mail). Chaque entrée donne l'heure, la demande, le résultat, les fichiers
   touchés et les décisions concernées ; on n'ajoute qu'en fin de fichier.
-- `_project-design/plugin.lock` : la version minimale du plugin exigée par le
+- `.project-design/plugin.lock` : la version minimale du plugin exigée par le
   projet. Un poste plus ancien reçoit une alerte et doit mettre à jour le
   plugin avant de modifier la mémoire.
 
@@ -684,7 +815,7 @@ Lancez `/project-design:project-memory` dans Claude Code, ou nommez le skill
 `project-memory` dans Codex :
 
 - **Initialisation** : le skill présente les deux mémoires, crée
-  `_project-design/memory/` et ajoute un bloc délimité à `CLAUDE.md` (import
+  `.project-design/memory/` et ajoute un bloc délimité à `CLAUDE.md` (import
   de `memoire.md` pour Claude Code) et à `AGENTS.md` (consigne de lecture pour
   Codex, qui n'a pas d'import). Le reste de ces fichiers n'est jamais réécrit ;
   s'ils n'existent pas, le skill vous demande d'abord s'il peut les créer. Une
@@ -743,28 +874,28 @@ sont attendues, repose exactement les questions restantes du Project Canvas.
 ```text
 Utilise project-framing pour créer en français le Project Canvas à partir de
 docs/brief.md et docs/atelier.md. Pose toutes les questions de décision
-nécessaires et enregistre le résultat dans _project-design/project-canvas.md.
+nécessaires et enregistre le résultat dans .project-design/project-canvas.md.
 ```
 
-Le skill demande votre accord si `_project-design/` n'existe pas encore.
+Le skill demande votre accord si `.project-design/` n'existe pas encore.
 
 ### Créer directement un document Word
 
 ```text
 Utilise document-project-canvas pour transformer le Canvas validé
-_project-design/project-canvas.md en document Word. Utilise la structure par
+.project-design/project-canvas.md en document Word. Utilise la structure par
 défaut, conserve strictement le contenu et vérifie le fichier natif avant de le
-livrer dans _project-design/documents/project-canvas.docx.
+livrer dans documents/project-canvas/project-canvas.docx.
 ```
 
 ### Créer ou faire évoluer la conception fonctionnelle
 
 ```text
 Utilise functional-design à partir du Canvas validé
-_project-design/project-canvas.md et des sources du projet. Produis en français
+.project-design/project-canvas.md et des sources du projet. Produis en français
 la conception fonctionnelle vivante dans
-_project-design/functional-design.md et le Product Backlog synchronisé dans
-_project-design/product-backlog.md. Utilise des identifiants stables,
+.project-design/functional-design.md et le Product Backlog synchronisé dans
+.project-design/product-backlog.md. Utilise des identifiants stables,
 référence chaque message depuis le catalogue global, conserve les questions
 non résolues et n'ajoute ni architecture, ni effort, ni valeur, ni priorité.
 ```
@@ -776,7 +907,7 @@ explicite.
 ### Structurer le backlog et produire sa version Excel
 
 ```text
-Utilise product-backlog pour reprendre _project-design/product-backlog.md :
+Utilise product-backlog pour reprendre .project-design/product-backlog.md :
 un tableau des EPIC et un tableau des User Stories, MVP et Hors MVP, et
 donne les totaux de mes valeurs d'effort. Ensuite, utilise
 document-product-backlog pour produire la vue
@@ -802,28 +933,36 @@ décisions, derniers journaux, version du plugin et état Git.
 
 ```text
 mon-projet/
-├── _project-design/
+├── .project-design/                  # caché
 │   ├── project-design-state.json
 │   ├── project-canvas.md
-│   ├── functional-design.md      # si le skill direct est demandé
-│   ├── product-backlog.md        # amorcé par functional-design, puis géré par product-backlog
-│   ├── plugin.lock               # version minimale du plugin
-│   ├── sources/                  # géré par sync-sources, ne pas modifier
+│   ├── functional-design.md          # si le skill direct est demandé
+│   ├── product-backlog.md            # amorcé par functional-design, puis géré par product-backlog
+│   ├── documents.json                # empreintes des documents générés
+│   ├── plugin.lock                   # version minimale du plugin
+│   ├── sources/                      # géré par sync-sources, ne pas modifier
 │   │   ├── index.json
 │   │   ├── index.md
-│   │   └── md/                   # copies Markdown, même arborescence
-│   ├── memory/                   # mémoire de projet partagée
-│   │   ├── memoire.md
-│   │   ├── decisions.md
-│   │   └── journal/              # un fichier par jour et par auteur
-│   └── documents/
-│       ├── project-canvas.docx   # seulement si Word est demandé
-│       ├── functional-design.md  # si document-functional-design est demandé
+│   │   └── md/                       # copies Markdown, même arborescence
+│   └── memory/                       # mémoire de projet partagée
+│       ├── memoire.md
+│       ├── decisions.md
+│       └── journal/                  # un fichier par jour et par auteur
+├── documents/                        # générés par les skills document-*
+│   ├── project-canvas/
+│   │   ├── project-canvas.md
+│   │   └── project-canvas.docx       # seulement si Word est demandé
+│   ├── functional-design/
+│   │   └── functional-design.md
+│   └── product-backlog/
+│       ├── product-backlog.md        # vous y saisissez Effort, Valeur et Priorité
 │       └── Product Backlog – <projet> – v1.0.xlsx   # seulement si Excel est demandé
-├── CLAUDE.md                     # bloc délimité qui charge la mémoire
-├── AGENTS.md                     # bloc délimité pour Codex
-└── _sources/                     # à vous ; le plugin le lit seulement
-    └── …                         # vos documents et réunions, rangés librement
+├── CLAUDE.md                         # bloc délimité qui charge la mémoire
+├── AGENTS.md                         # bloc délimité pour Codex
+└── sources/                          # à vous
+    ├── init/                         # documentation initiale
+    ├── meeting/                      # aaaammjj_workshop, aaaammjj_committee
+    └── other/
 ```
 
 ## Maintenance de ce guide
@@ -832,4 +971,6 @@ Ce guide doit être vérifié à chaque modification du plugin. Il doit être mi
 jour dès qu'une action disponible, une étape, une question, un intrant, un
 extrant, un format, un chemin de livraison ou le statut d'un skill change. Si
 aucune mise à jour n'est nécessaire, le compte rendu de validation doit le
-signaler.
+signaler. Tant que le plugin a un hook de vérification, ce guide doit aussi
+rappeler qu'après chaque mise à jour du plugin, il faut ouvrir `/hooks` dans
+Codex et faire de nouveau confiance au hook si Codex le demande.

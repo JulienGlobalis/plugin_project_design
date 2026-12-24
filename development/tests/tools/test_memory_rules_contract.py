@@ -42,11 +42,26 @@ class MemoryRulesContractTests(unittest.TestCase):
             with self.subTest(skill=skill):
                 body = text(SKILLS / skill / "SKILL.md")
                 self.assertIn("../../shared/quality-rules/README.md#project-memory", body)
-                self.assertIn("_project-design/memory/", body)
+                self.assertIn(".project-design/memory/", body)
         for skill in ("project-framing", "functional-design", "document-project-canvas",
                       "product-backlog", "document-product-backlog", "document-functional-design"):
             with self.subTest(skill=skill):
                 self.assertIn("Never write the memory yourself", text(SKILLS / skill / "SKILL.md"))
+
+    def test_project_memory_uses_the_hidden_workspace(self) -> None:
+        body = text(SKILLS / "project-memory/SKILL.md")
+        self.assertIn("METHODOLOGY VERSION 0.3", body)
+        self.assertIn(".project-design/memory/", body)
+        formats = text(SKILLS / "project-memory/references/memory-formats.md")
+        self.assertIn("@.project-design/memory/memoire.md", formats)
+
+    def test_project_memory_runs_the_layout_check_at_start(self) -> None:
+        body = text(SKILLS / "project-memory/SKILL.md")
+        for phrase in ("../../shared/quality-rules/README.md#project-layout",
+                       "(`layout_check.py --project-root <project-root>`) once per conversation",
+                       "read-only", "name the skill that can act"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, body)
 
     def test_chatbot_reads_the_memory_and_stays_read_only(self) -> None:
         body = text(SKILLS / "chatbot/SKILL.md")
@@ -77,7 +92,7 @@ class MemoryRulesContractTests(unittest.TestCase):
 
     def test_memory_files_are_outside_the_document_header(self) -> None:
         header = text(BUNDLE / "shared/document-header/README.md")
-        self.assertIn("shared project memory under `_project-design/memory/`", header)
+        self.assertIn("shared project memory under `.project-design/memory/`", header)
 
 
 if __name__ == "__main__":

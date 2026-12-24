@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Shared project memory of project-design, versioned with the project.
 
-The memory lives in `_project-design/memory/`:
+The memory lives in `<workspace>/memory/` (`.project-design/`, or `_project-design/`
+in a project created with 1.0.0 and not migrated yet):
 
     memoire.md     context, vocabulary, common instructions, project state
     decisions.md   decision register (DEC-nnn), never erased
@@ -18,6 +19,7 @@ the author is a slug of `git config user.name`, never an e-mail address.
 from __future__ import annotations
 
 import argparse
+from dataclasses import dataclass
 from datetime import date, datetime
 import difflib
 import json
@@ -35,17 +37,40 @@ SCRIPT_DIRECTORY = str(Path(__file__).resolve().parent)
 if SCRIPT_DIRECTORY not in sys.path:
     sys.path.insert(0, SCRIPT_DIRECTORY)
 
+import project_paths  # noqa: E402
 from init_workspace import WorkspaceError, resolve_project_root  # noqa: E402
 from memory_guard import NativeMemoryError, check_not_native  # noqa: E402
 from plugin_version import MEMORY_FORMAT, PLUGIN_VERSION, parse_version  # noqa: E402
 
-WORKSPACE = "_project-design"
-MEMORY = f"{WORKSPACE}/memory"
-MEMORY_FILE = f"{MEMORY}/memoire.md"
-DECISIONS_FILE = f"{MEMORY}/decisions.md"
-JOURNAL = f"{MEMORY}/journal"
-LOCK = f"{WORKSPACE}/plugin.lock"
-STATE = f"{WORKSPACE}/project-design-state.json"
+
+
+@dataclass(frozen=True)
+class MemoryPaths:
+    """Project-relative POSIX paths of the memory files, for one layout."""
+
+    workspace: str
+    memory: str
+    memory_file: str
+    decisions_file: str
+    journal: str
+    lock: str
+    state: str
+
+
+def memory_paths(root: Path) -> MemoryPaths:
+    workspace = project_paths.layout(root).workspace
+    memory = f"{workspace}/memory"
+    return MemoryPaths(
+        workspace=workspace,
+        memory=memory,
+        memory_file=f"{memory}/memoire.md",
+        decisions_file=f"{memory}/decisions.md",
+        journal=f"{memory}/journal",
+        lock=f"{workspace}/plugin.lock",
+        state=f"{workspace}/project-design-state.json",
+    )
+
+
 INSTRUCTION_FILES = {"claude": "CLAUDE.md", "codex": "AGENTS.md"}
 
 MEMORY_LINE_LIMIT = 200
@@ -95,12 +120,12 @@ LABELS: dict[str, dict[str, Any]] = {
         },
         "colon": " : ",
         "block_title": "## Mémoire de projet (project-design)",
-        "claude_load": ["@_project-design/memory/memoire.md"],
+        "claude_load": ["@{workspace}/memory/memoire.md"],
         "codex_load": [
-            "Au début de chaque session, lis `_project-design/memory/memoire.md` avant toute tâche sur ce projet.",
+            "Au début de chaque session, lis `{workspace}/memory/memoire.md` avant toute tâche sur ce projet.",
         ],
         "rules": [
-            "- Cette mémoire de projet est partagée par Git entre les chefs de projet : contexte, vocabulaire, consignes communes, décisions (`_project-design/memory/decisions.md`) et journal (`_project-design/memory/journal/`).",
+            "- Cette mémoire de projet est partagée par Git entre les chefs de projet : contexte, vocabulaire, consignes communes, décisions (`{workspace}/memory/decisions.md`) et journal (`{workspace}/memory/journal/`).",
             "- Elle s'ajoute à ta mémoire native, qui garde les préférences personnelles et les informations propres au poste.",
             "- Une information de projet partagée va dans la mémoire de projet ; la mémoire native peut y renvoyer, sans la recopier.",
             "- En cas de contradiction sur un fait du projet, la mémoire de projet fait foi : signale l'écart au lieu de trancher.",
@@ -142,12 +167,12 @@ LABELS: dict[str, dict[str, Any]] = {
         },
         "colon": ": ",
         "block_title": "## Project memory (project-design)",
-        "claude_load": ["@_project-design/memory/memoire.md"],
+        "claude_load": ["@{workspace}/memory/memoire.md"],
         "codex_load": [
-            "At the start of every session, read `_project-design/memory/memoire.md` before any task on this project.",
+            "At the start of every session, read `{workspace}/memory/memoire.md` before any task on this project.",
         ],
         "rules": [
-            "- This project memory is shared through Git between project managers: context, vocabulary, common instructions, decisions (`_project-design/memory/decisions.md`), and journal (`_project-design/memory/journal/`).",
+            "- This project memory is shared through Git between project managers: context, vocabulary, common instructions, decisions (`{workspace}/memory/decisions.md`), and journal (`{workspace}/memory/journal/`).",
             "- It complements your native memory, which keeps personal preferences and workstation-specific information.",
             "- Shared project information goes into the project memory; the native memory may point to it without copying it.",
             "- When a project fact contradicts the native memory, the project memory prevails: report the gap instead of settling it.",
@@ -178,7 +203,7 @@ def relative(root: Path, path: Path) -> str:
 
 
 def guarded(root: Path, path: Path) -> Path:
-    """Refuse targets outside the project, in _sources/, or in native memory."""
+    """Refuse targets outside the project, in a source folder, or in native memory."""
     from source_sync import ManagedWriter, SourceWriteError
 
     check_not_native(path)
@@ -271,16 +296,16 @@ class Changes:
 # --- Lock and versions -----------------------------------------------------
 
 
-def read_lock(root: Path) -> dict[str, Any] | None:
-    text = read_text(root, root / LOCK)
+def read_lock(root: Path, paths: MemoryPaths) -> dict[str, Any] | None:
+    text = read_text(root, root / paths.lock)
     if text is None:
         return None
     try:
         lock = json.loads(text)
     except json.JSONDecodeError as error:
-        raise ProjectMemoryError(f"{LOCK} is unreadable: {error}") from error
+        raise ProjectMemoryError(f"{paths.lock} is unreadable: {error}") from error
     if not isinstance(lock, dict):
-        raise ProjectMemoryError(f"{LOCK} must hold a JSON object")
+        raise ProjectMemoryError(f"{paths.lock} must hold a JSON object")
     return lock
 
 
@@ -289,8 +314,9 @@ def render_lock(lock: dict[str, Any]) -> str:
 
 
 def lock_warnings(root: Path) -> list[str]:
+    paths = memory_paths(root)
     try:
-        lock = read_lock(root)
+        lock = read_lock(root, paths)
     except ProjectMemoryError as error:
         return [str(error)]
     if lock is None:
@@ -301,10 +327,10 @@ def lock_warnings(root: Path) -> list[str]:
         if parse_version(minimum) > parse_version(PLUGIN_VERSION):
             warnings.append(
                 f"this workstation runs project-design {PLUGIN_VERSION}, but the project "
-                f"requires at least {minimum} ({LOCK}): update the plugin first"
+                f"requires at least {minimum} ({paths.lock}): update the plugin first"
             )
     except ValueError:
-        warnings.append(f"{LOCK} holds an invalid minimum_plugin_version: {minimum}")
+        warnings.append(f"{paths.lock} holds an invalid minimum_plugin_version: {minimum}")
     if int(lock.get("memory_format", MEMORY_FORMAT)) > MEMORY_FORMAT:
         warnings.append(
             "the project memory uses a newer format than this plugin supports: "
@@ -313,8 +339,8 @@ def lock_warnings(root: Path) -> list[str]:
     return warnings
 
 
-def require_supported_format(root: Path) -> None:
-    lock = read_lock(root)
+def require_supported_format(root: Path, paths: MemoryPaths) -> None:
+    lock = read_lock(root, paths)
     if lock and int(lock.get("memory_format", MEMORY_FORMAT)) > MEMORY_FORMAT:
         raise ProjectMemoryError(
             "the project memory uses a newer format than this plugin supports: "
@@ -323,29 +349,30 @@ def require_supported_format(root: Path) -> None:
 
 
 def memory_initialized(root: Path) -> bool:
-    return (root / MEMORY_FILE).is_file() and (root / DECISIONS_FILE).is_file()
+    paths = memory_paths(root)
+    return (root / paths.memory_file).is_file() and (root / paths.decisions_file).is_file()
 
 
 # --- Language and templates ------------------------------------------------
 
 
-def detect_language(root: Path) -> str:
-    text = read_text(root, root / DECISIONS_FILE) or read_text(root, root / MEMORY_FILE) or ""
+def detect_language(root: Path, paths: MemoryPaths) -> str:
+    text = read_text(root, root / paths.decisions_file) or read_text(root, root / paths.memory_file) or ""
     for language, labels in LABELS.items():
         if labels["decisions_title"] in text or labels["memory_title"] in text:
             return language
     return "fr"
 
 
-def memory_template(root: Path, language: str) -> str:
+def memory_template(root: Path, language: str, paths: MemoryPaths) -> str:
     labels = LABELS[language]
     lines = [labels["memory_title"], "", *labels["memory_intro"]]
     for index, section in enumerate(labels["sections"]):
         lines += ["", f"## {section}", ""]
         body = []
-        if index == 0 and (root / WORKSPACE / "project-canvas.md").is_file():
+        if index == 0 and (root / paths.workspace / "project-canvas.md").is_file():
             body.append(labels["canvas_link"])
-        if index == 3 and (root / WORKSPACE / "sources" / "index.md").is_file():
+        if index == 3 and (root / paths.workspace / "sources" / "index.md").is_file():
             body.append(labels["sources_link"])
         if index == 4:
             body.append(labels["decisions_link"])
@@ -366,12 +393,19 @@ def decisions_template(language: str) -> str:
     ]) + "\n"
 
 
-def block_text(language: str, agent: str) -> str:
+def block_text(language: str, agent: str, workspace: str = project_paths.WORKSPACE) -> str:
     labels = LABELS[language]
     load = labels["claude_load"] if agent == "claude" else labels["codex_load"]
+    lines = [*load, "", *labels["rules"]]
+    body = [line.format(workspace=workspace) for line in lines]
     return "\n".join(
-        [BLOCK_START, labels["block_title"], "", *load, "", *labels["rules"], BLOCK_END]
+        [BLOCK_START, labels["block_title"], "", *body, BLOCK_END]
     ) + "\n"
+
+
+def legacy_block_text(language: str, agent: str) -> str:
+    """Loading block of a 1.0.0 project that keeps `_project-design/`."""
+    return block_text(language, agent, project_paths.LEGACY_WORKSPACE)
 
 
 def find_block(text: str) -> tuple[int, int] | None:
@@ -387,7 +421,7 @@ def find_block(text: str) -> tuple[int, int] | None:
     return start, end
 
 
-def block_status(root: Path, agent: str, language: str) -> str:
+def block_status(root: Path, agent: str, language: str, paths: MemoryPaths) -> str:
     text = read_text(root, root / INSTRUCTION_FILES[agent])
     if text is None:
         return "missing_file"
@@ -397,7 +431,7 @@ def block_status(root: Path, agent: str, language: str) -> str:
         return "malformed"
     if located is None:
         return "absent"
-    return "current" if text[located[0]:located[1]] == block_text(language, agent) else "modified"
+    return "current" if text[located[0]:located[1]] == block_text(language, agent, paths.workspace) else "modified"
 
 
 # --- Decisions -------------------------------------------------------------
@@ -426,7 +460,7 @@ class DecisionTable:
             None,
         )
         if header is None or header + 1 >= len(lines):
-            raise ProjectMemoryError(f"{DECISIONS_FILE} has no decision table")
+            raise ProjectMemoryError("decisions.md has no decision table")
         end = header + 2
         while end < len(lines) and lines[end].startswith("|"):
             end += 1
@@ -541,11 +575,13 @@ class DecisionTable:
         return records
 
 
-def load_decisions(root: Path, changes: Changes | None = None) -> DecisionTable:
-    text = changes.get(DECISIONS_FILE) if changes else read_text(root, root / DECISIONS_FILE)
+def load_decisions(
+    root: Path, paths: MemoryPaths, changes: Changes | None = None
+) -> DecisionTable:
+    text = changes.get(paths.decisions_file) if changes else read_text(root, root / paths.decisions_file)
     if text is None:
         raise ProjectMemoryError("the project memory is not initialized: run init-memory")
-    return DecisionTable(text, detect_language(root))
+    return DecisionTable(text, detect_language(root, paths))
 
 
 # --- Authors and journal ---------------------------------------------------
@@ -588,8 +624,8 @@ def current_author(root: Path, explicit: str | None) -> str:
     return slugify(result.stdout.strip())
 
 
-def journal_name(entry_date: str, author: str) -> str:
-    return f"{JOURNAL}/{entry_date}-{author}.md"
+def journal_name(entry_date: str, author: str, paths: MemoryPaths) -> str:
+    return f"{paths.journal}/{entry_date}-{author}.md"
 
 
 def render_entry(entry: dict[str, Any], labels: dict[str, Any]) -> str:
@@ -621,22 +657,23 @@ def init_memory(
     root: Path, language: str | None, create: dict[str, bool], replace_blocks: bool,
     check: bool, confirmed: bool,
 ) -> dict[str, object]:
-    require_supported_format(root)
+    paths = memory_paths(root)
+    require_supported_format(root, paths)
     if language is None:
-        language = detect_language(root)
+        language = detect_language(root, paths)
     changes = Changes(root)
-    if read_text(root, root / MEMORY_FILE) is None:
-        changes.set(MEMORY_FILE, memory_template(root, language))
-    if read_text(root, root / DECISIONS_FILE) is None:
-        changes.set(DECISIONS_FILE, decisions_template(language))
-    if read_lock(root) is None:
-        changes.set(LOCK, render_lock(
+    if read_text(root, root / paths.memory_file) is None:
+        changes.set(paths.memory_file, memory_template(root, language, paths))
+    if read_text(root, root / paths.decisions_file) is None:
+        changes.set(paths.decisions_file, decisions_template(language))
+    if read_lock(root, paths) is None:
+        changes.set(paths.lock, render_lock(
             {"memory_format": MEMORY_FORMAT, "minimum_plugin_version": PLUGIN_VERSION}
         ))
     blocks: dict[str, str] = {}
     for agent, name in INSTRUCTION_FILES.items():
         text = read_text(root, root / name)
-        wanted = block_text(language, agent)
+        wanted = block_text(language, agent, paths.workspace)
         if text is None:
             if create[agent]:
                 changes.set(name, wanted)
@@ -660,7 +697,7 @@ def init_memory(
             blocks[name] = "modified_by_hand: left as is; rerun with --replace-blocks after agreement"
     result = changes.finish(check, confirmed, blocks=blocks, language=language)
     if not check:
-        (root / JOURNAL).mkdir(parents=True, exist_ok=True)
+        (root / paths.journal).mkdir(parents=True, exist_ok=True)
     return result
 
 
@@ -680,7 +717,8 @@ def resolve_tokens(value: Any, mapping: dict[str, str]) -> Any:
 def apply_plan(
     root: Path, plan_path: Path, author: str | None, check: bool, confirmed: bool
 ) -> dict[str, object]:
-    require_supported_format(root)
+    paths = memory_paths(root)
+    require_supported_format(root, paths)
     if not memory_initialized(root):
         raise ProjectMemoryError("the project memory is not initialized: run init-memory")
     try:
@@ -692,10 +730,10 @@ def apply_plan(
     unknown = set(plan) - {"decisions", "status_changes", "journal", "memory_file"}
     if unknown:
         raise ProjectMemoryError(f"unknown plan keys: {', '.join(sorted(unknown))}")
-    language = detect_language(root)
+    language = detect_language(root, paths)
     labels = LABELS[language]
     changes = Changes(root)
-    table = load_decisions(root, changes)
+    table = load_decisions(root, paths, changes)
     today = date.today().isoformat()
     mapping: dict[str, str] = {}
     created: list[str] = []
@@ -725,14 +763,14 @@ def apply_plan(
                 "a status change is either superseded (with by) or abandoned"
             )
     if plan.get("decisions") or plan.get("status_changes"):
-        changes.set(DECISIONS_FILE, table.render())
+        changes.set(paths.decisions_file, table.render())
 
     if plan.get("memory_file"):
         source = Path(plan["memory_file"]).expanduser()
         if not source.is_absolute():
             source = plan_path.parent / source
         text = read_input(source)
-        changes.set(MEMORY_FILE, text if text.endswith("\n") else text + "\n")
+        changes.set(paths.memory_file, text if text.endswith("\n") else text + "\n")
 
     known = set(table.ids())
     unknown_references: list[str] = []
@@ -757,7 +795,7 @@ def apply_plan(
         for match in re.findall(r"DEC-\d{3,}", json.dumps(entry.get("decisions", ""))):
             if match not in known:
                 unknown_references.append(match)
-        name = journal_name(entry_date, entry_author)
+        name = journal_name(entry_date, entry_author, paths)
         existing = changes.get(name)
         if existing is None:
             existing = labels["journal_title"].format(date=entry_date, author=entry_author) + "\n"
@@ -768,7 +806,7 @@ def apply_plan(
     extra: dict[str, object] = {"decisions_created": mapping}
     if unknown_references:
         extra["unknown_decision_references"] = sorted(set(unknown_references))
-    memory_text = changes.get(MEMORY_FILE) or ""
+    memory_text = changes.get(paths.memory_file) or ""
     extra["memory_size"] = memory_size(memory_text)
     return changes.finish(check, confirmed, **extra)
 
@@ -788,9 +826,10 @@ def memory_size(text: str) -> dict[str, object]:
 def renumber_decision(
     root: Path, identifier: str, occurrence: int, check: bool, confirmed: bool
 ) -> dict[str, object]:
-    require_supported_format(root)
+    paths = memory_paths(root)
+    require_supported_format(root, paths)
     changes = Changes(root)
-    table = load_decisions(root, changes)
+    table = load_decisions(root, paths, changes)
     matches = [row for row in table.rows if row["cells"][0] == identifier]
     if len(matches) < 2:
         raise ProjectMemoryError(f"{identifier} is not duplicated")
@@ -798,7 +837,7 @@ def renumber_decision(
         raise ProjectMemoryError(f"occurrence must be between 1 and {len(matches)}")
     replacement = table.next_id()
     table.set_cells(matches[occurrence - 1], id=replacement)
-    changes.set(DECISIONS_FILE, table.render())
+    changes.set(paths.decisions_file, table.render())
     references = [
         row["cells"][0] for row in table.rows if row["cells"][7] == identifier
     ]
@@ -809,20 +848,21 @@ def renumber_decision(
 
 
 def pin_plugin_version(root: Path, check: bool, confirmed: bool) -> dict[str, object]:
-    require_supported_format(root)
-    lock = read_lock(root) or {"memory_format": MEMORY_FORMAT}
+    paths = memory_paths(root)
+    require_supported_format(root, paths)
+    lock = read_lock(root, paths) or {"memory_format": MEMORY_FORMAT}
     current = str(lock.get("minimum_plugin_version", "0"))
     if parse_version(current) >= parse_version(PLUGIN_VERSION):
         raise ProjectMemoryError(
             f"the project already requires {current}; the minimum is never lowered"
         )
     changes = Changes(root)
-    changes.set(LOCK, render_lock({**lock, "minimum_plugin_version": PLUGIN_VERSION}))
+    changes.set(paths.lock, render_lock({**lock, "minimum_plugin_version": PLUGIN_VERSION}))
     return changes.finish(check, confirmed)
 
 
-def journal_files(root: Path) -> list[dict[str, str]]:
-    directory = guarded(root, root / JOURNAL)
+def journal_files(root: Path, paths: MemoryPaths) -> list[dict[str, str]]:
+    directory = guarded(root, root / paths.journal)
     if not directory.is_dir():
         return []
     files = []
@@ -836,11 +876,12 @@ def journal_files(root: Path) -> list[dict[str, str]]:
 
 
 def check_memory(root: Path) -> dict[str, object]:
-    language = detect_language(root)
+    paths = memory_paths(root)
+    language = detect_language(root, paths)
     result: dict[str, object] = {
         "initialized": memory_initialized(root),
         "plugin_version": PLUGIN_VERSION,
-        "lock": read_lock(root),
+        "lock": read_lock(root, paths),
         "warnings": lock_warnings(root),
     }
     if not result["initialized"]:
@@ -848,13 +889,13 @@ def check_memory(root: Path) -> dict[str, object]:
             "the project memory is not initialized: propose init-memory, then scan-legacy"
         )
         return result
-    memory_text = read_text(root, root / MEMORY_FILE) or ""
+    memory_text = read_text(root, root / paths.memory_file) or ""
     size = memory_size(memory_text)
-    table = load_decisions(root)
+    table = load_decisions(root, paths)
     records = table.as_records()
-    files = journal_files(root)
+    files = journal_files(root, paths)
     blocks = {
-        INSTRUCTION_FILES[agent]: block_status(root, agent, language)
+        INSTRUCTION_FILES[agent]: block_status(root, agent, language, paths)
         for agent in INSTRUCTION_FILES
     }
     missing_sections = [
@@ -893,7 +934,7 @@ def check_memory(root: Path) -> dict[str, object]:
     return result
 
 
-def git_summary(root: Path) -> dict[str, object]:
+def git_summary(root: Path, paths: MemoryPaths) -> dict[str, object]:
     branch = run_git(root, "status", "--porcelain=v1", "--branch")
     if branch is None or branch.returncode != 0:
         return {"available": False}
@@ -904,24 +945,25 @@ def git_summary(root: Path) -> dict[str, object]:
         "branch": lines[0][3:] if lines else "",
         "changed_files": len(lines) - 1,
         "memory_changes": [
-            line[3:] for line in lines[1:] if line[3:].startswith(MEMORY)
+            line[3:] for line in lines[1:] if line[3:].startswith(paths.memory)
         ],
         "last_commit": last.stdout.strip() if last and last.returncode == 0 else None,
     }
 
 
 def onboard(root: Path, days: int, decisions: int) -> dict[str, object]:
+    paths = memory_paths(root)
     result = check_memory(root)
     if result["initialized"]:
-        records = load_decisions(root).as_records()
+        records = load_decisions(root, paths).as_records()
         result["recent_decisions"] = sorted(
             records, key=lambda record: DecisionTable.number(record["id"])
         )[-decisions:]
-        files = journal_files(root)
+        files = journal_files(root, paths)
         recent_dates = sorted({item["date"] for item in files})[-days:]
         result["recent_journal"] = [item for item in files if item["date"] in recent_dates]
-        result["memory_file"] = MEMORY_FILE
-    state = read_text(root, root / STATE)
+        result["memory_file"] = paths.memory_file
+    state = read_text(root, root / paths.state)
     if state is not None:
         try:
             parsed = json.loads(state)
@@ -931,11 +973,14 @@ def onboard(root: Path, days: int, decisions: int) -> dict[str, object]:
             }
         except json.JSONDecodeError:
             result["workflow"] = {"phase": None, "error": "unreadable state"}
-    result["git"] = git_summary(root)
+    result["git"] = git_summary(root, paths)
     return result
 
 
-SKIPPED_DIRECTORIES = {".git", "_sources", WORKSPACE, "node_modules", ".venv", "venv"}
+SKIPPED_DIRECTORIES = {
+    ".git", "sources", "documents", ".project-design", "_project-design", "_sources",
+    "node_modules", ".venv", "venv",
+}
 LEGACY_NAMES = ("memoire", "memory", "journal", "decision", "context", "contexte")
 IMPORT_PATTERN = re.compile(r"(?:^|\s)@([^\s`@]+)")
 DATED_HEADING = re.compile(r"^#+ .*?(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})", re.MULTILINE)
@@ -956,7 +1001,7 @@ def describe_file(root: Path, path: Path, reason: str) -> dict[str, object]:
     }
 
 
-def instruction_imports(root: Path) -> tuple[list[dict[str, object]], list[dict[str, str]]]:
+def instruction_imports(root: Path, paths: MemoryPaths) -> tuple[list[dict[str, object]], list[dict[str, str]]]:
     found: list[dict[str, object]] = []
     external: list[dict[str, str]] = []
     for name in ("CLAUDE.md", "CLAUDE.local.md", ".claude/CLAUDE.md", "AGENTS.md"):
@@ -986,7 +1031,7 @@ def instruction_imports(root: Path) -> tuple[list[dict[str, object]], list[dict[
                 if root not in resolved.parents or not resolved.is_file():
                     external.append(reference)
                     continue
-                if (root / MEMORY) in resolved.parents:
+                if (root / paths.memory) in resolved.parents:
                     continue
                 described = describe_file(root, resolved, f"imported by {name} line {number}")
                 described["cleanup"] = reference
@@ -995,7 +1040,8 @@ def instruction_imports(root: Path) -> tuple[list[dict[str, object]], list[dict[
 
 
 def scan_legacy(root: Path) -> dict[str, object]:
-    imported, external = instruction_imports(root)
+    paths = memory_paths(root)
+    imported, external = instruction_imports(root, paths)
     seen = {item["path"] for item in imported}
     named: list[dict[str, object]] = []
     for current, directories, files in os.walk(root):
@@ -1014,12 +1060,12 @@ def scan_legacy(root: Path) -> dict[str, object]:
             if any(token in name.lower() for token in LEGACY_NAMES):
                 named.append(describe_file(root, path, "file name"))
     artefacts = [
-        f"{WORKSPACE}/{name}"
+        f"{paths.workspace}/{name}"
         for name in ("project-canvas.md", "functional-design.md", "product-backlog.md")
-        if (root / WORKSPACE / name).is_file()
+        if (root / paths.workspace / name).is_file()
     ]
     milestones: list[dict[str, str]] = []
-    state = read_text(root, root / STATE)
+    state = read_text(root, root / paths.state)
     if state:
         try:
             for item in json.loads(state).get("history", []):
@@ -1029,7 +1075,7 @@ def scan_legacy(root: Path) -> dict[str, object]:
     history: list[dict[str, str]] = []
     log = run_git(
         root, "log", "-n", "100", "--date=short", "--format=%h%x09%ad%x09%an%x09%s",
-        "--", WORKSPACE,
+        "--", paths.workspace,
     )
     if log is not None and log.returncode == 0:
         for line in log.stdout.splitlines():
@@ -1065,7 +1111,7 @@ def build_parser() -> argparse.ArgumentParser:
         child = subparsers.add_parser(name)
         child.add_argument(
             "--project-root",
-            help="defaults to the nearest folder holding _project-design/, else the Git root",
+            help="defaults to the nearest folder holding .project-design/ (or _project-design/), else the Git root",
         )
         if writes:
             child.add_argument("--check", action="store_true", help="show the diff, write nothing")

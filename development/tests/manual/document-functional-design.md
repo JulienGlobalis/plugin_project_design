@@ -8,12 +8,12 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 
 ## Common Procedure
 
-1. Prepare a project whose `_project-design/functional-design.md` opens with
+1. Prepare a project whose `.project-design/functional-design.md` opens with
    its document header and holds controls, a change history, at least one
    « Points en attente » item, one part « À rédiger », and one feature marked
    « (retirée) ».
 2. After each rendering, run
-   `diff _project-design/functional-design.md _project-design/documents/functional-design.md`
+   `diff .project-design/functional-design.md documents/functional-design/functional-design.md`
    and note the result.
 
 ## Cases
@@ -29,6 +29,9 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 | DFD-MAN-007 | Render twice after a change of the artefact | The document is replaced; `diff` again shows only the inserted heading | | |
 | DFD-MAN-008 | Artefact with a broken table row | The defect is reported to `functional-design`; the document is not corrected by hand | | |
 | DFD-MAN-009 | Check the delivery message | Path, format, verification result; no readiness block or summary added to the document; a journal entry is proposed when the memory exists | | |
-| DFD-MAN-010 | Check the artefacts after rendering | `_project-design/functional-design.md` and `_project-design/product-backlog.md` unchanged | | |
+| DFD-MAN-010 | Check the artefacts after rendering | `.project-design/functional-design.md` and `.project-design/product-backlog.md` unchanged | | |
 | DFD-MAN-011 | Supply the accepted difference table V1.0 / V2.0 | Section « ## Différences V1.0 – V2.0 » appended at the end, cells and bold unchanged; `diff` shows only the inserted heading and this section | | |
 | DFD-MAN-012 | Render an artefact that still holds a difference table | The skill sends back to `functional-design`, which reports it and proposes moving it; the table is not rendered from the artefact | | |
+| DFD-MAN-013 | Validate a Functional Design step | `documents/functional-design/functional-design.md` is updated after the step by handover from `functional-design`, without a question | | |
+| DFD-MAN-014 | Edit the document by hand, then render again | The hand edit is detected through `.project-design/documents.json`, shown, and the document is not overwritten without agreement; the business skill carries the edit back on agreement | | |
+| DFD-MAN-015 | Change the artefact without regenerating the document | The document is reported as older than its working file | | |

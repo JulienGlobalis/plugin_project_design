@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Synchronize the plugin-managed source index with the user's `_sources/`.
+"""Synchronize the plugin-managed source index with the user's `sources/`.
 
-`_sources/` belongs to the user: this module only reads it. Every write goes
-through `ManagedWriter`, which refuses any target inside `_sources/`. The
-plugin keeps its own files in `_project-design/sources/`:
+`sources/` (`_sources/` in a 1.0.0 project that has not migrated) belongs to
+the user: this module only reads it. Every write goes through `ManagedWriter`,
+which refuses any target inside `sources/` or `_sources/`. The plugin keeps
+its own files in `.project-design/sources/` (`_project-design/sources/` in a
+1.0.0 project):
 
 - `index.json`: the authoritative index, one entry per source path;
 - `index.md`: a readable view generated from `index.json`;
-- `md/`: Markdown copies mirroring the `_sources/` tree.
+- `md/`: Markdown copies mirroring the `sources/` tree.
 
 All recorded paths are POSIX paths relative to the project root.
 """
@@ -30,12 +32,12 @@ SCRIPT_DIRECTORY = str(Path(__file__).resolve().parent)
 if SCRIPT_DIRECTORY not in sys.path:
     sys.path.insert(0, SCRIPT_DIRECTORY)
 
+import project_paths
 from init_workspace import WorkspaceError
+from project_paths import Layout
 import source_convert
 from source_convert import ConversionError
 
-SOURCES = "_sources"
-MANAGED = "_project-design/sources"
 INDEX_JSON = "index.json"
 INDEX_MD = "index.md"
 COPIES = "md"
@@ -44,7 +46,6 @@ LEGACY_LINKS = "links.md"
 LEGACY_DOCUMENTS = "documents"
 INDEX_SCHEMA = 1
 IGNORED_NAMES = {".DS_Store", "Thumbs.db", "desktop.ini"}
-GITIGNORE_RULES = {"/_sources/", "/_sources", "_sources/", "_sources", "/_sources/*", "_sources/*"}
 PROJECT_FILES_TO_CHECK = ("README.md", "CLAUDE.md", "AGENTS.md", ".gitattributes")
 GOOGLE_HOSTS = {"drive.google.com", "docs.google.com", "sheets.google.com", "slides.google.com"}
 
@@ -55,8 +56,13 @@ OCR_NEEDED = "ocr_needed"
 NOT_APPLICABLE = "not_applicable"
 
 
+def gitignore_rules(lay: Layout) -> set[str]:
+    name = lay.sources
+    return {f"/{name}/", f"/{name}", f"{name}/", name, f"/{name}/*", f"{name}/*"}
+
+
 class SourceWriteError(WorkspaceError):
-    """Raised when a write would land inside the user's `_sources/`."""
+    """Raised when a write would land inside the user's source folder."""
 
 
 def now() -> str:
@@ -76,16 +82,25 @@ def id_number(identifier: str) -> int:
 
 
 class ManagedWriter:
-    """The single way this module changes files: never inside `_sources/`."""
+    """The single way this module changes files: never inside the source folders.
+
+    Both folder names are refused in every project, whatever its layout.
+    """
 
     def __init__(self, root: Path) -> None:
         self.root = root
-        self.forbidden = (root / SOURCES).resolve()
+        self.forbidden = tuple(
+            (root / name).resolve()
+            for name in (project_paths.SOURCES, project_paths.LEGACY_SOURCES)
+        )
 
     def check(self, path: Path) -> None:
         real = path.resolve()
-        if real == self.forbidden or self.forbidden in real.parents:
-            raise SourceWriteError(f"writing inside {SOURCES}/ is forbidden: {path}")
+        for forbidden in self.forbidden:
+            if real == forbidden or forbidden in real.parents:
+                raise SourceWriteError(
+                    f"writing inside {forbidden.name}/ is forbidden: {path}"
+                )
 
     def write_text(self, path: Path, text: str) -> bool:
         """Write atomically; return False when the content is already there."""
@@ -137,12 +152,12 @@ def guarded_write_text(root: Path, path: Path, text: str) -> bool:
 
 
 def managed_dir(root: Path) -> Path:
-    return root / MANAGED
+    return root / project_paths.layout(root).managed_sources
 
 
-def copy_path(source_path: str) -> str:
-    relative = source_path[len(SOURCES) + 1:]
-    return f"{MANAGED}/{COPIES}/{relative}.md"
+def copy_path(source_path: str, lay: Layout) -> str:
+    relative = source_path[len(lay.sources) + 1:]
+    return f"{lay.managed_sources}/{COPIES}/{relative}.md"
 
 
 def is_ignored(relative: Path) -> bool:
@@ -164,16 +179,16 @@ def sha256(path: Path) -> str:
     return hasher.hexdigest()
 
 
-def scan(root: Path) -> tuple[dict[str, dict], list[str]]:
+def scan(root: Path, lay: Layout) -> tuple[dict[str, dict], list[str]]:
     """Return {project-relative path: {disk, sha256, size}} and skipped links."""
-    workspace = root / SOURCES
+    workspace = root / lay.sources
     files: dict[str, dict] = {}
     skipped: list[str] = []
     for path in sorted(workspace.rglob("*")):
         relative = path.relative_to(workspace)
         if is_ignored(relative):
             continue
-        key = nfc(f"{SOURCES}/{relative.as_posix()}")
+        key = nfc(f"{lay.sources}/{relative.as_posix()}")
         if path.is_symlink():
             skipped.append(key)
             continue
@@ -191,15 +206,16 @@ def empty_index() -> dict:
     return {"schema_version": INDEX_SCHEMA, "sources": [], "links": []}
 
 
-def load_index(root: Path) -> dict | None:
-    path = managed_dir(root) / INDEX_JSON
+def load_index(root: Path, lay: Layout | None = None) -> dict | None:
+    lay = lay or project_paths.layout(root)
+    path = root / lay.managed_sources / INDEX_JSON
     if not path.is_file():
         return None
     try:
         index = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as error:
         raise WorkspaceError(
-            f"{MANAGED}/{INDEX_JSON} is unreadable ({error}); after a Git conflict, "
+            f"{lay.managed_sources}/{INDEX_JSON} is unreadable ({error}); after a Git conflict, "
             "restore one side of the file and run sync-sources again"
         ) from error
     if index.get("schema_version") != INDEX_SCHEMA:
@@ -270,13 +286,13 @@ def human_size(size: int) -> str:
     return f"{size / (1024 * 1024):.1f} Mo"
 
 
-def render_index(index: dict) -> str:
+def render_index(index: dict, lay: Layout) -> str:
     lines = [
         "# Index des sources",
         "",
         "Vue générée par `sync-sources` depuis `index.json` : ne pas modifier à la main.",
-        "Les originaux sont dans `_sources/`, qui appartient à l'utilisateur ; les copies",
-        "Markdown sont dans `_project-design/sources/md/`. Toujours citer l'original.",
+        f"Les originaux sont dans `{lay.sources}/`, qui appartient à l'utilisateur ; les copies",
+        f"Markdown sont dans `{lay.managed_sources}/md/`. Toujours citer l'original.",
         "",
         "| ID | Source | Type | Taille | SHA-256 | Indexée le | Statut | Copie Markdown | Conversion |",
         "|---|---|---|---|---|---|---|---|---|",
@@ -424,9 +440,9 @@ def normalize_timestamp(value: str) -> str | None:
     return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def read_legacy(root: Path) -> tuple[list[dict], list[dict]]:
-    """Return the legacy file rows and links of `_sources/source-index.md`."""
-    workspace = root / SOURCES
+def read_legacy(root: Path, lay: Layout) -> tuple[list[dict], list[dict]]:
+    """Return the legacy file rows and links of `<sources>/source-index.md`."""
+    workspace = root / lay.sources
     rows, links = [], []
     legacy_index = workspace / LEGACY_INDEX
     if legacy_index.is_file():
@@ -441,9 +457,9 @@ def read_legacy(root: Path) -> tuple[list[dict], list[dict]]:
             if kind == "remote-link":
                 links.append({"label": reference, "url": origin, "added_at": added})
                 continue
-            paths = [nfc(f"{SOURCES}/{reference}")]
-            if origin.rstrip("/").endswith(f"{SOURCES}/{LEGACY_DOCUMENTS}"):
-                paths.insert(0, nfc(f"{SOURCES}/{LEGACY_DOCUMENTS}/{reference}"))
+            paths = [nfc(f"{lay.sources}/{reference}")]
+            if origin.rstrip("/").endswith(f"{lay.sources}/{LEGACY_DOCUMENTS}"):
+                paths.insert(0, nfc(f"{lay.sources}/{LEGACY_DOCUMENTS}/{reference}"))
             rows.append({
                 "added_at": added,
                 "paths": paths,
@@ -456,9 +472,11 @@ def read_legacy(root: Path) -> tuple[list[dict], list[dict]]:
     return rows, links
 
 
-def migrate_legacy(root: Path, scanned: dict[str, dict], timestamp: str) -> tuple[dict, dict]:
-    """Build a first index from the legacy `_sources/source-index.md`."""
-    rows, legacy_links = read_legacy(root)
+def migrate_legacy(
+    root: Path, lay: Layout, scanned: dict[str, dict], timestamp: str
+) -> tuple[dict, dict]:
+    """Build a first index from the legacy `<sources>/source-index.md`."""
+    rows, legacy_links = read_legacy(root, lay)
     groups: dict[str, dict] = {}
     by_path: dict[str, str | None] = {}
     for row in rows:
@@ -532,7 +550,7 @@ def migrate_legacy(root: Path, scanned: dict[str, dict], timestamp: str) -> tupl
 # Synchronization
 
 
-def classify(index: dict, scanned: dict[str, dict], timestamp: str) -> dict:
+def classify(index: dict, scanned: dict[str, dict], timestamp: str, lay: Layout) -> dict:
     """Update the index in memory and return the changes, without any write."""
     changes = {key: [] for key in ("new", "modified", "moved", "deleted", "restored", "unchanged")}
     removed_copies: list[str] = []
@@ -574,7 +592,7 @@ def classify(index: dict, scanned: dict[str, dict], timestamp: str) -> dict:
                 removed_copies.append(old_copy)
             entry["markdown"] = initial_markdown(entry)
         elif entry["kind"] in source_convert.CONVERTIBLE_KINDS and old_copy:
-            entry["markdown"]["path"] = copy_path(target)
+            entry["markdown"]["path"] = copy_path(target, lay)
             moved_copies.append((old_copy, entry["markdown"]["path"]))
         else:
             entry["markdown"] = initial_markdown(entry) | (
@@ -636,14 +654,14 @@ def classify(index: dict, scanned: dict[str, dict], timestamp: str) -> dict:
     return changes
 
 
-def produce_copies(root: Path, index: dict, scanned: dict[str, dict], writer: ManagedWriter,
-                   timestamp: str) -> None:
-    stop = managed_dir(root) / COPIES
+def produce_copies(root: Path, lay: Layout, index: dict, scanned: dict[str, dict],
+                   writer: ManagedWriter, timestamp: str) -> None:
+    stop = root / lay.managed_sources / COPIES
     bodies: dict[str, tuple[source_convert.Conversion, str]] = {}
     pending = [entry for entry in index["sources"] if needs_copy(root, entry)]
     pending.sort(key=lambda entry: (entry["duplicate_of"] is not None, id_number(entry["id"])))
     for entry in pending:
-        target_path = copy_path(entry["path"])
+        target_path = copy_path(entry["path"], lay)
         target = root / target_path
         cached = bodies.get(entry["sha256"]) or reusable_copy(root, index, entry)
         if cached is not None:
@@ -685,8 +703,9 @@ def reusable_copy(root: Path, index: dict, entry: dict) -> tuple[source_convert.
     return None
 
 
-def apply_copy_changes(root: Path, index: dict, changes: dict, writer: ManagedWriter) -> None:
-    stop = managed_dir(root) / COPIES
+def apply_copy_changes(root: Path, lay: Layout, index: dict, changes: dict,
+                       writer: ManagedWriter) -> None:
+    stop = root / lay.managed_sources / COPIES
     for old, new in changes["moved_copies"]:
         source, target = root / old, root / new
         if not source.is_file() or target.exists():
@@ -700,29 +719,30 @@ def apply_copy_changes(root: Path, index: dict, changes: dict, writer: ManagedWr
         writer.remove(root / old, stop)
 
 
-def collect_warnings(root: Path, skipped: list[str]) -> list[str]:
+def collect_warnings(root: Path, lay: Layout, skipped: list[str]) -> list[str]:
     warnings = []
     gitignore = root / ".gitignore"
     if gitignore.is_file():
         rules = {line.strip() for line in gitignore.read_text(encoding="utf-8").splitlines()}
-        if rules & GITIGNORE_RULES:
+        if rules & gitignore_rules(lay):
             warnings.append(
-                ".gitignore excludes _sources/: the originals are not shared through Git; "
+                f".gitignore excludes {lay.sources}/: the originals are not shared through Git; "
                 "remove that rule yourself if the originals must be versioned"
             )
     for name in (LEGACY_INDEX, LEGACY_LINKS):
-        if (root / SOURCES / name).is_file():
+        if (root / lay.sources / name).is_file():
             warnings.append(
-                f"legacy file {SOURCES}/{name} is no longer used: its content is in "
-                f"{MANAGED}/{INDEX_JSON}; remove it yourself (the plugin never writes in {SOURCES}/)"
+                f"legacy file {lay.sources}/{name} is no longer used: its content is in "
+                f"{lay.managed_sources}/{INDEX_JSON}; remove it yourself "
+                f"(the plugin never writes in {lay.sources}/)"
             )
     for name in PROJECT_FILES_TO_CHECK:
         path = root / name
         if path.is_file():
             text = path.read_text(encoding="utf-8", errors="replace")
-            if f"{SOURCES}/{LEGACY_INDEX}" in text or f"{SOURCES}/{LEGACY_LINKS}" in text or "source-index.md" in text:
+            if f"{lay.sources}/{LEGACY_INDEX}" in text or f"{lay.sources}/{LEGACY_LINKS}" in text or "source-index.md" in text:
                 warnings.append(
-                    f"{name} still mentions the legacy source index: point it to {MANAGED}/{INDEX_MD}"
+                    f"{name} still mentions the legacy source index: point it to {lay.managed_sources}/{INDEX_MD}"
                 )
     for path in skipped:
         warnings.append(f"symbolic link not indexed: {path}")
@@ -745,38 +765,39 @@ def summary(changes: dict, index: dict) -> dict:
     }
 
 
-def require_sources(root: Path) -> None:
-    workspace = root / SOURCES
+def require_sources(root: Path, lay: Layout) -> None:
+    workspace = root / lay.sources
     if workspace.is_symlink():
-        raise WorkspaceError(f"{SOURCES} must not be a symbolic link")
+        raise WorkspaceError(f"{lay.sources} must not be a symbolic link")
     if not workspace.is_dir():
         raise WorkspaceError(
-            f"{SOURCES}/ is missing in this copy of the project: nothing is synchronized, "
+            f"{lay.sources}/ is missing in this copy of the project: nothing is synchronized, "
             "so that no source is wrongly marked as deleted"
         )
 
 
 def sync_sources(root: Path, check: bool = False) -> dict:
-    """Synchronize `_project-design/sources/` with `_sources/`."""
-    require_sources(root)
+    """Synchronize the managed source folder with the user's source folder."""
+    lay = project_paths.layout(root)
+    require_sources(root, lay)
     timestamp = now()
-    scanned, skipped = scan(root)
-    index = load_index(root)
+    scanned, skipped = scan(root, lay)
+    index = load_index(root, lay)
     migration = None
     if index is None:
-        if (root / SOURCES / LEGACY_INDEX).is_file() or (root / SOURCES / LEGACY_LINKS).is_file():
-            index, migration = migrate_legacy(root, scanned, timestamp)
+        if (root / lay.sources / LEGACY_INDEX).is_file() or (root / lay.sources / LEGACY_LINKS).is_file():
+            index, migration = migrate_legacy(root, lay, scanned, timestamp)
         else:
             index = empty_index()
         initialized = False
     else:
         initialized = True
     working = copy.deepcopy(index)
-    changes = classify(working, scanned, timestamp)
+    changes = classify(working, scanned, timestamp, lay)
     stale = sorted(entry["path"] for entry in working["sources"] if needs_copy(root, entry))
     result: dict = {
-        "index": f"{MANAGED}/{INDEX_JSON}",
-        "warnings": collect_warnings(root, skipped),
+        "index": f"{lay.managed_sources}/{INDEX_JSON}",
+        "warnings": collect_warnings(root, lay, skipped),
     }
     if migration is not None:
         result["migration"] = migration
@@ -795,11 +816,11 @@ def sync_sources(root: Path, check: bool = False) -> dict:
         )
         return result
     writer = ManagedWriter(root)
-    apply_copy_changes(root, working, changes, writer)
-    produce_copies(root, working, scanned, writer, timestamp)
-    directory = managed_dir(root)
+    apply_copy_changes(root, lay, working, changes, writer)
+    produce_copies(root, lay, working, scanned, writer, timestamp)
+    directory = root / lay.managed_sources
     writer.write_text(directory / INDEX_JSON, serialize_index(working))
-    writer.write_text(directory / INDEX_MD, render_index(working))
+    writer.write_text(directory / INDEX_MD, render_index(working, lay))
     failed = [
         {"path": entry["path"], "error": entry["markdown"]["error"]}
         for entry in sorted(working["sources"], key=lambda item: item["path"])
@@ -821,9 +842,10 @@ def add_link(root: Path, label: str, url: str) -> dict:
     safe_label = label.replace("\n", " ").replace("|", "/").strip()
     if not safe_label:
         raise WorkspaceError("remote source label is required")
-    index = load_index(root)
+    lay = project_paths.layout(root)
+    index = load_index(root, lay)
     if index is None:
-        if (root / SOURCES / LEGACY_INDEX).is_file() or (root / SOURCES / LEGACY_LINKS).is_file():
+        if (root / lay.sources / LEGACY_INDEX).is_file() or (root / lay.sources / LEGACY_LINKS).is_file():
             raise WorkspaceError("run sync-sources first to migrate the legacy source index")
         index = empty_index()
     for link in index["links"]:
@@ -832,7 +854,7 @@ def add_link(root: Path, label: str, url: str) -> dict:
     link = {"id": next_id(index), "label": safe_label, "url": url, "added_at": now()}
     index["links"].append(link)
     writer = ManagedWriter(root)
-    directory = managed_dir(root)
+    directory = root / lay.managed_sources
     writer.write_text(directory / INDEX_JSON, serialize_index(index))
-    writer.write_text(directory / INDEX_MD, render_index(index))
+    writer.write_text(directory / INDEX_MD, render_index(index, lay))
     return {"id": link["id"], "label": safe_label, "url": url, "result": "added"}

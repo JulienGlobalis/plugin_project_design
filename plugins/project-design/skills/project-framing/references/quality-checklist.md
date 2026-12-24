@@ -11,9 +11,9 @@
 - [ ] Each counted question is one independently answerable decision; topic
       grouping does not merge separate decisions into one pending counter.
 - [ ] Every supplied source artefact is considered, including every document
-      in `_sources/` and its subdirectories in the guided flow; `sync-sources`
+      in `sources/` and its subdirectories in the guided flow; `sync-sources`
       ran first, Markdown copies were read before originals, every citation
-      names the original, and nothing was written in `_sources/`.
+      names the original, and nothing was written in `sources/`.
 - [ ] Each source's extraction quality is checked; a near-empty or
       header-only extraction is read by OCR or page-by-page visual reading
       (pages rendered with PyMuPDF in an isolated environment when no OCR tool
@@ -41,6 +41,10 @@
       cited without being opened.
 - [ ] The delivery message includes the source coverage list and flags any
       unread or partially read source.
+- [ ] The approved or updated Canvas was handed over to
+      `document-project-canvas` in Markdown without asking, announced in one
+      line of the delivery message (no automatic handoff in a 1.0.0 project
+      that has not migrated).
 - [ ] The technical-foundation question was asked at intake unless already
       answered; a settled stack goes to 6.1, constraints to 6.2, and a cited
       future evolution to the 5.3 table. An answer contradicting a source

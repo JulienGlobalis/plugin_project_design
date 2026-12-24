@@ -65,7 +65,7 @@ class DocumentHeaderContractTests(unittest.TestCase):
             "Never invent a version, a date, or a comment.",
             "receives it at its next update",
             "Frozen Project Canvas",
-            "`_project-design/project-design-state.json`",
+            "`.project-design/project-design-state.json`",
         ):
             self.assertIn(rule, self.contract)
 
@@ -137,15 +137,15 @@ class DocumentHeaderContractTests(unittest.TestCase):
                 self.assertNotIn("| Emplacement |", text)
                 for table in re.findall(r"\*\*Documents de référence\*\*\n\n((?:\|.*\n)+)", text):
                     self.assertTrue(table.startswith(REFERENCES_HEADER), table)
-                    self.assertNotIn("_sources/", table)
-                    self.assertNotIn("_project-design/", table)
+                    for path_part in ("sources/", "project-design/", "documents/"):
+                        self.assertNotIn(path_part, table)
                     for row in table.splitlines()[2:]:
                         self.assertEqual(row.count("|"), 4, row)
                         self.assertTrue(row.split("|")[2].strip(), row)
 
     def test_contract_manages_no_abbreviation_and_converts_old_tables(self) -> None:
         self.assertIn("The plugin manages no abbreviation.", self.contract)
-        self.assertIn("`_project-design/sources/index.json`", self.contract)
+        self.assertIn("`.project-design/sources/index.json`", self.contract)
         self.assertIn("former\n  `Abréviation` and `Emplacement` columns is converted at its next update", self.contract)
         self.assertIn("A frozen Project\n  Canvas is converted only at the user's express request", self.contract)
         self.assertIn("never creates a version\n  unless the user decides so", self.contract)
@@ -242,8 +242,9 @@ def flat(text: str) -> str:
 
 
 class VersionDifferenceTableRuleTests(unittest.TestCase):
-    """A difference table is proposed by the business skill, kept out of the
-    artefact, and only rendered by a document skill when the user supplies it."""
+    """A difference table is built and proposed by the business skill, kept out
+    of the artefact, and written as given by the document skill it is handed
+    to, or rendered when the user supplies it."""
 
     BUSINESS = {
         "project-framing": (SKILLS / "project-framing/SKILL.md", "never in the Project Canvas itself"),
@@ -256,14 +257,19 @@ class VersionDifferenceTableRuleTests(unittest.TestCase):
 
     def test_contract_states_the_common_trigger_and_the_renderer_rule(self) -> None:
         contract = flat(read(CONTRACT))
-        self.assertIn("IMPLEMENTED - common document header contract version 0.5.", contract)
+        self.assertIn("IMPLEMENTED - common document header contract version 0.6.", contract)
         for rule in (
             "**Proposal:** at each new version of an artefact, when a version of it was already delivered, the owning "
-            "business skill proposes a version difference table and writes it only when the user accepts.",
-            "**Rendering:** a `document-<discipline>` skill never builds a version difference table",
+            "business skill builds a version difference table and proposes it.",
+            "the business skill hands the table over to the matching `document-<discipline>` skill, which writes it "
+            "as given",
+            "**Rendering:** a `document-<discipline>` skill never builds or changes a version difference table",
+            "the one handed over by the business skill, or one supplied by the user",
             "**Existing artefact:** an artefact that already holds a version difference table is not rewritten silently",
         ):
             self.assertIn(rule, contract)
+        # The business skill never writes the separate file itself.
+        self.assertNotIn("proposes a version difference table and writes it", contract)
 
     def test_business_skills_propose_the_table_at_each_new_version(self) -> None:
         for name, (path, outside) in self.BUSINESS.items():

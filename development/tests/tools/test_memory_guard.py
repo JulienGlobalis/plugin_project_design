@@ -71,10 +71,10 @@ class NativeMemoryGuardTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.temporary.cleanup()
 
-    def audited(self, script: str, *arguments: str) -> tuple[int, dict, list[str]]:
+    def audited(self, script: str, *arguments: str, root: Path | None = None) -> tuple[int, dict, list[str]]:
         result = subprocess.run(
             [sys.executable, "-I", str(self.runner), str(SCRIPTS / script), *arguments,
-             "--project-root", str(self.root)],
+             "--project-root", str(root or self.root)],
             capture_output=True, text=True, check=False,
             env={**os.environ, "HOME": str(self.home), "GIT_CONFIG_NOSYSTEM": "1"},
         )
@@ -98,6 +98,34 @@ class NativeMemoryGuardTests(unittest.TestCase):
                 code, output, accesses = self.audited(script, *arguments)
                 self.assertEqual(code, 0, output)
                 self.assertEqual(accesses, [])
+        legacy = self.legacy_project()
+        for flag in ("--check", "--confirmed"):
+            with self.subTest(command=f"migrate-layout {flag}"):
+                code, output, accesses = self.audited(
+                    "layout_migration.py", "migrate-layout", flag, root=legacy
+                )
+                self.assertEqual(code, 0, output)
+                self.assertEqual(output["layout_before"], "legacy")
+                self.assertEqual(accesses, [])
+
+    def legacy_project(self) -> Path:
+        """A small fictional « Démo » project as plugin 1.0.0 left it."""
+        root = self.root.parent / "legacy"
+        files = {
+            "_project-design/project-canvas.md": "# Canvas Démo\n\nLes sources sont dans `_sources/`.\n",
+            "_project-design/plugin.lock": json.dumps(
+                {"memory_format": 1, "minimum_plugin_version": "1.0.0"}, indent=2, sort_keys=True
+            ) + "\n",
+            "_project-design/memory/memoire.md": "# Mémoire du projet\n\nVoir `_sources/`.\n",
+            "_project-design/documents/project-canvas.md": "# Canvas Démo\n",
+            "_sources/notes.md": "Notes de réunion Démo.\n",
+            "CLAUDE.md": "# P\n\n@~/.claude/notes.md\n",
+        }
+        for name, content in files.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+        return root
 
     def test_audit_runner_detects_a_real_access(self) -> None:
         control = self.runner.parent / "control.py"

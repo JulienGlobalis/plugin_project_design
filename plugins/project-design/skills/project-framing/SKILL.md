@@ -27,7 +27,7 @@ Act as a framing consultant on the client side (AMOA).
 
 ## Status
 
-IMPLEMENTED - methodology version 0.19. CANVAS SCOPE AT EPIC LEVEL (NOT A BACKLOG, THREE TABLES, NO VERIFIED COLUMN); READINESS FOR FUNCTIONAL DESIGN AND BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN; VERSION DIFFERENCE TABLE PROPOSED AT EACH NEW VERSION, NEVER IN THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED - methodology version 0.20. DOCUMENT HANDOFF IN MARKDOWN AFTER EACH VALIDATED STEP. CANVAS SCOPE AT EPIC LEVEL (NOT A BACKLOG, THREE TABLES, NO VERIFIED COLUMN); READINESS FOR FUNCTIONAL DESIGN AND BACKLOG PREPARATION ONLY, TECHNICAL DESIGN OUTSIDE THE PLUGIN; VERSION DIFFERENCE TABLE PROPOSED AT EACH NEW VERSION, NEVER IN THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; READ-ONLY SOURCES; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; FROZEN-CANVAS RULE; LARGE-CORPUS CONSOLIDATION;
 MANUAL RE-TEST REQUIRED.
 
@@ -49,13 +49,17 @@ artefact.
 
 Before analysis, apply the shared
 [Invocation Brief and Project Workspace Delivery contract](../../shared/quality-rules/README.md).
+At the start, run the shared
+[Project layout](../../shared/quality-rules/README.md#project-layout) check
+(`layout_check.py --project-root`) once per conversation; do not repeat its
+rule here.
 State briefly that `project-framing` is being used, which sources or Project
 View are available, that one Project Canvas business artefact will be produced,
 and that no document template is required. Save the durable Markdown artefact
-to `_project-design/project-canvas.md` at the target project root unless an
+to `.project-design/project-canvas.md` at the target project root unless an
 explicit compatible project-qualified or versioned filename is needed.
 
-When invoked directly and the target has no initialized `_project-design/`
+When invoked directly and the target has no initialized `.project-design/`
 workspace, briefly present the plugin workspace and obtain explicit consent
 before creating it. Do not repeat this consent gate when `project-design` has
 already completed it in the current project flow.
@@ -63,14 +67,14 @@ already completed it in the current project flow.
 ## Guided Workflow State
 
 Remain independently callable, but when
-`_project-design/project-design-state.json` exists or the user invoked the
+`.project-design/project-design-state.json` exists or the user invoked the
 guided plugin flow, use the state machine at
 `../project-design/scripts/workflow.py`. Run `status` before framing. Let
 `project-design` open an iteration from `framing_iterations`, then perform new
 analysis only in `framing_iteration_preparation`.
 
 Write every necessary decision question to
-`_project-design/project-canvas.md`, present that exact batch, and let the
+`.project-design/project-canvas.md`, present that exact batch, and let the
 orchestrator record its count with `present-questions`. In
 `awaiting_framing_answers`, read and resume only the unanswered questions
 already in the Canvas, marked `To be provided`. After a substantive partial or
@@ -82,9 +86,12 @@ Never edit the state file directly or record question or answer text in it.
 
 When the phase is `awaiting_canvas_approval`, wait for explicit user approval.
 Complete every check of [Verify Before Delivery](#9-verify-before-delivery)
-before asking for it. After approval, run `approve-canvas --confirmed`; do not
-invoke documentary restitution unless the resulting phase is
-`awaiting_document`. Approval is a validation of the Canvas: ask the two-step
+before asking for it. After approval, run `approve-canvas --confirmed`. The
+phase rule applies only to the Word or Google Docs delivery recorded in the
+state: invoke that restitution only when the resulting phase is
+`awaiting_document`. The Markdown handoff of the
+[Document Handoff](#document-handoff) runs in any phase, `complete` included,
+and never changes the state. Approval is a validation of the Canvas: ask the two-step
 version question of the
 [Document Header Contract](../../shared/document-header/README.md#versioning-rules)
 (« Faut-il créer une nouvelle version ? », then major or minor, with a
@@ -96,11 +103,13 @@ new version, when a version of the Canvas was already delivered, propose a
 against that delivered version, read from the delivered version itself
 (document, commit, or tag), otherwise asked of the user; it is written only
 when the user accepts, in the delivery message or, when the user asks, in a
-separate file under `_project-design/documents/`, never in the Project Canvas
-itself. A frozen Canvas receives one only at the user's express request. When
+separate file under `documents/project-canvas/`, never in the Project Canvas
+itself. On acceptance, hand the table over to `document-project-canvas`, which
+writes it as given and never builds or changes it. A frozen Canvas receives one only at the user's express request. When
 an existing Canvas already holds a difference table, never rewrite it
 silently: report it and propose moving it to a separate file under
-`_project-design/documents/`, and move it only when the user accepts.
+`documents/project-canvas/`, and move it only when the user accepts, by
+handing it over to `document-project-canvas`.
 
 After approval, never correct the Canvas silently, even for a defect of your
 own making. Report the defect and the proposed correction, apply it only with
@@ -152,7 +161,7 @@ When French output is requested, also read the
 
 Before analyzing project content, present `project-framing` as the first
 project-design step and explain that its Markdown output is
-`_project-design/project-canvas.md`. Name the ten Canvas chapters that will be
+`.project-design/project-canvas.md`. Name the ten Canvas chapters that will be
 built:
 
 1. Business Context;
@@ -176,10 +185,12 @@ captured an answer:
    `document-project-canvas`; do not apply it during framing.
 3. Ask the user to provide either a project description directly in the
    conversation or one or more source documents. Accept both together. In the
-   guided flow, `_sources/` already exists and belongs to the user: invite
-   the user to drop or copy documents anywhere in it themselves, organized
-   freely in subdirectories, or to provide links. Never copy, move, rename, or
-   delete a file in `_sources/`; keep Drive-native sources as links. Keeping
+   guided flow, `sources/` already exists and belongs to the user: invite
+   the user to drop or copy documents in `sources/init/` (or `sources/meeting/`
+   and `sources/other/`) themselves, organized freely in subdirectories, or to
+   provide links. Never modify, overwrite, or delete a file in `sources/`, and
+   never move one out of it; keep Drive-native sources as links. (A 1.0.0
+   project that has not migrated keeps `_sources/`.) Keeping
    originals in place is an optional opt-out, not a question.
 4. In the same message, ask: "Is a technical foundation imposed or already
    chosen? Must it prepare future evolutions, for example other channels or
@@ -223,11 +234,11 @@ use an unrelated localized language.
 #### Source Extraction
 
 Read every supplied source completely before composing the Canvas. In the
-guided flow, consider every document in `_sources/` and in all its
+guided flow, consider every document in `sources/` and in all its
 subdirectories, whatever their organization, per the
 [source workspace rules](../../shared/quality-rules/README.md#source-workspace):
 
-- Run `sync-sources` first, then use `_project-design/sources/index.json` as
+- Run `sync-sources` first, then use `.project-design/sources/index.json` as
   the list of sources. Read the Markdown copy of each source first, and open
   the original when the copy is missing, failed, marked as needing OCR, or
   not precise enough (layout, figures, mockups). Always cite the original
@@ -657,7 +668,7 @@ Produce one structured Project Canvas business artefact in the requested
 language.
 
 When filesystem delivery is available, the Markdown file governed by this
-contract belongs under `_project-design/` according to the shared workspace
+contract belongs under `.project-design/` according to the shared workspace
 delivery rules. This storage convention does not turn the artefact into a
 formatted final document or give `project-framing` document-format ownership.
 
@@ -668,10 +679,24 @@ technical design done outside the plugin. `project-framing` owns the
 framing knowledge only. It does not select a document format, apply a
 template, format a final document, convert, or export.
 
-When the user requested Word or Google Docs, hand the validated Canvas and the
-recorded format/template choice to `document-project-canvas` after saving the
-Markdown business artefact. Do not delay or merge the Markdown Canvas into its
-documentary representation.
+### Document Handoff
+
+After the Canvas is approved or updated and the working file
+`.project-design/project-canvas.md` is saved, hand over to
+`document-project-canvas` in Markdown, without asking: the document lands in
+`documents/project-canvas/`. Announce the handoff in one line of the delivery
+message. Do not delay or merge the Markdown Canvas into its documentary
+representation. When the user requested Word or Google Docs, hand over the
+recorded format/template choice as well; these formats stay on request only.
+In a 1.0.0 project that has not migrated, there is no automatic handoff: the
+document is produced only on request, as in 1.0.0.
+
+**Carried-back document edit.** When `document-project-canvas` stops on a document edited by hand
+and the user agrees to carry the edit into the working file, apply it as an
+accepted change, identifiers kept, its source being the user's edit with its
+date (« modification de l'utilisateur dans le document, validée le
+JJ/MM/AAAA »). The Canvas keeps no change log by design: the trace is the source reference of the changed statement or row plus one line in the delivery message. A frozen Canvas follows the frozen-Canvas rule: the user's agreement to carry the edit counts as an accepted proposal.
+
 
 ## Internal Traceability and Separate Audit Output
 
@@ -689,8 +714,8 @@ document names with precise pages, client exchanges, and question numbers. Do
 not display internal identifiers, opposing evidence without a current
 position, or analysis history. If the user explicitly requests an audit
 restitution, produce it as a separate companion artefact, by default
-`_project-design/project-canvas-audit.md`. Never append audit content to
-`_project-design/project-canvas.md`, and never make the audit companion a
+`.project-design/project-canvas-audit.md`. Never append audit content to
+`.project-design/project-canvas.md`, and never make the audit companion a
 prerequisite for downstream use of the business Canvas.
 
 A reviewed Canvas does not automatically become source evidence. If
@@ -706,7 +731,7 @@ Canvas is frozen.
 
 Before modifying an existing approved Canvas, check whether it is frozen: run
 `status` when a guided state exists (`canvas_freeze.frozen`), and read the
-artefact controls of `_project-design/functional-design.md` when it exists.
+artefact controls of `.project-design/functional-design.md` when it exists.
 When the Canvas is frozen:
 
 - do not modify it unless the user expressly requests a specific change or
@@ -736,8 +761,8 @@ and the versions already delivered; never deduce them.
 ## Project Memory
 
 Apply the [project memory rules](../../shared/quality-rules/README.md#project-memory). Before starting, read
-`_project-design/memory/memoire.md` when it exists and is not already loaded,
-and check `_project-design/memory/decisions.md` before relying on a decision.
+`.project-design/memory/memoire.md` when it exists and is not already loaded,
+and check `.project-design/memory/decisions.md` before relying on a decision.
 When a fact of the memory differs from the sources, the artefacts, or the
 native memory, the project memory prevails: report the gap to the user instead
 of settling it silently. A decision recorded in the Canvas section 8 is proposed as a `DEC-nnn` entry with that section as its source. Never write the memory yourself: at the end of

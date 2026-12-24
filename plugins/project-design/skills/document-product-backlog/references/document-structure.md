@@ -1,6 +1,6 @@
 # Product Backlog Document Structure
 
-The artefact `_project-design/product-backlog.md` is the source of truth;
+The artefact `.project-design/product-backlog.md` is the source of truth;
 every view is generated from it. Use the language of the artefact.
 
 ## Order of a Document
@@ -12,8 +12,7 @@ every view is generated from it. Use the language of the artefact.
    (native Markdown). In Word, Google Docs, and Markdown, the preamble of the
    artefact follows the header; a spreadsheet has no preamble.
 2. The views the user asked for, recorded in the **Vues de restitution**
-   parameter, in this order and under these headings or tab names: « Vue
-   détaillée », « Vue par EPIC ». The « Version client » is always a separate
+   parameter, in this order, named « Vue détaillée » and « Vue par EPIC » in a spreadsheet and in Word or Google Docs. In Markdown the detailed view has no wrapper heading: its tables stay directly under the `## EPIC` and `## User Stories` headings of the working file; a « Vue par EPIC » in the same Markdown file comes after them under its own `## Vue par EPIC` heading. Spreadsheet tab names are unchanged. The « Version client » is always a separate
    file whose name ends with « – client » (for example `Product Backlog –
    Démo – v1.0 – client.xlsx`), never a tab of the internal file.
 3. « Valeurs à reporter », internal files only, when the artefact has rows
@@ -21,9 +20,10 @@ every view is generated from it. Use the language of the artefact.
 4. « Paramètres », internal files only: a section or tab with the
    **Paramètres** table of the artefact, unchanged, so that the document
    holds every piece of information of the artefact.
-5. The « Différences V<N-1> – V<N> » section or tab, last, only when the user
-   supplies a version difference table (the one `product-backlog` proposed and
-   the user accepted); the document never builds one and never takes it from
+5. The « Différences V<N-1> – V<N> » section or tab, last, only when a version
+   difference table is handed over by the business skill (the one
+   `product-backlog` proposed and the user accepted) or supplied by the user;
+   the document never builds one and never takes it from
    the backlog artefact. Red marks only the changed words of the V<N> column,
    never a Commentaire column. In a client file, its elements are named by
    their text, without identifier.
@@ -34,7 +34,7 @@ every view is generated from it. Use the language of the artefact.
 artefact, with all the columns recorded in **Paramètres**, in their order,
 the Périmètre column included, rows in the order of the artefact. In Word,
 Google Docs, and Markdown, the two tables follow each other under the
-subheadings « EPIC » and « User Stories ». A spreadsheet has one header row
+subheadings « EPIC » and « User Stories »; in Markdown the view keeps the ## EPIC and ## User Stories headings and the column labels of the working file, so that the values the user types in Effort, Valeur, and Priorité can be read back (`values_pending`). A spreadsheet has one header row
 per tab, so the view takes two tabs, « Vue détaillée – EPIC » and « Vue
 détaillée – User Stories ». The columns of **Colonnes masquables au rendu**
 are hidden in a spreadsheet, never deleted, so that it stays readable back by

@@ -10,12 +10,12 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 
 1. Prepare a project with a validated Canvas, a Functional Design whose
    inventory 2.1 lists at least six user stories `US-<num>` under at least
-   two EPICs, and `_project-design/product-backlog.md` seeded by
+   two EPICs, and `.project-design/product-backlog.md` seeded by
    `functional-design`, with some Effort and Priority values already typed by
    the user.
 2. Keep a copy of the seeded backlog and of the Canvas before the session.
 3. After each case that writes the backlog, run
-   `python3 -I <plugin>/skills/project-design/scripts/backlog_check.py markdown _project-design/product-backlog.md --functional-design _project-design/functional-design.md --previous <copy>`
+   `python3 -I <plugin>/skills/project-design/scripts/backlog_check.py markdown .project-design/product-backlog.md --functional-design .project-design/functional-design.md --previous <copy>`
    and note the result.
 
 ## Cases
@@ -37,7 +37,12 @@ Allowed results: `PASS`, `PASS WITH RESERVATIONS`, or `FAIL`.
 | PB-MAN-013 | Run `product-backlog` again | The new user story gets its row under the EPIC of its fiche, after the rows of that EPIC, in the scope you name, and is added to the EPIC's User Stories cell; nothing else changes | | |
 | PB-MAN-014 | « Importe les efforts saisis dans le tableur » after a spreadsheet was produced and edited | Values imported only on this request, with a summary of changed rows; without a produced spreadsheet, the skill says there is nothing to import | | |
 | PB-MAN-015 | Give a budget envelope lower than your typed Effort values | The delivery message gives the totals of your numeric Effort values only, EPIC-level and user-story values never added together, and proposes argued arbitrations for you to decide; no estimate table is written in the backlog | | |
-| PB-MAN-016 | Approve the backlog after a delivered V1.0 | « Faut-il créer une nouvelle version ? », recommendation, then a V1.0 / V2.0 difference table proposed and written only on agreement, in the delivery message or a separate file under `_project-design/documents/`, never in the backlog | | |
+| PB-MAN-016 | Approve the backlog after a delivered V1.0 | « Faut-il créer une nouvelle version ? », recommendation, then a V1.0 / V2.0 difference table proposed and written only on agreement, in the delivery message or a separate file under `documents/<livrable>/`, never in the backlog | | |
 | PB-MAN-017 | Run `product-backlog` on a backlog that still holds a « Différences V1.0 – V2.0 » section | `backlog_check` reports `differences-in-artefact`; the skill reports it and proposes moving it to a separate file; nothing is moved without agreement | | |
 | PB-MAN-018 | Run `product-backlog` on a backlog managed in the old layout (MVP and Hors MVP parts, Écart or FNC column, « Estimation par EPIC ») | `backlog_check` reports `old-layout`; conversion to the two tables only on agreement; every user value kept on its row or in « Valeurs à reporter »; the proposed story points dropped; the delivery message lists what moved | | |
 | PB-MAN-019 | Run `product-backlog` when the Functional Design still uses `FNC-<num>` | `backlog_check` reports `fd-old-identifiers`; the skill proposes the `FNC` → `US` conversion by `functional-design` first and takes the backlog over only afterwards | | |
+| PB-MAN-020 | Type Effort, Value, and Priority in `documents/product-backlog/product-backlog.md`, then run `product-backlog` | The typed values are detected and shown; they are imported into `.project-design/product-backlog.md` only on request, with a summary of changed rows; `document-product-backlog` never regenerates the document over values not yet imported | | |
+| PB-MAN-021 | Edit another cell of the backlog document by hand and run `product-backlog` | The hand edit is shown and carried back only with agreement, with the source reference of the changed row and one line in the delivery message; the document is not overwritten | | |
+| PB-MAN-022 | Check the files after the session | The working file stays in `.project-design/product-backlog.md`; the skill wrote nothing in `documents/` or `sources/`; the Markdown document `documents/product-backlog/product-backlog.md` is updated through `document-product-backlog` without a question | | |
+| PB-MAN-023 | Type a Valeur in `documents/product-backlog/product-backlog.md`, run `product-backlog`, and decline its import | The declined value is listed once, in one block, with the question whether `document-product-backlog` may put back the working file's value; with agreement, the document is regenerated with the working file's value; without, the skill says the document stays as it is and is not regenerated until the value is imported or overwritten with your agreement | | |
+| PB-MAN-024 | Clear, in the backlog document, a value already imported, then run `product-backlog` | The emptied cell is shown as a value cleared in the document; its import writes the empty value only with your agreement; the old value never comes back silently | | |

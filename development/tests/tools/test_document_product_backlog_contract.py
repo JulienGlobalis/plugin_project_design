@@ -29,7 +29,7 @@ class DocumentProductBacklogContractTests(unittest.TestCase):
     def test_skill_is_implemented_like_document_project_canvas(self) -> None:
         self.assertTrue(self.skill.startswith("---\nname: document-product-backlog\n"))
         self.assertNotIn("placeholder", self.skill.split("---", 2)[1].lower())
-        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.3", self.skill)
+        self.assertIn("IMPLEMENTED METHODOLOGY VERSION 0.4", self.skill)
         for heading in ("### 1. Verify the Artefact Boundary", "### 2. Resolve the Documentary Request",
                         "### 3. Build a Content-Preservation Map", "### 4. Compose the Views",
                         "### 5. Produce the Requested Format", "### 6. Verify Content and Presentation",
@@ -58,6 +58,19 @@ class DocumentProductBacklogContractTests(unittest.TestCase):
                      "return to `product-backlog`", "never changes the artefact"):
             self.assertIn(rule, self.everything)
 
+
+    def test_declined_values_are_overwritten_only_through_product_backlog(self) -> None:
+        skill = flat(self.skill)
+        for phrase in (
+            "values typed or cleared in the user columns",
+            "regenerate and record the document although `values_pending` still lists those cells, "
+            "as long as it lists no other cell",
+            "`edited` still stops",
+            "except the declined values that `product-backlog` handed over with the user's agreement",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill)
+        self.assertIn("handed over with the user's agreement", flat(self.checklist))
 
     def test_views_follow_the_two_tables(self) -> None:
         structure = flat(self.structure)

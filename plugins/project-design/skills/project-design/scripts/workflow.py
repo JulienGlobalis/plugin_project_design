@@ -20,15 +20,16 @@ SCRIPT_DIRECTORY = str(Path(__file__).resolve().parent)
 if SCRIPT_DIRECTORY not in sys.path:
     sys.path.insert(0, SCRIPT_DIRECTORY)
 
+import project_paths
 from init_workspace import WorkspaceError, initialize_workspace, resolve_project_root
 from plugin_version import PLUGIN_VERSION
+from project_paths import Layout
 from source_workspace import initialize_source_workspace
 
 
 STATE_NAME = "project-design-state.json"
-CANVAS_NAME = "project-canvas.md"
 SCHEMA_VERSION = 5
-SOURCE_PATH = "_sources"
+CANVAS = "project-canvas"
 
 
 class WorkflowError(ValueError):
@@ -44,7 +45,7 @@ def emit(status: str, **values: object) -> None:
 
 
 def state_path(root: Path) -> Path:
-    return root / "_project-design" / STATE_NAME
+    return root / project_paths.layout(root).workspace / STATE_NAME
 
 
 def load_state(root: Path) -> dict[str, Any]:
@@ -56,7 +57,8 @@ def load_state(root: Path) -> dict[str, Any]:
     except (OSError, json.JSONDecodeError) as error:
         raise WorkflowError(f"workflow state is unreadable: {error}") from error
     # Since schema 5 the state records no absolute path: the project root is
-    # the folder that holds _project-design/, wherever the clone lives.
+    # the folder that holds the workspace, wherever the clone lives.
+    lay = project_paths.layout(root)
     schema_version = state.get("schema_version", 1)
     migrated = False
     if schema_version == 1:
@@ -100,7 +102,7 @@ def load_state(root: Path) -> dict[str, Any]:
         )
         migrated = True
     if schema_version == 3:
-        migrate_source_workspace_to_v4(root, state)
+        migrate_source_workspace_to_v4(root, lay, state)
         schema_version = 4
         state["schema_version"] = schema_version
         state.setdefault("history", []).append(
@@ -128,22 +130,22 @@ def undecided_canvas_freeze() -> dict[str, Any]:
     return {"frozen": None, "decided_at": None}
 
 
-def centralized_source_workspace() -> dict[str, Any]:
-    # The plugin no longer excludes _sources/ from Git: originals are versioned.
-    return {"mode": "centralized", "path": SOURCE_PATH, "gitignored": False}
+def centralized_source_workspace(lay: Layout) -> dict[str, Any]:
+    # The plugin never excludes the source folder from Git: originals are versioned.
+    return {"mode": "centralized", "path": lay.sources, "gitignored": False}
 
 
-def migrate_source_workspace_to_v4(root: Path, state: dict[str, Any]) -> None:
-    """Adopt the default _sources workspace created at start since schema 4."""
+def migrate_source_workspace_to_v4(root: Path, lay: Layout, state: dict[str, Any]) -> None:
+    """Adopt the default source workspace created at start since schema 4."""
     sources = state.setdefault(
         "source_workspace", {"mode": None, "path": None, "gitignored": False}
     )
     phase = state.get("phase")
     early = phase in {"awaiting_stage", "awaiting_delivery", "awaiting_source_strategy"}
-    realign = sources.get("mode") == "external" and (root / SOURCE_PATH).is_dir()
+    realign = sources.get("mode") == "external" and (root / lay.sources).is_dir()
     if early or realign:
         initialize_source_workspace(root)
-        state["source_workspace"] = centralized_source_workspace()
+        state["source_workspace"] = centralized_source_workspace(lay)
     if phase == "awaiting_source_strategy":
         state["phase"] = "awaiting_sources"
 
@@ -231,8 +233,27 @@ def save_state(root: Path, state: dict[str, Any]) -> None:
             temporary.unlink()
 
 
-def next_action(state: dict[str, Any]) -> str:
+def awaiting_sources_text(lay: Layout) -> str:
+    if lay.legacy:
+        return f"Use the project description or sources already available; collect only missing initial inputs. Unless the user opted out with set-source-strategy --mode external, invite them to drop or copy source files themselves anywhere in {lay.sources}/, organized freely in subdirectories, or to provide Google links (source_workspace.py add-link). {lay.sources}/ belongs to the user: never write, move, rename, or delete anything in it. Then run source_workspace.py sync-sources, which indexes every document in {lay.managed_sources}/index.json and refreshes the Markdown copies; read the copies first and cite the originals."
+    return (
+        "Use the project description or sources already available; collect only missing initial inputs. "
+        f"Unless the user opted out with set-source-strategy --mode external, ask for the initial documents: "
+        f"the user may drop them in {lay.sources}/init, give the path of a file to copy there "
+        "(source_intake.py copy-in --to init --confirmed; an attachment that answers the request is the agreement), "
+        "or provide Google links (source_workspace.py add-link). "
+        f"{lay.sources}/ belongs to the user: only source_intake.py creates folders there, copies a file whose path the user gave, "
+        "or moves something with the user's agreement; it never modifies, overwrites or deletes. "
+        "Never recreate a file that exists only in the conversation: ask for the original. "
+        f"Then run source_workspace.py sync-sources, which indexes every document in {lay.managed_sources}/index.json "
+        "and refreshes the Markdown copies; read the copies first and cite the originals."
+    )
+
+
+def next_action(state: dict[str, Any], lay: Layout) -> str:
     phase = state["phase"]
+    canvas = lay.working_file(CANVAS)
+    backlog = lay.working_file("product-backlog")
     if phase == "awaiting_framing_answers":
         iteration = state["framing"]["active_iteration"]
         pending = iteration["questions_pending"]
@@ -243,7 +264,7 @@ def next_action(state: dict[str, Any]) -> str:
             )
         return (
             "Read the currently unanswered business questions in the Questions section "
-            "of _project-design/project-canvas.md and present or resume exactly those "
+            f"of {canvas} and present or resume exactly those "
             f"existing questions ({pending} pending) without inventing new ones. Wait for "
             "answers or an explicit deferral, update the Canvas only from answers actually "
             "received, and record only the corresponding counts. Do not open or record a "
@@ -255,15 +276,29 @@ def next_action(state: dict[str, Any]) -> str:
     return {
         "awaiting_stage": "Record project-framing when the user already explicitly selected framing; otherwise recommend it and ask for the missing stage choice.",
         "awaiting_delivery": "Reuse an explicit delivery choice already supplied; otherwise recommend Markdown-only and ask whether Word or Google Docs is required. Resolve the template mode for an external format.",
-        "awaiting_sources": "Use the project description or sources already available; collect only missing initial inputs. Unless the user opted out with set-source-strategy --mode external, invite them to drop or copy source files themselves anywhere in _sources/, organized freely in subdirectories, or to provide Google links (source_workspace.py add-link). _sources/ belongs to the user: never write, move, rename, or delete anything in it. Then run source_workspace.py sync-sources, which indexes every document in _project-design/sources/index.json and refreshes the Markdown copies; read the copies first and cite the originals.",
+        "awaiting_sources": awaiting_sources_text(lay),
         "framing_iterations": "Open one framing iteration before analyzing sources or changing the working Canvas.",
-        "framing_iteration_preparation": "Use project-framing to analyze the available information, update _project-design/project-canvas.md, identify every necessary decision question, present the complete non-duplicated batch to the user, then record the number actually presented.",
+        "framing_iteration_preparation": f"Use project-framing to analyze the available information, update {canvas}, identify every necessary decision question, present the complete non-duplicated batch to the user, then record the number actually presented.",
         "framing_iteration_completion": "Update the Canvas from the recorded answers, keep unresolved or explicitly deferred questions visible as appropriate, then complete the active iteration and choose another iteration or Canvas review.",
-        "framing_recovery": "This migrated framing state is ambiguous. Read the Questions section of _project-design/project-canvas.md without changing or duplicating it, then explicitly recover the existing presented batch with its observed count or confirm that a new iteration may be prepared. Do not infer answers, deferrals, or pending counts from legacy counters.",
+        "framing_recovery": f"This migrated framing state is ambiguous. Read the Questions section of {canvas} without changing or duplicating it, then explicitly recover the existing presented batch with its observed count or confirm that a new iteration may be prepared. Do not infer answers, deferrals, or pending counts from legacy counters.",
         "awaiting_canvas_approval": "Link the saved Project Canvas, summarize material changes, remaining blockers, and separate downstream readiness, then ask for approval or continue framing iterations.",
         "awaiting_document": "Use document-project-canvas with the recorded delivery choice, verify the native result, then record delivery.",
-        "complete": "Report the completed framing delivery and preserve the state file. Use the Canvas readiness to recommend the next useful action; functional-design is directly callable with a validated ready Canvas, not a guided transition. When the next step starts and canvas_freeze.frozen is null, ask whether to freeze the Canvas (recommended once the client has validated it) and record the answer with set-canvas-freeze. A frozen Canvas changes only on the user's express request or an accepted proposal; scope then evolves in _project-design/product-backlog.md. Do not claim that the whole project is complete.",
+        "complete": f"Report the completed framing delivery and preserve the state file. {canvas_document_text(lay)}Use the Canvas readiness to recommend the next useful action; functional-design is directly callable with a validated ready Canvas, not a guided transition. When the next step starts and canvas_freeze.frozen is null, ask whether to freeze the Canvas (recommended once the client has validated it) and record the answer with set-canvas-freeze. A frozen Canvas changes only on the user's express request or an accepted proposal; scope then evolves in {backlog}. Do not claim that the whole project is complete.",
     }[phase]
+
+
+def canvas_document_text(lay: Layout) -> str:
+    """Where the Markdown document of the Canvas stands in the complete phase."""
+    if lay.legacy:
+        return (
+            "In this project not migrated, the Markdown document of the Canvas is produced "
+            "only on the user's request, as in 1.0.0. "
+        )
+    return (
+        "After each approval or update of the Canvas, project-framing hands it over to "
+        f"document-project-canvas, which updates the Markdown document {lay.document_file(CANVAS)} "
+        "in this phase too, without changing the state. "
+    )
 
 
 def require_phase(state: dict[str, Any], expected: str) -> None:
@@ -277,15 +312,28 @@ def append_event(state: dict[str, Any], event: str) -> None:
     state["history"].append({"event": event, "at": now()})
 
 
-def start(root: Path, confirmed: bool) -> dict[str, Any]:
+def start(root: Path, confirmed: bool, use_existing: bool = False) -> tuple[dict[str, Any], str | None]:
+    """Start or resume the workflow; return the state and the `sources/` layout.
+
+    The layout (`ok`, `missing`, `legacy`, or None for a 1.0.0 project) is
+    reported to the caller only and never stored in the state file.
+    """
     if not confirmed:
         raise WorkflowError("explicit user confirmation is required")
-    path = state_path(root)
+    lay = project_paths.layout(root)
+    path = root / lay.workspace / STATE_NAME
     if path.exists():
-        # Resume unchanged; a recorded opt-out from _sources stays respected.
+        # Resume unchanged; a recorded opt-out from the source folder stays respected.
         initialize_workspace(root, sources=False)
-        return load_state(root)
-    initialize_workspace(root)
+        state = load_state(root)
+        if lay.legacy:
+            return state, None
+        import source_intake
+
+        if state["source_workspace"]["mode"] != "external":
+            source_intake.ensure_layout(root)
+        return state, source_intake.layout_status(root)["layout"]
+    result = initialize_workspace(root, use_existing=use_existing)
     timestamp = now()
     state: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
@@ -293,13 +341,13 @@ def start(root: Path, confirmed: bool) -> dict[str, Any]:
         "consent": {"confirmed": True, "confirmed_at": timestamp},
         "stage": None,
         "delivery": {
-            "markdown_path": "_project-design/project-canvas.md",
+            "markdown_path": lay.working_file(CANVAS),
             "additional_format": None,
             "template_mode": None,
             "template_reference": None,
         },
         "inputs": {"description_provided": False, "documents_provided": False},
-        "source_workspace": centralized_source_workspace(),
+        "source_workspace": centralized_source_workspace(lay),
         "framing": {
             "iterations": [],
             "active_iteration": None,
@@ -312,7 +360,7 @@ def start(root: Path, confirmed: bool) -> dict[str, Any]:
         "updated_at": timestamp,
     }
     save_state(root, state)
-    return state
+    return state, result["sources_layout"]
 
 
 def select_stage(state: dict[str, Any], stage: str) -> None:
@@ -363,16 +411,19 @@ def set_delivery(
 def set_source_strategy(
     root: Path, state: dict[str, Any], mode: str, confirmed: bool
 ) -> None:
-    """Optionally opt out of, or back into, the default _sources workspace."""
+    """Optionally opt out of, or back into, the default source workspace."""
     require_phase(state, "awaiting_sources")
+    lay = project_paths.layout(root)
     if mode == "centralized":
         if not confirmed:
-            raise WorkflowError("explicit confirmation is required to create or reuse _sources")
+            raise WorkflowError(
+                f"explicit confirmation is required to create or reuse {lay.sources}"
+            )
         initialize_source_workspace(root)
-        state["source_workspace"] = centralized_source_workspace()
+        state["source_workspace"] = centralized_source_workspace(lay)
         append_event(state, "source_workspace_initialized")
     else:
-        # The existing _sources directory is kept; nothing is ever deleted.
+        # The existing source directory is kept; nothing is ever deleted.
         state["source_workspace"] = {
             "mode": "external",
             "path": None,
@@ -539,11 +590,12 @@ def approve_canvas(root: Path, state: dict[str, Any], confirmed: bool) -> None:
     require_phase(state, "awaiting_canvas_approval")
     if not confirmed:
         raise WorkflowError("explicit Canvas approval is required")
-    canvas = root / "_project-design" / CANVAS_NAME
+    lay = project_paths.layout(root)
+    canvas = root / lay.working_file(CANVAS)
     if not canvas.is_file() or not canvas.read_text(encoding="utf-8").strip():
-        raise WorkflowError("a non-empty _project-design/project-canvas.md is required")
+        raise WorkflowError(f"a non-empty {lay.working_file(CANVAS)} is required")
     state["framing"]["canvas_approved"] = True
-    state["framing"]["canvas_path"] = str(canvas)
+    state["framing"]["canvas_path"] = lay.working_file(CANVAS)
     state["phase"] = (
         "awaiting_document"
         if state["delivery"]["additional_format"] is not None
@@ -607,16 +659,15 @@ def complete_document(
         path = local_path(root, document_file).resolve()
         if not path.is_file() or path.suffix.lower() != ".docx":
             raise WorkflowError("Word delivery must reference an existing .docx file")
+        folder = project_paths.layout(root).document_dir(CANVAS)
         try:
-            relative = path.relative_to((root / "_project-design" / "documents").resolve())
+            relative = path.relative_to((root / folder).resolve())
         except ValueError as error:
             raise WorkflowError(
-                "Word delivery must be stored under _project-design/documents"
+                f"Word delivery must be stored under {folder}"
             ) from error
         validate_docx(path)
-        state["document"]["file"] = (
-            Path("_project-design/documents") / relative
-        ).as_posix()
+        state["document"]["file"] = (Path(folder) / relative).as_posix()
     elif output_format == "google-docs":
         if not document_url or not document_url.startswith("https://docs.google.com/document/"):
             raise WorkflowError("Google Docs delivery requires a native document URL")
@@ -635,13 +686,18 @@ def build_parser() -> argparse.ArgumentParser:
         child = subparsers.add_parser(name)
         child.add_argument(
             "--project-root",
-            help="defaults to the nearest folder holding _project-design/, else the Git root",
+            help="defaults to the nearest folder holding .project-design/ (or _project-design/), else the Git root",
         )
         return child
 
     command("status")
     start_parser = command("start")
     start_parser.add_argument("--confirmed", action="store_true")
+    start_parser.add_argument(
+        "--use-existing",
+        action="store_true",
+        help="the user agreed to use an existing non-empty sources/ or documents/ as it is",
+    )
     stage_parser = command("select-stage")
     stage_parser.add_argument("--stage", required=True)
     delivery_parser = command("set-delivery")
@@ -689,8 +745,10 @@ def main() -> int:
     args = build_parser().parse_args()
     try:
         root = resolve_project_root(args.project_root)
+        lay = project_paths.layout(root)
+        sources_layout = None
         if args.command == "start":
-            state = start(root, args.confirmed)
+            state, sources_layout = start(root, args.confirmed, args.use_existing)
         else:
             state = load_state(root)
             if args.command == "select-stage":
@@ -733,8 +791,9 @@ def main() -> int:
             if args.command != "status":
                 save_state(root, state)
         emit(
-            "ok", phase=state["phase"], next_action=next_action(state), state=state,
+            "ok", phase=state["phase"], next_action=next_action(state, lay), state=state,
             warnings=state_warnings(root, state), plugin_version=PLUGIN_VERSION,
+            **({"sources_layout": sources_layout} if args.command == "start" else {}),
         )
         return 0
     except (WorkflowError, WorkspaceError, OSError) as error:

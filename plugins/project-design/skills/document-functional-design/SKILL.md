@@ -1,6 +1,6 @@
 ---
 name: document-functional-design
-description: Create and verify the human-facing Functional Design document in native Markdown from the Functional Design artefact produced by functional-design. Use to deliver the functional specifications as `_project-design/documents/functional-design.md`, reproducing the whole artefact, its document header, controls, change history, sections, and annexes, without adding, removing, or resolving content. Microsoft Word and Google Docs are not available in this version.
+description: Create and verify the human-facing Functional Design document in native Markdown from the Functional Design artefact produced by functional-design. Use to deliver the functional specifications as `documents/functional-design/functional-design.md`, reproducing the whole artefact, its document header, controls, change history, sections, and annexes, without adding, removing, or resolving content. Microsoft Word and Google Docs are not available in this version.
 ---
 
 # Document Functional Design
@@ -27,13 +27,13 @@ Act as a technical writer.
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.2 — NATIVE MARKDOWN ONLY, WHOLE ARTEFACT
-REPRODUCED, VERSION DIFFERENCE TABLE RENDERED ONLY WHEN SUPPLIED BY THE USER;
+IMPLEMENTED METHODOLOGY VERSION 0.3 — NATIVE MARKDOWN ONLY, WHOLE ARTEFACT
+REPRODUCED, FINGERPRINT CHECK BEFORE WRITING, VERSION DIFFERENCE TABLE RENDERED ONLY WHEN HANDED OVER OR SUPPLIED;
 MANUAL RE-TEST REQUIRED
 
 ## Purpose
 
-Transform `_project-design/functional-design.md` into the functional
+Transform `.project-design/functional-design.md` into the functional
 specifications document without changing its knowledge. Own document
 structure, presentation, and document-level quality only.
 `functional-design` stays the sole owner of the content, as the
@@ -49,7 +49,7 @@ Before inspecting the artefact, apply the shared
 [Invocation Brief and Project Workspace Delivery contract](../../shared/quality-rules/README.md).
 State briefly that `document-functional-design` is being used, name the
 artefact, state that the document is produced in native Markdown as
-`_project-design/documents/functional-design.md`, and that no template is
+`documents/functional-design/functional-design.md`, and that no template is
 used.
 
 Apply the [Markdown first and complete document](../../shared/document-model/README.md#markdown-first-and-complete-document)
@@ -62,9 +62,47 @@ describes; otherwise say that this version produces native Markdown only and
 deliver the Markdown document. Never simulate another format with renamed
 Markdown or HTML.
 
+## Check Before Writing
+
+Run the shared [Project layout](../../shared/quality-rules/README.md#project-layout)
+check (`layout_check.py --project-root <project-root>`) once per conversation;
+do not repeat its rule here.
+
+The document is `documents/functional-design/functional-design.md`. Before writing it, run
+`python3 -I <plugin>/skills/project-design/scripts/document_state.py check --deliverable functional-design`
+(add `--project-root <project-root>` when the project root is not the
+current folder) and read its JSON: `exists`, `working_exists`, `registered`,
+`stale` (the working file changed since the last record), `edited` (the
+document changed by hand since the last record).
+
+- `edited` is true: stop. Show the user the change, meaning the passages of
+  the document that differ from what the working file gives; when `stale` is
+  also true, say that the comparison also shows the working file's own
+  changes. Propose to carry the change into the working file through
+  `functional-design`, with a trace in its history. Nothing is overwritten without the
+  user's agreement.
+- `registered` is false and the document exists (for example a document the
+  migration moved): show the differences with the new rendering and ask.
+- Otherwise write the document, then run
+  `python3 -I <plugin>/skills/project-design/scripts/document_state.py record --deliverable functional-design`
+  so that the fingerprints of the working file and of the document are stored.
+
+A file the user put directly in `documents/`, or one the migration left
+there, is moved into the folder of its deliverable with
+`python3 -I <plugin>/skills/project-design/scripts/document_state.py move --path <path> --confirmed`,
+only after the user agrees. In a 1.0.0 project that has not migrated, the
+command refuses: keep the 1.0.0 behaviour, that is
+the 1.0.0 working file `_project-design/functional-design.md` (1.0.0 layout) as input,
+the 1.0.0 document in `_project-design/documents/` (1.0.0 layout),
+with no check and no record, and only propose the migration.
+
+**Called by a handoff.** When `functional-design` hands over after a validated step, there
+is no presentation and no format question: write the Markdown document only,
+check and record as above. The user's own call keeps the usual presentation.
+
 ## Required Input
 
-Require the Functional Design artefact `_project-design/functional-design.md`
+Require the Functional Design artefact `.project-design/functional-design.md`
 produced by `functional-design`. Render it whatever its state: a part still
 marked « À rédiger », a feature marked « (retirée) », a status « À
 confirmer » or « À décider », and the « Points en attente » stay as written.
@@ -97,24 +135,18 @@ it to a separate file; the document never renders it from the artefact.
 ### 2. Build the Document by Copy
 
 Follow the [document structure](references/document-structure.md). Copy the
-artefact file to `_project-design/documents/functional-design.md` with a file
+artefact file to `documents/functional-design/functional-design.md` with a file
 copy, never by retyping or regenerating its text, then insert the single
 heading line « ## Sources et versions » and its blank line immediately above
 the line « **Documents de référence** ». Never build a version difference
-table. When a version difference table is supplied by the user (the one
-`functional-design` proposed and the user accepted, from the delivery message
-or its separate file), append it after the business content, at the very end
-of the document, under the heading « ## Différences V<N-1> – V<N> », its cells
-and bold marks unchanged. Replace an existing document of the same path:
-delivered versions stay in the Git history.
+table. When a version difference table is handed over by the business skill (the one `functional-design` proposed and the user accepted) or supplied by the user, write it as given, never building or changing it: append it after the business content, at the very end of the document, under the heading « ## Différences V<N-1> – V<N> », its cells and bold marks unchanged, or, when the user asked for a separate file, write it in the separate file of `documents/functional-design/`. Replace an existing document of the same path only once the check above allows it: delivered versions stay in the Git history.
 
 ### 3. Verify Content and Presentation
 
 Compare the document with the artefact, for example with
-`diff _project-design/functional-design.md _project-design/documents/functional-design.md`.
+`diff .project-design/functional-design.md documents/functional-design/functional-design.md`.
 The only accepted differences are the inserted heading and its blank line,
-and, when the user supplied one, the appended « Différences V<N-1> – V<N> »
-section at the end.
+and, when a table was handed over or supplied, the appended « Différences V<N-1> – V<N> » section at the end (nothing to compare when it sits in its separate file).
 Any other difference is a documentary defect: rebuild the document by copy.
 Then apply the [quality checklist](references/quality-checklist.md): heading
 order, table delimiters, column counts per row, and links. A defect that is
@@ -133,8 +165,8 @@ format passed the checks.
 ## Project Memory
 
 Apply the [project memory rules](../../shared/quality-rules/README.md#project-memory). Before starting, read
-`_project-design/memory/memoire.md` when it exists and is not already loaded,
-and check `_project-design/memory/decisions.md` before relying on a decision.
+`.project-design/memory/memoire.md` when it exists and is not already loaded,
+and check `.project-design/memory/decisions.md` before relying on a decision.
 When a fact of the memory differs from the sources, the artefacts, or the
 native memory, the project memory prevails: report the gap to the user instead
 of settling it silently. Apply the deliverable writing rules of its section `Règles de rédaction des livrables` (`Deliverable writing rules`) only to presentation choices; they never add, remove, or change business content. Never write the memory yourself: at the end of
@@ -150,8 +182,7 @@ the task, propose in the delivery message a journal entry, then suggest the
   change history, the « Points en attente », and the withdrawn features
   included.
 - Never create a version or a date.
-- Never write in `_project-design/functional-design.md` or
-  `_project-design/product-backlog.md`.
+- Never write in `.project-design/functional-design.md` or `.project-design/product-backlog.md`, nor outside `documents/functional-design/`.
 - Do not depend on development-only resources.
 - Remain independently callable without the `project-design` orchestrator.
 

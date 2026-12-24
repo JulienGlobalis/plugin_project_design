@@ -27,7 +27,7 @@ Act as a technical writer.
 
 ## Status
 
-IMPLEMENTED METHODOLOGY VERSION 0.9 — CANVAS SCOPE AT EPIC LEVEL; VERSION DIFFERENCE TABLE RENDERED ONLY WHEN SUPPLIED BY THE USER, AFTER THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS AND VERSION DIFFERENCE TABLES; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
+IMPLEMENTED METHODOLOGY VERSION 0.10 — CANVAS SCOPE AT EPIC LEVEL; VERSION DIFFERENCE TABLE RENDERED ONLY WHEN HANDED OVER OR SUPPLIED, AFTER THE CANVAS; REFERENCE DOCUMENTS WITHOUT ABBREVIATIONS AND VERSION DIFFERENCE TABLES; CORE ORIENTATION AND ROLE; PROJECT MEMORY READ; DOCUMENT HEADER; CANVAS FORMAT ALIGNED ON THE
 STABILIZED PRE-SALES CANVAS; MANUAL RE-TEST REQUIRED
 
 ## Purpose
@@ -51,21 +51,62 @@ optional unless the user explicitly requires one.
 
 Apply the [Markdown first and complete document](../../shared/document-model/README.md#markdown-first-and-complete-document)
 rule: always write the Markdown document
-`_project-design/documents/project-canvas.md` first, with every piece of
+`documents/project-canvas/project-canvas.md` first, with every piece of
 information of the Canvas, even when another format is requested; it is the
 reference for that format.
 Save a local Word delivery by default as
-`_project-design/documents/project-canvas.docx`. Deliver a native Google Doc
+`documents/project-canvas/project-canvas.docx`. Deliver a native Google Doc
 through its verified Google Drive link.
+
+## Check Before Writing
+
+Run the shared [Project layout](../../shared/quality-rules/README.md#project-layout)
+check (`layout_check.py --project-root <project-root>`) once per conversation;
+do not repeat its rule here.
+
+The document is `documents/project-canvas/project-canvas.md`. Before writing it, run
+`python3 -I <plugin>/skills/project-design/scripts/document_state.py check --deliverable project-canvas`
+(add `--project-root <project-root>` when the project root is not the
+current folder) and read its JSON: `exists`, `working_exists`, `registered`,
+`stale` (the working file changed since the last record), `edited` (the
+document changed by hand since the last record).
+
+- `edited` is true: stop. Show the user the change, meaning the passages of
+  the document that differ from what the working file gives; when `stale` is
+  also true, say that the comparison also shows the working file's own
+  changes. Propose to carry the change into the working file through
+  `project-framing`, with a trace in its history. Nothing is overwritten without the
+  user's agreement.
+- `registered` is false and the document exists (for example a document the
+  migration moved): show the differences with the new rendering and ask.
+- Otherwise write the document, then run
+  `python3 -I <plugin>/skills/project-design/scripts/document_state.py record --deliverable project-canvas`
+  so that the fingerprints of the working file and of the document are stored.
+
+A file the user put directly in `documents/`, or one the migration left
+there, is moved into the folder of its deliverable with
+`python3 -I <plugin>/skills/project-design/scripts/document_state.py move --path <path> --confirmed`,
+only after the user agrees. In a 1.0.0 project that has not migrated, the
+command refuses: keep the 1.0.0 behaviour, that is
+the 1.0.0 working file `_project-design/project-canvas.md` (1.0.0 layout) as input,
+the 1.0.0 document in `_project-design/documents/` (1.0.0 layout),
+with no check and no record, and only propose the migration.
+
+**Called by a handoff.** When `project-framing` hands over after a validated step, there
+is no presentation and no format question: write the Markdown document only,
+check and record as above. The user's own call keeps the usual presentation.
 
 ## Guided Workflow State
 
 Remain independently callable, but when
-`_project-design/project-design-state.json` exists or the user invoked the
+`.project-design/project-design-state.json` exists or the user invoked the
 guided plugin flow, read it through
-`../project-design/scripts/workflow.py status` before document work. Proceed
-only when the phase is `awaiting_document`. Reuse the recorded format,
-template mode, and template reference without asking again.
+`../project-design/scripts/workflow.py status` before document work. The phase
+rule applies only to the Word or Google Docs delivery recorded in the state:
+produce that delivery only when the phase is `awaiting_document`, and reuse
+the recorded format, template mode, and template reference without asking
+again. A Markdown handoff, or the user's own Markdown request, runs in any
+phase, `complete` included, and never changes the state.
 
 After native verification and delivery, run `complete-document` with the
 verified `.docx` path or native Google Docs URL. Do not report the guided flow
@@ -214,13 +255,14 @@ Do not add a summary or introductory sentence merely to improve presentation.
 Apart from the header values and structural headings, every piece of body text must be mapped from the validated Canvas or explicitly supplied by
 the user for this document.
 
-Never build a version difference table. Only a table supplied by the user
-(the one `project-framing` proposed and the user accepted, from the delivery
-message or its separate file) is rendered, after the business content of the
-ten parts, in a section « Différences V<N-1> – V<N> », with its columns and
-cells unchanged: bold in Markdown, red `#C00000` in Word or Google Docs. A
-difference table found inside the Canvas is not rendered from there: return
-to `project-framing`, which reports it and proposes moving it.
+Never build a version difference table, and never change one. Only a table handed over by
+the business skill (the one `project-framing` proposed and the user accepted)
+or supplied by the user is written, as given, with its columns and cells
+unchanged: after the business content of the ten parts, in a section
+« Différences V<N-1> – V<N> » (bold in Markdown, red `#C00000` in Word or
+Google Docs), or in the separate file `documents/project-canvas/` the user
+asked for. A difference table found inside the Canvas is not rendered from
+there: return to `project-framing`, which reports it and proposes moving it.
 
 ### 5. Produce the Requested Format
 
@@ -260,23 +302,25 @@ user. State:
 - the document-validation result;
 - any unresolved documentary limitation.
 
-For Markdown delivery, report the `_project-design/` relative path when the
+For Markdown delivery, report the `documents/project-canvas/` relative path when the
 file was saved. For external delivery, report any durable companion Markdown
 path only when such a file was actually generated.
 
 Do not present the document as business-approved merely because its
 formatting passed validation.
 
-For a guided workflow, record the verified delivery with the state-machine
-command before reporting completion. If the command rejects the file or URL,
-keep the phase `awaiting_document` and correct the delivery or report the
-blocker.
+For the Word or Google Docs delivery of a guided workflow, record the verified
+delivery with the state-machine command before reporting completion; a
+Markdown delivery records nothing in the workflow state (its fingerprints still
+go through `document_state.py record`). If the command rejects the
+file or URL, keep the phase `awaiting_document` and correct the delivery or
+report the blocker.
 
 ## Project Memory
 
 Apply the [project memory rules](../../shared/quality-rules/README.md#project-memory). Before starting, read
-`_project-design/memory/memoire.md` when it exists and is not already loaded,
-and check `_project-design/memory/decisions.md` before relying on a decision.
+`.project-design/memory/memoire.md` when it exists and is not already loaded,
+and check `.project-design/memory/decisions.md` before relying on a decision.
 When a fact of the memory differs from the sources, the artefacts, or the
 native memory, the project memory prevails: report the gap to the user instead
 of settling it silently. Apply the deliverable writing rules of its section `Règles de rédaction des livrables` (`Deliverable writing rules`) only to presentation choices; they never add, remove, or change business content. Never write the memory yourself: at the end of

@@ -167,7 +167,7 @@
 
 ## Product Backlog File
 
-- [ ] `_project-design/product-backlog.md` exists, with one row per user
+- [ ] `.project-design/product-backlog.md` exists, with one row per user
       story extracted from each EPIC of the Canvas 5.2 and 5.3 tables (one
       row per Canvas row for a feature-level Canvas), without the 5.3
       introductory paragraphs.
@@ -286,9 +286,13 @@
 - [ ] The skill owns no document template, layout, export, or external format.
 - [ ] Founded Canvas adjustments are reported for upstream review rather than
       silently applied.
+- [ ] Each validated step was handed over to `document-functional-design` in
+      Markdown without asking (and to `document-product-backlog` when the
+      seeded backlog changed), announced in one line of the delivery message;
+      none in a 1.0.0 project that has not migrated.
 - [ ] Backlog-preparation readiness is assessed in the delivery message, not in the artefact, without a
       completeness score.
-- [ ] The artefact is saved under `_project-design/functional-design.md` and
-      the backlog under `_project-design/product-backlog.md` only after
+- [ ] The artefact is saved under `.project-design/functional-design.md` and
+      the backlog under `.project-design/product-backlog.md` only after
       workspace consent and without silent overwrite.
 - [ ] The skill remains independently callable and Spec Kit independent.

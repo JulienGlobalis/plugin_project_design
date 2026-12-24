@@ -695,6 +695,63 @@ class RenderedDocumentTests(unittest.TestCase):
                                  "--backlog", str(source)], capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+class TypedValuesTest(unittest.TestCase):
+    def test_pending_values_lists_typed_values_by_identifier(self) -> None:
+        working = backlog(rows={"US-001": blank(US_ROWS["US-001"]), "US-002": US_ROWS["US-002"]})
+        typed = working.replace(blank(US_ROWS["US-001"]), blank(US_ROWS["US-001"]).replace("|  |  |  | MVP |", "|  | 3 |  | MVP |"))
+        self.assertNotEqual(typed, working)
+        self.assertEqual(
+            [item for item in backlog_check.pending_values(typed, working) if item["id"] == "US-001"],
+            [{"id": "US-001", "column": "Effort", "document": "3", "working": ""}],
+        )
+
+    def test_pending_values_ignore_totals_and_equal_values(self) -> None:
+        working = backlog()
+        document = working + "\n## User Stories\n\n" + US_COLUMNS + "| Total | | | | | | | 99 | | |\n"
+        self.assertEqual(backlog_check.pending_values(document, working), [])
+        self.assertEqual(backlog_check.pending_values(working, working), [])
+
+    def test_cleared_value_is_pending_only_when_asked(self) -> None:
+        working = backlog()
+        document = working.replace("| M | 2 | 1 | MVP |", "|  | 2 | 1 | MVP |", 1)
+        self.assertNotEqual(document, working)
+        self.assertEqual(backlog_check.pending_values(document, working), [])
+        self.assertEqual(backlog_check.pending_values(document, working, cleared=True),
+                         [{"id": "US-001", "column": "Valeur", "document": "", "working": "M"}])
+
+    def test_cleared_value_needs_its_row_and_column_in_the_document(self) -> None:
+        self.assertEqual(backlog_check.pending_values(backlog(drop="US-001"), backlog(), cleared=True), [])
+        working = "## User Stories\n\n| ID | Valeur | Effort |\n|---|---|---|\n| US-001 | M | 2 |\n"
+        document = "## User Stories\n\n| ID | Effort |\n|---|---|\n| US-001 | 2 |\n"
+        self.assertEqual(backlog_check.pending_values(document, working, cleared=True), [])
+
+    def test_accepted_cleared_value_passes_the_import_check(self) -> None:
+        rows = dict(US_ROWS)
+        rows["US-001"] = rows["US-001"].replace("| M | 2 | 1 |", "|  | 2 | 1 |")
+        self.assertEqual(codes(check_markdown(backlog(rows), previous=backlog())), ["user-value-lost"])
+        self.assertEqual(check_markdown(backlog(rows), previous=backlog(), accepted={"US-001"}), [])
+        with tempfile.TemporaryDirectory() as directory:
+            current, previous = Path(directory) / "current.md", Path(directory) / "previous.md"
+            current.write_text(backlog(rows), encoding="utf-8")
+            previous.write_text(backlog(), encoding="utf-8")
+            run = lambda *extra: subprocess.run(  # noqa: E731
+                [sys.executable, "-I", str(SCRIPTS / "backlog_check.py"), "markdown", str(current),
+                 "--previous", str(previous), *extra],
+                cwd=directory, capture_output=True, text=True, check=False)
+            self.assertEqual(run().returncode, 1)
+            self.assertEqual(run("--accepted", "US-001").returncode, 0)
+
+    def test_strip_user_values_blanks_only_user_columns(self) -> None:
+        text = backlog(extra="\n## EPIC\n\n" + EPIC_COLUMNS + "| Total | | | | | | | 4 | 9 | | |\n")
+        stripped = backlog_check.strip_user_values(text)
+        self.assertNotIn("Total", stripped)
+        lines = stripped.splitlines()
+        self.assertIn("| US-001 | EPIC-001 Gérer les demandes | En tant qu'Usager, je peux lister les demandes dans l'objectif de suivre mes demandes | • La liste affiche mes demandes | Type : liste/filtre | • Conception fonctionnelle (§3.1) |  |  |  | MVP |", lines)
+        self.assertEqual(backlog_check.row_cells(stripped)["US-001"], {"Valeur": "", "Effort": "", "Priorité": ""})
+        before = text.splitlines()
+        untouched = [line for line in before if not line.startswith(("| US-", "| EPIC-", "| Total"))]
+        self.assertTrue(all(line in lines for line in untouched))
+
 
 if __name__ == "__main__":
     unittest.main()

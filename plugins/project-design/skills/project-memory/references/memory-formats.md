@@ -48,7 +48,7 @@ decisions, Common working instructions, Deliverable writing rules.
 - Statuses: `active`, `remplacée` (`superseded`), `abandonnée` (`abandoned`).
 - A decision is never erased: a change marks it superseded and links it to
   the new decision; a dropped decision is marked abandoned.
-- Source: a meeting, a document (with its `_sources/` path or artefact
+- Source: a meeting, a document (with its `sources/` path or artefact
   section), or a user request.
 
 ## Journal
@@ -64,7 +64,7 @@ are only appended at the end of the file:
 
 - Demande : Retirer l'export PDF du MVP.
 - Résultat : Fonctionnalité déplacée en Hors MVP dans le backlog.
-- Fichiers : `_project-design/product-backlog.md`, `_project-design/functional-design.md`
+- Fichiers : `.project-design/product-backlog.md`, `.project-design/functional-design.md`
 - Décisions : DEC-007 (créée)
 ```
 
@@ -99,7 +99,7 @@ are only appended at the end of the file:
 - `memory_file` replaces `memoire.md` entirely: run `--check` to show the
   diff.
 - The plan is written in a temporary folder of the session, never in
-  `_sources/` or `_project-design/`.
+  `sources/` or `.project-design/`.
 
 ## plugin.lock
 
@@ -122,7 +122,7 @@ and never lowered.
 <!-- project-design:memory:start -->
 ## Mémoire de projet (project-design)
 
-@_project-design/memory/memoire.md
+@.project-design/memory/memoire.md
 
 - Cette mémoire de projet est partagée par Git entre les chefs de projet : …
 <!-- project-design:memory:end -->

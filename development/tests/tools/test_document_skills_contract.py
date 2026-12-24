@@ -41,7 +41,7 @@ class DocumentSkillsContractTests(unittest.TestCase):
                                ("document-product-backlog", "product-backlog")):
             with self.subTest(skill=name):
                 text = flat(SKILLS / name / "SKILL.md")
-                self.assertIn(f"`_project-design/documents/{artefact}.md`", text)
+                self.assertIn(f"`documents/{artefact}/{artefact}.md`", text)
                 self.assertNotIn("artificial Markdown duplicate", text)
                 checklist = flat(SKILLS / name / "references/quality-checklist.md")
                 self.assertIn("was written first and holds every piece of information", checklist)
@@ -50,6 +50,56 @@ class DocumentSkillsContractTests(unittest.TestCase):
         structure = flat(SKILLS / "document-product-backlog/references/document-structure.md")
         self.assertIn("« Paramètres », internal files only", structure)
         self.assertNotIn("never rendered", structure)
+
+    def test_document_skills_check_and_record_fingerprints(self) -> None:
+        for name, d, version in (("document-project-canvas", "project-canvas", "0.10"),
+                                 ("document-functional-design", "functional-design", "0.3"),
+                                 ("document-product-backlog", "product-backlog", "0.4")):
+            with self.subTest(skill=name):
+                skill = SKILLS / name
+                text = flat(skill / "SKILL.md") + " " + " ".join(
+                    flat(path) for path in sorted((skill / "references").glob("*.md")))
+                for phrase in (f"documents/{d}/{d}.md",
+                               f"document_state.py check --deliverable {d}",
+                               f"document_state.py record --deliverable {d}",
+                               "Nothing is overwritten without the user's agreement",
+                               "document_state.py move",
+                               "no presentation and no format question",
+                               "show the differences with the new rendering and ask",
+                               "`registered` is false", "`edited` is true", "`stale`",
+                               "a table handed over by the business skill",
+                               "layout_check.py --project-root"):
+                    self.assertIn(phrase, text)
+                self.assertIn(f"METHODOLOGY VERSION {version} ", flat(skill / "SKILL.md"))
+        backlog = flat(SKILLS / "document-product-backlog/SKILL.md") + " " + flat(
+            SKILLS / "document-product-backlog/references/document-structure.md")
+        for phrase in ("values_pending", "hand over to `product-backlog`",
+                       "keeps the ## EPIC and ## User Stories headings"):
+            self.assertIn(phrase, backlog)
+        canvas = flat(SKILLS / "document-project-canvas/SKILL.md")
+        self.assertIn("documents/project-canvas/project-canvas.docx", canvas)
+
+    def test_legacy_fallback_names_the_working_file(self) -> None:
+        for name, deliverable in (("document-project-canvas", "project-canvas"),
+                                  ("document-functional-design", "functional-design"),
+                                  ("document-product-backlog", "product-backlog")):
+            with self.subTest(skill=name):
+                lines = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8").splitlines()
+                naming = [line for line in lines if f"`_project-design/{deliverable}.md`" in line]
+                self.assertTrue(naming, f"{name} does not name the 1.0.0 working file")
+                self.assertTrue(all("1.0.0" in line for line in naming), naming)
+
+    def test_fix_round_one_alignments(self) -> None:
+        fd = flat(SKILLS / "document-functional-design/SKILL.md") + " " + flat(
+            SKILLS / "document-functional-design/references/document-structure.md") + " " + flat(
+            SKILLS / "document-functional-design/references/quality-checklist.md")
+        self.assertIn("separate file of `documents/functional-design/`", fd)
+        self.assertIn("separate file", flat(SKILLS / "document-functional-design/references/quality-checklist.md"))
+        self.assertIn("HANDED OVER OR SUPPLIED", flat(SKILLS / "document-project-canvas/SKILL.md"))
+        structure = flat(SKILLS / "document-product-backlog/references/document-structure.md")
+        self.assertNotIn("under these headings or tab names", structure)
+        self.assertIn("no wrapper heading", structure)
+        self.assertIn("under its own `## Vue par EPIC` heading", structure)
 
 
 if __name__ == "__main__":

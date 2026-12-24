@@ -2,7 +2,7 @@
 r"""Check a Product Backlog artefact and its rendered documents.
 
 Read-only: the script never writes a file. It reports structural defects of
-`_project-design/product-backlog.md` (EPIC and User Stories tables, column
+`<workspace>/product-backlog.md` (EPIC and User Stories tables, column
 counts, identifiers, EPIC and user-story links, Périmètre values and the
 scope of each EPIC, the
 `***\<A VALIDER\>***` marker, link with inventory 2.1 of the Functional
@@ -567,6 +567,43 @@ def row_cells(text: str) -> dict[str, dict[str, str]]:
     return cells
 
 
+def pending_values(document: str, working: str, cleared: bool = False) -> list[dict]:
+    """User-column values typed in the document that the working file does not hold yet.
+
+    With `cleared`, a cell emptied in the document (its row and column present in
+    the document, the working file's cell not empty) is reported too, with an
+    empty document value. Pass it only for a registered document that is not
+    stale: working cells filled since the last generation, for example by a
+    spreadsheet import, are then never mistaken for cleared ones."""
+    typed = row_cells(document)
+    known = row_cells(working)
+    found = []
+    for key, columns in typed.items():
+        for column, value in columns.items():
+            before = known.get(key, {}).get(column, "")
+            if value != before and (value or cleared):
+                found.append({"id": key, "column": column, "document": value, "working": before})
+    return sorted(found, key=lambda item: (item["id"], item["column"]))
+
+
+def strip_user_values(text: str) -> str:
+    """The text without user-column values and total rows; every other line is untouched.
+
+    Typing a value or editing a total row is then not a hand edit of the document."""
+    lines = text.split("\n")
+    dropped: set[int] = set()
+    for table in value_tables(parse_tables(text)):
+        positions = [position for position, label in enumerate(table.header) if user_column(label)]
+        for row, number in zip(table.rows, table.row_lines):
+            index = number - 1
+            if is_total(row):
+                dropped.add(index)
+            elif len(row) == len(table.header):
+                lines[index] = "| " + " | ".join("" if position in positions else cell
+                                                  for position, cell in enumerate(row)) + " |"
+    return "\n".join(line for index, line in enumerate(lines) if index not in dropped)
+
+
 def check_written_columns(current: str, previous: str, accepted: set[str] = frozenset()) -> list[Issue]:
     """A user column empty before must not be filled by the skill, except an import the user accepted."""
     issues = []
@@ -659,7 +696,7 @@ def check_differences(backlog: str) -> list[Issue]:
         line = backlog.count("\n", 0, match.start()) + 1
         issues.append(Issue("differences-in-artefact", f"line {line}",
                             "version difference table inside the backlog: report it and propose moving it "
-                            "to a separate file under _project-design/documents/"))
+                            "to a separate file under the documents folder"))
     return issues
 
 
@@ -986,7 +1023,7 @@ def read_text(path: str) -> str:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Check a Product Backlog artefact or document.")
     commands = parser.add_subparsers(dest="command", required=True)
-    markdown = commands.add_parser("markdown", help="check _project-design/product-backlog.md")
+    markdown = commands.add_parser("markdown", help="check the workspace product-backlog.md")
     markdown.add_argument("backlog")
     markdown.add_argument("--functional-design")
     markdown.add_argument("--previous")

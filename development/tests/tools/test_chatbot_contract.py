@@ -19,12 +19,20 @@ class ChatbotContractTests(unittest.TestCase):
 
     def test_skill_identity_and_status(self) -> None:
         self.assertTrue(self.skill.startswith("---\nname: chatbot\n"))
-        self.assertIn("IMPLEMENTED — METHODOLOGY VERSION 0.7", self.skill)
+        self.assertIn("IMPLEMENTED — METHODOLOGY VERSION 0.8", self.skill)
         self.assertIn("references/answer-format.md", self.skill)
 
     def test_corpus_covers_sources_and_generated_artefacts(self) -> None:
-        for location in ("_sources/", "_project-design/", "_project-design/documents/"):
+        for location in ("sources/", ".project-design/", "documents/"):
             self.assertIn(location, self.skill)
+
+    def test_hidden_folder_and_gap_reporting_rules(self) -> None:
+        skill = " ".join(self.skill.split())
+        self.assertIn("read by explicit path", skill)
+        self.assertIn("include hidden folders", skill)
+        self.assertIn("names the skill that can act", skill)
+        for code in ("migration", "layout_check.py", "source_intake.py status"):
+            self.assertIn(code, skill)
 
     def test_answer_format_has_three_blocks_in_both_languages(self) -> None:
         for label in (
@@ -63,7 +71,7 @@ class ChatbotContractTests(unittest.TestCase):
 
     def test_divergence_and_empty_memory_are_handled(self) -> None:
         self.assertIn("divergence", self.contract.lower())
-        self.assertIn("neither `_sources/` nor `_project-design/`", self.skill)
+        self.assertIn("neither `sources/` nor `.project-design/`", self.skill)
 
 
     def test_user_owned_columns_and_extraction_reuse(self) -> None:

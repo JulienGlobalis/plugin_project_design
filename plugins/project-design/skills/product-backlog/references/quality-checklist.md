@@ -1,6 +1,6 @@
 # Product Backlog Quality Checklist
 
-Check before every delivery of `_project-design/product-backlog.md`.
+Check before every delivery of `.project-design/product-backlog.md`.
 
 ## Automatic Check
 
@@ -63,6 +63,13 @@ Check before every delivery of `_project-design/product-backlog.md`.
       was proposed at each new version after a delivered one, written only on
       acceptance, in the delivery message or a separate file, never in the
       backlog; a table already in the backlog was reported, not rewritten.
+- [ ] The delivery was handed over to `document-product-backlog` in Markdown
+      without asking, announced in one line; values typed or cleared in the
+      document were imported only on request, listed identifier by identifier,
+      and written only when accepted (none in a 1.0.0 project that has not
+      migrated); the declined values and the values typed on rows the working
+      file no longer has were listed once, in one block, and the document was
+      regenerated over them only with the user's agreement.
 - [ ] Identifiers are stable; any renumbering was validated by the user with
       its old → new table.
 - [ ] Never merge cells, in any format.

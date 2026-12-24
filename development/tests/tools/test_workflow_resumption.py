@@ -33,7 +33,7 @@ class WorkflowResumptionIntegrationTests(unittest.TestCase):
             self.run_cli(root, "set-delivery", "--additional-format", "none")
             self.run_cli(root, "confirm-inputs", "--description-provided")
             self.run_cli(root, "open-iteration")
-            canvas = root / "_project-design" / "project-canvas.md"
+            canvas = root / ".project-design" / "project-canvas.md"
             original_questions = (
                 "# Project Canvas\n\n"
                 "### 9. Questions\n\n"
@@ -49,14 +49,14 @@ class WorkflowResumptionIntegrationTests(unittest.TestCase):
             self.assertEqual(presented["phase"], "awaiting_framing_answers")
 
             # Conversation 2: status alone resumes the existing batch and changes nothing.
-            before_state = (root / "_project-design" / "project-design-state.json").read_text(
+            before_state = (root / ".project-design" / "project-design-state.json").read_text(
                 encoding="utf-8"
             )
             resumed = self.run_cli(root, "status")
             self.assertIn("present or resume exactly those existing questions", resumed["next_action"])
             self.assertEqual(canvas.read_text(encoding="utf-8"), original_questions)
             self.assertEqual(
-                (root / "_project-design" / "project-design-state.json").read_text(
+                (root / ".project-design" / "project-design-state.json").read_text(
                     encoding="utf-8"
                 ),
                 before_state,

@@ -15,12 +15,16 @@ Do not expose command names or state JSON in the normal user conversation.
 Reuse explicit choices and inputs already supplied for this project. Run the
 required transitions in order without asking the user to repeat those choices.
 If choices are missing, recommend framing and Markdown-only delivery as the
-simplest starting configuration, and invite the user to drop sources into the
-default `_sources/` workspace, organized freely, or to provide links. Explain
-alternatives, such as keeping originals in place, only where useful. The user
-copies source files into `_sources/` themselves; the plugin never writes
-there. A recommendation is not consent: initialization, business decisions,
-and Canvas approval retain their existing explicit authorization requirements. Never treat silence as a choice.
+simplest starting configuration, and ask for the initial documents: the user
+attaches them, gives their path, or drops them in `sources/init/`, or
+provides links. Explain alternatives, such as keeping originals in place,
+only where useful. The plugin copies a file into `sources/` only through its
+intake script, when the file's path is known and the user agreed (an
+attachment that answers the request is that agreement); it never recreates a
+file that exists only in the conversation and never modifies, overwrites, or
+deletes a source. A recommendation is not consent: initialization, business
+decisions, and Canvas approval retain their existing explicit authorization
+requirements. Never treat silence as a choice.
 
 ## Turn Questions into Supported Decisions
 

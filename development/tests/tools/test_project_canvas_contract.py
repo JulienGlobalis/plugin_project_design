@@ -157,7 +157,7 @@ class ProjectCanvasContractTests(unittest.TestCase):
         skill = " ".join(self.framing_skill.split())
         self.assertIn("feature-level Canvas", skill)
         self.assertIn("only on the user's request", skill)
-        self.assertIn("methodology version 0.19", self.framing_skill)
+        self.assertIn("methodology version 0.20", self.framing_skill)
 
     def test_outside_mvp_has_two_paragraphs_and_options_in_real_modules(self) -> None:
         outside = self.subsection("5.3")
@@ -359,14 +359,14 @@ class ProjectCanvasContractTests(unittest.TestCase):
         self.assertNotIn("Vérifié", structure)
         self.assertNotIn("Fonctionnalité | Description succincte", structure)
         self.assertIn("feature-level Canvas", " ".join(self.document_skill.split()))
-        self.assertIn("METHODOLOGY VERSION 0.9", self.document_skill)
+        self.assertIn("METHODOLOGY VERSION 0.10", self.document_skill)
         self.assertNotIn("seven-column", self.document_checklist + self.document_structure)
 
     def test_orchestrator_has_no_mandatory_source_strategy_step(self) -> None:
         orchestrator = ORCHESTRATOR_SKILL.read_text(encoding="utf-8")
         self.assertNotIn("awaiting_source_strategy", orchestrator)
         self.assertIn(
-            "creates the empty `_sources/` folder when it does not exist yet",
+            "creates `sources/` with its three folders `init/`, `meeting/`, and `other/`",
             " ".join(orchestrator.split()),
         )
         self.assertNotIn("_sources/documents/", orchestrator)
@@ -412,6 +412,44 @@ class ProjectCanvasContractTests(unittest.TestCase):
             "`• Option demandée par <client>`",
         ):
             self.assertIn(phrase, reference)
+
+    def test_framing_hands_over_to_the_canvas_document(self) -> None:
+        skill = " ".join(self.framing_skill.split())
+        for phrase in (
+            "hand over to `document-project-canvas` in Markdown, without asking",
+            "methodology version 0.20",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill)
+
+    def test_markdown_handoff_runs_in_any_phase(self) -> None:
+        texts = {
+            "document-project-canvas": " ".join(self.document_skill.split()),
+            "project-framing": " ".join(self.framing_skill.split()),
+            "project-design": " ".join(ORCHESTRATOR_SKILL.read_text(encoding="utf-8").split()),
+        }
+        for name, text in texts.items():
+            for phrase in (
+                "applies only to the Word or Google Docs delivery recorded in the state",
+                "runs in any phase, `complete` included, and never changes the state",
+            ):
+                with self.subTest(skill=name, phrase=phrase):
+                    self.assertIn(phrase, text)
+        self.assertNotIn(
+            "Proceed only when the phase is `awaiting_document`", texts["document-project-canvas"]
+        )
+        self.assertNotIn(
+            "do not invoke documentary restitution unless the resulting phase is `awaiting_document`",
+            texts["project-framing"],
+        )
+
+
+class CanvasCarriedBackEditTests(unittest.TestCase):
+    def test_skill_receives_a_carried_back_document_edit(self) -> None:
+        text = " ".join(Path(REPOSITORY_ROOT / "plugins/project-design/skills/project-framing/SKILL.md").read_text(encoding="utf-8").split())
+        for phrase in ("Carried-back document edit", "accepted change", "identifiers kept",
+                       "modification de l'utilisateur dans le document, validée le JJ/MM/AAAA", "frozen-Canvas rule", "no change log"):
+            self.assertIn(phrase, text)
 
 
 if __name__ == "__main__":

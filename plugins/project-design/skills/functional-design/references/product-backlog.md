@@ -1,7 +1,7 @@
 # Product Backlog File Reference
 
-`functional-design` creates `_project-design/product-backlog.md` alongside
-`_project-design/functional-design.md` and keeps both synchronized. The
+`functional-design` creates `.project-design/product-backlog.md` alongside
+`.project-design/functional-design.md` and keeps both synchronized. The
 backlog is the living list of user stories `US-<num>`, grouped by the Canvas
 EPICs, that serves as the basis for splitting the project. The
 `product-backlog` skill takes it over, on the user's agreement, for its EPIC
@@ -104,7 +104,7 @@ against that previous version: rows added, rows removed, rows moved between
 the MVP and Outside MVP parts, and changed Effort, Value, or Priority values,
 each item named by its ID. It is written only when the user accepts, in the
 delivery message or, when the user asks, in a separate file under
-`_project-design/documents/`; never in the backlog itself.
+`documents/product-backlog/`; never in the backlog itself.
 
 English headings and column labels: `## MVP`, `## Outside MVP`, and `ID |
 Application | Module | EPIC | Feature | Short description | Profile | Source |
@@ -234,7 +234,7 @@ version was already delivered.
 
 ## After Takeover by product-backlog
 
-Once `product-backlog` manages the backlog (marker « Géré par `product-backlog` »), never write `_project-design/product-backlog.md`. The marker is the preamble sentence « Géré par `product-backlog`
+Once `product-backlog` manages the backlog (marker « Géré par `product-backlog` »), never write `.project-design/product-backlog.md`. The marker is the preamble sentence « Géré par `product-backlog`
 depuis le <date> » and the **Gestion** parameter of the backlog. From then
 on:
 

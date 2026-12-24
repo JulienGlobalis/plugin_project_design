@@ -24,7 +24,8 @@ def emit(status: str, **values: object) -> None:
 
 
 def find_project_root(start: Path) -> Path | None:
-    """Walk up to the nearest `_project-design/` folder, else to the Git root.
+    """Walk up to the nearest `.project-design/` or `_project-design/` folder,
+    else to the Git root.
 
     Only directory names are checked: no subprocess and no file is read, so
     the same project resolves identically on every workstation.
@@ -32,7 +33,9 @@ def find_project_root(start: Path) -> Path | None:
     start = start.resolve()
     candidates = [start, *start.parents]
     for directory in candidates:
-        if (directory / "_project-design").is_dir():
+        if (directory / ".project-design").is_dir() or (
+            directory / "_project-design"
+        ).is_dir():
             return directory
     for directory in candidates:
         if (directory / ".git").exists():
@@ -45,7 +48,7 @@ def resolve_project_root(value: str | None) -> Path:
         found = find_project_root(Path.cwd())
         if found is None:
             raise WorkspaceError(
-                "no _project-design/ folder or Git repository found above the "
+                "no .project-design/ or _project-design/ folder or Git repository found above the "
                 "current directory; pass --project-root"
             )
         root = found
@@ -64,18 +67,45 @@ def resolve_project_root(value: str | None) -> Path:
     return root
 
 
+def has_user_content(directory: Path) -> bool:
+    """True when the folder holds something other than ignored system entries."""
+    from source_sync import is_ignored
+
+    if not directory.is_dir() or directory.is_symlink():
+        return False
+    for path in directory.rglob("*"):
+        if not is_ignored(path.relative_to(directory)):
+            return True
+    return False
+
+
 def initialize_workspace(
-    root: Path, dry_run: bool = False, sources: bool = True
+    root: Path, dry_run: bool = False, sources: bool = True, use_existing: bool = False
 ) -> dict[str, object]:
-    """Create _project-design and, by default, the _sources intake workspace."""
+    """Create the workspace, `documents/` and, by default, the `sources/` tree.
+
+    A 2.0.0 start first needs the user's agreement to use an existing non-empty
+    `sources/` or `documents/`; a 1.0.0 project keeps its old names and rules.
+    """
     # Imported here because source_workspace reuses this module's helpers.
+    import project_paths
     from source_workspace import initialize_source_workspace
 
-    workspace = root / "_project-design"
-    documents = workspace / "documents"
+    lay = project_paths.layout(root)
+    workspace = root / lay.workspace
+    documents = root / (
+        f"{lay.workspace}/{project_paths.DOCUMENTS}" if lay.legacy else project_paths.DOCUMENTS
+    )
     for target in (workspace, documents):
         if target.exists() and not target.is_dir():
             raise WorkspaceError(f"target exists and is not a directory: {target}")
+    if not lay.legacy and not workspace.exists() and not use_existing:
+        for name in (project_paths.SOURCES, project_paths.DOCUMENTS):
+            if has_user_content(root / name):
+                raise WorkspaceError(
+                    f"{name}/ already holds files: ask the user whether to use it as it is, "
+                    "then repeat the command with --use-existing"
+                )
     if sources:
         # Validate the source targets before creating anything.
         initialize_source_workspace(root, dry_run=True)
@@ -83,11 +113,23 @@ def initialize_workspace(
     existed = workspace.is_dir() and documents.is_dir()
     source_result = None
     if not dry_run:
+        workspace.mkdir(parents=True, exist_ok=True)
         documents.mkdir(parents=True, exist_ok=True)
     if sources:
         source_result = initialize_source_workspace(root, dry_run=dry_run)
         existed = existed and source_result["result"] == "existing"
+    sources_layout = None
+    if sources and not lay.legacy:
+        import source_intake
+
+        if dry_run:
+            sources_layout = source_intake.layout_status(root)["layout"]
+        else:
+            ensured = source_intake.ensure_layout(root)
+            sources_layout = ensured["layout"]
+            existed = existed and not ensured["created"]
     result: dict[str, object] = {
+        "sources_layout": sources_layout,
         "status": "dry-run" if dry_run else ("existing" if existed else "created"),
         "project_root": str(root),
         "workspace": str(workspace),
@@ -100,14 +142,19 @@ def initialize_workspace(
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Create _project-design, its documents directory, and _sources."
+        description="Create .project-design, its documents directory, and sources."
     )
     parser.add_argument(
         "--project-root",
-        help="defaults to the nearest folder holding _project-design/, else the Git root",
+        help="defaults to the nearest folder holding .project-design/ (or _project-design/), else the Git root",
     )
     parser.add_argument("--confirmed", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--use-existing",
+        action="store_true",
+        help="the user agreed to use an existing non-empty sources/ or documents/ as it is",
+    )
     args = parser.parse_args()
 
     if not args.confirmed:
@@ -115,7 +162,7 @@ def main() -> int:
         return 2
     try:
         root = resolve_project_root(args.project_root)
-        result = initialize_workspace(root, args.dry_run)
+        result = initialize_workspace(root, args.dry_run, use_existing=args.use_existing)
     except WorkspaceError as error:
         emit("error", error=str(error))
         return 2
