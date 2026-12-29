@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-24 (version 2.2.1 : spec 2.2.0 alignée sur le plugin, la mémoire locale de Claude Code ou de Codex continue de fonctionner comme d'habitude ; version 2.2.0 : accueil commun et « Initier le projet ? », mémoire de projet tenue automatiquement aux étapes validées, « Prochaine étape conseillée » et « où en est-on ? », messages en tutoiement ; version 2.1.0 : formats des documents par livrable, famille de documents tenue à jour ensemble, report des modifications faites dans un Word, un Excel ou un document Google, `document-functional-design` en Word et Google Docs ; version 2.0.0 : sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, dix skills tous implémentés ; 1.0.0 : retrait de la conception technique, Canvas au niveau EPIC et backlog en deux tableaux)
+Dernière mise à jour : 2026-12-29 (feuille de route et prompt de reprise remis à jour, plugin inchangé ; version 2.2.1 : spec 2.2.0 alignée sur le plugin, la mémoire locale de Claude Code ou de Codex continue de fonctionner comme d'habitude ; version 2.2.0 : accueil commun et « Initier le projet ? », mémoire de projet tenue automatiquement aux étapes validées, « Prochaine étape conseillée » et « où en est-on ? », messages en tutoiement ; version 2.1.0 : formats des documents par livrable, famille de documents tenue à jour ensemble, report des modifications faites dans un Word, un Excel ou un document Google, `document-functional-design` en Word et Google Docs ; version 2.0.0 : sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, dix skills tous implémentés ; 1.0.0 : retrait de la conception technique, Canvas au niveau EPIC et backlog en deux tableaux)
 
 ## Utilisation de ce fichier
 
@@ -1202,43 +1202,35 @@ sans être une dépendance runtime.
 
 ## Roadmap prévue
 
-Les points suivants ne bloquent pas le développement métier, mais doivent être
-traités avant une distribution :
+Mise à jour le 29 décembre 2026 (version 2.2.1). La séquence d'origine
+(itérations 9 à 16) est close : les skills métier et documentaires prévus sont
+implémentés, sauf `technical-design` et `document-technical-design`, retirés
+en 1.0.0. L'orchestration complète reste à faire.
 
-1. réaliser une installation réelle depuis le marketplace du dépôt dans un
-   environnement propre ;
-2. décider si les changements `Unreleased` appartiennent à `0.1.0` ou à une
-   nouvelle version ;
-3. aligner ensuite manifests, spécification, changelog, tags et politique de
-   cache Codex.
+Ordre conseillé, à confirmer par l'utilisateur :
 
-Séquence métier prévue :
-
-La revue 8.6 confirme que les fondations sont suffisantes. La prochaine
-méthodologie à implémenter est `functional-design`. Le rejeu manuel combiné
-8.2 reste à terminer comme garde qualité amont, sans imposer une nouvelle
-fondation ni une révision des modèles.
-
-| Itération | Objectif prévu | Garde-fous principaux |
+| Étape | Objectif | Garde-fous principaux |
 | --- | --- | --- |
-| Validation 8.2 combinée | Rejouer `project-framing`, puis `document-project-canvas` sur le Canvas conservé | Évaluer séparément la fidélité métier et la qualité documentaire ; ne déclarer aucune méthodologie pleinement validée avant retour utilisateur |
-| 9 | Implémenter `functional-design` | Consommer le Project Canvas et le Project Model, sans refaire le cadrage ni anticiper l'architecture technique |
-| 10 | Implémenter `technical-design` comme étape complémentaire ou parallèle | Consommer le Canvas, distinguer architecture, décisions, intégrations, qualités et risques sans redéfinir les besoins métier |
-| 11 | Implémenter `product-backlog` | Transformer le périmètre conçu et validé en backlog traçable sans inventer de priorité, estimation, exigence ou décision |
-| 12 avancée | Terminer la validation de `document-project-canvas`, déjà implémenté avant la fin de la validation 8.2 | Produire et vérifier le document sans modifier l'artefact métier |
-| 13 | Implémenter `document-functional-design` | Produire les spécifications fonctionnelles sans modifier l'artefact métier |
-| 14 | Implémenter `document-technical-design` | Produire les spécifications techniques sans modifier l'artefact métier |
-| 15 | Implémenter `document-product-backlog` | Produire le document de backlog sans créer, prioriser ou estimer de contenu |
-| 16 | Implémenter l'orchestration `project-design` | Router les skills, transmettre les artefacts et maintenir la cohérence sans produire de contenu ni de documents |
+| 1 | Jouer les recettes manuelles de `development/tests/manual/` sur un projet réel, en commençant par `project-design.md` puis `project-framing.md` | Aucune méthodologie n'est déclarée pleinement validée avant le retour de l'utilisateur ; aucune donnée client dans le dépôt |
+| 2 | Vérifier le hook d'arborescence dans Claude Code et dans Codex (après `/hooks`) sur un projet de test 1.0.0 | La migration est proposée dès le premier message, rien n'est modifié sans accord |
+| 3 | Corriger en une série les défauts relevés et les points mineurs utiles | Rejeu ciblé, limité aux règles modifiées |
+| 4 | Implémenter l'orchestration complète dans `project-design` : le parcours guidé persistant ne couvre que le cadrage | Router et transmettre les artefacts sans produire de contenu métier ni de document ; design validé au préalable |
 
-Chaque itération métier doit recevoir son propre prompt détaillé avant
-implémentation. Cette roadmap fixe l'ordre et les frontières, pas encore la
-méthodologie des skills futurs.
+Les points mineurs reportés sont listés hors Git, sur le poste de
+l'utilisateur seulement : `.local/test-runs/2026-12-24-onboarding/deferred-minors.md`
+(2.2.0) et `.local/test-runs/2026-12-24-document-formats/ledger-2.1.0.md`
+(2.1.0, lignes « minor (deferred) »).
+
+Décision en attente de l'utilisateur : le rôle du remote `github` (miroir
+public ou non), qui n'est plus poussé régulièrement.
+
+La conception technique reste hors du plugin et ne reprend que sur demande
+explicite. Chaque évolution métier part d'une demande et d'un design validés.
 
 ## Améliorations et décisions différées
 
-- Tester l'installation réelle du bundle depuis le marketplace.
-- Trancher la gouvernance de version avant la prochaine release.
+- Tester l'installation du plugin depuis la marketplace GitLab dans un
+  environnement propre.
 - Envisager des scripts sous `development/tools/` et une CI GitLab pour les
   contrôles structurels, sans automatiser l'approbation méthodologique.
 - Évaluer les libellés français dans des livrables clients réels.
@@ -1250,14 +1242,12 @@ méthodologie des skills futurs.
 - Différé le 22 décembre 2026, à la demande de l'utilisateur (« rester sur
   les mds ») : les skills `document-*` ne servent qu'à la mise en forme,
   Markdown par défaut. Proposition à reprendre plus tard : dossier versionné
-  `_project-design/templates/` (modèles par artefact et par format,
+  `.project-design/templates/` (modèles par artefact et par format,
   `default.<format>`, index `modeles.md`), ordre de choix demande > modèle de
   l'artefact > modèle par défaut du format > structure du plugin, et un skill
   de mise en forme accepté comme modèle (le skill `document-*` prépare le
   Markdown, le transmet, puis vérifie la fidélité du résultat).
-- Définir les formats et contrats de modèles réellement pris en charge par les
-  trois skills documentaires encore futurs avant d'annoncer ces formats comme
-  disponibles.
+- Laisser l'utilisateur choisir les rubriques à garder dans un document.
 - Décidé le 24 décembre 2026, en deux chantiers successifs, tous deux livrés
   (voir les sections du 24 décembre 2026, 2.1.0 puis 2.2.0) :
   (1) 2.1.0, livré, formats par livrable (Markdown toujours ;
@@ -2795,9 +2785,7 @@ Livraison : commit, tag `v2.2.1` et push sur `origin` demandés par
 l'utilisateur, puis réinstallation des copies dans Claude Code et Codex ; le
 journal Git fait foi.
 
-## Prompt de reprise
-
-### Évaluation et soutien au chef de projet — 5 septembre 2026
+## Évaluation et soutien au chef de projet — 5 septembre 2026
 
 La demande utilisateur porte sur l'évaluation du plugin, ses corrections et
 les axes d'amélioration pour un soutien plus directif et interactif du chef
@@ -2846,34 +2834,29 @@ les Golden Outputs et les manifests sont conservés. Le guide utilisateur est
 mis à jour. Aucun commit, push ou remplacement des copies installées n'est
 effectué ; les tests ont utilisé directement le bundle du dépôt.
 
-### Prompt historique, à adapter aux résultats de l'évaluation ci-dessus
+## Prompt de reprise
 
 ```text
 Tu reprends le développement du plugin project-design.
 
-Lis d'abord development/PROJECT_CONTEXT.md, puis development/PLAN.md,
-development/SPEC.md, development/tests/TESTING.md et les fondations
-architecturales liées à l'itération demandée.
+Lis d'abord development/PROJECT_CONTEXT.md, puis
+development/tests/TESTING.md et les fondations architecturales, les designs
+et les plans liés à la demande.
 
 Vérifie ensuite l'état réel du dépôt avec git status et git log. Le dépôt
 reste la source de vérité si une différence existe.
 
 Respecte les fondations architecturales considérées comme stables et ne les
 modifie pas sans décision explicite. Utilise les quatre fixtures permanentes
-pour toute évolution métier. Après chaque modification, fournis un compte
-rendu CI clair.
+pour toute évolution métier. Un rejeu ciblé reste court et limité aux règles
+modifiées. Après chaque modification, vérifie le guide utilisateur et fournis
+un compte rendu CI clair.
 
-Ne crée aucun commit et ne pousse aucune modification sans instruction
+Ne fais aucun commit, push ou tag sans demande explicite : l'utilisateur gère
+Git. Propose seulement un message de commit en fin d'intervention.
+
+Reprends à la section "Roadmap prévue" : les dix skills sont implémentés et la
+prochaine étape est la recette manuelle sur un projet réel. Ne commence ni
+l'orchestration complète ni la conception technique avant instruction
 explicite.
-
-Reprends à la section "Roadmap prévue". `functional-design` version 0.1 est
-implémenté ; sa prochaine étape est le rejeu des quatre fixtures et le test
-manuel de création puis d'évolution avec conservation des identifiants. Ne
-commence pas `technical-design` avant instruction explicite. Le premier rejeu manuel réel de
-`project-framing` puis `document-project-canvas` est terminé. Rejoue de façon
-ciblée les corrections 0.5/0.2 définies dans
-development/tests/executions/2026-08-13-real-project-manual-replay-corrections.md.
-Conserve séparément l'artefact Canvas, l'audit éventuel et le document final.
-Vérifie aussi la présentation initiale du skill et la création des sorties
-Markdown sous `_project-design/` à la racine du projet cible.
 ```
