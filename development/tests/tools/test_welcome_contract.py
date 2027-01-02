@@ -281,7 +281,7 @@ class DirectCallTests(unittest.TestCase):
                       self._body("project-framing"))
         meeting = self._body("meeting")
         self.assertIn("continues with its own filing questions", meeting)
-        self.assertIn("does not analyse the meeting", meeting)
+        self.assertIn("does not summarise the meeting", meeting)
         for name in ("functional-design", "product-backlog"):
             with self.subTest(skill=name):
                 text = self._body(name)

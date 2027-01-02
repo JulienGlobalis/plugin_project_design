@@ -33,7 +33,11 @@ made with plugin 1.0.0 to this tree and proposes to reorganize an existing
 `meeting` acts as the meeting secretary: it asks for the type (workshop or
 project committee) and the date of a meeting, files its documents in
 `sources/meeting/aaaammjj_workshop` or `sources/meeting/aaaammjj_committee`,
-and proposes their indexing. It does not analyse the meeting.
+and proposes their indexing. After an accepted indexing it reads the documents
+it has just filed and proposes the project memory update they call for
+(decisions explicitly stated, with decider and source; status changes of
+existing decisions; `memoire.md` lines to change), written only after the
+user validated each item and the diff. It never summarises the meeting.
 
 `chatbot` runs a read-only question session on the project memory: it reads
 `sources/`, `documents/`, and `.project-design/` (the shared project memory

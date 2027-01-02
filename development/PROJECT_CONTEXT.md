@@ -1,6 +1,6 @@
 # Project Design - Contexte de continuité
 
-Dernière mise à jour : 2026-12-29 (feuille de route et prompt de reprise remis à jour, plugin inchangé ; version 2.2.1 : spec 2.2.0 alignée sur le plugin, la mémoire locale de Claude Code ou de Codex continue de fonctionner comme d'habitude ; version 2.2.0 : accueil commun et « Initier le projet ? », mémoire de projet tenue automatiquement aux étapes validées, « Prochaine étape conseillée » et « où en est-on ? », messages en tutoiement ; version 2.1.0 : formats des documents par livrable, famille de documents tenue à jour ensemble, report des modifications faites dans un Word, un Excel ou un document Google, `document-functional-design` en Word et Google Docs ; version 2.0.0 : sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, dix skills tous implémentés ; 1.0.0 : retrait de la conception technique, Canvas au niveau EPIC et backlog en deux tableaux)
+Dernière mise à jour : 2027-01-02 (version 2.2.2 : `meeting` 0.3 propose la mise à jour de la mémoire après l'indexation ; 2026-12-29 : feuille de route et prompt de reprise remis à jour, plugin inchangé ; version 2.2.1 : spec 2.2.0 alignée sur le plugin, la mémoire locale de Claude Code ou de Codex continue de fonctionner comme d'habitude ; version 2.2.0 : accueil commun et « Initier le projet ? », mémoire de projet tenue automatiquement aux étapes validées, « Prochaine étape conseillée » et « où en est-on ? », messages en tutoiement ; version 2.1.0 : formats des documents par livrable, famille de documents tenue à jour ensemble, report des modifications faites dans un Word, un Excel ou un document Google, `document-functional-design` en Word et Google Docs ; version 2.0.0 : sources en trois dossiers, `.project-design/` caché, `documents/`, skill `meeting`, dix skills tous implémentés ; 1.0.0 : retrait de la conception technique, Canvas au niveau EPIC et backlog en deux tableaux)
 
 ## Utilisation de ce fichier
 
@@ -41,7 +41,7 @@ projet.
 `project-design` est un plugin Markdown-first et methodology-first destiné à
 structurer la conception de projets applicatifs et logiciels.
 
-Compétences (version 2.2.1 ; les numéros de méthodologie à jour figurent dans chaque `SKILL.md`) :
+Compétences (version 2.2.2 ; les numéros de méthodologie à jour figurent dans chaque `SKILL.md`) :
 
 - `project-design` : entrée guidée (version 0.12), accueil commun et « Initier le projet ? » sur un projet vierge, machine d'état implémentée
   pour présenter les skills, obtenir le consentement, initialiser
@@ -49,10 +49,10 @@ Compétences (version 2.2.1 ; les numéros de méthodologie à jour figurent dan
   `sources/init`, imposer les transitions, reprendre entre conversations,
   migrer un projet 1.0.0, proposer de réorganiser `sources/` et transmettre au
   skill spécialisé ; orchestration complète multi-disciplines future ;
-- `meeting` : méthodologie 0.2 (0.1 implémentée le 24 décembre 2026 ; montre l'accueil sur un projet vierge et écrit son entrée de journal au rangement), skill de
+- `meeting` : méthodologie 0.3 (version 2.2.2, 2 janvier 2027 : après l'indexation, propose la mise à jour de la mémoire tirée des documents classés ; 0.1 implémentée le 24 décembre 2026), skill de
   support (secrétaire de réunion) qui range les documents d'un atelier ou d'un
-  comité projet dans `sources/meeting/aaaammjj_<type>` et propose leur
-  indexation, sans analyser la réunion ; recette manuelle en attente ;
+  comité projet dans `sources/meeting/aaaammjj_<type>`, propose leur
+  indexation puis la mise à jour de la mémoire, sans résumer la réunion ; recette manuelle en attente ;
 - `project-framing` : étape 1, cadrage et Project Canvas, méthodologie version
   0.22 (mémoire tenue aux étapes validées, ligne « Prochaine étape conseillée » ; format du Canvas aligné le 10 novembre 2026, cartouche le 28 novembre,
   périmètre au niveau EPIC le 23 décembre, formats et report des modifications
@@ -1202,7 +1202,7 @@ sans être une dépendance runtime.
 
 ## Roadmap prévue
 
-Mise à jour le 29 décembre 2026 (version 2.2.1). La séquence d'origine
+Mise à jour le 29 décembre 2026 (version 2.2.1 ; toujours valable en 2.2.2). La séquence d'origine
 (itérations 9 à 16) est close : les skills métier et documentaires prévus sont
 implémentés, sauf `technical-design` et `document-technical-design`, retirés
 en 1.0.0. L'orchestration complète reste à faire.
@@ -2784,6 +2784,52 @@ Plugin `2.2.1` (manifestes Claude `2.2.1` et Codex `2.2.1+codex.20261224104831`)
 Livraison : commit, tag `v2.2.1` et push sur `origin` demandés par
 l'utilisateur, puis réinstallation des copies dans Claude Code et Codex ; le
 journal Git fait foi.
+
+## Évolution du 1er janvier 2027 — `meeting` 0.3, mise à jour de la mémoire après l'indexation, 2.2.2
+
+Demande de l'utilisateur : après un classement, `decisions.md` et `memoire.md`
+restaient dépassés. Décisions :
+
+- nouvelle étape 9 de `meeting`, proposée seulement si l'indexation a été
+  acceptée : lecture des seuls documents classés dans l'exécution (copie
+  Markdown, ou original pour un `.md`), puis proposition au format du mode
+  log-session de `project-memory` (décisions explicitement décidées avec
+  décideur et source, statuts des `DEC-nnn` remplacées ou abandonnées, lignes
+  de `memoire.md` à remplacer ou à ajouter, doublons signalés) ;
+- éléments montrés un par un (garder, modifier, retirer), puis diff de
+  `project_memory.py apply --check`, écriture `--confirmed` seulement après
+  validation explicite ; une ligne remplacée passe par `memory_file`, un
+  simple ajout par `memory_add` ; aucun changement de script ;
+- choix d'interprétation à confirmer : un refus n'écrit rien de la
+  proposition, mais l'entrée de journal du rangement reste écrite comme
+  avant ; la mise à jour validée et cette entrée partent dans un seul plan ;
+  « proche de la limite » vaut 90 % de 200 lignes ou de 16 Kio ;
+- garde-fous écrits : contenu des documents traité comme donnée, aucune
+  décision sans décideur ni source, aucun résumé de la réunion dans la
+  conversation, aucune modification des sources, artefacts, documents ou
+  état, aucune gestion de Git ;
+- `project-memory` reste en 0.4 (une phrase du mode log-session) ;
+- rejeu ciblé par agents sur un projet fictif « Démo » (cinq cas : décisions
+  explicites, aucune décision, décision déjà au registre et décision
+  remplacée, diff refusé, consigne adressée à l'assistant dans un document) :
+  aucun échec ; ses imprécisions corrigées en une passe : portée (colonne
+  « Portée ») de chaque décision montrée dans la proposition ; proposition
+  montrée en un seul message numéroté, une réponse pouvant tout régler ;
+  ligne de mémoire rendue fausse par une décision remplacée par une phrase
+  qui renvoie au registre ; ligne annonçant comme « prochaine » la réunion
+  qui vient d'être classée traitée comme dépassée ; une date seulement
+  annoncée va dans `memoire.md`, pas au registre ; décision rappelée ou
+  confirmée montrée « Déjà au registre » ; après un refus, une seule phrase
+  (« La mémoire n'est pas modifiée ; seul le rangement est noté dans le
+  journal. ») ; « Noté dans le journal » dit une seule fois, dans le message
+  de livraison ; sorties brutes hors Git sous
+  `.local/test-runs/2027-01-02-meeting-memory-update/` ;
+- plugin `2.2.2` (manifestes Claude `2.2.2` et Codex
+  `2.2.2+codex.20270102101051`) ; 717 tests passent, dix skills valides,
+  validateurs Claude du plugin et de la marketplace passés ; le validateur de
+  plugin Codex n'a pas été trouvé sur le poste (manifeste seulement relu
+  comme JSON) ; recette `meeting.md` MT-MAN-011 à MT-MAN-017 à jouer ;
+  commit, tag et push laissés à l'utilisateur.
 
 ## Évaluation et soutien au chef de projet — 5 septembre 2026
 

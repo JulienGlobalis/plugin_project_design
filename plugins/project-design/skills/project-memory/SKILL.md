@@ -150,7 +150,10 @@ and on agreement run `init-memory --replace-blocks` (`--check`, diff, then
 On the user's request, for what happened outside validated steps (the business
 skills `project-design`, `project-framing`, `functional-design`,
 `product-backlog`, and `meeting` write the journal and the validated decisions
-themselves at validated steps):
+themselves at validated steps; `meeting` also proposes, after the indexing of
+the documents it has just filed, a memory update in the format of this mode,
+drawn from those documents and validated item by item, then on the diff; it
+leaves the consolidation and any other change of the memory to this skill):
 
 1. Draft, from the conversation, the journal entries (request rephrased,
    result, files touched, decisions created or changed), the new decisions or

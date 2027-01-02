@@ -165,7 +165,7 @@ class MemoryRulesContractTests(unittest.TestCase):
             "project-framing": ("question batch", "framing iteration", "Canvas approval"),
             "functional-design": ("step agreement", "full drafting agreement", "delivery of the Functional Design"),
             "product-backlog": ("delivery of the backlog",),
-            "meeting": ("meeting is filed", "only its journal entry"),
+            "meeting": ("meeting is filed", "only its journal entry", "One journal entry and one write per filing"),
         }
         for skill, phrases in expected.items():
             body = text(SKILLS / skill / "SKILL.md")

@@ -68,26 +68,30 @@ class OnboardingDocumentationTests(unittest.TestCase):
                 with self.subTest(document=relative, phrase=phrase):
                     self.assertNotIn(phrase, text)
 
-    def test_versions_are_2_2_1_everywhere(self) -> None:
-        self.assertEqual(PLUGIN_VERSION, "2.2.1")
+    def test_versions_are_2_2_2_everywhere(self) -> None:
+        self.assertEqual(PLUGIN_VERSION, "2.2.2")
         claude = json.loads((BUNDLE / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         codex = json.loads((BUNDLE / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
-        self.assertEqual(claude["version"], "2.2.1")
-        self.assertRegex(codex["version"], r"^2\.2\.1\+codex\.\d{14}$")
+        self.assertEqual(claude["version"], "2.2.2")
+        self.assertRegex(codex["version"], r"^2\.2\.2\+codex\.\d{14}$")
         changelog = (REPOSITORY_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertIn("## [2.2.2] - 2027-01-02", changelog)
         self.assertIn("## [2.2.1] - 2026-12-24", changelog)
+        self.assertLess(changelog.index("## [2.2.2]"), changelog.index("## [2.2.1]"))
         self.assertIn("## [2.2.0] - 2026-12-24", changelog)
         self.assertLess(changelog.index("## [2.2.1]"), changelog.index("## [2.2.0]"))
         self.assertLess(changelog.index("## [2.2.0]"), changelog.index("## [2.1.0]"))
-        self.assertIn("[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v2.2.1...main", changelog)
+        self.assertIn("[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v2.2.2...main", changelog)
+        self.assertIn("[2.2.2]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.2.2", changelog)
         self.assertIn("[2.2.1]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.2.1", changelog)
         self.assertIn("[2.2.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.2.0", changelog)
         guide = (REPOSITORY_ROOT / "development/documentation/USER_GUIDE.md").read_text(encoding="utf-8")
-        self.assertIn("(version 2.2.1)", guide)
+        self.assertIn("(version 2.2.2)", guide)
         overview = (REPOSITORY_ROOT / "development/documentation/PLUGIN_ARCHITECTURE_OVERVIEW.md").read_text(encoding="utf-8")
-        self.assertIn("version 2.2.1", overview)
+        self.assertIn("version 2.2.2", overview)
         context = (REPOSITORY_ROOT / "development/PROJECT_CONTEXT.md").read_text(encoding="utf-8")
         self.assertIn("## Évolution du 24 décembre 2026 — spec 2.2.0 alignée sur la mémoire locale, 2.2.1", context)
+        self.assertIn("## Évolution du 1er janvier 2027 — `meeting` 0.3, mise à jour de la mémoire après l'indexation, 2.2.2", context)
 
     def test_the_2_2_0_spec_keeps_the_local_memory_working(self) -> None:
         spec = " ".join((REPOSITORY_ROOT / "development/documentation/specs/"
@@ -96,7 +100,7 @@ class OnboardingDocumentationTests(unittest.TestCase):
         self.assertIn("la mémoire locale de Claude Code ou de Codex continue de fonctionner comme d'habitude", spec)
 
     def test_methodology_versions_match_the_documents(self) -> None:
-        expected = {"project-design": "0.12", "meeting": "0.2", "project-framing": "0.22",
+        expected = {"project-design": "0.12", "meeting": "0.3", "project-framing": "0.22",
                     "functional-design": "0.19", "product-backlog": "0.6", "project-memory": "0.4",
                     "chatbot": "0.8"}
         for skill, version in expected.items():

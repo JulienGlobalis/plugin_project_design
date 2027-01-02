@@ -3,7 +3,7 @@
 - Status: Official architecture overview
 - Review iteration: 8.6
 - Date: 2026-08-05
-- Scope: `project-design` plugin version 2.2.1 (updated 2026-12-24)
+- Scope: `project-design` plugin version 2.2.2 (updated 2027-01-02)
 
 ## Purpose
 
@@ -44,7 +44,9 @@ The guided `project-design` entry is also implemented; it also migrates a
 project made with plugin 1.0.0 and proposes to reorganize `sources/`.
 `meeting` is a support skill, the meeting secretary: it files the documents of
 a workshop or a project committee in `sources/meeting/` and proposes their
-indexing, without analysing the meeting. `chatbot` is a
+indexing, then the project memory update the filed documents call for,
+written only after the user's validation, without summarising the meeting.
+`chatbot` is a
 read-only consultation skill: it answers questions from `sources/`,
 `documents/`, and `.project-design/` with cited sources, owns no artefact, and
 writes nothing; it reports a layout gap and names the skill that can act.
@@ -379,7 +381,7 @@ project-design (stateful guided entry implemented; complete orchestration future
         +-> product-backlog -> Product Backlog
                  +-> document-product-backlog -> Product Backlog document
 
-meeting (support: files meeting documents in sources/meeting/; analyses nothing)
+meeting (support: files meeting documents in sources/meeting/; proposes the memory update they call for; summarises nothing)
 chatbot (read-only consultation of sources/, documents/ and .project-design/; produces nothing)
 project-memory (shared project memory: memoire.md, decisions.md, journal/; read by every implemented skill)
 ```
@@ -573,21 +575,28 @@ by `project-design`. Every specialized skill remains independently callable.
 ### `meeting`
 
 - **Role:** support skill, the meeting secretary.
-- **Status:** implemented methodology version 0.2; manual replay pending.
+- **Status:** implemented methodology version 0.3; manual replay pending.
 - **Inputs:** the type of meeting (workshop `workshop` or project committee
   `committee`), its date `JJ/MM/AAAA`, and the meeting documents, attached or
   dropped in the folder.
 - **Outputs:** the folder `sources/meeting/aaaammjj_<type>` (then `_2`, `_3`)
-  holding copies of the files (originals kept), and a proposal to index them.
+  holding copies of the files (originals kept), a proposal to index them, and,
+  after an accepted indexing, a proposed update of the project memory
+  (decisions explicitly stated in the filed documents, status changes,
+  `memoire.md` lines), written through `project_memory.py apply` only after
+  the user validated each item and the `--check` diff.
 - **Artefact produced or consumed:** none; produces no business artefact and
   no document.
-- **Direct dependencies:** `source_intake.py`, `layout_check.py`, quality rules.
+- **Direct dependencies:** `source_intake.py`, `layout_check.py`,
+  `project_memory.py`, quality rules, memory formats of `project-memory`.
 - **Consumers:** `chatbot` and every skill that reads `sources/`.
 - **Responsibilities:** folder naming and creation, copy of attached files,
   waiting for the user's confirmation, searching the project when the folder
-  stays empty, indexing proposal.
-- **Excluded:** summarizing or analysing the meeting, writing outside
-  `sources/meeting/`, and handling a 1.0.0 project (it proposes the migration
+  stays empty, indexing proposal, memory update proposal from the documents
+  filed in the run.
+- **Excluded:** summarizing the meeting, taking a decision, recording a
+  decision without decider and source, consolidating the memory, managing
+  Git, writing outside `sources/meeting/` and the project memory, and handling a 1.0.0 project (it proposes the migration
   through `project-design`).
 
 ### `document-functional-design`

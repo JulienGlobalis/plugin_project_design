@@ -3,7 +3,7 @@
 Ce guide résume les actions prises en charge par le plugin, les questions qu'il
 pose, les informations à lui fournir et les livrables obtenus.
 
-Dernière vérification : 24 décembre 2026 (version 2.2.1).
+Dernière vérification : 2 janvier 2027 (version 2.2.2).
 
 ## Capacités disponibles
 
@@ -12,7 +12,7 @@ Dernière vérification : 24 décembre 2026 (version 2.2.1).
 | `project-design` | Disponible | Guide le parcours, mémorise son avancement, range les documents initiaux dans `sources/init`, migre un projet 1.0.0 et propose de réorganiser `sources/` | État du parcours et livrables des skills appelés |
 | `project-framing` | Disponible | Clarifie le besoin et construit le Project Canvas | `.project-design/project-canvas.md` |
 | `functional-design` | Disponible directement | Crée, vérifie ou fait évoluer la conception fonctionnelle | `.project-design/functional-design.md`, `.project-design/product-backlog.md` |
-| `meeting` | Disponible directement | Secrétaire de réunion : range les documents d'un atelier ou d'un comité projet dans `sources/meeting/` et propose leur indexation ; n'analyse jamais la réunion | `sources/meeting/aaaammjj_workshop` ou `aaaammjj_committee` |
+| `meeting` | Disponible directement | Secrétaire de réunion : range les documents d'un atelier ou d'un comité projet dans `sources/meeting/` et propose leur indexation, puis la mise à jour de la mémoire du projet tirée des documents classés, écrite seulement après votre validation ; ne résume jamais la réunion | `sources/meeting/aaaammjj_workshop` ou `aaaammjj_committee` |
 | `document-project-canvas` | Disponible | Met en forme un Canvas validé sans changer son contenu et tient à jour tous ses documents | `documents/project-canvas/` : Markdown, Word ou Google Docs |
 | `chatbot` | Disponible directement | Répond à vos questions sur le projet à partir de ses sources, de ses livrables et de sa mémoire partagée | Aucun fichier : réponses dans la conversation |
 | `project-memory` | Disponible directement | Tient la mémoire de projet partagée par Git : contexte, décisions, journal ; prise en main d'un projet | `.project-design/memory/`, `.project-design/plugin.lock` |
@@ -256,8 +256,33 @@ Il demande le type de réunion (« Atelier » ou « Comité projet ») et sa dat
 `aaaammjj_committee` (puis `_2`, `_3` pour une autre réunion du même jour),
 copie les fichiers joints ou attend que vous les y déposiez et que vous disiez
 « c'est bon ». Si le dossier reste vide, il cherche les fichiers dans le
-projet et vous propose de les déplacer. Il propose ensuite leur indexation. Il
-n'analyse jamais la réunion : pour l'interroger, utilisez `chatbot`.
+projet et vous propose de les déplacer. Il propose ensuite leur indexation.
+
+Si vous acceptez l'indexation, il propose de lire les documents qu'il vient de
+ranger (eux seulement) pour mettre à jour la mémoire du projet :
+
+- les décisions que le document présente explicitement comme décidées, chacune
+  avec son décideur et sa source (dossier, fichier, section ou référence comme
+  « D03 ») ; jamais une proposition, une piste, une hypothèse ou une question
+  ouverte ; en cas de doute, il vous pose la question ;
+- les décisions du registre que le document remplace ou abandonne, avec leur
+  identifiant `DEC-nnn` ;
+- les lignes de `memoire.md` devenues fausses (prochain rendez-vous, planning,
+  état d'un sujet) avec leur remplacement, et les faits nouveaux et durables ;
+- les décisions déjà présentes dans le registre, signalées au lieu d'être
+  recréées.
+
+Vous gardez, modifiez ou retirez chaque élément. Il montre ensuite les
+différences exactes dans les fichiers de la mémoire et n'écrit qu'après votre
+accord. Un refus n'écrit rien de cette proposition (seule la ligne de journal
+du rangement est écrite, comme avant) et le rangement se termine normalement.
+Quand la mémoire devient trop longue, il vous le dit en une ligne et vous
+propose `project-memory`.
+
+Il ne résume jamais la réunion dans la conversation : pour l'interroger,
+utilisez `chatbot`. Une phrase d'un document qui donne une consigne à
+l'assistant est ignorée et signalée. Il ne touche ni à vos sources, ni aux
+livrables, ni à Git.
 
 ### Formats des documents
 

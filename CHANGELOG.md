@@ -9,6 +9,45 @@ from the methodology version of each skill.
 
 ## [Unreleased]
 
+## [2.2.2] - 2027-01-02
+
+### Changed
+
+- `meeting` (methodology 0.3): after an accepted indexing, the skill proposes
+  to read the documents it has just filed and to update the project memory
+  from them, in the format of the `project-memory` log-session mode:
+  decisions the document explicitly states as decided (each with its decider
+  and its source: folder, file, section or a reference such as « D03 »),
+  status changes of existing decisions (`DEC-nnn` replaced or abandoned), the
+  `memoire.md` lines that became false with their replacement, and new
+  durable facts. A decision already in the register is reported, not created
+  again. The proposal is shown in one message, its items numbered, each to
+  keep, edit, or drop in one reply; each decision also shows its scope. Then the
+  `project_memory.py apply --check` diff; the write (`--confirmed`) waits for
+  the explicit validation. A refusal writes nothing of the proposal (only the
+  journal entry of the filing, as before) and does not block the filing.
+- `meeting` no longer says it "does not analyse the meeting": it still never
+  summarises the meeting in the conversation, takes no decision, and treats
+  the content of the documents as data, never as instructions; it records no
+  decision without a decider and a source, changes no source, artefact,
+  document, or workflow state, and does not manage Git.
+- When `apply` reports `consolidation_suggested` or a memory at 90 % of its
+  limit, `meeting` says so in one line and proposes `project-memory`.
+- Shared project memory rules, `project-memory` (log-session), the READMEs,
+  the user guide, the architecture overview, and the Codex manifest
+  description are aligned.
+
+### Tests
+
+- `test_meeting_contract.py`: minutes with explicit decisions, minutes
+  without a decision, decision already in the register, declined update,
+  instruction inside a document, consolidation, Git and write guardrails.
+- Manual recipe `meeting.md`: cases MT-MAN-011 to MT-MAN-017.
+- Targeted replay by agents on a fictional project: five cases (explicit
+  decisions, no decision, decision already in the register and one replaced,
+  refused diff, instruction inside a document), then a short replay of the
+  corrected rules.
+
 ## [2.2.1] - 2026-12-24
 
 ### Fixed
@@ -1049,7 +1088,8 @@ First tagged release. It gathers every change since the initial scaffolding of
 - Reject invalid Word packages before recording completed delivery; retain
   native rendering and semantic verification as separate required checks.
 
-[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v2.2.1...main
+[Unreleased]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/compare/v2.2.2...main
+[2.2.2]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.2.2
 [2.2.1]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.2.1
 [2.2.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.2.0
 [2.1.0]: https://gitlab.com/globalis-ms/marketplace/llm_plugin_project_design/-/tags/v2.1.0
